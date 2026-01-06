@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, ElementRef, ViewChild, PLATFORM_ID, inject } from '@angular/core';
+import { Component, OnInit, OnDestroy, ElementRef, ViewChild, PLATFORM_ID, inject, ChangeDetectorRef } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import * as THREE from 'three';
 import * as d3 from 'd3';
@@ -14,6 +14,8 @@ export class MapComponent implements OnInit, OnDestroy {
   @ViewChild('canvasContainer', { static: true }) canvasContainer!: ElementRef;
 
   private platformId = inject(PLATFORM_ID);
+  private cdr = inject(ChangeDetectorRef);
+
   private scene!: THREE.Scene;
   private camera!: THREE.PerspectiveCamera;
   private renderer!: THREE.WebGLRenderer;
@@ -23,8 +25,16 @@ export class MapComponent implements OnInit, OnDestroy {
   private previousMousePosition = { x: 0, y: 0 };
   private cameraAngle = { theta: 0, phi: Math.PI / 10 };
   private cameraDistance = 200;
+
+  private raycaster = new THREE.Raycaster();
+  private mouse = new THREE.Vector2();
+  private hoveredMesh: THREE.Mesh | null = null;
+  tooltipVisible = false;
+  tooltipContent = { name: '', incidences: 0 };
+  tooltipPosition = { x: 0, y: 0 };
   
   autoRotate = true;
+
 
   ngOnInit(): void {
     if (isPlatformBrowser(this.platformId)) {
@@ -99,8 +109,43 @@ export class MapComponent implements OnInit, OnDestroy {
 
         this.previousMousePosition = { x: e.clientX, y: e.clientY };
         this.updateCamera();
+        return;
+      }
+
+      const rect = canvas.getBoundingClientRect();
+      this.mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      this.mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      this.raycaster.setFromCamera(this.mouse, this.camera);
+      const intersects = this.raycaster.intersectObjects(this.scene.children);
+
+      if (intersects.length > 0) {
+        const mesh = intersects[0].object as THREE.Mesh;
+        if (mesh.name === 'connector') return;
+        this.hoveredMesh = mesh;
+
+        this.tooltipVisible = true;
+        this.cdr.detectChanges();
+        this.tooltipContent = {
+          name: mesh.userData['name'] || 'Unknown',
+          incidences: mesh.userData['incidences'] || 0
+        }
+
+        this.tooltipPosition = { x: e.clientX + 15, y: e.clientY + 15 };
+
+        if (mesh.material instanceof THREE.MeshStandardMaterial) {
+          mesh.material.emissive = new THREE.Color(0x333333);
+        }
+        
+      } else {
+        if(this.hoveredMesh && this.hoveredMesh.material instanceof THREE.MeshStandardMaterial) {
+          this.hoveredMesh.material.emissive.setHex(0x000000);
+        }
+        this.hoveredMesh = null;
+        this.tooltipVisible = false;
       }
     });
+
+
 
     canvas.addEventListener('mouseup', () => {
       this.isDragging = false;
@@ -122,6 +167,59 @@ export class MapComponent implements OnInit, OnDestroy {
     this.camera.position.z = this.cameraDistance * Math.cos(this.cameraAngle.phi);
     this.camera.lookAt(0, 0, 0);
   }
+
+private updateConnectorLine(): void {
+  const oldLine = this.scene.getObjectByName('connector');
+  if (oldLine) {
+    this.scene.remove(oldLine);
+    if (oldLine instanceof THREE.Line) {
+      oldLine.geometry.dispose();
+      if (oldLine.material instanceof THREE.Material) {
+        oldLine.material.dispose();
+      }
+    }
+  }
+  
+  if (!this.hoveredMesh || !this.tooltipVisible) return;
+  
+  const meshBox = new THREE.Box3().setFromObject(this.hoveredMesh);
+  const meshCenter = new THREE.Vector3();
+  meshBox.getCenter(meshCenter);
+  
+  const startPoint = meshCenter.clone();
+  startPoint.z += 5;
+  
+  const container = this.canvasContainer.nativeElement;
+  const rect = container.getBoundingClientRect();
+  
+  const tooltipNDC = new THREE.Vector3(
+    ((this.tooltipPosition.x - rect.left) / rect.width) * 2 - 1,
+    -((this.tooltipPosition.y - rect.top) / rect.height) * 2 + 1,
+    0.5
+  );
+  
+  const endPoint = tooltipNDC.unproject(this.camera);
+  
+  const direction = endPoint.clone().sub(this.camera.position).normalize();
+  const distance = startPoint.distanceTo(this.camera.position) * 0.3;
+  const tooltipWorldPos = this.camera.position.clone().add(direction.multiplyScalar(distance));
+  
+  const points = [startPoint, tooltipWorldPos];
+  const geometry = new THREE.BufferGeometry().setFromPoints(points);
+  
+  const material = new THREE.LineBasicMaterial({ 
+    color: 0x000000, 
+    opacity: 0.6, 
+    transparent: true,
+    linewidth: 2
+  });
+  
+  const line = new THREE.Line(geometry, material);
+  line.name = 'connector';
+  line.renderOrder = 999;
+  
+  this.scene.add(line);
+}
 
   private loadData(): void {
     d3.json('test1.geojson').then(
@@ -197,7 +295,7 @@ export class MapComponent implements OnInit, OnDestroy {
       mesh.receiveShadow = true;
 
       mesh.userData = {
-        name: feature.properties.name,
+        name: feature.properties['NOMBDEP'],
         incidences: incidences
       };
 
@@ -309,6 +407,8 @@ export class MapComponent implements OnInit, OnDestroy {
       this.cameraAngle.theta += 0.003;
       this.updateCamera();
     }
+
+    this.updateConnectorLine();
 
     this.renderer.render(this.scene, this.camera);
   }
