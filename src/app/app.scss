@@ -110,6 +110,7 @@ nz-header {
 nz-content {
   margin: 0;
   background: #141414;
+  overflow: hidden !important;
 }
 
 .inner-content {
@@ -117,6 +118,7 @@ nz-content {
   background: #141414;
   min-height: calc(100vh - 64px);
   color: rgba(255, 255, 255, 0.85);
+  overflow: hidden;
 }
 
 ::ng-deep {

@@ -21,7 +21,7 @@ export class MapComponent implements OnInit, OnDestroy {
   
   private isDragging = false;
   private previousMousePosition = { x: 0, y: 0 };
-  private cameraAngle = { theta: 0, phi: Math.PI / 4 };
+  private cameraAngle = { theta: 0, phi: Math.PI / 10 };
   private cameraDistance = 200;
   
   autoRotate = true;
@@ -47,7 +47,7 @@ export class MapComponent implements OnInit, OnDestroy {
 
   private initThreeJS(): void {
     this.scene = new THREE.Scene();
-    this.scene.background = new THREE.Color(0x1a1a1a);
+    this.scene.background = new THREE.Color(0x141414);
 
     this.camera = new THREE.PerspectiveCamera(
       60,
@@ -59,7 +59,8 @@ export class MapComponent implements OnInit, OnDestroy {
     this.camera.lookAt(0, 0, 0);
 
     this.renderer = new THREE.WebGLRenderer({ antialias: true });
-    this.renderer.setSize(window.innerWidth, window.innerHeight);
+    const container = this.canvasContainer.nativeElement;
+    this.renderer.setSize(container.clientWidth, container.clientHeight);
     this.renderer.shadowMap.enabled = true;
     this.canvasContainer.nativeElement.appendChild(this.renderer.domElement);
   }
