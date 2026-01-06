@@ -1,13 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 
-import { GeoState } from './geo-state';
+import { LeyendState } from './leyend-state';
 
-describe('GeoState', () => {
-  let service: GeoState;
+describe('LeyendState', () => {
+  let service: LeyendState;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(GeoState);
+    service = TestBed.inject(LeyendState);
   });
 
   it('should be created', () => {
