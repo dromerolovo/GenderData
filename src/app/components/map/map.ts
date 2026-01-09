@@ -34,6 +34,8 @@ export class MapComponent implements OnInit, OnDestroy {
   tooltipVisible = false;
   tooltipContent = { name: '', incidences: 0 };
   tooltipPosition = { x: 0, y: 0 };
+
+  private geoData: any = null;
   
   autoRotate = true;
 
@@ -234,6 +236,7 @@ export class MapComponent implements OnInit, OnDestroy {
     d3.json('test1.geojson').then(
       (data: any) => {
         if (data) {
+          this.geoData = data;
           this.processGeoData(data);
         } else {
           this.processGeoData(this.createSampleData());
@@ -259,6 +262,7 @@ export class MapComponent implements OnInit, OnDestroy {
 
     const incidences = feature.properties.humanTraffickingData?.incidences || 
                       feature.properties.incidences || 0;
+                      
     const color = this.getColorByIncidences(incidences);
     const height = this.getHeightFromIncidences(incidences);
 
