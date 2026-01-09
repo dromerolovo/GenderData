@@ -1,7 +1,7 @@
 <nz-layout class="app-layout">
   <nz-sider class="menu-sidebar"
     nzCollapsible
-    nzWidth="200px"
+    nzWidth="250px"
     nzBreakpoint="md"
     [(nzCollapsed)]="isCollapsed"
     [nzTrigger]="null"
@@ -15,8 +15,15 @@
     <ul nz-menu nzTheme="dark" nzMode="inline" [nzInlineCollapsed]="isCollapsed">
       <li nz-submenu nzOpen nzTitle="Mapa Peru" nzIcon="bar-chart">
         <ul>
-          <li nz-menu-item nzMatchRouter>
-            <a routerLink="/mapa-peru/trafico-personas">Trafico de Personas</a>
+          <li nz-submenu nzTitle="Trafico de Personas">
+            <ul>
+              <li nz-menu-item (click)="setTraficoFilter('incidences')">
+                N Incidencias
+              </li>
+              <li nz-menu-item (click)="setTraficoFilter('incidencesNormalized')">
+                N Incidencias Norm.
+              </li>
+            </ul>
           </li>
           <li nz-menu-item nzMatchRouter>
             <a routerLink="/mapa-peru/feminicidios">Feminicidios</a>

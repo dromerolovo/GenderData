@@ -40,6 +40,7 @@ export class MapComponent implements OnInit, OnDestroy {
   constructor() {
     effect(() => {
        const state = this.mapState.mapState$();
+       console.log('Map State changed:', state);
     })
   }
 
@@ -176,58 +177,58 @@ export class MapComponent implements OnInit, OnDestroy {
     this.camera.lookAt(0, 0, 0);
   }
 
-private updateConnectorLine(): void {
-  const oldLine = this.scene.getObjectByName('connector');
-  if (oldLine) {
-    this.scene.remove(oldLine);
-    if (oldLine instanceof THREE.Line) {
-      oldLine.geometry.dispose();
-      if (oldLine.material instanceof THREE.Material) {
-        oldLine.material.dispose();
+  private updateConnectorLine(): void {
+    const oldLine = this.scene.getObjectByName('connector');
+    if (oldLine) {
+      this.scene.remove(oldLine);
+      if (oldLine instanceof THREE.Line) {
+        oldLine.geometry.dispose();
+        if (oldLine.material instanceof THREE.Material) {
+          oldLine.material.dispose();
+        }
       }
     }
+    
+    if (!this.hoveredMesh || !this.tooltipVisible) return;
+    
+    const meshBox = new THREE.Box3().setFromObject(this.hoveredMesh);
+    const meshCenter = new THREE.Vector3();
+    meshBox.getCenter(meshCenter);
+    
+    const startPoint = meshCenter.clone();
+    startPoint.z += 5;
+    
+    const container = this.canvasContainer.nativeElement;
+    const rect = container.getBoundingClientRect();
+    
+    const tooltipNDC = new THREE.Vector3(
+      ((this.tooltipPosition.x - rect.left) / rect.width) * 2 - 1,
+      -((this.tooltipPosition.y - rect.top) / rect.height) * 2 + 1,
+      0.5
+    );
+    
+    const endPoint = tooltipNDC.unproject(this.camera);
+    
+    const direction = endPoint.clone().sub(this.camera.position).normalize();
+    const distance = startPoint.distanceTo(this.camera.position) * 0.3;
+    const tooltipWorldPos = this.camera.position.clone().add(direction.multiplyScalar(distance));
+    
+    const points = [startPoint, tooltipWorldPos];
+    const geometry = new THREE.BufferGeometry().setFromPoints(points);
+    
+    const material = new THREE.LineBasicMaterial({ 
+      color: 0x000000, 
+      opacity: 0.6, 
+      transparent: true,
+      linewidth: 2
+    });
+    
+    const line = new THREE.Line(geometry, material);
+    line.name = 'connector';
+    line.renderOrder = 999;
+    
+    this.scene.add(line);
   }
-  
-  if (!this.hoveredMesh || !this.tooltipVisible) return;
-  
-  const meshBox = new THREE.Box3().setFromObject(this.hoveredMesh);
-  const meshCenter = new THREE.Vector3();
-  meshBox.getCenter(meshCenter);
-  
-  const startPoint = meshCenter.clone();
-  startPoint.z += 5;
-  
-  const container = this.canvasContainer.nativeElement;
-  const rect = container.getBoundingClientRect();
-  
-  const tooltipNDC = new THREE.Vector3(
-    ((this.tooltipPosition.x - rect.left) / rect.width) * 2 - 1,
-    -((this.tooltipPosition.y - rect.top) / rect.height) * 2 + 1,
-    0.5
-  );
-  
-  const endPoint = tooltipNDC.unproject(this.camera);
-  
-  const direction = endPoint.clone().sub(this.camera.position).normalize();
-  const distance = startPoint.distanceTo(this.camera.position) * 0.3;
-  const tooltipWorldPos = this.camera.position.clone().add(direction.multiplyScalar(distance));
-  
-  const points = [startPoint, tooltipWorldPos];
-  const geometry = new THREE.BufferGeometry().setFromPoints(points);
-  
-  const material = new THREE.LineBasicMaterial({ 
-    color: 0x000000, 
-    opacity: 0.6, 
-    transparent: true,
-    linewidth: 2
-  });
-  
-  const line = new THREE.Line(geometry, material);
-  line.name = 'connector';
-  line.renderOrder = 999;
-  
-  this.scene.add(line);
-}
 
   private loadData(): void {
     d3.json('test1.geojson').then(
