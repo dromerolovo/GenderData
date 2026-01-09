@@ -1,7 +1,8 @@
-import { Component, OnInit, OnDestroy, ElementRef, ViewChild, PLATFORM_ID, inject, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, OnDestroy, ElementRef, ViewChild, PLATFORM_ID, inject, ChangeDetectorRef, effect } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import * as THREE from 'three';
 import * as d3 from 'd3';
+import { MapState } from '../../services/state/map-state/map-state';
 
 @Component({
   selector: 'app-map',
@@ -15,6 +16,7 @@ export class MapComponent implements OnInit, OnDestroy {
 
   private platformId = inject(PLATFORM_ID);
   private cdr = inject(ChangeDetectorRef);
+  private mapState = inject(MapState);
 
   private scene!: THREE.Scene;
   private camera!: THREE.PerspectiveCamera;
@@ -34,6 +36,12 @@ export class MapComponent implements OnInit, OnDestroy {
   tooltipPosition = { x: 0, y: 0 };
   
   autoRotate = true;
+
+  constructor() {
+    effect(() => {
+       const state = this.mapState.mapState$();
+    })
+  }
 
 
   ngOnInit(): void {

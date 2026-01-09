@@ -1,14 +1,14 @@
 import { Injectable, signal } from '@angular/core';
 
-export type MapDataTopic = 'human-trafficking';
+export type DataTopic = "human-trafficking"
+
+export interface DataFilter {}
+
+export type HumanTraffickingFilter = 'incidences' | 'incidencesNormalized'
 
 export interface MapStateModel {
-  activeDataTopic: MapDataTopic | null;
-}
-
-export interface HumanTraffickingFilters {
-  gender: "male" | "female",
-  ageRange: number
+  activeDataTopic: DataTopic | null;
+  humanTraffickingFilters: HumanTraffickingFilter | null;
 }
 
 @Injectable({
@@ -18,14 +18,22 @@ export class MapState {
 
   private mapStateSignal = signal<MapStateModel>({
     activeDataTopic: null,
+    humanTraffickingFilters: null
   });
 
   public mapState$ = this.mapStateSignal.asReadonly();
 
-  setActiveDataTopic(topic: MapDataTopic | null) {
+  setActiveDataTopic(topic: DataTopic | null) {
     this.mapStateSignal.update((state) => ({
       ...state,
       activeDataTopic: topic,
+    }));
+  }
+
+  setHumanTraffickingFilter(filter: HumanTraffickingFilter | null) {
+    this.mapStateSignal.update((state) => ({
+      ...state,
+      humanTraffickingFilters: filter,
     }));
   }
 }
