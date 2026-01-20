@@ -6,11 +6,7 @@ export const MAPA_PERU_ROUTES: Routes = [
     loadComponent: () => import('./trafico-personas/trafico-personas').then(m => m.TraficoPersonasComponent)
   },
   {
-    path: 'feminicidios',
-    loadComponent: () => import('./feminicidios/feminicidios').then(m => m.FeminicidiosComponent)
-  },
-  {
-    path: 'violencia',
-    loadComponent: () => import('./violencia/violencia').then(m => m.ViolenciaComponent)
+    path: 'embarazo-adolescente',
+    loadComponent: () => import('./embarazo-adolescente/embarazo-adolescente').then(m => m.EmbarazoAdolescenteComponent)
   }
 ];

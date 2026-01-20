@@ -1,18 +1,33 @@
 import { Injectable, signal } from '@angular/core';
 
-export type DataTopic = "human-trafficking"
+export type DataTopic = "human-trafficking" | "teenage-pregnancy";
 
+export const dataFilterLabelMapping = {
+  'incidences': 'Incidencias',
+  'perThousand': 'por cada 1,000 habitantes',
+}
+
+//@TODO: Refactor dataTopicMapping, just include the map to value in the geojson, skip this mapping
 export const dataTopicMapping = {
   'human-trafficking': 'HumanTraffickingData',
+  'teenage-pregnancy': 'TeenagePregnancyData',
 }
 
 export interface DataFilter {}
 
-export type HumanTraffickingFilter = 'incidences' | 'incidencesNormalized'
+export type HumanTraffickingFilter = 'incidences' | 'perThousand';
+
+export type TeenagePregnacyAgeGroup = 'until15' | 'from16to19';
+
+export type TeenagePregnancyFilter = {
+  year: number;
+  ageGroup: TeenagePregnacyAgeGroup;
+}
 
 export interface MapStateModel {
   activeDataTopic: DataTopic;
-  humanTraffickingFilters: HumanTraffickingFilter;
+  humanTraffickingFilter: HumanTraffickingFilter;
+  teenagePregnancyFilter?: TeenagePregnancyFilter;
 }
 
 @Injectable({
@@ -20,9 +35,11 @@ export interface MapStateModel {
 })
 export class MapState {
 
+  //@TODO: The initial state of the map should be empty, and the map should render without any extrusion
   private mapStateSignal = signal<MapStateModel>({
     activeDataTopic: "human-trafficking",
-    humanTraffickingFilters: "incidences"
+    humanTraffickingFilter: "incidences",
+    teenagePregnancyFilter: undefined
   });
 
   public mapState$ = this.mapStateSignal.asReadonly();
@@ -37,7 +54,14 @@ export class MapState {
   setHumanTraffickingFilter(filter: HumanTraffickingFilter) {
     this.mapStateSignal.update((state) => ({
       ...state,
-      humanTraffickingFilters: filter,
+      humanTraffickingFilter: filter,
+    }));
+  }
+
+  setTeenagePregnancyFilter(filter: TeenagePregnancyFilter) {
+    this.mapStateSignal.update((state) => ({
+      ...state,
+      teenagePregnancyFilter: filter,
     }));
   }
 }

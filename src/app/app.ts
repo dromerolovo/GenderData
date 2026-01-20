@@ -23,4 +23,10 @@ export class App {
     this.mapState.setHumanTraffickingFilter(filter);
     this.router.navigate(['/mapa-peru/trafico-personas']);
   }
+
+  setEmbarazoFilter() {
+    this.mapState.setActiveDataTopic('teenage-pregnancy');
+    this.mapState.setTeenagePregnancyFilter({year: 2020, ageGroup: 'until15'});
+    this.router.navigate(['/mapa-peru/embarazo-adolescente']);
+  }
 }

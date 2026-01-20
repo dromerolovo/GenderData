@@ -20,16 +20,19 @@
               <li nz-menu-item (click)="setTraficoFilter('incidences')">
                 N Incidencias
               </li>
-              <li nz-menu-item (click)="setTraficoFilter('incidencesNormalized')">
-                N Incidencias Norm.
+              <li nz-menu-item (click)="setTraficoFilter('perThousand')">
+                Por cada 1,000 habitantes
               </li>
             </ul>
           </li>
-          <li nz-menu-item nzMatchRouter>
-            <a routerLink="/mapa-peru/feminicidios">Feminicidios</a>
+          <li nz-submenu nzTitle="Emabarazo Adolescente">
+            <ul>
+              <li nz-menu-item >Hasta los 15</li>
+              <li nz-menu-item >de 16 a 19</li>
+            </ul>
           </li>
           <li nz-menu-item nzMatchRouter>
-            <a routerLink="/mapa-peru/violencia">Violencia</a>
+            <a routerLink="/mapa-peru/embarazo-adolescente">Embarazo adolescente</a>
           </li>
         </ul>
       </li>

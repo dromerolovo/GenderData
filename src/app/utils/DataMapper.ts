@@ -2,25 +2,26 @@ import { color } from "d3";
 import { DataTopic } from "../services/state/map-state/map-state";
 
 export const dataTopicMapping = {
-  'human-trafficking': 'HumanTraffickingData',
+  'human-trafficking': 'humanTraffickingData',
 }
 
+//@TODO: Get the leyend or build the leyend from the DataMapper
 export class DataMapper {
     static getValuesForExtrusion(value : number, topic: DataTopic, filter: any) : any {
         const output = {
-            valuesForExtrusion : 0,
+            heightForExtrusion : 0,
             colorForExtrusion: 0xffffff
         }
         switch(topic) {
             case "human-trafficking":
                 if(filter == 'incidences') {
-                    output.valuesForExtrusion = HumanTraffickingDataMapper.getHeightForExtrusionIncidences(value);
+                    output.heightForExtrusion = HumanTraffickingDataMapper.getHeightForExtrusionIncidences(value);
                     output.colorForExtrusion = HumanTraffickingDataMapper.getColorForExtrusionIncidences(value);
                 }
 
-                if(filter == 'incidencesNormalized') {
-                    output.valuesForExtrusion = HumanTraffickingDataMapper.getHeightForExtrusionIncidencesNormalized(value);
-                    output.colorForExtrusion = HumanTraffickingDataMapper.getColorForExtrusionIncidencesNormalized(value);
+                if(filter == 'perThousand') {
+                    output.heightForExtrusion = HumanTraffickingDataMapper.getHeightForExtrusionPerThousand(value);
+                    output.colorForExtrusion = HumanTraffickingDataMapper.getColorForExtrusionPerThousand(value);
                 }
 
                 return output;
@@ -53,26 +54,35 @@ class HumanTraffickingDataMapper {
         return 0xffffcc;
     }
 
-    static getHeightForExtrusionIncidencesNormalized(value: number): number {
+    static getHeightForExtrusionPerThousand(value: number): number {
         const scale = 15;
-        if (value >= 0.0001) return scale * 1.0;
-        if (value >= 0.00005) return scale * 0.85;
-        if (value >= 0.00002) return scale * 0.7;
-        if (value >= 0.00001) return scale * 0.55;
-        if (value >= 0.000005) return scale * 0.4;
-        if (value >= 0.000002) return scale * 0.25;
-        if (value >= 0.000001) return scale * 0.15;
-        return scale * 0.05;
+        
+        if (value === 0) return scale * 0.05;
+        
+        const logValue = Math.log10(value);
+        
+        if (logValue > 0.144030547949248 - 0.000001) return scale * 1.0;
+        if (logValue > -0.321396583857333) return scale * 0.9;
+        if (logValue > -0.786823715663914) return scale * 0.75;
+        if (logValue > -1.2522508474705) return scale * 0.6;
+        if (logValue > -1.71767797927708) return scale * 0.45;
+        if (logValue > -2.18310511108366) return scale * 0.3;
+        if (logValue > -2.64853224289024) return scale * 0.15;
+        return scale * 0.10;
     }
 
-    static getColorForExtrusionIncidencesNormalized(value: number): number {
-        if (value >= 0.0001) return 0xb10026;
-        if (value >= 0.00005) return 0xe31a1c;
-        if (value >= 0.00002) return 0xfc4e2a;
-        if (value >= 0.00001) return 0xfd8d3c;
-        if (value >= 0.000005) return 0xfeb24c;
-        if (value >= 0.000002) return 0xfed976;
-        if (value >= 0.000001) return 0xffeda0;
-        return 0xffffcc;
+    static getColorForExtrusionPerThousand(value: number): number {
+        if (value === 0) return 0xffffcc;
+        
+        const logValue = Math.log10(value);
+        
+        if (logValue > 0.144030547949248 - 0.000001) return 0xb10026;
+        if (logValue > -0.321396583857333) return 0xe31a1c;
+        if (logValue > -0.786823715663914) return 0xfc4e2a;
+        if (logValue > -1.2522508474705) return 0xfd8d3c;
+        if (logValue > -1.71767797927708) return 0xfeb24c;
+        if (logValue > -2.18310511108366) return 0xfed976;
+        if (logValue > -2.64853224289024) return 0xffeda0;
+        return 0xfff6b6;
     }
 }

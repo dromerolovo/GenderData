@@ -17,7 +17,7 @@
         "humanTraffickingData": {
           "relevantGroupPopulation": 169833.13634,
           "incidences": 7,
-          "incidencesNormalized": 0.0000412169271018244919258847
+          "perThousand": 0.0412169
         }
       },
       "geometry": {
@@ -550,7 +550,7 @@
         "humanTraffickingData": {
           "relevantGroupPopulation": 485013.71434999997,
           "incidences": 6,
-          "incidencesNormalized": 0.0000123707842118258650431912
+          "perThousand": 0.0123708
         }
       },
       "geometry": {
@@ -1007,7 +1007,7 @@
         "humanTraffickingData": {
           "relevantGroupPopulation": 181650.72938,
           "incidences": 9,
-          "incidencesNormalized": 0.0000495456309518728121277638
+          "perThousand": 0.0495456
         }
       },
       "geometry": {
@@ -1356,7 +1356,7 @@
         "humanTraffickingData": {
           "relevantGroupPopulation": 618946.43547,
           "incidences": 51,
-          "incidencesNormalized": 0.0000823980833838600279030378
+          "perThousand": 0.0823981
         }
       },
       "geometry": {
@@ -2079,7 +2079,7 @@
         "humanTraffickingData": {
           "relevantGroupPopulation": 275833.36481999996,
           "incidences": 19,
-          "incidencesNormalized": 0.0000688821673636138620338787
+          "perThousand": 0.0688822
         }
       },
       "geometry": {
@@ -2802,7 +2802,7 @@
         "humanTraffickingData": {
           "relevantGroupPopulation": 600280.0101,
           "incidences": 38,
-          "incidencesNormalized": 0.0000633037904988200772338196
+          "perThousand": 0.0633038
         }
       },
       "geometry": {
@@ -3295,7 +3295,7 @@
         "humanTraffickingData": {
           "relevantGroupPopulation": 445174.10145,
           "incidences": 1,
-          "incidencesNormalized": 0.0000022463121658309577298974
+          "perThousand": 0.0022463
         }
       },
       "geometry": {
@@ -3356,7 +3356,7 @@
         "humanTraffickingData": {
           "relevantGroupPopulation": 539625.3185500001,
           "incidences": 33,
-          "incidencesNormalized": 0.0000611535427742208927902425
+          "perThousand": 0.0611535
         }
       },
       "geometry": {
@@ -4287,7 +4287,7 @@
         "humanTraffickingData": {
           "relevantGroupPopulation": 155598.30836,
           "incidences": 0,
-          "incidencesNormalized": 0
+          "perThousand": 0
         }
       },
       "geometry": {
@@ -4724,7 +4724,7 @@
         "humanTraffickingData": {
           "relevantGroupPopulation": 322745.6281,
           "incidences": 55,
-          "incidencesNormalized": 0.0001704128428440205415132624
+          "perThousand": 0.1704128
         }
       },
       "geometry": {
@@ -5337,7 +5337,7 @@
         "humanTraffickingData": {
           "relevantGroupPopulation": 380848.79388,
           "incidences": 13,
-          "incidencesNormalized": 0.0000341342816595504666325556
+          "perThousand": 0.0341343
         }
       },
       "geometry": {
@@ -5766,7 +5766,7 @@
         "humanTraffickingData": {
           "relevantGroupPopulation": 557754.5806,
           "incidences": 14,
-          "incidencesNormalized": 0.0000251006454934706456447522
+          "perThousand": 0.0251006
         }
       },
       "geometry": {
@@ -6399,7 +6399,7 @@
         "humanTraffickingData": {
           "relevantGroupPopulation": 795941.74941,
           "incidences": 7,
-          "incidencesNormalized": 0.0000087946134314336720300774
+          "perThousand": 0.0087946
         }
       },
       "geometry": {
@@ -6948,7 +6948,7 @@
         "humanTraffickingData": {
           "relevantGroupPopulation": 535954.70253,
           "incidences": 20,
-          "incidencesNormalized": 0.0000373165864682015779233767
+          "perThousand": 0.0373166
         }
       },
       "geometry": {
@@ -7189,7 +7189,7 @@
         "humanTraffickingData": {
           "relevantGroupPopulation": 4246007.46294,
           "incidences": 612,
-          "incidencesNormalized": 0.0001441354037508549061693091
+          "perThousand": 0.1441354
         }
       },
       "geometry": {
@@ -7694,7 +7694,7 @@
         "humanTraffickingData": {
           "relevantGroupPopulation": 395486.49435,
           "incidences": 11,
-          "incidencesNormalized": 0.0000278138448648644732158601
+          "perThousand": 0.0278138
         }
       },
       "geometry": {
@@ -9287,7 +9287,7 @@
         "humanTraffickingData": {
           "relevantGroupPopulation": 63161.45371,
           "incidences": 88,
-          "incidencesNormalized": 0.0013932548228551530594592453
+          "perThousand": 1.3932548
         }
       },
       "geometry": {
@@ -9772,7 +9772,7 @@
         "humanTraffickingData": {
           "relevantGroupPopulation": 78291.55389,
           "incidences": 0,
-          "incidencesNormalized": 0
+          "perThousand": 0
         }
       },
       "geometry": {
@@ -10093,7 +10093,7 @@
         "humanTraffickingData": {
           "relevantGroupPopulation": 113744.33300999999,
           "incidences": 6,
-          "incidencesNormalized": 0.0000527498807300799873053825
+          "perThousand": 0.0527499
         }
       },
       "geometry": {
@@ -10622,7 +10622,7 @@
         "humanTraffickingData": {
           "relevantGroupPopulation": 831170.71048,
           "incidences": 10,
-          "incidencesNormalized": 0.0000120312227968488122704812
+          "perThousand": 0.0120312
         }
       },
       "geometry": {
@@ -11071,7 +11071,7 @@
         "humanTraffickingData": {
           "relevantGroupPopulation": 524942.85447,
           "incidences": 38,
-          "incidencesNormalized": 0.0000723888318060183538590876
+          "perThousand": 0.0723888
         }
       },
       "geometry": {
@@ -11916,7 +11916,7 @@
         "humanTraffickingData": {
           "relevantGroupPopulation": 364107.20373999997,
           "incidences": 62,
-          "incidencesNormalized": 0.0001702795203257573428420738
+          "perThousand": 0.1702795
         }
       },
       "geometry": {
@@ -12597,7 +12597,7 @@
         "humanTraffickingData": {
           "relevantGroupPopulation": 147406.56772999998,
           "incidences": 24,
-          "incidencesNormalized": 0.0001628149977954852690470415
+          "perThousand": 0.1628150
         }
       },
       "geometry": {
@@ -12830,7 +12830,7 @@
         "humanTraffickingData": {
           "relevantGroupPopulation": 100673.35889,
           "incidences": 15,
-          "incidencesNormalized": 0.0001489967173578626586738294
+          "perThousand": 0.1489967
         }
       },
       "geometry": {
@@ -12987,7 +12987,7 @@
         "humanTraffickingData": {
           "relevantGroupPopulation": 222251.32365,
           "incidences": 7,
-          "incidencesNormalized": 0.0000314958754127537003759932
+          "perThousand": 0.0314959
         }
       },
       "geometry": {

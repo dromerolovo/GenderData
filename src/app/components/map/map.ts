@@ -3,6 +3,8 @@ import { CommonModule, isPlatformBrowser } from '@angular/common';
 import * as THREE from 'three';
 import * as d3 from 'd3';
 import { MapState } from '../../services/state/map-state/map-state';
+import { DataMapper, dataTopicMapping } from '../../utils/DataMapper';
+import { ChoroplethClassifier } from '../../core/services/classifier/choropleth-classifier';
 
 @Component({
   selector: 'app-map',
@@ -17,6 +19,7 @@ export class MapComponent implements OnInit, OnDestroy {
   private platformId = inject(PLATFORM_ID);
   private cdr = inject(ChangeDetectorRef);
   private mapState = inject(MapState);
+  private classifier = inject(ChoroplethClassifier);
 
   private scene!: THREE.Scene;
   private camera!: THREE.PerspectiveCamera;
@@ -43,6 +46,10 @@ export class MapComponent implements OnInit, OnDestroy {
     effect(() => {
        const state = this.mapState.mapState$();
        console.log('Map State changed:', state);
+       this.deleteAllMeshes();
+        if (this.geoData) {
+          this.processGeoData(this.geoData);
+        }
     })
   }
 
@@ -237,6 +244,7 @@ export class MapComponent implements OnInit, OnDestroy {
       (data: any) => {
         if (data) {
           this.geoData = data;
+          this.classifier.loadData(data.features);
           this.processGeoData(data);
         } else {
           this.processGeoData(this.createSampleData());
@@ -254,17 +262,55 @@ export class MapComponent implements OnInit, OnDestroy {
     });
   }
 
+  private deleteAllMeshes(): void {
+    const objectsToRemove: THREE.Object3D[] = [];
+    
+    this.scene.children.forEach((object) => {
+      if (object instanceof THREE.Mesh && object.name !== 'connector') {
+        objectsToRemove.push(object);
+      }
+    });
+
+    objectsToRemove.forEach((mesh) => {
+      this.scene.remove(mesh);
+      
+      if (mesh instanceof THREE.Mesh) {
+        mesh.geometry.dispose();
+        
+        if (Array.isArray(mesh.material)) {
+          mesh.material.forEach(mat => mat.dispose());
+        } else {
+          mesh.material.dispose();
+        }
+      }
+    });
+
+    this.hoveredMesh = null;
+    this.tooltipVisible = false;
+  }
+
   private createExtrudedRegion(feature: any): void {
     const projection = d3.geoMercator()
       .center([-75, -9.5])
       .scale(400)
       .translate([0, 0]);
 
-    const incidences = feature.properties.humanTraffickingData?.incidences || 
-                      feature.properties.incidences || 0;
-                      
-    const color = this.getColorByIncidences(incidences);
-    const height = this.getHeightFromIncidences(incidences);
+    const activeDataTopic = this.mapState.mapState$().activeDataTopic;
+    let filter = 'incidences'
+
+    let incidences : any
+
+    if(activeDataTopic == 'human-trafficking') {
+      
+      filter = this.mapState.mapState$().humanTraffickingFilter;
+      incidences = feature.properties[dataTopicMapping[activeDataTopic]][filter.toString()]
+      this.classifier.getValuesFromExtrusion(incidences, activeDataTopic, filter);
+    }
+    const values = this.classifier.getValuesFromExtrusion(incidences, activeDataTopic, filter);
+    // const values = DataMapper.getValuesForExtrusion(incidences, activeDataTopic, filter); 
+
+    const color = values.colorForExtrusion;
+    const height = values.heightForExtrusion;
 
     const geom = feature.geometry;
     let polygons: any[] = [];
@@ -314,29 +360,6 @@ export class MapComponent implements OnInit, OnDestroy {
 
       this.scene.add(mesh);
     });
-  }
-
-  private getColorByIncidences(incidences: number): number {
-    if (incidences >= 1000) return 0xb10026;
-    if (incidences >= 500) return 0xe31a1c;
-    if (incidences >= 200) return 0xfc4e2a;
-    if (incidences >= 100) return 0xfd8d3c;
-    if (incidences >= 50) return 0xfeb24c;
-    if (incidences >= 20) return 0xfed976;
-    if (incidences >= 10) return 0xffeda0;
-    return 0xffffcc;
-  }
-
-  private getHeightFromIncidences(incidences: number): number {
-    const scale = 15;
-    if (incidences >= 1000) return scale * 1.0;
-    if (incidences >= 500) return scale * 0.85;
-    if (incidences >= 200) return scale * 0.7;
-    if (incidences >= 100) return scale * 0.55;
-    if (incidences >= 50) return scale * 0.4;
-    if (incidences >= 20) return scale * 0.25;
-    if (incidences >= 10) return scale * 0.15;
-    return scale * 0.05;
   }
 
   private createSampleData(): any {
