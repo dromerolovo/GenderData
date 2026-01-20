@@ -18,7 +18,7 @@ export class Log10Classifer implements IClassifierProvider {
             intervals.push(0);
         }
 
-        for (let i = 1; i < numberOfClasses; i++) {
+        for (let i = 1; i <= numberOfClasses; i++) {
             const logValue = logMin + (segmentSize * i);
             intervals.push(Math.pow(10, logValue));
         }

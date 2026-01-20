@@ -5,11 +5,13 @@ import * as d3 from 'd3';
 import { MapState } from '../../services/state/map-state/map-state';
 import { DataMapper, dataTopicMapping } from '../../utils/DataMapper';
 import { ChoroplethClassifier } from '../../core/services/classifier/choropleth-classifier';
+import { MapLegend } from "./map-legend/map-legend";
+import { LegendState } from '../../services/state/leyend-state/legend-state';
 
 @Component({
   selector: 'app-map',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, MapLegend],
   templateUrl: './map.html',
   styleUrls: ['./map.scss']
 })
@@ -20,6 +22,7 @@ export class MapComponent implements OnInit, OnDestroy {
   private cdr = inject(ChangeDetectorRef);
   private mapState = inject(MapState);
   private classifier = inject(ChoroplethClassifier);
+  private legendState = inject(LegendState);
 
   private scene!: THREE.Scene;
   private camera!: THREE.PerspectiveCamera;
@@ -45,9 +48,11 @@ export class MapComponent implements OnInit, OnDestroy {
   constructor() {
     effect(() => {
        const state = this.mapState.mapState$();
-       console.log('Map State changed:', state);
        this.deleteAllMeshes();
         if (this.geoData) {
+          const values = this.mapState.getFilteredDataSet(this.geoData.features);
+          this.classifier.loadData(values, state.activeDataTopic, this.mapState.getFilter());
+          this.legendState.updateLegendState(this.classifier.getIntervals(), this.classifier.getColors());
           this.processGeoData(this.geoData);
         }
     })
@@ -244,7 +249,6 @@ export class MapComponent implements OnInit, OnDestroy {
       (data: any) => {
         if (data) {
           this.geoData = data;
-          this.classifier.loadData(data.features);
           this.processGeoData(data);
         } else {
           this.processGeoData(this.createSampleData());
@@ -295,19 +299,8 @@ export class MapComponent implements OnInit, OnDestroy {
       .scale(400)
       .translate([0, 0]);
 
-    const activeDataTopic = this.mapState.mapState$().activeDataTopic;
-    let filter = 'incidences'
-
-    let incidences : any
-
-    if(activeDataTopic == 'human-trafficking') {
-      
-      filter = this.mapState.mapState$().humanTraffickingFilter;
-      incidences = feature.properties[dataTopicMapping[activeDataTopic]][filter.toString()]
-      this.classifier.getValuesFromExtrusion(incidences, activeDataTopic, filter);
-    }
-    const values = this.classifier.getValuesFromExtrusion(incidences, activeDataTopic, filter);
-    // const values = DataMapper.getValuesForExtrusion(incidences, activeDataTopic, filter); 
+    const incidences = this.mapState.getFilteredData(feature);
+    const values = this.classifier.getValuesFromExtrusion(incidences);
 
     const color = values.colorForExtrusion;
     const height = values.heightForExtrusion;

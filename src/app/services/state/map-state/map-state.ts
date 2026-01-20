@@ -9,7 +9,7 @@ export const dataFilterLabelMapping = {
 
 //@TODO: Refactor dataTopicMapping, just include the map to value in the geojson, skip this mapping
 export const dataTopicMapping = {
-  'human-trafficking': 'HumanTraffickingData',
+  'human-trafficking': 'humanTraffickingData',
   'teenage-pregnancy': 'TeenagePregnancyData',
 }
 
@@ -63,5 +63,36 @@ export class MapState {
       ...state,
       teenagePregnancyFilter: filter,
     }));
+  }
+
+  getFilter(): HumanTraffickingFilter | TeenagePregnancyFilter  {
+    const state = this.mapStateSignal();
+
+    //@TODO: Add else if more filters are included.
+    if(state.activeDataTopic == 'human-trafficking') {
+      return state.humanTraffickingFilter;
+    } else {
+      return state.teenagePregnancyFilter!;
+    }
+  }
+
+  getFilteredData(feature: any): any {
+    const state = this.mapStateSignal();
+    const topicKey = dataTopicMapping[state.activeDataTopic];
+    const data = feature.properties[topicKey];
+    if(state.activeDataTopic == 'human-trafficking') {
+      const filter = state.humanTraffickingFilter;
+      return data[filter];
+    } else if(state.activeDataTopic == 'teenage-pregnancy') {
+      const filter = state.teenagePregnancyFilter!;
+      return data[filter.year][filter.ageGroup];
+    }
+  }
+
+  getFilteredDataSet(features : any) : any {
+    const output = features.map((feature: any) => {
+      return this.getFilteredData(feature);
+    })
+    return output;
   }
 }

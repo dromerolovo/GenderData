@@ -1,0 +1,22 @@
+<nz-card 
+    *ngIf="legendState.legendState$().intervals.length >0"
+    class="legend-card"
+    nzTitle="Leyenda"
+    [nzSize]="'small'">
+
+
+    <div class="legend-items">
+        <div class="legend-item" *ngFor="let interval of legendState.legendState$().intervals">
+            <div class="legend-color" [style.background-color]="getColorHex(interval.color)"></div>
+            <div class="legend-label">
+                <span *ngIf="interval.max != null">
+                    {{ interval.min }} - {{ interval.max }}
+                </span>
+                <span *ngIf="interval.max == null">
+                    &ge; {{ interval.min }}
+                </span>
+            </div>
+        </div>
+    </div>
+
+</nz-card>
