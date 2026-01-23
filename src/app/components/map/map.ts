@@ -115,6 +115,7 @@ export class MapComponent implements OnInit, OnDestroy {
   private setupControls(): void {
     const canvas = this.renderer.domElement;
 
+    //@TODO: pad the camera with right drag behavior
     canvas.addEventListener('mousedown', (e: MouseEvent) => {
       this.isDragging = true;
       this.previousMousePosition = { x: e.clientX, y: e.clientY };
@@ -273,6 +274,10 @@ export class MapComponent implements OnInit, OnDestroy {
       if (object instanceof THREE.Mesh && object.name !== 'connector') {
         objectsToRemove.push(object);
       }
+
+      if(object instanceof THREE.Line && object.name === 'border') {
+        objectsToRemove.push(object);
+      }
     });
 
     objectsToRemove.forEach((mesh) => {
@@ -352,8 +357,31 @@ export class MapComponent implements OnInit, OnDestroy {
       };
 
       this.scene.add(mesh);
+
+      const borderPoints: THREE.Vector3[] = [];
+      outerRing.forEach((coord: number[]) => {
+        const point = projection(coord as [number, number]);
+        if (point) {
+          borderPoints.push(new THREE.Vector3(point[0], -point[1], height)); // z = height for top border
+        }
+      });
+
+      const borderGeometry = new THREE.BufferGeometry().setFromPoints(borderPoints);
+      const borderMaterial = new THREE.LineBasicMaterial({ 
+        color: 0x8c8f8d,
+        linewidth: 1,
+        opacity: 0.2,
+        transparent: true
+      });
+
+      const borderLine = new THREE.Line(borderGeometry, borderMaterial);
+      borderLine.name = 'border';
+      borderLine.raycast = () => {};
+      this.scene.add(borderLine);
     });
   }
+
+  
 
   private createSampleData(): any {
     return {
