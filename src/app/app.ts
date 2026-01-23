@@ -19,13 +19,11 @@ export class App {
   private router = inject(Router);
 
   setTraficoFilter(filter: HumanTraffickingFilter) {
-    this.mapState.setActiveDataTopic('human-trafficking');
     this.mapState.setHumanTraffickingFilter(filter);
     this.router.navigate(['/mapa-peru/trafico-personas']);
   }
 
   setEmbarazoFilter(filter: TeenagePregnancyFilter) {
-    this.mapState.setActiveDataTopic('teenage-pregnancy');
     this.mapState.setTeenagePregnancyFilter(filter);
     this.router.navigate(['/mapa-peru/embarazo-adolescente']);
   }

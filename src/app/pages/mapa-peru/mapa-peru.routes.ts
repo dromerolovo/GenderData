@@ -2,11 +2,12 @@ import { Routes } from '@angular/router';
 
 export const MAPA_PERU_ROUTES: Routes = [
   {
-    path: 'trafico-personas',
-    loadComponent: () => import('./trafico-personas/trafico-personas').then(m => m.TraficoPersonasComponent)
+    path: ':topic',
+    loadComponent: () => import('./mapa-peru').then(m => m.MapaPeru)
   },
   {
-    path: 'embarazo-adolescente',
-    loadComponent: () => import('./embarazo-adolescente/embarazo-adolescente').then(m => m.EmbarazoAdolescenteComponent)
+    path: '',
+    redirectTo: 'trafico-personas',
+    pathMatch: 'full'
   }
 ];
