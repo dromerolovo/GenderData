@@ -1,0 +1,50 @@
+<nz-card 
+  class="filters-card"
+  nzTitle="Filtros"
+  [nzSize]="'small'">
+
+  <div *ngIf="isHumanTrafficking" class="filter-section">
+    <div class="filter-group">
+      <label class="filter-label">Métrica</label>
+      <nz-radio-group 
+        [ngModel]="currentHumanTraffickingFilter"
+        (ngModelChange)="setHumanTraffickingFilter($event)"
+        class="filter-radio-group">
+        <label nz-radio nzValue="incidences">Incidencias</label>
+        <label nz-radio nzValue="perThousand">Por cada 1,000 hab.</label>
+      </nz-radio-group>
+    </div>
+  </div>
+
+  <div *ngIf="isTeenagePregnancy && currentTeenagePregnancyFilter" class="filter-section">
+    <div class="filter-group">
+      <label class="filter-label">Año</label>
+      <div class="year-buttons">
+        <button 
+          *ngFor="let year of availableYears"
+          nz-button
+          [nzType]="currentTeenagePregnancyFilter.year === year ? 'primary' : 'default'"
+          [nzSize]="'small'"
+          (click)="setTeenagePregnancyYear(year)">
+          {{ year }}
+        </button>
+      </div>
+    </div>
+
+    <div class="filter-group">
+      <label class="filter-label">Grupo de edad</label>
+      <nz-radio-group 
+        [ngModel]="currentTeenagePregnancyFilter.ageGroup"
+        (ngModelChange)="setTeenagePregnancyAgeGroup($event)"
+        class="filter-radio-group">
+        <label 
+          *ngFor="let group of ageGroups"
+          nz-radio 
+          [nzValue]="group.value">
+          {{ group.label }}
+        </label>
+      </nz-radio-group>
+    </div>
+  </div>
+
+</nz-card>

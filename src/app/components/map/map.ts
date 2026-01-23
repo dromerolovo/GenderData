@@ -11,11 +11,12 @@ import { CameraControllerService } from './map-scene/CameraControllerService';
 import { MouseHandlerService } from './map-scene/MouseHandlerService';
 import { GeometryBuilderService } from './map-scene/GeometryBuilderService';
 import { TooltipConnectorService } from './map-scene/TooltipConnectorService';
+import { MapFilters } from "./map-filters/map-filters";
 
 @Component({
   selector: 'app-map',
   standalone: true,
-  imports: [CommonModule, MapLegend],
+  imports: [CommonModule, MapLegend, MapFilters],
   providers: [
     SceneManagerService,
     CameraControllerService,
