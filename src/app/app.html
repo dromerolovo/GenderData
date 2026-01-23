@@ -27,11 +27,11 @@
           </li>
           <li nz-submenu nzTitle="Emabarazo Adolescente">
             <ul>
-              <li nz-menu-item nzMatchRouter>
-                <a routerLink="/mapa-peru/embarazo-adolescente">Hasta los 15</a>
+              <li nz-menu-item (click)="setEmbarazoFilter({year: 2023, ageGroup: 'until15'})">
+                Hasta los 15
               </li>
-              <li nz-menu-item nzMatchRouter>
-                <a routerLink="/mapa-peru/embarazo-adolescente">de 16 a 19</a>
+              <li nz-menu-item (click)="setEmbarazoFilter({year: 2023, ageGroup: 'from16to19'})">
+                de 16 a 19
               </li>
             </ul>
           </li>

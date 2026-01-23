@@ -4,11 +4,11 @@ import { Router, RouterLink, RouterOutlet } from '@angular/router';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { NzLayoutModule } from 'ng-zorro-antd/layout';
 import { NzMenuModule } from 'ng-zorro-antd/menu';
-import { HumanTraffickingFilter, MapState } from './services/state/map-state/map-state';
+import { HumanTraffickingFilter, MapState, TeenagePregnancyFilter } from './services/state/map-state/map-state';
 
 @Component({
   selector: 'app-root',
-  imports: [CommonModule, RouterLink, RouterOutlet, NzIconModule, NzLayoutModule, NzMenuModule],
+  imports: [CommonModule, RouterOutlet, NzIconModule, NzLayoutModule, NzMenuModule],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
@@ -24,9 +24,9 @@ export class App {
     this.router.navigate(['/mapa-peru/trafico-personas']);
   }
 
-  setEmbarazoFilter() {
+  setEmbarazoFilter(filter: TeenagePregnancyFilter) {
     this.mapState.setActiveDataTopic('teenage-pregnancy');
-    this.mapState.setTeenagePregnancyFilter({year: 2020, ageGroup: 'until15'});
+    this.mapState.setTeenagePregnancyFilter(filter);
     this.router.navigate(['/mapa-peru/embarazo-adolescente']);
   }
 }

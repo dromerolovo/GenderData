@@ -18,6 +18,33 @@
           "relevantGroupPopulation": 169833.13634,
           "incidences": 7,
           "perThousand": 0.0412169
+        },
+        "teenagePregnancyData": {
+          "2019": {
+            "until15": 17,
+            "from16to19": 971,
+            "totalBorn": 5703
+          },
+          "2020": {
+            "until15": 22,
+            "from16to19": 848,
+            "totalBorn": 5113
+          },
+          "2021": {
+            "until15": 28,
+            "from16to19": 953,
+            "totalBorn": 5622
+          },
+          "2022": {
+            "until15": 26,
+            "from16to19": 875,
+            "totalBorn": 5672
+          },
+          "2023": {
+            "until15": 22,
+            "from16to19": 758,
+            "totalBorn": 5179
+          }
         }
       },
       "geometry": {
@@ -551,6 +578,33 @@
           "relevantGroupPopulation": 485013.71434999997,
           "incidences": 6,
           "perThousand": 0.0123708
+        },
+        "teenagePregnancyData": {
+          "2019": {
+            "until15": 41,
+            "from16to19": 1929,
+            "totalBorn": 17781
+          },
+          "2020": {
+            "until15": 41,
+            "from16to19": 1813,
+            "totalBorn": 17261
+          },
+          "2021": {
+            "until15": 32,
+            "from16to19": 1640,
+            "totalBorn": 17046
+          },
+          "2022": {
+            "until15": 43,
+            "from16to19": 1753,
+            "totalBorn": 17364
+          },
+          "2023": {
+            "until15": 33,
+            "from16to19": 1578,
+            "totalBorn": 16184
+          }
         }
       },
       "geometry": {
@@ -1008,6 +1062,33 @@
           "relevantGroupPopulation": 181650.72938,
           "incidences": 9,
           "perThousand": 0.0495456
+        },
+        "teenagePregnancyData": {
+          "2019": {
+            "until15": 14,
+            "from16to19": 806,
+            "totalBorn": 7292
+          },
+          "2020": {
+            "until15": 6,
+            "from16to19": 790,
+            "totalBorn": 7236
+          },
+          "2021": {
+            "until15": 11,
+            "from16to19": 683,
+            "totalBorn": 7346
+          },
+          "2022": {
+            "until15": 6,
+            "from16to19": 819,
+            "totalBorn": 7638
+          },
+          "2023": {
+            "until15": 12,
+            "from16to19": 649,
+            "totalBorn": 6798
+          }
         }
       },
       "geometry": {
@@ -1357,6 +1438,33 @@
           "relevantGroupPopulation": 618946.43547,
           "incidences": 51,
           "perThousand": 0.0823981
+        },
+        "teenagePregnancyData": {
+          "2019": {
+            "until15": 23,
+            "from16to19": 1276,
+            "totalBorn": 20492
+          },
+          "2020": {
+            "until15": 20,
+            "from16to19": 1194,
+            "totalBorn": 20401
+          },
+          "2021": {
+            "until15": 12,
+            "from16to19": 841,
+            "totalBorn": 17419
+          },
+          "2022": {
+            "until15": 26,
+            "from16to19": 857,
+            "totalBorn": 18433
+          },
+          "2023": {
+            "until15": 17,
+            "from16to19": 782,
+            "totalBorn": 16967
+          }
         }
       },
       "geometry": {
@@ -2080,6 +2188,33 @@
           "relevantGroupPopulation": 275833.36481999996,
           "incidences": 19,
           "perThousand": 0.0688822
+        },
+        "teenagePregnancyData": {
+          "2019": {
+            "until15": 36,
+            "from16to19": 1802,
+            "totalBorn": 11704
+          },
+          "2020": {
+            "until15": 26,
+            "from16to19": 1696,
+            "totalBorn": 11503
+          },
+          "2021": {
+            "until15": 34,
+            "from16to19": 1515,
+            "totalBorn": 11635
+          },
+          "2022": {
+            "until15": 42,
+            "from16to19": 1483,
+            "totalBorn": 11012
+          },
+          "2023": {
+            "until15": 18,
+            "from16to19": 1152,
+            "totalBorn": 9359
+          }
         }
       },
       "geometry": {
@@ -2803,6 +2938,33 @@
           "relevantGroupPopulation": 600280.0101,
           "incidences": 38,
           "perThousand": 0.0633038
+        },
+        "teenagePregnancyData": {
+          "2019": {
+            "until15": 77,
+            "from16to19": 3113,
+            "totalBorn": 20347
+          },
+          "2020": {
+            "until15": 65,
+            "from16to19": 2740,
+            "totalBorn": 18927
+          },
+          "2021": {
+            "until15": 101,
+            "from16to19": 3249,
+            "totalBorn": 22391
+          },
+          "2022": {
+            "until15": 113,
+            "from16to19": 3406,
+            "totalBorn": 23173
+          },
+          "2023": {
+            "until15": 80,
+            "from16to19": 2802,
+            "totalBorn": 20081
+          }
         }
       },
       "geometry": {
@@ -3296,6 +3458,33 @@
           "relevantGroupPopulation": 445174.10145,
           "incidences": 1,
           "perThousand": 0.0022463
+        },
+        "teenagePregnancyData": {
+          "2019": {
+            "until15": 28,
+            "from16to19": 1431,
+            "totalBorn": 16930
+          },
+          "2020": {
+            "until15": 30,
+            "from16to19": 1254,
+            "totalBorn": 15974
+          },
+          "2021": {
+            "until15": 24,
+            "from16to19": 953,
+            "totalBorn": 14015
+          },
+          "2022": {
+            "until15": 24,
+            "from16to19": 915,
+            "totalBorn": 13577
+          },
+          "2023": {
+            "until15": 20,
+            "from16to19": 887,
+            "totalBorn": 12481
+          }
         }
       },
       "geometry": {
@@ -3357,6 +3546,33 @@
           "relevantGroupPopulation": 539625.3185500001,
           "incidences": 33,
           "perThousand": 0.0611535
+        },
+        "teenagePregnancyData": {
+          "2019": {
+            "until15": 51,
+            "from16to19": 2436,
+            "totalBorn": 22084
+          },
+          "2020": {
+            "until15": 40,
+            "from16to19": 2218,
+            "totalBorn": 21503
+          },
+          "2021": {
+            "until15": 43,
+            "from16to19": 1871,
+            "totalBorn": 20057
+          },
+          "2022": {
+            "until15": 44,
+            "from16to19": 2020,
+            "totalBorn": 20045
+          },
+          "2023": {
+            "until15": 28,
+            "from16to19": 1556,
+            "totalBorn": 17170
+          }
         }
       },
       "geometry": {
@@ -4288,6 +4504,33 @@
           "relevantGroupPopulation": 155598.30836,
           "incidences": 0,
           "perThousand": 0
+        },
+        "teenagePregnancyData": {
+          "2019": {
+            "until15": 5,
+            "from16to19": 1282,
+            "totalBorn": 7348
+          },
+          "2020": {
+            "until15": 17,
+            "from16to19": 1199,
+            "totalBorn": 7165
+          },
+          "2021": {
+            "until15": 6,
+            "from16to19": 1232,
+            "totalBorn": 7609
+          },
+          "2022": {
+            "until15": 23,
+            "from16to19": 1160,
+            "totalBorn": 6991
+          },
+          "2023": {
+            "until15": 18,
+            "from16to19": 965,
+            "totalBorn": 6170
+          }
         }
       },
       "geometry": {
@@ -4725,6 +4968,33 @@
           "relevantGroupPopulation": 322745.6281,
           "incidences": 55,
           "perThousand": 0.1704128
+        },
+        "teenagePregnancyData": {
+          "2019": {
+            "until15": 83,
+            "from16to19": 2326,
+            "totalBorn": 15324
+          },
+          "2020": {
+            "until15": 50,
+            "from16to19": 2099,
+            "totalBorn": 14763
+          },
+          "2021": {
+            "until15": 65,
+            "from16to19": 2253,
+            "totalBorn": 15819
+          },
+          "2022": {
+            "until15": 78,
+            "from16to19": 2219,
+            "totalBorn": 15464
+          },
+          "2023": {
+            "until15": 67,
+            "from16to19": 1855,
+            "totalBorn": 12589
+          }
         }
       },
       "geometry": {
@@ -5338,6 +5608,33 @@
           "relevantGroupPopulation": 380848.79388,
           "incidences": 13,
           "perThousand": 0.0341343
+        },
+        "teenagePregnancyData": {
+          "2019": {
+            "until15": 31,
+            "from16to19": 1470,
+            "totalBorn": 14605
+          },
+          "2020": {
+            "until15": 22,
+            "from16to19": 1350,
+            "totalBorn": 14779
+          },
+          "2021": {
+            "until15": 29,
+            "from16to19": 1224,
+            "totalBorn": 13743
+          },
+          "2022": {
+            "until15": 43,
+            "from16to19": 1340,
+            "totalBorn": 14781
+          },
+          "2023": {
+            "until15": 34,
+            "from16to19": 1224,
+            "totalBorn": 13755
+          }
         }
       },
       "geometry": {
@@ -5767,6 +6064,33 @@
           "relevantGroupPopulation": 557754.5806,
           "incidences": 14,
           "perThousand": 0.0251006
+        },
+        "teenagePregnancyData": {
+          "2019": {
+            "until15": 83,
+            "from16to19": 2522,
+            "totalBorn": 20478
+          },
+          "2020": {
+            "until15": 72,
+            "from16to19": 2302,
+            "totalBorn": 20513
+          },
+          "2021": {
+            "until15": 92,
+            "from16to19": 2522,
+            "totalBorn": 20662
+          },
+          "2022": {
+            "until15": 123,
+            "from16to19": 2625,
+            "totalBorn": 21982
+          },
+          "2023": {
+            "until15": 77,
+            "from16to19": 2235,
+            "totalBorn": 19225
+          }
         }
       },
       "geometry": {
@@ -6400,6 +6724,33 @@
           "relevantGroupPopulation": 795941.74941,
           "incidences": 7,
           "perThousand": 0.0087946
+        },
+        "teenagePregnancyData": {
+          "2019": {
+            "until15": 62,
+            "from16to19": 3198,
+            "totalBorn": 26075
+          },
+          "2020": {
+            "until15": 61,
+            "from16to19": 2915,
+            "totalBorn": 24138
+          },
+          "2021": {
+            "until15": 78,
+            "from16to19": 3247,
+            "totalBorn": 26720
+          },
+          "2022": {
+            "until15": 92,
+            "from16to19": 3442,
+            "totalBorn": 28079
+          },
+          "2023": {
+            "until15": 93,
+            "from16to19": 2915,
+            "totalBorn": 22958
+          }
         }
       },
       "geometry": {
@@ -6949,6 +7300,33 @@
           "relevantGroupPopulation": 535954.70253,
           "incidences": 20,
           "perThousand": 0.0373166
+        },
+        "teenagePregnancyData": {
+          "2019": {
+            "until15": 51,
+            "from16to19": 2090,
+            "totalBorn": 17886
+          },
+          "2020": {
+            "until15": 26,
+            "from16to19": 1708,
+            "totalBorn": 14727
+          },
+          "2021": {
+            "until15": 45,
+            "from16to19": 1903,
+            "totalBorn": 16660
+          },
+          "2022": {
+            "until15": 51,
+            "from16to19": 1987,
+            "totalBorn": 17237
+          },
+          "2023": {
+            "until15": 41,
+            "from16to19": 1724,
+            "totalBorn": 15415
+          }
         }
       },
       "geometry": {
@@ -7190,6 +7568,33 @@
           "relevantGroupPopulation": 4246007.46294,
           "incidences": 612,
           "perThousand": 0.1441354
+        },
+        "teenagePregnancyData": {
+          "2019": {
+            "until15": 161,
+            "from16to19": 10277,
+            "totalBorn": 152171
+          },
+          "2020": {
+            "until15": 157,
+            "from16to19": 9030,
+            "totalBorn": 144835
+          },
+          "2021": {
+            "until15": 147,
+            "from16to19": 7010,
+            "totalBorn": 128754
+          },
+          "2022": {
+            "until15": 161,
+            "from16to19": 6988,
+            "totalBorn": 127590
+          },
+          "2023": {
+            "until15": 167,
+            "from16to19": 6213,
+            "totalBorn": 114870
+          }
         }
       },
       "geometry": {
@@ -7695,6 +8100,33 @@
           "relevantGroupPopulation": 395486.49435,
           "incidences": 11,
           "perThousand": 0.0278138
+        },
+        "teenagePregnancyData": {
+          "2019": {
+            "until15": 188,
+            "from16to19": 3811,
+            "totalBorn": 19828
+          },
+          "2020": {
+            "until15": 210,
+            "from16to19": 3687,
+            "totalBorn": 18646
+          },
+          "2021": {
+            "until15": 259,
+            "from16to19": 4682,
+            "totalBorn": 22265
+          },
+          "2022": {
+            "until15": 237,
+            "from16to19": 4380,
+            "totalBorn": 20672
+          },
+          "2023": {
+            "until15": 224,
+            "from16to19": 4019,
+            "totalBorn": 19215
+          }
         }
       },
       "geometry": {
@@ -9288,6 +9720,33 @@
           "relevantGroupPopulation": 63161.45371,
           "incidences": 88,
           "perThousand": 1.3932548
+        },
+        "teenagePregnancyData": {
+          "2019": {
+            "until15": 11,
+            "from16to19": 331,
+            "totalBorn": 3287
+          },
+          "2020": {
+            "until15": 12,
+            "from16to19": 362,
+            "totalBorn": 3332
+          },
+          "2021": {
+            "until15": 14,
+            "from16to19": 417,
+            "totalBorn": 3418
+          },
+          "2022": {
+            "until15": 24,
+            "from16to19": 408,
+            "totalBorn": 3928
+          },
+          "2023": {
+            "until15": 16,
+            "from16to19": 432,
+            "totalBorn": 3829
+          }
         }
       },
       "geometry": {
@@ -9773,6 +10232,33 @@
           "relevantGroupPopulation": 78291.55389,
           "incidences": 0,
           "perThousand": 0
+        },
+        "teenagePregnancyData": {
+          "2019": {
+            "until15": 4,
+            "from16to19": 131,
+            "totalBorn": 2432
+          },
+          "2020": {
+            "until15": 0,
+            "from16to19": 143,
+            "totalBorn": 2391
+          },
+          "2021": {
+            "until15": 4,
+            "from16to19": 92,
+            "totalBorn": 1976
+          },
+          "2022": {
+            "until15": 3,
+            "from16to19": 85,
+            "totalBorn": 2067
+          },
+          "2023": {
+            "until15": 3,
+            "from16to19": 95,
+            "totalBorn": 1885
+          }
         }
       },
       "geometry": {
@@ -10094,6 +10580,33 @@
           "relevantGroupPopulation": 113744.33300999999,
           "incidences": 6,
           "perThousand": 0.0527499
+        },
+        "teenagePregnancyData": {
+          "2019": {
+            "until15": 21,
+            "from16to19": 600,
+            "totalBorn": 4761
+          },
+          "2020": {
+            "until15": 27,
+            "from16to19": 592,
+            "totalBorn": 4652
+          },
+          "2021": {
+            "until15": 29,
+            "from16to19": 589,
+            "totalBorn": 4686
+          },
+          "2022": {
+            "until15": 32,
+            "from16to19": 617,
+            "totalBorn": 4786
+          },
+          "2023": {
+            "until15": 22,
+            "from16to19": 527,
+            "totalBorn": 4226
+          }
         }
       },
       "geometry": {
@@ -10623,6 +11136,33 @@
           "relevantGroupPopulation": 831170.71048,
           "incidences": 10,
           "perThousand": 0.0120312
+        },
+        "teenagePregnancyData": {
+          "2019": {
+            "until15": 62,
+            "from16to19": 3198,
+            "totalBorn": 26529
+          },
+          "2020": {
+            "until15": 32,
+            "from16to19": 2893,
+            "totalBorn": 24160
+          },
+          "2021": {
+            "until15": 83,
+            "from16to19": 4125,
+            "totalBorn": 31711
+          },
+          "2022": {
+            "until15": 89,
+            "from16to19": 4000,
+            "totalBorn": 31835
+          },
+          "2023": {
+            "until15": 67,
+            "from16to19": 3077,
+            "totalBorn": 24185
+          }
         }
       },
       "geometry": {
@@ -11072,6 +11612,33 @@
           "relevantGroupPopulation": 524942.85447,
           "incidences": 38,
           "perThousand": 0.0723888
+        },
+        "teenagePregnancyData": {
+          "2019": {
+            "until15": 21,
+            "from16to19": 1734,
+            "totalBorn": 16206
+          },
+          "2020": {
+            "until15": 14,
+            "from16to19": 1669,
+            "totalBorn": 15767
+          },
+          "2021": {
+            "until15": 17,
+            "from16to19": 1345,
+            "totalBorn": 14788
+          },
+          "2022": {
+            "until15": 19,
+            "from16to19": 1459,
+            "totalBorn": 15056
+          },
+          "2023": {
+            "until15": 21,
+            "from16to19": 1092,
+            "totalBorn": 13639
+          }
         }
       },
       "geometry": {
@@ -11917,6 +12484,33 @@
           "relevantGroupPopulation": 364107.20373999997,
           "incidences": 62,
           "perThousand": 0.1702795
+        },
+        "teenagePregnancyData": {
+          "2019": {
+            "until15": 91,
+            "from16to19": 2405,
+            "totalBorn": 14950
+          },
+          "2020": {
+            "until15": 83,
+            "from16to19": 2165,
+            "totalBorn": 13702
+          },
+          "2021": {
+            "until15": 98,
+            "from16to19": 2555,
+            "totalBorn": 16103
+          },
+          "2022": {
+            "until15": 130,
+            "from16to19": 2672,
+            "totalBorn": 16236
+          },
+          "2023": {
+            "until15": 101,
+            "from16to19": 2213,
+            "totalBorn": 14257
+          }
         }
       },
       "geometry": {
@@ -12598,6 +13192,33 @@
           "relevantGroupPopulation": 147406.56772999998,
           "incidences": 24,
           "perThousand": 0.1628150
+        },
+        "teenagePregnancyData": {
+          "2019": {
+            "until15": 8,
+            "from16to19": 268,
+            "totalBorn": 4508
+          },
+          "2020": {
+            "until15": 1,
+            "from16to19": 236,
+            "totalBorn": 4188
+          },
+          "2021": {
+            "until15": 2,
+            "from16to19": 148,
+            "totalBorn": 3536
+          },
+          "2022": {
+            "until15": 4,
+            "from16to19": 196,
+            "totalBorn": 3866
+          },
+          "2023": {
+            "until15": 3,
+            "from16to19": 131,
+            "totalBorn": 3459
+          }
         }
       },
       "geometry": {
@@ -12831,6 +13452,33 @@
           "relevantGroupPopulation": 100673.35889,
           "incidences": 15,
           "perThousand": 0.1489967
+        },
+        "teenagePregnancyData": {
+          "2019": {
+            "until15": 8,
+            "from16to19": 562,
+            "totalBorn": 4031
+          },
+          "2020": {
+            "until15": 4,
+            "from16to19": 536,
+            "totalBorn": 4116
+          },
+          "2021": {
+            "until15": 10,
+            "from16to19": 554,
+            "totalBorn": 4313
+          },
+          "2022": {
+            "until15": 7,
+            "from16to19": 544,
+            "totalBorn": 3802
+          },
+          "2023": {
+            "until15": 10,
+            "from16to19": 383,
+            "totalBorn": 2692
+          }
         }
       },
       "geometry": {
@@ -12988,6 +13636,33 @@
           "relevantGroupPopulation": 222251.32365,
           "incidences": 7,
           "perThousand": 0.0314959
+        },
+        "teenagePregnancyData": {
+          "2019": {
+            "until15": 117,
+            "from16to19": 1943,
+            "totalBorn": 11532
+          },
+          "2020": {
+            "until15": 120,
+            "from16to19": 1872,
+            "totalBorn": 10967
+          },
+          "2021": {
+            "until15": 165,
+            "from16to19": 2462,
+            "totalBorn": 13637
+          },
+          "2022": {
+            "until15": 181,
+            "from16to19": 2536,
+            "totalBorn": 13459
+          },
+          "2023": {
+            "until15": 154,
+            "from16to19": 2304,
+            "totalBorn": 12475
+          }
         }
       },
       "geometry": {

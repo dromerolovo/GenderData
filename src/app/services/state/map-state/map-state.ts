@@ -10,7 +10,7 @@ export const dataFilterLabelMapping = {
 //@TODO: Refactor dataTopicMapping, just include the map to value in the geojson, skip this mapping
 export const dataTopicMapping = {
   'human-trafficking': 'humanTraffickingData',
-  'teenage-pregnancy': 'TeenagePregnancyData',
+  'teenage-pregnancy': 'teenagePregnancyData',
 }
 
 export interface DataFilter {}
@@ -39,7 +39,7 @@ export class MapState {
   private mapStateSignal = signal<MapStateModel>({
     activeDataTopic: "human-trafficking",
     humanTraffickingFilter: "incidences",
-    teenagePregnancyFilter: undefined
+    teenagePregnancyFilter: { year: 2023, ageGroup: 'until15' },
   });
 
   public mapState$ = this.mapStateSignal.asReadonly();

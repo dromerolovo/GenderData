@@ -38,6 +38,10 @@ export class ChoroplethClassifier {
         this.intervals = this.computeIntervals(incidences, new DownwardsHalfClassifier());
       }
     }
+
+    if(topic == 'teenage-pregnancy') {
+      this.intervals = this.computeIntervals(incidences, new JenksClassifier());
+    }
   }
 
   getValuesFromExtrusion(value : number) : any {
@@ -67,5 +71,11 @@ export class ChoroplethClassifier {
             }
           }
         }
+    
+    // Default: if value is below all intervals, use the lowest color/height
+    return {
+      heightForExtrusion : this.extrusionVals[0] * scale,
+      colorForExtrusion: this.colors[0]
+    }
   }
 }
