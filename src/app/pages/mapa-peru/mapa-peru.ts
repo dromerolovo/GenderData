@@ -1,7 +1,7 @@
 import { Component, OnInit, inject, OnDestroy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { MapComponent } from '../../components/map/map';
-import { MapState, HumanTraffickingFilter, TeenagePregnancyFilter } from '../../services/state/map-state/map-state';
+import { MapState } from '../../services/state/map-state/map-state';
 import { Subscription } from 'rxjs';
 
 @Component({

@@ -1,5 +1,5 @@
 import { color } from "d3";
-import { DataTopic } from "../services/state/map-state/map-state";
+import { DataTopic } from "../types/GeneralTypes";
 
 export const dataTopicMapping = {
   'human-trafficking': 'humanTraffickingData',

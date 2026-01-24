@@ -1,6 +1,6 @@
 import { Injectable, signal } from '@angular/core';
-
-export type DataTopic = "human-trafficking" | "teenage-pregnancy";
+import { DataTopic } from '../../../types/GeneralTypes';
+import { HumanTraffickingFilter, TeenagePregnancyFilter } from '../../../types/FilterTypes';
 
 export const dataFilterLabelMapping = {
   'incidences': 'Incidencias',
@@ -13,28 +13,6 @@ export const dataTopicMapping = {
   'teenage-pregnancy': 'teenagePregnancyData',
 }
 
-export interface DataFilter {}
-export type Gender = 'male' | 'female'
-export type Metric = 'incidences' | 'perThousand'
-
-export type HumanTraffickingAgeGroup = 'until12' | 'from12to17' | 'from18to29' | 'from30to59' | 'all'
-export type HumanTraffickingYear = 2023 | 2024
-
-
-
-export type HumanTraffickingFilter = {
-  year: HumanTraffickingYear;
-  gender: Gender
-  metric: Metric;
-  ageGroup: HumanTraffickingAgeGroup;
-}
-
-export type TeenagePregnacyAgeGroup = 'until15' | 'from16to19';
-
-export type TeenagePregnancyFilter = {
-  year: number;
-  ageGroup: TeenagePregnacyAgeGroup;
-}
 
 export interface MapStateModel {
   activeDataTopic: DataTopic;

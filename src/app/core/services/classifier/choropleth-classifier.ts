@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { DataTopic } from '../../../services/state/map-state/map-state';
+import { DataTopic } from '../../../types/GeneralTypes';
 import { EqualWidthClassifier } from './providers/EqualWidthClassifier';
 import { Log10Classifer } from './providers/Log10Classifer';
 import { IClassifierProvider } from './providers/IClassifierProvider';

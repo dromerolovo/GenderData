@@ -4,7 +4,9 @@ import { NzCardModule } from 'ng-zorro-antd/card';
 import { NzButtonModule } from 'ng-zorro-antd/button';
 import { NzRadioModule } from 'ng-zorro-antd/radio';
 import { FormsModule } from '@angular/forms';
-import { MapState, HumanTraffickingFilter, TeenagePregnancyFilter, TeenagePregnacyAgeGroup, HumanTraffickingAgeGroup, HumanTraffickingYear, Gender, Metric } from '../../../services/state/map-state/map-state';
+import { MapState } from '../../../services/state/map-state/map-state';
+import { Gender, Metric, HumanTraffickingAgeGroup, HumanTraffickingYear, TeenagePregnancyAgeGroup, TeenagePregnancyYear } from '../../../types/GeneralTypes';
+import { HumanTraffickingFilter, TeenagePregnancyFilter } from '../../../types/FilterTypes';
 
 @Component({
   selector: 'app-map-filters',
@@ -35,9 +37,9 @@ export class MapFilters {
     { value: 'from30to59', label: '30-59 años' }
   ];
 
-  teenagePregnancyYears = [2019, 2020, 2021, 2022, 2023];
+  teenagePregnancyYears: TeenagePregnancyYear[] = [2019, 2020, 2021, 2022, 2023];
   
-  teenagePregnancyAgeGroups: Array<{ value: TeenagePregnacyAgeGroup, label: string }> = [
+  teenagePregnancyAgeGroups: Array<{ value: TeenagePregnancyAgeGroup, label: string }> = [
     { value: 'until15', label: 'Hasta 15 años' },
     { value: 'from16to19', label: '16-19 años' }
   ];
@@ -94,7 +96,7 @@ export class MapFilters {
     });
   }
 
-  setTeenagePregnancyYear(year: number): void {
+  setTeenagePregnancyYear(year: TeenagePregnancyYear): void {
     const currentFilter = this.currentTeenagePregnancyFilter;
     if (currentFilter) {
       this.mapState.setTeenagePregnancyFilter({
@@ -104,7 +106,7 @@ export class MapFilters {
     }
   }
 
-  setTeenagePregnancyAgeGroup(ageGroup: TeenagePregnacyAgeGroup): void {
+  setTeenagePregnancyAgeGroup(ageGroup: TeenagePregnancyAgeGroup): void {
     const currentFilter = this.currentTeenagePregnancyFilter;
     if (currentFilter) {
       this.mapState.setTeenagePregnancyFilter({
