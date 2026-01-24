@@ -8,6 +8,7 @@ export class MouseHandlerService {
   private hoveredMesh: THREE.Mesh | null = null;
   
   private isDragging = false;
+  private isPanning = false;
   private previousMousePosition = { x: 0, y: 0 };
 
   tooltipVisible = false;
@@ -15,7 +16,12 @@ export class MouseHandlerService {
   tooltipPosition = { x: 0, y: 0 };
 
   handleMouseDown(event: MouseEvent): void {
-    this.isDragging = true;
+    if(event.button === 0) {
+      console.log("Panning mode");
+      this.isPanning = true;
+    } else {
+      this.isDragging = true;
+    }
     this.previousMousePosition = { x: event.clientX, y: event.clientY };
   }
 
@@ -25,12 +31,14 @@ export class MouseHandlerService {
     camera: THREE.Camera,
     scene: THREE.Scene,
     cdr: ChangeDetectorRef
-  ): { isDragging: boolean; deltaX?: number; deltaY?: number } {
-    if (this.isDragging) {
+  ): { isDragging: boolean; isPanning: boolean; deltaX?: number; deltaY?: number } {
+    if (this.isDragging || this.isPanning) {
       const deltaX = event.clientX - this.previousMousePosition.x;
       const deltaY = event.clientY - this.previousMousePosition.y;
       this.previousMousePosition = { x: event.clientX, y: event.clientY };
-      return { isDragging: true, deltaX, deltaY };
+      this.tooltipVisible = false;
+      cdr.detectChanges();
+      return { isDragging: this.isDragging, isPanning: this.isPanning, deltaX, deltaY };
     }
 
     const rect = canvas.getBoundingClientRect();
@@ -41,7 +49,13 @@ export class MouseHandlerService {
 
     if (intersects.length > 0) {
       const mesh = intersects[0].object as THREE.Mesh;
-      if (mesh.name === 'connector') return { isDragging: false };
+
+      if (mesh.material instanceof THREE.MeshStandardMaterial) {
+        mesh.material.opacity = 1.0;
+        mesh.material.emissive = new THREE.Color(0x444444);
+      }
+
+      if (mesh.name === 'connector') return { isDragging: false, isPanning: false };
       
       this.hoveredMesh = mesh;
       this.tooltipVisible = true;
@@ -64,11 +78,13 @@ export class MouseHandlerService {
       this.tooltipVisible = false;
     }
 
-    return { isDragging: false };
+    return { isDragging: false, isPanning: false };
   }
 
   handleMouseUp(): void {
     this.isDragging = false;
+    this.isPanning = false;
+    console.log("set up panning to false")
   }
 
   getHoveredMesh(): THREE.Mesh | null {
@@ -82,5 +98,9 @@ export class MouseHandlerService {
 
   isDraggingNow(): boolean {
     return this.isDragging;
+  }
+
+  isPanningNow(): boolean {
+    return this.isPanning;
   }
 }

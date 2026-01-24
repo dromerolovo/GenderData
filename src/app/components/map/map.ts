@@ -87,6 +87,10 @@ export class MapComponent implements OnInit, OnDestroy {
   private setupControls(): void {
     const canvas = this.sceneManager.getRenderer().domElement;
 
+    canvas.addEventListener('contextmenu', (e: MouseEvent) => {
+      e.preventDefault();
+    });
+
     canvas.addEventListener('mousedown', (e: MouseEvent) => {
       this.mouseHandler.handleMouseDown(e);
     });
@@ -100,7 +104,11 @@ export class MapComponent implements OnInit, OnDestroy {
         this.cdr
       );
 
-      if (result.isDragging && result.deltaX !== undefined && result.deltaY !== undefined) {
+      if(result.isPanning && result.deltaX !== undefined && result.deltaY !== undefined) {
+        this.cameraController.handlePan(result.deltaX, result.deltaY);
+      } 
+
+      else if (result.isDragging && result.deltaX !== undefined && result.deltaY !== undefined) {
         this.cameraController.handleDrag(result.deltaX, result.deltaY);
       }
     });
@@ -172,11 +180,12 @@ export class MapComponent implements OnInit, OnDestroy {
   private animate(): void {
     this.animationId = requestAnimationFrame(() => this.animate());
 
-    if (this.autoRotate && !this.mouseHandler.isDraggingNow()) {
+    if (this.autoRotate && !this.mouseHandler.isDraggingNow() && !this.mouseHandler.isPanningNow()) {
       this.cameraController.autoRotate();
     }
 
     this.updateConnectorLine();
+    
     this.sceneManager.render();
   }
 
