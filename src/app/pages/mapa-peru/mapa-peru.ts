@@ -27,7 +27,7 @@ export class MapaPeru implements OnInit, OnDestroy {
         this.pageTitle = 'Trafico de Personas';
         this.mapState.setActiveDataTopic('human-trafficking');
         if (!this.mapState.mapState$().humanTraffickingFilter) {
-          this.mapState.setHumanTraffickingFilter('incidences');
+          this.mapState.setHumanTraffickingFilter({year: 2024, gender: 'female', metric: 'incidences', ageGroup: 'all' } );
         }
       } else if (topic === 'embarazo-adolescente') {
         this.breadcrumb = 'Mapa Peru / Embarazo adolescente';

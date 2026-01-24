@@ -4,7 +4,7 @@ import { NzCardModule } from 'ng-zorro-antd/card';
 import { NzButtonModule } from 'ng-zorro-antd/button';
 import { NzRadioModule } from 'ng-zorro-antd/radio';
 import { FormsModule } from '@angular/forms';
-import { MapState, HumanTraffickingFilter, TeenagePregnancyFilter, TeenagePregnacyAgeGroup } from '../../../services/state/map-state/map-state';
+import { MapState, HumanTraffickingFilter, TeenagePregnancyFilter, TeenagePregnacyAgeGroup, HumanTraffickingAgeGroup, HumanTraffickingYear, Gender, Metric } from '../../../services/state/map-state/map-state';
 
 @Component({
   selector: 'app-map-filters',
@@ -15,9 +15,29 @@ import { MapState, HumanTraffickingFilter, TeenagePregnancyFilter, TeenagePregna
 export class MapFilters {
   public mapState = inject(MapState);
 
-  availableYears = [2019, 2020, 2021, 2022, 2023];
+  humanTraffickingYears: HumanTraffickingYear[] = [2023, 2024];
   
-  ageGroups: Array<{ value: TeenagePregnacyAgeGroup, label: string }> = [
+  genders: Array<{ value: Gender, label: string }> = [
+    { value: 'male', label: 'Masculino' },
+    { value: 'female', label: 'Femenino' }
+  ];
+
+  metrics: Array<{ value: Metric, label: string }> = [
+    { value: 'incidences', label: 'Incidencias' },
+    { value: 'perThousand', label: 'Por cada 1,000 hab.' }
+  ];
+
+  humanTraffickingAgeGroups: Array<{ value: HumanTraffickingAgeGroup, label: string }> = [
+    { value: 'all', label: 'Todas las edades' },
+    { value: 'until12', label: 'Hasta 12 años' },
+    { value: 'from12to17', label: '12-17 años' },
+    { value: 'from18to29', label: '18-29 años' },
+    { value: 'from30to59', label: '30-59 años' }
+  ];
+
+  teenagePregnancyYears = [2019, 2020, 2021, 2022, 2023];
+  
+  teenagePregnancyAgeGroups: Array<{ value: TeenagePregnacyAgeGroup, label: string }> = [
     { value: 'until15', label: 'Hasta 15 años' },
     { value: 'from16to19', label: '16-19 años' }
   ];
@@ -40,6 +60,38 @@ export class MapFilters {
 
   setHumanTraffickingFilter(filter: HumanTraffickingFilter): void {
     this.mapState.setHumanTraffickingFilter(filter);
+  }
+
+  setHumanTraffickingYear(year: HumanTraffickingYear): void {
+    const currentFilter = this.currentHumanTraffickingFilter;
+    this.mapState.setHumanTraffickingFilter({
+      ...currentFilter,
+      year
+    });
+  }
+
+  setHumanTraffickingGender(gender: Gender): void {
+    const currentFilter = this.currentHumanTraffickingFilter;
+    this.mapState.setHumanTraffickingFilter({
+      ...currentFilter,
+      gender
+    });
+  }
+
+  setHumanTraffickingMetric(metric: Metric): void {
+    const currentFilter = this.currentHumanTraffickingFilter;
+    this.mapState.setHumanTraffickingFilter({
+      ...currentFilter,
+      metric
+    });
+  }
+
+  setHumanTraffickingAgeGroup(ageGroup: HumanTraffickingAgeGroup): void {
+    const currentFilter = this.currentHumanTraffickingFilter;
+    this.mapState.setHumanTraffickingFilter({
+      ...currentFilter,
+      ageGroup
+    });
   }
 
   setTeenagePregnancyYear(year: number): void {

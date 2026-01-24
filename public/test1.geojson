@@ -15,9 +15,74 @@
         "FIRST_IDDP": "01",
         "HECTARES": 3930646.567,
         "humanTraffickingData": {
-          "relevantGroupPopulation": 169833.13634,
-          "incidences": 7,
-          "perThousand": 0.0412169
+          "2023": {
+            "female": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 3,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 3
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0.017664397329353355,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0.017664397329353355
+              }
+            },
+            "male": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              }
+            }
+          },
+          "2024": {
+            "female": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 4,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 4
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0.02355252977247114,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0.02355252977247114
+              }
+            },
+            "male": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              }
+            }
+          }
         },
         "teenagePregnancyData": {
           "2019": {
@@ -575,9 +640,74 @@
         "FIRST_IDDP": "02",
         "HECTARES": 3596224.6,
         "humanTraffickingData": {
-          "relevantGroupPopulation": 485013.71434999997,
-          "incidences": 6,
-          "perThousand": 0.0123708
+          "2023": {
+            "female": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 4,
+                "from30to59": 0,
+                "all": 4
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0.008247189474550578,
+                "from30to59": 0,
+                "all": 0.008247189474550578
+              }
+            },
+            "male": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              }
+            }
+          },
+          "2024": {
+            "female": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 1,
+                "from18to29": 1,
+                "from30to59": 0,
+                "all": 2
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0.0020617973686376445,
+                "from18to29": 0.0020617973686376445,
+                "from30to59": 0,
+                "all": 0.004123594737275289
+              }
+            },
+            "male": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              }
+            }
+          }
         },
         "teenagePregnancyData": {
           "2019": {
@@ -1059,9 +1189,74 @@
         "FIRST_IDDP": "03",
         "HECTARES": 2111415.17,
         "humanTraffickingData": {
-          "relevantGroupPopulation": 181650.72938,
-          "incidences": 9,
-          "perThousand": 0.0495456
+          "2023": {
+            "female": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              }
+            },
+            "male": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              }
+            }
+          },
+          "2024": {
+            "female": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 9,
+                "from30to59": 0,
+                "all": 9
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0.04954563095187281,
+                "from30to59": 0,
+                "all": 0.04954563095187281
+              }
+            },
+            "male": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              }
+            }
+          }
         },
         "teenagePregnancyData": {
           "2019": {
@@ -1435,9 +1630,74 @@
         "FIRST_IDDP": "04",
         "HECTARES": 6325588.935,
         "humanTraffickingData": {
-          "relevantGroupPopulation": 618946.43547,
-          "incidences": 51,
-          "perThousand": 0.0823981
+          "2023": {
+            "female": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 4,
+                "from18to29": 10,
+                "from30to59": 3,
+                "all": 17
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0.006462594775204707,
+                "from18to29": 0.01615648693801177,
+                "from30to59": 0.004846946081403531,
+                "all": 0.027466027794620006
+              }
+            },
+            "male": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 1,
+                "from18to29": 1,
+                "from30to59": 0,
+                "all": 2
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0.0016688576973376255,
+                "from18to29": 0.0016688576973376255,
+                "from30to59": 0,
+                "all": 0.003337715394675251
+              }
+            }
+          },
+          "2024": {
+            "female": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 9,
+                "from18to29": 24,
+                "from30to59": 1,
+                "all": 34
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0.014540838244210591,
+                "from18to29": 0.03877556865122825,
+                "from30to59": 0.0016156486938011768,
+                "all": 0.05493205558924001
+              }
+            },
+            "male": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 3,
+                "from18to29": 0,
+                "from30to59": 1,
+                "all": 4
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0.005006573092012877,
+                "from18to29": 0,
+                "from30to59": 0.0016688576973376255,
+                "all": 0.006675430789350502
+              }
+            }
+          }
         },
         "teenagePregnancyData": {
           "2019": {
@@ -2185,9 +2445,74 @@
         "FIRST_IDDP": "05",
         "HECTARES": 4350381.783,
         "humanTraffickingData": {
-          "relevantGroupPopulation": 275833.36481999996,
-          "incidences": 19,
-          "perThousand": 0.0688822
+          "2023": {
+            "female": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 6,
+                "from18to29": 1,
+                "from30to59": 0,
+                "all": 7
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0.021752263377983326,
+                "from18to29": 0.0036253772296638877,
+                "from30to59": 0,
+                "all": 0.025377640607647214
+              }
+            },
+            "male": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 1,
+                "from30to59": 0,
+                "all": 1
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0.003744773674308235,
+                "from30to59": 0,
+                "all": 0.003744773674308235
+              }
+            }
+          },
+          "2024": {
+            "female": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 1,
+                "from18to29": 11,
+                "from30to59": 0,
+                "all": 12
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0.0036253772296638877,
+                "from18to29": 0.03987914952630277,
+                "from30to59": 0,
+                "all": 0.04350452675596665
+              }
+            },
+            "male": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              }
+            }
+          }
         },
         "teenagePregnancyData": {
           "2019": {
@@ -2935,9 +3260,74 @@
         "FIRST_IDDP": "06",
         "HECTARES": 3304465.549,
         "humanTraffickingData": {
-          "relevantGroupPopulation": 600280.0101,
-          "incidences": 38,
-          "perThousand": 0.0633038
+          "2023": {
+            "female": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 1,
+                "from18to29": 10,
+                "from30to59": 0,
+                "all": 11
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0.00166588922365316,
+                "from18to29": 0.0166588922365316,
+                "from30to59": 0,
+                "all": 0.01832478146018476
+              }
+            },
+            "male": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 4,
+                "from30to59": 2,
+                "all": 6
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0.006883011299354913,
+                "from30to59": 0.0034415056496774564,
+                "all": 0.010324516949032369
+              }
+            }
+          },
+          "2024": {
+            "female": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 11,
+                "from18to29": 16,
+                "from30to59": 0,
+                "all": 27
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0.01832478146018476,
+                "from18to29": 0.02665422757845056,
+                "from30to59": 0,
+                "all": 0.044979009038635324
+              }
+            },
+            "male": {
+              "incidences": {
+                "until12": 3,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 3
+              },
+              "perThousand": {
+                "until12": 0.0051622584745161845,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0.0051622584745161845
+              }
+            }
+          }
         },
         "teenagePregnancyData": {
           "2019": {
@@ -3455,9 +3845,74 @@
         "FIRST_IDDP": "07",
         "HECTARES": 14140.954,
         "humanTraffickingData": {
-          "relevantGroupPopulation": 445174.10145,
-          "incidences": 1,
-          "perThousand": 0.0022463
+          "2023": {
+            "female": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 1,
+                "from30to59": 0,
+                "all": 1
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0.0022463121658309573,
+                "from30to59": 0,
+                "all": 0.0022463121658309573
+              }
+            },
+            "male": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              }
+            }
+          },
+          "2024": {
+            "female": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              }
+            },
+            "male": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              }
+            }
+          }
         },
         "teenagePregnancyData": {
           "2019": {
@@ -3543,9 +3998,74 @@
         "FIRST_IDDP": "08",
         "HECTARES": 7207614.24,
         "humanTraffickingData": {
-          "relevantGroupPopulation": 539625.3185500001,
-          "incidences": 33,
-          "perThousand": 0.0611535
+          "2023": {
+            "female": {
+              "incidences": {
+                "until12": 1,
+                "from12to17": 8,
+                "from18to29": 10,
+                "from30to59": 2,
+                "all": 21
+              },
+              "perThousand": {
+                "until12": 0.0018531376598248752,
+                "from12to17": 0.014825101278599002,
+                "from18to29": 0.018531376598248755,
+                "from30to59": 0.0037062753196497504,
+                "all": 0.03891589085632238
+              }
+            },
+            "male": {
+              "incidences": {
+                "until12": 1,
+                "from12to17": 1,
+                "from18to29": 0,
+                "from30to59": 1,
+                "all": 3
+              },
+              "perThousand": {
+                "until12": 0.0019141680117036374,
+                "from12to17": 0.0019141680117036374,
+                "from18to29": 0,
+                "from30to59": 0.0019141680117036374,
+                "all": 0.005742504035110913
+              }
+            }
+          },
+          "2024": {
+            "female": {
+              "incidences": {
+                "until12": 1,
+                "from12to17": 3,
+                "from18to29": 8,
+                "from30to59": 0,
+                "all": 12
+              },
+              "perThousand": {
+                "until12": 0.0018531376598248752,
+                "from12to17": 0.005559412979474626,
+                "from18to29": 0.014825101278599002,
+                "from30to59": 0,
+                "all": 0.022237651917898504
+              }
+            },
+            "male": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 2,
+                "all": 2
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0.0038283360234072747,
+                "all": 0.0038283360234072747
+              }
+            }
+          }
         },
         "teenagePregnancyData": {
           "2019": {
@@ -4501,9 +5021,74 @@
         "FIRST_IDDP": "09",
         "HECTARES": 2206503.876,
         "humanTraffickingData": {
-          "relevantGroupPopulation": 155598.30836,
-          "incidences": 0,
-          "perThousand": 0
+          "2023": {
+            "female": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              }
+            },
+            "male": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              }
+            }
+          },
+          "2024": {
+            "female": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              }
+            },
+            "male": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              }
+            }
+          }
         },
         "teenagePregnancyData": {
           "2019": {
@@ -4965,9 +5550,74 @@
         "FIRST_IDDP": "10",
         "HECTARES": 3720052.603,
         "humanTraffickingData": {
-          "relevantGroupPopulation": 322745.6281,
-          "incidences": 55,
-          "perThousand": 0.1704128
+          "2023": {
+            "female": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 15,
+                "from18to29": 12,
+                "from30to59": 2,
+                "all": 29
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0.04647622986655106,
+                "from18to29": 0.03718098389324084,
+                "from30to59": 0.0061968306488734744,
+                "all": 0.08985404440866539
+              }
+            },
+            "male": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 3,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 3
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0.009601371171048827,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0.009601371171048827
+              }
+            }
+          },
+          "2024": {
+            "female": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 17,
+                "from18to29": 8,
+                "from30to59": 1,
+                "all": 26
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0.05267306051542454,
+                "from18to29": 0.024787322595493898,
+                "from30to59": 0.0030984153244367372,
+                "all": 0.08055879843535517
+              }
+            },
+            "male": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 1,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 1
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0.0032004570570162757,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0.0032004570570162757
+              }
+            }
+          }
         },
         "teenagePregnancyData": {
           "2019": {
@@ -5605,9 +6255,74 @@
         "FIRST_IDDP": "11",
         "HECTARES": 2108076.66,
         "humanTraffickingData": {
-          "relevantGroupPopulation": 380848.79388,
-          "incidences": 13,
-          "perThousand": 0.0341343
+          "2023": {
+            "female": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 5,
+                "from18to29": 4,
+                "from30to59": 0,
+                "all": 9
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0.01312856986905787,
+                "from18to29": 0.010502855895246297,
+                "from30to59": 0,
+                "all": 0.02363142576430417
+              }
+            },
+            "male": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              }
+            }
+          },
+          "2024": {
+            "female": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 1,
+                "from18to29": 3,
+                "from30to59": 0,
+                "all": 4
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0.0026257139738115744,
+                "from18to29": 0.007877141921434723,
+                "from30to59": 0,
+                "all": 0.010502855895246297
+              }
+            },
+            "male": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              }
+            }
+          }
         },
         "teenagePregnancyData": {
           "2019": {
@@ -6061,9 +6776,74 @@
         "FIRST_IDDP": "12",
         "HECTARES": 4399729.222,
         "humanTraffickingData": {
-          "relevantGroupPopulation": 557754.5806,
-          "incidences": 14,
-          "perThousand": 0.0251006
+          "2023": {
+            "female": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 2,
+                "from18to29": 3,
+                "from30to59": 0,
+                "all": 5
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0.0035858064990672354,
+                "from18to29": 0.005378709748600853,
+                "from30to59": 0,
+                "all": 0.008964516247668088
+              }
+            },
+            "male": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              }
+            }
+          },
+          "2024": {
+            "female": {
+              "incidences": {
+                "until12": 1,
+                "from12to17": 6,
+                "from18to29": 1,
+                "from30to59": 1,
+                "all": 9
+              },
+              "perThousand": {
+                "until12": 0.0017929032495336177,
+                "from12to17": 0.010757419497201706,
+                "from18to29": 0.0017929032495336177,
+                "from30to59": 0.0017929032495336177,
+                "all": 0.01613612924580256
+              }
+            },
+            "male": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              }
+            }
+          }
         },
         "teenagePregnancyData": {
           "2019": {
@@ -6721,9 +7501,74 @@
         "FIRST_IDDP": "13",
         "HECTARES": 2529596.876,
         "humanTraffickingData": {
-          "relevantGroupPopulation": 795941.74941,
-          "incidences": 7,
-          "perThousand": 0.0087946
+          "2023": {
+            "female": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 4,
+                "from18to29": 1,
+                "from30to59": 0,
+                "all": 5
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0.00502549338939067,
+                "from18to29": 0.0012563733473476674,
+                "from30to59": 0,
+                "all": 0.006281866736738337
+              }
+            },
+            "male": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              }
+            }
+          },
+          "2024": {
+            "female": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 2,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 2
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0.002512746694695335,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0.002512746694695335
+              }
+            },
+            "male": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              }
+            }
+          }
         },
         "teenagePregnancyData": {
           "2019": {
@@ -7297,9 +8142,74 @@
         "FIRST_IDDP": "14",
         "HECTARES": 1434230.801,
         "humanTraffickingData": {
-          "relevantGroupPopulation": 535954.70253,
-          "incidences": 20,
-          "perThousand": 0.0373166
+          "2023": {
+            "female": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 4,
+                "from18to29": 4,
+                "from30to59": 0,
+                "all": 8
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0.007463317293640316,
+                "from18to29": 0.007463317293640316,
+                "from30to59": 0,
+                "all": 0.014926634587280631
+              }
+            },
+            "male": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              }
+            }
+          },
+          "2024": {
+            "female": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 8,
+                "from18to29": 4,
+                "from30to59": 0,
+                "all": 12
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0.014926634587280631,
+                "from18to29": 0.007463317293640316,
+                "from30to59": 0,
+                "all": 0.022389951880920946
+              }
+            },
+            "male": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              }
+            }
+          }
         },
         "teenagePregnancyData": {
           "2019": {
@@ -7565,9 +8475,74 @@
         "FIRST_IDDP": "15",
         "HECTARES": 3498999.431,
         "humanTraffickingData": {
-          "relevantGroupPopulation": 4246007.46294,
-          "incidences": 612,
-          "perThousand": 0.1441354
+          "2023": {
+            "female": {
+              "incidences": {
+                "until12": 5,
+                "from12to17": 36,
+                "from18to29": 229,
+                "from30to59": 40,
+                "all": 310
+              },
+              "perThousand": {
+                "until12": 0.0011775768280298604,
+                "from12to17": 0.008478553161814993,
+                "from18to29": 0.05393301872376761,
+                "from30to59": 0.009420614624238884,
+                "all": 0.07300976333785134
+              }
+            },
+            "male": {
+              "incidences": {
+                "until12": 5,
+                "from12to17": 6,
+                "from18to29": 2,
+                "from30to59": 0,
+                "all": 13
+              },
+              "perThousand": {
+                "until12": 0.0012163585816669488,
+                "from12to17": 0.0014596302980003383,
+                "from18to29": 0.0004865434326667795,
+                "from30to59": 0,
+                "all": 0.0031625323123340666
+              }
+            }
+          },
+          "2024": {
+            "female": {
+              "incidences": {
+                "until12": 6,
+                "from12to17": 116,
+                "from18to29": 157,
+                "from30to59": 23,
+                "all": 302
+              },
+              "perThousand": {
+                "until12": 0.0014130921936358325,
+                "from12to17": 0.027319782410292762,
+                "from18to29": 0.03697591240013762,
+                "from30to59": 0.005416853408937357,
+                "all": 0.07112564041300357
+              }
+            },
+            "male": {
+              "incidences": {
+                "until12": 6,
+                "from12to17": 14,
+                "from18to29": 29,
+                "from30to59": 10,
+                "all": 59
+              },
+              "perThousand": {
+                "until12": 0.0014596302980003383,
+                "from12to17": 0.003405804028667456,
+                "from18to29": 0.007054879773668302,
+                "from30to59": 0.0024327171633338977,
+                "all": 0.014353031263669994
+              }
+            }
+          }
         },
         "teenagePregnancyData": {
           "2019": {
@@ -8097,9 +9072,74 @@
         "FIRST_IDDP": "16",
         "HECTARES": 37511598.865,
         "humanTraffickingData": {
-          "relevantGroupPopulation": 395486.49435,
-          "incidences": 11,
-          "perThousand": 0.0278138
+          "2023": {
+            "female": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 6,
+                "from18to29": 1,
+                "from30to59": 0,
+                "all": 7
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0.015171188108107895,
+                "from18to29": 0.0025285313513513158,
+                "from30to59": 0,
+                "all": 0.01769971945945921
+              }
+            },
+            "male": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              }
+            }
+          },
+          "2024": {
+            "female": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 3,
+                "from18to29": 1,
+                "from30to59": 0,
+                "all": 4
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0.007585594054053947,
+                "from18to29": 0.0025285313513513158,
+                "from30to59": 0,
+                "all": 0.010114125405405263
+              }
+            },
+            "male": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              }
+            }
+          }
         },
         "teenagePregnancyData": {
           "2019": {
@@ -9717,9 +10757,74 @@
         "FIRST_IDDP": "17",
         "HECTARES": 8504586.569,
         "humanTraffickingData": {
-          "relevantGroupPopulation": 63161.45371,
-          "incidences": 88,
-          "perThousand": 1.3932548
+          "2023": {
+            "female": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 9,
+                "from18to29": 12,
+                "from30to59": 1,
+                "all": 22
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0.142491970519277,
+                "from18to29": 0.1899892940257027,
+                "from30to59": 0.015832441168808557,
+                "all": 0.3483137057137882
+              }
+            },
+            "male": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              }
+            }
+          },
+          "2024": {
+            "female": {
+              "incidences": {
+                "until12": 1,
+                "from12to17": 16,
+                "from18to29": 44,
+                "from30to59": 5,
+                "all": 66
+              },
+              "perThousand": {
+                "until12": 0.015832441168808557,
+                "from12to17": 0.2533190587009369,
+                "from18to29": 0.6966274114275764,
+                "from30to59": 0.0791622058440428,
+                "all": 1.0449411171413647
+              }
+            },
+            "male": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              }
+            }
+          }
         },
         "teenagePregnancyData": {
           "2019": {
@@ -10229,9 +11334,74 @@
         "FIRST_IDDP": "18",
         "HECTARES": 1580730.977,
         "humanTraffickingData": {
-          "relevantGroupPopulation": 78291.55389,
-          "incidences": 0,
-          "perThousand": 0
+          "2023": {
+            "female": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              }
+            },
+            "male": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              }
+            }
+          },
+          "2024": {
+            "female": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              }
+            },
+            "male": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              }
+            }
+          }
         },
         "teenagePregnancyData": {
           "2019": {
@@ -10577,9 +11747,74 @@
         "FIRST_IDDP": "19",
         "HECTARES": 2411394.892,
         "humanTraffickingData": {
-          "relevantGroupPopulation": 113744.33300999999,
-          "incidences": 6,
-          "perThousand": 0.0527499
+          "2023": {
+            "female": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 2,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 2
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0.017583293576693332,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0.017583293576693332
+              }
+            },
+            "male": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              }
+            }
+          },
+          "2024": {
+            "female": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 2,
+                "from18to29": 2,
+                "from30to59": 0,
+                "all": 4
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0.017583293576693332,
+                "from18to29": 0.017583293576693332,
+                "from30to59": 0,
+                "all": 0.035166587153386664
+              }
+            },
+            "male": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              }
+            }
+          }
         },
         "teenagePregnancyData": {
           "2019": {
@@ -11133,9 +12368,74 @@
         "FIRST_IDDP": "20",
         "HECTARES": 3606506.675,
         "humanTraffickingData": {
-          "relevantGroupPopulation": 831170.71048,
-          "incidences": 10,
-          "perThousand": 0.0120312
+          "2023": {
+            "female": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 4,
+                "from18to29": 3,
+                "from30to59": 0,
+                "all": 7
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0.004812489118739525,
+                "from18to29": 0.0036093668390546436,
+                "from30to59": 0,
+                "all": 0.00842185595779417
+              }
+            },
+            "male": {
+              "incidences": {
+                "until12": 1,
+                "from12to17": 1,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 2
+              },
+              "perThousand": {
+                "until12": 0.0012427453350434806,
+                "from12to17": 0.0012427453350434806,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0.002485490670086961
+              }
+            }
+          },
+          "2024": {
+            "female": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 2,
+                "from18to29": 1,
+                "from30to59": 0,
+                "all": 3
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0.0024062445593697624,
+                "from18to29": 0.0012031222796848812,
+                "from30to59": 0,
+                "all": 0.0036093668390546436
+              }
+            },
+            "male": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              }
+            }
+          }
         },
         "teenagePregnancyData": {
           "2019": {
@@ -11609,9 +12909,74 @@
         "FIRST_IDDP": "21",
         "HECTARES": 6796281.696,
         "humanTraffickingData": {
-          "relevantGroupPopulation": 524942.85447,
-          "incidences": 38,
-          "perThousand": 0.0723888
+          "2023": {
+            "female": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 2,
+                "from18to29": 29,
+                "from30to59": 3,
+                "all": 34
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0.003809938516106229,
+                "from18to29": 0.05524410848354032,
+                "from30to59": 0.005714907774159343,
+                "all": 0.06476895477380588
+              }
+            },
+            "male": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 1,
+                "from30to59": 0,
+                "all": 1
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0.0019677066070680777,
+                "from30to59": 0,
+                "all": 0.0019677066070680777
+              }
+            }
+          },
+          "2024": {
+            "female": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 3,
+                "from30to59": 1,
+                "all": 4
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0.005714907774159343,
+                "from30to59": 0.0019049692580531145,
+                "all": 0.007619877032212458
+              }
+            },
+            "male": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              }
+            }
+          }
         },
         "teenagePregnancyData": {
           "2019": {
@@ -12481,9 +13846,74 @@
         "FIRST_IDDP": "22",
         "HECTARES": 5096125.898,
         "humanTraffickingData": {
-          "relevantGroupPopulation": 364107.20373999997,
-          "incidences": 62,
-          "perThousand": 0.1702795
+          "2023": {
+            "female": {
+              "incidences": {
+                "until12": 1,
+                "from12to17": 12,
+                "from18to29": 9,
+                "from30to59": 0,
+                "all": 22
+              },
+              "perThousand": {
+                "until12": 0.002746443876221893,
+                "from12to17": 0.03295732651466272,
+                "from18to29": 0.024717994885997036,
+                "from30to59": 0,
+                "all": 0.060421765276881645
+              }
+            },
+            "male": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              }
+            }
+          },
+          "2024": {
+            "female": {
+              "incidences": {
+                "until12": 3,
+                "from12to17": 16,
+                "from18to29": 13,
+                "from30to59": 8,
+                "all": 40
+              },
+              "perThousand": {
+                "until12": 0.00823933162866568,
+                "from12to17": 0.04394310201955029,
+                "from18to29": 0.03570377039088461,
+                "from30to59": 0.021971551009775145,
+                "all": 0.10985775504887572
+              }
+            },
+            "male": {
+              "incidences": {
+                "until12": 1,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 1
+              },
+              "perThousand": {
+                "until12": 0.0028368939489903304,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0.0028368939489903304
+              }
+            }
+          }
         },
         "teenagePregnancyData": {
           "2019": {
@@ -13189,9 +14619,74 @@
         "FIRST_IDDP": "23",
         "HECTARES": 1608306.709,
         "humanTraffickingData": {
-          "relevantGroupPopulation": 147406.56772999998,
-          "incidences": 24,
-          "perThousand": 0.1628150
+          "2023": {
+            "female": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 3,
+                "from18to29": 1,
+                "from30to59": 1,
+                "all": 5
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0.02035187472443566,
+                "from18to29": 0.006783958241478554,
+                "from30to59": 0.006783958241478554,
+                "all": 0.03391979120739277
+              }
+            },
+            "male": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 3,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 3
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0.021022133660267853,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0.021022133660267853
+              }
+            }
+          },
+          "2024": {
+            "female": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 16,
+                "from18to29": 2,
+                "from30to59": 1,
+                "all": 19
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0.10854333186365686,
+                "from18to29": 0.013567916482957108,
+                "from30to59": 0.006783958241478554,
+                "all": 0.1288952065880925
+              }
+            },
+            "male": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              }
+            }
+          }
         },
         "teenagePregnancyData": {
           "2019": {
@@ -13449,9 +14944,74 @@
         "FIRST_IDDP": "24",
         "HECTARES": 469026.014,
         "humanTraffickingData": {
-          "relevantGroupPopulation": 100673.35889,
-          "incidences": 15,
-          "perThousand": 0.1489967
+          "2023": {
+            "female": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 13,
+                "from18to29": 2,
+                "from30to59": 0,
+                "all": 15
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0.12913048837681432,
+                "from18to29": 0.019866228981048353,
+                "from30to59": 0,
+                "all": 0.14899671735786266
+              }
+            },
+            "male": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              }
+            }
+          },
+          "2024": {
+            "female": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              }
+            },
+            "male": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 1,
+                "from30to59": 0,
+                "all": 1
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0.010260246945792507,
+                "from30to59": 0,
+                "all": 0.010260246945792507
+              }
+            }
+          }
         },
         "teenagePregnancyData": {
           "2019": {
@@ -13633,9 +15193,74 @@
         "FIRST_IDDP": "25",
         "HECTARES": 10534176.378,
         "humanTraffickingData": {
-          "relevantGroupPopulation": 222251.32365,
-          "incidences": 7,
-          "perThousand": 0.0314959
+          "2023": {
+            "female": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 5,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 5
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0.022497053866252642,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0.022497053866252642
+              }
+            },
+            "male": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0
+              }
+            }
+          },
+          "2024": {
+            "female": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 2,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 2
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0.008998821546501057,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0.008998821546501057
+              }
+            },
+            "male": {
+              "incidences": {
+                "until12": 0,
+                "from12to17": 1,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 1
+              },
+              "perThousand": {
+                "until12": 0,
+                "from12to17": 0.004647592221769858,
+                "from18to29": 0,
+                "from30to59": 0,
+                "all": 0.004647592221769858
+              }
+            }
+          }
         },
         "teenagePregnancyData": {
           "2019": {

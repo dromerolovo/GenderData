@@ -49,7 +49,7 @@ export class MouseHandlerService {
       
       this.tooltipContent = {
         name: mesh.userData['name'] || 'Unknown',
-        incidences: mesh.userData['incidences'] || 0
+        incidences: Math.round(mesh.userData['incidences'] * 10000) / 10000 || 0
       };
       this.tooltipPosition = { x: event.clientX + 15, y: event.clientY + 15 };
 

@@ -33,9 +33,8 @@
 }
 
 .filter-radio-group {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);  
 
   label {
     color: #e0e0e0;

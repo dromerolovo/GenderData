@@ -14,8 +14,20 @@ export const dataTopicMapping = {
 }
 
 export interface DataFilter {}
+export type Gender = 'male' | 'female'
+export type Metric = 'incidences' | 'perThousand'
 
-export type HumanTraffickingFilter = 'incidences' | 'perThousand';
+export type HumanTraffickingAgeGroup = 'until12' | 'from12to17' | 'from18to29' | 'from30to59' | 'all'
+export type HumanTraffickingYear = 2023 | 2024
+
+
+
+export type HumanTraffickingFilter = {
+  year: HumanTraffickingYear;
+  gender: Gender
+  metric: Metric;
+  ageGroup: HumanTraffickingAgeGroup;
+}
 
 export type TeenagePregnacyAgeGroup = 'until15' | 'from16to19';
 
@@ -38,7 +50,7 @@ export class MapState {
   //@TODO: The initial state of the map should be empty, and the map should render without any extrusion
   private mapStateSignal = signal<MapStateModel>({
     activeDataTopic: "human-trafficking",
-    humanTraffickingFilter: "incidences",
+    humanTraffickingFilter: { year: 2024, gender: 'female', metric: 'incidences', ageGroup: 'all' },
     teenagePregnancyFilter: { year: 2023, ageGroup: 'until15' },
   });
 
@@ -82,7 +94,7 @@ export class MapState {
     const data = feature.properties[topicKey];
     if(state.activeDataTopic == 'human-trafficking') {
       const filter = state.humanTraffickingFilter;
-      return data[filter];
+      return data[filter.year][filter.gender][filter.metric][filter.ageGroup];
     } else if(state.activeDataTopic == 'teenage-pregnancy') {
       const filter = state.teenagePregnancyFilter!;
       return data[filter.year][filter.ageGroup];

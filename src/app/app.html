@@ -17,11 +17,20 @@
         <ul>
           <li nz-submenu nzTitle="Trafico de Personas">
             <ul>
-              <li nz-menu-item (click)="setTraficoFilter('incidences')">
-                N Incidencias
+              <li nz-menu-item (click)="setTraficoFilter({ year: 2024, gender: 'female', metric: 'incidences', ageGroup: 'until12' })">
+                Hasta los 12 años
               </li>
-              <li nz-menu-item (click)="setTraficoFilter('perThousand')">
-                Por cada 1,000 habitantes
+              <li nz-menu-item (click)="setTraficoFilter({ year: 2024, gender: 'female', metric: 'incidences', ageGroup: 'from12to17' })">
+                De 12 a 17
+              </li>
+              <li nz-menu-item (click)="setTraficoFilter({ year: 2024, gender: 'female', metric: 'incidences', ageGroup: 'from18to29' })">
+                De 18 a 29
+              </li>
+              <li nz-menu-item (click)="setTraficoFilter({ year: 2024, gender: 'female', metric: 'incidences', ageGroup: 'from30to59' })">
+                De 30 a 59
+              </li>
+              <li nz-menu-item (click)="setTraficoFilter({ year: 2024, gender: 'female', metric: 'incidences', ageGroup: 'all' })">
+                Todos
               </li>
             </ul>
           </li>
