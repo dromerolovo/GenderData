@@ -28,4 +28,8 @@ export class App {
     this.mapState.setTeenagePregnancyFilter(filter);
     this.router.navigate(['/mapa-peru/embarazo-adolescente']);
   }
+
+  navigateToPlotter() {
+    this.router.navigate(['/comparacion']);
+  }
 }
