@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { PlotterChart } from './plotter-chart';
+import { ScatterPage } from './scatter-page';
 
-describe('PlotterChart', () => {
-  let component: PlotterChart;
-  let fixture: ComponentFixture<PlotterChart>;
+describe('ScatterPage', () => {
+  let component: ScatterPage;
+  let fixture: ComponentFixture<ScatterPage>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [PlotterChart]
+      imports: [ScatterPage]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(PlotterChart);
+    fixture = TestBed.createComponent(ScatterPage);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

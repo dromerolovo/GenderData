@@ -1,13 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 
-import { PlotterState } from './plotter-state';
+import { ScatterState } from './scatter-state';
 
-describe('PlotterState', () => {
-  let service: PlotterState;
+describe('ScatterState', () => {
+  let service: ScatterState;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(PlotterState);
+    service = TestBed.inject(ScatterState);
   });
 
   it('should be created', () => {

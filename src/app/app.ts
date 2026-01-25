@@ -29,7 +29,7 @@ export class App {
     this.router.navigate(['/mapa-peru/embarazo-adolescente']);
   }
 
-  navigateToPlotter() {
+  navigateToScatter() {
     this.router.navigate(['/comparacion']);
   }
 }
