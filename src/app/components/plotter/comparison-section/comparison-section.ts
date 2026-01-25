@@ -1,10 +1,30 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { ComparisonDropdown } from '../comparison-dropdown/comparison-dropdown';
+import {
+  GENDERS,
+  METRICS,
+  HUMAN_TRAFFICKING_AGE_GROUPS,
+  HUMAN_TRAFFICKING_YEARS,
+  TEENAGE_PREGNANCY_AGE_GROUPS,
+  TEENAGE_PREGNANCY_YEARS,
+  DataTopic
+} from '../../../types/GeneralTypes';
+
+interface FilterConfig {
+  key: string;
+  label: string;
+  options: Array<{ label: string, value: string | number }>;
+}
+
+type TopicFiltersConfig = {
+  [key in DataTopic]: FilterConfig[];
+};
 
 @Component({
   selector: 'app-comparison-section',
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, ComparisonDropdown],
   templateUrl: './comparison-section.html',
   styleUrl: './comparison-section.scss',
 })
@@ -12,48 +32,86 @@ export class ComparisonSection {
   isOpen = true;
 
   dataTopics = [
-    { label: 'Tráfico de Personas', value: 'human-trafficking' },
-    { label: 'Embarazo Adolescente', value: 'teenage-pregnancy' }
+    { label: 'Tráfico de Personas', value: 'human-trafficking' as DataTopic },
+    { label: 'Embarazo Adolescente', value: 'teenage-pregnancy' as DataTopic }
   ];
 
-  humanTraffickingYears = [2023, 2024];
-  genders = [
-    { label: 'Masculino', value: 'male' },
-    { label: 'Femenino', value: 'female' }
-  ];
-  metrics = [
-    { label: 'Incidencias', value: 'incidences' },
-    { label: 'Por cada 1,000 hab.', value: 'perThousand' }
-  ];
-  humanTraffickingAgeGroups = [
-    { label: 'Todas las edades', value: 'all' },
-    { label: 'Hasta 12 años', value: 'until12' },
-    { label: '12-17 años', value: 'from12to17' },
-    { label: '18-29 años', value: 'from18to29' },
-    { label: '30-59 años', value: 'from30to59' }
-  ];
-
-  teenagePregnancyYears = [2019, 2020, 2021, 2022, 2023];
-  teenagePregnancyAgeGroups = [
-    { label: 'Hasta 15 años', value: 'until15' },
-    { label: '16-19 años', value: 'from16to19' }
-  ];
-
-  selectedTopicA: string = '';
-  selectedTopicB: string = '';
-
-  filtersA = {
-    year: '' as string | number,
-    gender: '' as string,
-    metric: '' as string,
-    ageGroup: '' as string
+  topicFilters: TopicFiltersConfig = {
+    'human-trafficking': [
+      { 
+        key: 'year', 
+        label: 'Año', 
+        options: HUMAN_TRAFFICKING_YEARS.map(y => ({ label: y.toString(), value: y })) 
+      },
+      { 
+        key: 'gender', 
+        label: 'Género', 
+        options: [
+          { label: 'Masculino', value: 'male' },
+          { label: 'Femenino', value: 'female' }
+        ]
+      },
+      { 
+        key: 'metric', 
+        label: 'Métrica', 
+        options: [
+          { label: 'Incidencias', value: 'incidences' },
+          { label: 'Por cada 1,000 hab.', value: 'perThousand' }
+        ]
+      },
+      { 
+        key: 'ageGroup', 
+        label: 'Grupo de Edad', 
+        options: [
+          { label: 'Todas las edades', value: 'all' },
+          { label: 'Hasta 12 años', value: 'until12' },
+          { label: '12-17 años', value: 'from12to17' },
+          { label: '18-29 años', value: 'from18to29' },
+          { label: '30-59 años', value: 'from30to59' }
+        ]
+      }
+    ],
+    'teenage-pregnancy': [
+      { 
+        key: 'year', 
+        label: 'Año', 
+        options: TEENAGE_PREGNANCY_YEARS.map(y => ({ label: y.toString(), value: y })) 
+      },
+      { 
+        key: 'ageGroup', 
+        label: 'Grupo de Edad', 
+        options: [
+          { label: 'Hasta 15 años', value: 'until15' },
+          { label: '16-19 años', value: 'from16to19' }
+        ]
+      }
+    ]
   };
 
-  filtersB = {
-    year: '' as string | number,
-    gender: '' as string,
-    metric: '' as string,
-    ageGroup: '' as string
-  };
+  selectedTopicA: DataTopic | '' = '';
+  selectedTopicB: DataTopic | '' = '';
 
+  filtersA: Record<string, any> = {};
+  filtersB: Record<string, any> = {};
+
+  onTopicAChange() {
+    this.filtersA = {};
+  }
+
+  onTopicBChange() {
+    this.filtersB = {};
+  }
+
+  onFilterChange(variable: 'A' | 'B', key: string, value: any) {
+    if (variable === 'A') {
+      this.filtersA[key] = value;
+    } else {
+      this.filtersB[key] = value;
+    }
+  }
+
+  processFilters() {
+    console.log('Filters A:', this.filtersA);
+    console.log('Filters B:', this.filtersB);
+  }
 }

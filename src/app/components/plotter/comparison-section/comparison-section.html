@@ -4,7 +4,7 @@
             <div class="section-title">Comparación</div>
     		<div class="section-subtitle">Selecciona dos variables y compara sus filtros</div>
         </div>
-        <button class="btn-primary">Comparar</button>
+        <button (click)="processFilters()" class="btn-primary">Comparar</button>
 	</div>
 
 	<div class="comparison-scroll">
@@ -13,7 +13,11 @@
 			<div class="card-body">
 				<div class="form-group">
 					<label>Temática</label>
-					<select [(ngModel)]="selectedTopicA" name="topicA" class="custom-select">
+					<select 
+						[(ngModel)]="selectedTopicA" 
+						(ngModelChange)="onTopicAChange()" 
+						name="topicA" 
+						class="custom-select">
 						<option value="">Selecciona temática</option>
 						<option *ngFor="let topic of dataTopics" [value]="topic.value">
 							{{ topic.label }}
@@ -21,52 +25,14 @@
 					</select>
 				</div>
 
-				<ng-container *ngIf="selectedTopicA === 'human-trafficking'">
-					<div class="form-group">
-						<label>Año</label>
-						<select [(ngModel)]="filtersA.year" name="yearA" class="custom-select">
-							<option value="">Selecciona año</option>
-							<option *ngFor="let year of humanTraffickingYears" [value]="year">{{ year }}</option>
-						</select>
-					</div>
-					<div class="form-group">
-						<label>Género</label>
-						<select [(ngModel)]="filtersA.gender" name="genderA" class="custom-select">
-							<option value="">Selecciona género</option>
-							<option *ngFor="let gender of genders" [value]="gender.value">{{ gender.label }}</option>
-						</select>
-					</div>
-					<div class="form-group">
-						<label>Métrica</label>
-						<select [(ngModel)]="filtersA.metric" name="metricA" class="custom-select">
-							<option value="">Selecciona métrica</option>
-							<option *ngFor="let metric of metrics" [value]="metric.value">{{ metric.label }}</option>
-						</select>
-					</div>
-					<div class="form-group">
-						<label>Grupo de edad</label>
-						<select [(ngModel)]="filtersA.ageGroup" name="ageGroupA" class="custom-select">
-							<option value="">Selecciona grupo de edad</option>
-							<option *ngFor="let group of humanTraffickingAgeGroups" [value]="group.value">{{ group.label }}</option>
-						</select>
-					</div>
-				</ng-container>
-
-				<ng-container *ngIf="selectedTopicA === 'teenage-pregnancy'">
-					<div class="form-group">
-						<label>Año</label>
-						<select [(ngModel)]="filtersA.year" name="yearAPreg" class="custom-select">
-							<option value="">Selecciona año</option>
-							<option *ngFor="let year of teenagePregnancyYears" [value]="year">{{ year }}</option>
-						</select>
-					</div>
-					<div class="form-group">
-						<label>Grupo de edad</label>
-						<select [(ngModel)]="filtersA.ageGroup" name="ageGroupAPreg" class="custom-select">
-							<option value="">Selecciona grupo de edad</option>
-							<option *ngFor="let group of teenagePregnancyAgeGroups" [value]="group.value">{{ group.label }}</option>
-						</select>
-					</div>
+				<ng-container *ngIf="selectedTopicA">
+					<app-comparison-dropdown
+						*ngFor="let filter of topicFilters[selectedTopicA]"
+						[label]="filter.label"
+						[options]="filter.options"
+						[value]="filtersA[filter.key] || ''"
+						(valueChange)="onFilterChange('A', filter.key, $event)">
+					</app-comparison-dropdown>
 				</ng-container>
 			</div>
 		</div>
@@ -76,58 +42,24 @@
 			<div class="card-body">
 				<div class="form-group">
 					<label>Temática</label>
-					<select [(ngModel)]="selectedTopicB" name="topicB" class="custom-select">
+					<select 
+						[(ngModel)]="selectedTopicB" 
+						(ngModelChange)="onTopicBChange()" 
+						name="topicB" 
+						class="custom-select">
 						<option value="">Selecciona temática</option>
 						<option *ngFor="let topic of dataTopics" [value]="topic.value">{{ topic.label }}</option>
 					</select>
 				</div>
 
-				<ng-container *ngIf="selectedTopicB === 'human-trafficking'">
-					<div class="form-group">
-						<label>Año</label>
-						<select [(ngModel)]="filtersB.year" name="yearB" class="custom-select">
-							<option value="">Selecciona año</option>
-							<option *ngFor="let year of humanTraffickingYears" [value]="year">{{ year }}</option>
-						</select>
-					</div>
-					<div class="form-group">
-						<label>Género</label>
-						<select [(ngModel)]="filtersB.gender" name="genderB" class="custom-select">
-							<option value="">Selecciona género</option>
-							<option *ngFor="let gender of genders" [value]="gender.value">{{ gender.label }}</option>
-						</select>
-					</div>
-					<div class="form-group">
-						<label>Métrica</label>
-						<select [(ngModel)]="filtersB.metric" name="metricB" class="custom-select">
-							<option value="">Selecciona métrica</option>
-							<option *ngFor="let metric of metrics" [value]="metric.value">{{ metric.label }}</option>
-						</select>
-					</div>
-					<div class="form-group">
-						<label>Grupo de edad</label>
-						<select [(ngModel)]="filtersB.ageGroup" name="ageGroupB" class="custom-select">
-							<option value="">Selecciona grupo de edad</option>
-							<option *ngFor="let group of humanTraffickingAgeGroups" [value]="group.value">{{ group.label }}</option>
-						</select>
-					</div>
-				</ng-container>
-
-				<ng-container *ngIf="selectedTopicB === 'teenage-pregnancy'">
-					<div class="form-group">
-						<label>Año</label>
-						<select [(ngModel)]="filtersB.year" name="yearBPreg" class="custom-select">
-							<option value="">Selecciona año</option>
-							<option *ngFor="let year of teenagePregnancyYears" [value]="year">{{ year }}</option>
-						</select>
-					</div>
-					<div class="form-group">
-						<label>Grupo de edad</label>
-						<select [(ngModel)]="filtersB.ageGroup" name="ageGroupBPreg" class="custom-select">
-							<option value="">Selecciona grupo de edad</option>
-							<option *ngFor="let group of teenagePregnancyAgeGroups" [value]="group.value">{{ group.label }}</option>
-						</select>
-					</div>
+				<ng-container *ngIf="selectedTopicB">
+					<app-comparison-dropdown
+						*ngFor="let filter of topicFilters[selectedTopicB]"
+						[label]="filter.label"
+						[options]="filter.options"
+						[value]="filtersB[filter.key] || ''"
+						(valueChange)="onFilterChange('B', filter.key, $event)">
+					</app-comparison-dropdown>
 				</ng-container>
 			</div>
 		</div>
