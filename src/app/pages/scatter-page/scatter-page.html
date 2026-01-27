@@ -8,8 +8,14 @@
                 <app-comparison-section></app-comparison-section>
             </nz-col>
             <nz-col [nzSpan]="16">
-            <div class="scatter-container">
-            </div>
+              <div 
+                [style.height.%]="100"
+                [style.width.%]="100"
+                [style.padding.px]="30"
+              >
+                <app-scatter-chart></app-scatter-chart>
+              </div>
+              
             </nz-col>
         </nz-row>
     </div>

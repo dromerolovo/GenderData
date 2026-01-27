@@ -1,7 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ComparisonDropdown } from '../comparison-dropdown/comparison-dropdown';
+import { ScatterState } from '../../../services/state/scatter-state/scatter-state';
 import {
   GENDERS,
   METRICS,
@@ -30,6 +31,7 @@ type TopicFiltersConfig = {
 })
 export class ComparisonSection {
   isOpen = true;
+  private scatterState = inject(ScatterState);
 
   dataTopics = [
     { label: 'Tráfico de Personas', value: 'human-trafficking' as DataTopic },
@@ -111,7 +113,11 @@ export class ComparisonSection {
   }
 
   processFilters() {
-    console.log('Filters A:', this.filtersA);
-    console.log('Filters B:', this.filtersB);
+    this.scatterState.updateComparison(
+      this.selectedTopicA,
+      this.filtersA,
+      this.selectedTopicB,
+      this.filtersB
+    );
   }
 }

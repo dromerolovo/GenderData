@@ -45,7 +45,7 @@ export class MapComponent implements OnInit, OnDestroy {
   private animationId?: number;
   private geoData: any = null;
   
-  autoRotate = true;
+  autoRotate = false;
 
   get tooltipVisible() { return this.mouseHandler.tooltipVisible; }
   get tooltipContent() { return this.mouseHandler.tooltipContent; }
