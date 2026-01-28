@@ -31,7 +31,13 @@ export class ChoroplethClassifier {
   loadData(incidences: number[], topic: DataTopic, filter: any) {
     this.incidences = incidences;
     if(topic === 'human-trafficking') {
-      this.intervals = this.computeIntervals(incidences, new DownwardsHalfClassifier());
+      if(filter.metric === 'incidences') {
+        this.intervals = this.computeIntervals(incidences, new Log10Classifer(), true);
+        return;
+      } else {
+        this.intervals = this.computeIntervals(incidences, new DownwardsHalfClassifier());
+      }
+      
     }
 
     if(topic == 'teenage-pregnancy') {
@@ -43,9 +49,15 @@ export class ChoroplethClassifier {
     return this.getValuesFromIncidences(value);
   }
 
-  private computeIntervals(incidences: number[], strategy: IClassifierProvider) : number[] {
+  private computeIntervals(incidences: number[], strategy: IClassifierProvider, asIntegers: boolean = false) : number[] {
     const intervals = strategy.getIntervals(incidences, this.colors.length - 1);
-    const fixedIntervals = intervals.map((val) => Math.round(val * 10000) / 10000);
+
+    if(asIntegers) {
+      const fixedIntervals = intervals.map((val) => Math.floor(val));
+      return fixedIntervals;
+    }
+
+    const fixedIntervals = intervals.map((val) => Math.round(val * 100000) / 100000);
     return fixedIntervals;
   }
 

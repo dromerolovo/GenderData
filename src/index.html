@@ -6,6 +6,25 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <style>
+    /* app-root { display: block; opacity: 0; } */
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: #141414;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    app-root {
+      display: block;
+      opacity: 0;
+      transition: opacity 0.2s ease-in;
+    }
+
+    app-root.hydrated {
+      opacity: 1;
+    }
+  </style>
 </head>
 <body>
   <app-root></app-root>
