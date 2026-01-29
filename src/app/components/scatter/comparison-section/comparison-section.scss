@@ -55,15 +55,50 @@
 	border: 1px solid rgba(255, 255, 255, 0.08);
 	padding: 16px;
 	margin-bottom: 16px;
+	transition: padding 0.2s ease;
+
+	&.collapsed {
+		padding: 12px 16px;
+	}
+}
+
+.card-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	cursor: pointer;
+	padding-bottom: 12px;
+	margin-bottom: 16px;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+	transition: margin-bottom 0.2s ease;
+
+	&:hover .collapse-icon {
+		color: #ED4192;
+	}
+}
+
+.comparison-card.collapsed .card-header {
+	margin-bottom: 0;
+	padding-bottom: 0;
+	border-bottom: none;
 }
 
 .card-title {
 	font-size: 14px;
 	font-weight: 600;
 	color: rgba(255, 255, 255, 0.85);
-	margin-bottom: 16px;
-	padding-bottom: 12px;
-	border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.collapse-icon {
+	color: rgba(255, 255, 255, 0.5);
+	transition: transform 0.2s ease, color 0.2s ease;
+	display: inline-block;
+	font-size: 14px;
+	line-height: 1;
+
+	&.rotated {
+		transform: rotate(180deg);
+	}
 }
 
 .card-body {

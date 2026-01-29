@@ -1,0 +1,18 @@
+<div class="filter-container" [class.collapsed]="collapsed()">
+	<div class="filter-header" (click)="toggleCollapse()">
+		<span class="filter-title">Departamentos</span>
+		<span class="collapse-icon" [class.rotated]="!collapsed()">&#9662;</span>
+	</div>
+
+	<div class="checkbox-list" *ngIf="!collapsed()">
+		<label
+			class="checkbox-item"
+			*ngFor="let dept of departments(); let i = index"
+			(click)="toggleDepartment(i)">
+			<span class="checkbox" [class.checked]="dept.selected">
+				<span class="checkmark" *ngIf="dept.selected"></span>
+			</span>
+			<span class="label">{{ dept.name }}</span>
+		</label>
+	</div>
+</div>

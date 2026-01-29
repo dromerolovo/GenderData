@@ -9,14 +9,32 @@
 
 	<div class="comparison-scroll">
 		<div class="comparison-card">
-			<div class="card-title">Variable A</div>
 			<div class="card-body">
+				<app-years-filter
+					[availableYears]="[2019, 2020, 2021, 2022, 2023, 2024, 2025]"
+					(selectionChange)="onYearChange($event)">
+				</app-years-filter>
+			</div>
+		</div>
+			<div class="comparison-card">
+				<div class="card-body">
+					<app-departments-filter
+						(departmentsChange)="0">
+					</app-departments-filter>
+				</div>
+		</div>
+		<div class="comparison-card card-spacing" [class.collapsed]="cardACollapsed">
+			<div class="card-header" (click)="cardACollapsed = !cardACollapsed">
+				<span class="card-title">Temática 1</span>
+				<span class="collapse-icon" [class.rotated]="!cardACollapsed">&#9662;</span>
+			</div>
+			<div class="card-body" *ngIf="!cardACollapsed">
 				<div class="form-group">
 					<label>Temática</label>
-					<select 
-						[(ngModel)]="selectedTopicA" 
-						(ngModelChange)="onTopicAChange()" 
-						name="topicA" 
+					<select
+						[(ngModel)]="selectedTopicA"
+						(ngModelChange)="onTopicAChange()"
+						name="topicA"
 						class="custom-select">
 						<option value="">Selecciona temática</option>
 						<option *ngFor="let topic of dataTopics" [value]="topic.value">
@@ -37,15 +55,18 @@
 			</div>
 		</div>
 
-		<div class="comparison-card card-spacing">
-			<div class="card-title">Variable B</div>
-			<div class="card-body">
+		<div class="comparison-card card-spacing" [class.collapsed]="cardBCollapsed">
+			<div class="card-header" (click)="cardBCollapsed = !cardBCollapsed">
+				<span class="card-title">Temática 2</span>
+				<span class="collapse-icon" [class.rotated]="!cardBCollapsed">&#9662;</span>
+			</div>
+			<div class="card-body" *ngIf="!cardBCollapsed">
 				<div class="form-group">
 					<label>Temática</label>
-					<select 
-						[(ngModel)]="selectedTopicB" 
-						(ngModelChange)="onTopicBChange()" 
-						name="topicB" 
+					<select
+						[(ngModel)]="selectedTopicB"
+						(ngModelChange)="onTopicBChange()"
+						name="topicB"
 						class="custom-select">
 						<option value="">Selecciona temática</option>
 						<option *ngFor="let topic of dataTopics" [value]="topic.value">{{ topic.label }}</option>

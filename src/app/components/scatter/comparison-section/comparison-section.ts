@@ -12,6 +12,8 @@ import {
   TEENAGE_PREGNANCY_YEARS,
   DataTopic
 } from '../../../types/GeneralTypes';
+import { YearsFilter } from '../years-filter/years-filter';
+import { DepartmentsFilter } from "../departments-filter/departments-filter";
 
 interface FilterConfig {
   key: string;
@@ -25,12 +27,14 @@ type TopicFiltersConfig = {
 
 @Component({
   selector: 'app-comparison-section',
-  imports: [CommonModule, FormsModule, ComparisonDropdown],
+  imports: [CommonModule, FormsModule, ComparisonDropdown, YearsFilter, DepartmentsFilter, DepartmentsFilter],
   templateUrl: './comparison-section.html',
   styleUrl: './comparison-section.scss',
 })
 export class ComparisonSection {
   isOpen = true;
+  cardACollapsed = false;
+  cardBCollapsed = false;
   private scatterState = inject(ScatterState);
 
   dataTopics = [
@@ -40,11 +44,6 @@ export class ComparisonSection {
 
   topicFilters: TopicFiltersConfig = {
     'human-trafficking': [
-      { 
-        key: 'year', 
-        label: 'Año', 
-        options: HUMAN_TRAFFICKING_YEARS.map(y => ({ label: y.toString(), value: y })) 
-      },
       { 
         key: 'gender', 
         label: 'Género', 
@@ -74,11 +73,6 @@ export class ComparisonSection {
       }
     ],
     'teenage-pregnancy': [
-      { 
-        key: 'year', 
-        label: 'Año', 
-        options: TEENAGE_PREGNANCY_YEARS.map(y => ({ label: y.toString(), value: y })) 
-      },
       { 
         key: 'ageGroup', 
         label: 'Grupo de Edad', 
@@ -119,5 +113,9 @@ export class ComparisonSection {
       this.selectedTopicB,
       this.filtersB
     );
+  }
+
+  onYearChange(number: number) {
+    console.log("Year changed:", number);
   }
 }

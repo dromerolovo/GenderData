@@ -1,0 +1,15 @@
+<div class="filter-container">
+	<span class="filter-title">Año</span>
+	<div class="radio-list">
+		<label
+			class="radio-item"
+			*ngFor="let year of years()"
+			[class.selected]="year === selectedYear()"
+			(click)="selectYear(year)">
+			<span class="radio" [class.checked]="year === selectedYear()">
+				<span class="dot" *ngIf="year === selectedYear()"></span>
+			</span>
+			<span class="label">{{ year }}</span>
+		</label>
+	</div>
+</div>
