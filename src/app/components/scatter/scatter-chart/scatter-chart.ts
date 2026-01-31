@@ -1,6 +1,6 @@
 import { Component, OnDestroy, ElementRef, ViewChild, AfterViewInit, inject, effect } from '@angular/core';
-import { Chart, registerables } from 'chart.js';
-import { ScatterState, DepartmentScatterPoint } from '../../../services/state/scatter-state/scatter-state';
+import { Chart, registerables, Scale, LinearScale, CartesianScaleOptions } from 'chart.js';
+import { ScatterState, DepartmentScatterPoint, ReferenceLogAdjustment } from '../../../services/state/scatter-state/scatter-state';
 
 Chart.register(...registerables);
 
@@ -18,8 +18,10 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
   constructor() {
     effect(() => {
       const data = this.scatterState.departmentData();
-      if (this.chart && data.length > 0) {
-        this.updateChartData(data);
+    
+
+      if (this.chart && data.points.length > 0) {
+        this.updateChartData(data.points);
       }
     });
   }
@@ -90,8 +92,24 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
         maintainAspectRatio: false,
         scales: {
           x: {
-            type: 'linear',
+            type: 'logarithmic',
             position: 'bottom',
+            afterBuildTicks: (axis) => {
+              const min = Math.max(axis.min, 0.001);;
+              const max = axis.max;
+              const ticks = [];
+
+              let value = Math.pow(2, Math.floor(Math.log2(min)));
+              if (value <= 0) value = 1;
+              while (value <= max && ticks.length < 20) {
+                if (value >= min) {
+                  ticks.push({ value });
+                }
+                value *= 2;
+              }
+
+              axis.ticks = ticks;
+            },
             title: {
               display: true,
               text: 'Variable A',
@@ -105,10 +123,28 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
               color: 'rgba(255, 255, 255, 0.1)'
             },
             ticks: {
-              color: 'rgba(255, 255, 255, 0.7)'
+              color: 'rgba(255, 255, 255, 0.7)',
+              callback: (value) => Number(value).toLocaleString()
             }
           },
           y: {
+            type: 'logarithmic',
+            afterBuildTicks: (axis) => {
+              const min = Math.max(axis.min, 0.001);;
+              const max = axis.max
+              const ticks = [];
+
+              let value = Math.pow(2, Math.floor(Math.log2(min)));
+              if (value <= 0) value = 1;
+              while (value <= max && ticks.length < 20) {
+                if (value >= min) {
+                  ticks.push({ value });
+                }
+                value *= 2;
+              }
+
+              axis.ticks = ticks;
+            },
             title: {
               display: true,
               text: 'Variable B',
@@ -122,7 +158,8 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
               color: 'rgba(255, 255, 255, 0.1)'
             },
             ticks: {
-              color: 'rgba(255, 255, 255, 0.7)'
+              color: 'rgba(255, 255, 255, 0.7)',
+              callback: (value) => Number(value).toLocaleString()
             }
           }
         },
@@ -147,9 +184,10 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
                 return departmentData[dataIndex].department;
               },
               label: (context) => {
+                const adjustment = this.scatterState.departmentData().replacementForLogAdjustment;
                 return [
-                  `Variable A: ${context.parsed.x}`,
-                  `Variable B: ${context.parsed.y}`
+                  `Variable A: ${ this.adjustData(context.parsed.x!, adjustment) }`,
+                  `Variable B: ${context.parsed.y }`
                 ];
               }
             }
@@ -164,5 +202,12 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
 
     this.chart.data.datasets[0].data = departmentData;
     this.chart.update();
+  }
+
+  private adjustData(point: number, adjustment: ReferenceLogAdjustment): number {
+    if (point == adjustment.replacement) {
+      return 0;
+    }
+    return point;
   }
 }

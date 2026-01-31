@@ -11,7 +11,7 @@
 		<div class="comparison-card">
 			<div class="card-body">
 				<app-years-filter
-					[availableYears]="[2019, 2020, 2021, 2022, 2023, 2024, 2025]"
+					[availableYears]="availableYearsList"
 					(selectionChange)="onYearChange($event)">
 				</app-years-filter>
 			</div>
@@ -32,20 +32,24 @@
 				<div class="form-group">
 					<label>Temática</label>
 					<select
-						[(ngModel)]="selectedTopicA"
-						(ngModelChange)="onTopicAChange()"
+						[ngModel]="selectedTopicA()"
+						(ngModelChange)="onTopicAChange($event)"
 						name="topicA"
 						class="custom-select">
-						<option value="">Selecciona temática</option>
-						<option *ngFor="let topic of dataTopics" [value]="topic.value">
+						@if(availableTopics().length === 0){
+							<option disabled>No hay temas disponibles</option>
+						} @else {
+							<option value="">Selecciona temática</option>
+						}
+						<option *ngFor="let topic of availableTopics()" [value]="topic.value">
 							{{ topic.label }}
 						</option>
 					</select>
 				</div>
 
-				<ng-container *ngIf="selectedTopicA">
+				<ng-container *ngIf="selectedTopicA()">
 					<app-comparison-dropdown
-						*ngFor="let filter of topicFilters[selectedTopicA]"
+						*ngFor="let filter of topicFilters[selectedTopicA()!]"
 						[label]="filter.label"
 						[options]="filter.options"
 						[value]="filtersA[filter.key] || ''"
@@ -64,18 +68,22 @@
 				<div class="form-group">
 					<label>Temática</label>
 					<select
-						[(ngModel)]="selectedTopicB"
-						(ngModelChange)="onTopicBChange()"
+						[ngModel]="selectedTopicB()"
+						(ngModelChange)="onTopicBChange($event)"
 						name="topicB"
 						class="custom-select">
-						<option value="">Selecciona temática</option>
-						<option *ngFor="let topic of dataTopics" [value]="topic.value">{{ topic.label }}</option>
+						@if(availableTopics().length === 0){
+							<option disabled>No hay temas disponibles</option>
+						} @else {
+							<option value="">Selecciona temática</option>
+						}
+						<option *ngFor="let topic of availableTopics()" [value]="topic.value">{{ topic.label }}</option>
 					</select>
 				</div>
 
-				<ng-container *ngIf="selectedTopicB">
+				<ng-container *ngIf="selectedTopicB()">
 					<app-comparison-dropdown
-						*ngFor="let filter of topicFilters[selectedTopicB]"
+						*ngFor="let filter of topicFilters[selectedTopicB()!]"
 						[label]="filter.label"
 						[options]="filter.options"
 						[value]="filtersB[filter.key] || ''"

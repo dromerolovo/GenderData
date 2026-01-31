@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ComparisonDropdown } from '../comparison-dropdown/comparison-dropdown';
@@ -36,6 +36,42 @@ export class ComparisonSection {
   cardACollapsed = false;
   cardBCollapsed = false;
   private scatterState = inject(ScatterState);
+  private selectedYear = signal<number>(2023);
+  selectedTopicA = signal<DataTopic | null>(null);
+  selectedTopicB = signal<DataTopic | null>(null);
+
+  readonly availableYearsList = [2019, 2020, 2021, 2022, 2023, 2024, 2025];
+
+  constructor() {
+    const defaults = ScatterState.defaultComparison;
+    this.selectedTopicA.set(defaults.varA.topic);
+    this.selectedTopicB.set(defaults.varB.topic);
+    this.filtersA = { ...defaults.varA.filters };
+    this.filtersB = { ...defaults.varB.filters };
+    this.selectedYear.set(defaults.varA.filters.year);
+  }
+
+  availableTopics = computed(() => {
+    const year = this.selectedYear();
+    const selectedTopicA = this.selectedTopicA();
+    const selectedTopicB = this.selectedTopicB();
+    
+    const availableTopics = []
+
+
+
+    if(HUMAN_TRAFFICKING_YEARS.includes(year as any)) {
+      availableTopics.push({ label: 'Tráfico de Personas', value: 'human-trafficking' as DataTopic });
+    }
+
+    if(TEENAGE_PREGNANCY_YEARS.includes(year as any)) {
+      availableTopics.push({ label: 'Embarazo Adolescente', value: 'teenage-pregnancy' as DataTopic });
+    }
+
+    return availableTopics;
+    
+  })  
+
 
   dataTopics = [
     { label: 'Tráfico de Personas', value: 'human-trafficking' as DataTopic },
@@ -84,17 +120,29 @@ export class ComparisonSection {
     ]
   };
 
-  selectedTopicA: DataTopic | '' = '';
-  selectedTopicB: DataTopic | '' = '';
+
 
   filtersA: Record<string, any> = {};
   filtersB: Record<string, any> = {};
 
-  onTopicAChange() {
+  onTopicAChange(dataTopic: DataTopic | '') {
+    if(dataTopic == "") {
+      this.selectedTopicA.set(null);
+    } else {
+      this.selectedTopicA.set(dataTopic);
+    }
     this.filtersA = {};
   }
 
-  onTopicBChange() {
+  onTopicBChange(dataTopic: DataTopic | '') {
+    if(dataTopic == "") {
+      this.selectedTopicB.set(null);
+      this.filtersB = {};
+      return;
+    } else {
+      this.selectedTopicB.set(dataTopic);
+    }
+    
     this.filtersB = {};
   }
 
@@ -108,14 +156,16 @@ export class ComparisonSection {
 
   processFilters() {
     this.scatterState.updateComparison(
-      this.selectedTopicA,
-      this.filtersA,
-      this.selectedTopicB,
-      this.filtersB
+      this.selectedTopicA(),
+      {...this.filtersA, year: this.selectedYear()},
+      this.selectedTopicB(),
+      {...this.filtersB, year: this.selectedYear()}
     );
   }
 
+
   onYearChange(number: number) {
-    console.log("Year changed:", number);
+    this.selectedYear.set(number);
   }
+
 }

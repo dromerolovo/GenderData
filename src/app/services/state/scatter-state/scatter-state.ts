@@ -1,6 +1,15 @@
-import { Injectable, signal, computed } from '@angular/core';
+import { Injectable, signal, computed, inject, PLATFORM_ID } from '@angular/core';
 import { DataTopic } from '../../../types/GeneralTypes';
 import * as d3 from 'd3';
+import { MapState } from '../map-state/map-state';
+import { HumanTraffickingFilter, TeenagePregnancyFilter } from '../../../types/FilterTypes';
+import { isPlatformBrowser } from '@angular/common';
+import { Data } from '@angular/router';
+
+export interface ScatterDataResult {
+  points: DepartmentScatterPoint[];
+  replacementForLogAdjustment: ReferenceLogAdjustment;
+}
 
 export interface DepartmentScatterPoint {
   department: string;
@@ -18,31 +27,68 @@ export interface ComparisonConfig {
   varB: VariableConfig;
 }
 
+export interface ReferenceLogAdjustment {
+  replacement: number;
+  reference: number;
+}
+
+
 @Injectable({
   providedIn: 'root',
 })
 export class ScatterState {
-  private comparison = signal<ComparisonConfig | null>(null);
+
+    static readonly defaultComparison = {
+    varA: {
+      topic: 'human-trafficking' as DataTopic,                                                                                                                                  
+      filters: {
+        year: 2023,  
+        gender: 'female',
+        metric: 'incidences',
+        ageGroup: 'all'
+      }
+    },
+    varB: {
+      topic: 'teenage-pregnancy' as DataTopic,
+      filters: {
+        year: 2023,
+        ageGroup: 'until15'
+      }
+    }
+  }
+
+  private comparison = signal<ComparisonConfig>(ScatterState.defaultComparison);
+  private geoFeatures = signal<any[]>([]);
+  private platformId = inject(PLATFORM_ID);
+
+  constructor() {
+    if (isPlatformBrowser(this.platformId)) {
+      d3.json('test1.geojson').then((data: any) => {
+        if (data) {
+          this.geoFeatures.set(data.features);
+        }
+      });
+    }
+  }
 
   departmentData = computed(() => {
     const comp = this.comparison();
 
     if (!comp) {
-      return [];
+      console.error('Comparison configuration is not set.');
     }
 
     return this.computeScatterData(comp.varA, comp.varB);
   });
 
   updateComparison(
-    topicA: DataTopic | '',
+    topicA: DataTopic | null,
     filtersA: Record<string, any>,
-    topicB: DataTopic | '',
+    topicB: DataTopic | null,
     filtersB: Record<string, any>
   ) {
-    console.log("Comparison update:", topicA, filtersA, topicB, filtersB);
     if (!topicA || !topicB) {
-      console.warn('Both topics must be selected');
+      alert('Las dos temáticas deben estar seleccionadas!');
       return;
     }
 
@@ -52,33 +98,45 @@ export class ScatterState {
     });
   }
 
-  private computeScatterData(varA: VariableConfig, varB: VariableConfig): DepartmentScatterPoint[] {
-    // d3.json('test1.geojson').then((data: any) => {
-    //   if(data) {
-    //     data.features.forEach((feature: any) => {
-    //       const deptName = feature.properties['NOMBDEP']
-    //       if()
-    //     })
-    //   }
-    // })
-    const departments = [
-      'Lima', 'Cusco', 'Arequipa', 'La Libertad', 'Piura', 'Junín',
-      'Lambayeque', 'Puno', 'Cajamarca', 'Loreto', 'Ancash', 'Huánuco',
-      'San Martín', 'Ica', 'Ayacucho', 'Ucayali', 'Apurímac', 'Amazonas',
-      'Tacna', 'Huancavelica', 'Pasco', 'Tumbes', 'Moquegua', 'Madre de Dios', 'Callao'
-    ];
+  private computeScatterData(varA: VariableConfig, varB: VariableConfig): ScatterDataResult {
+    const data =  this.geoFeatures().map(feature => ({
+      department: feature.properties['NOMBDEP'],
+      x: MapState.getFilteredDataStatic(feature, varA.topic, this.castFilter(varA)),
+      y: MapState.getFilteredDataStatic(feature, varB.topic, this.castFilter(varB))
+    }))
+    
+    const secondLowestXValue = [...new Set(data.map(p => p.x))].sort((a, b) => a - b)[1];
+    let replacement = 0;
 
-    return departments.map((dept, index) => ({
-      department: dept,
-      x: Math.random() * 50 + 10,
-      y: Math.random() * 15 + 3
-    }));
+    if(secondLowestXValue > 0.99) {
+      replacement = 0.09;
+    } else {
+      replacement = secondLowestXValue / 2;
+    }
+
+    const adjustData = data.map(scatterPoint => {
+      if(scatterPoint.x === 0) {
+        return {
+          ...scatterPoint,
+          x: replacement
+        }
+      }
+      return scatterPoint;
+    })
+
+    return {
+      points: adjustData,
+      replacementForLogAdjustment: {
+        replacement: replacement,
+        reference: secondLowestXValue
+      }
+    };
   }
 
-  // private processFilters(variable: VariableConfig, feature: any) {
-  //   if(variable.topic === 'human-trafficking') {
-  //     const data = feature.properties['human_trafficking'];
-  //     const incidences = data[variable.filters.year]
-  //   }
-  // }
+  private castFilter(variable: VariableConfig): HumanTraffickingFilter | TeenagePregnancyFilter {
+    if (variable.topic === 'human-trafficking') {
+      return variable.filters as HumanTraffickingFilter;
+    }
+    return variable.filters as TeenagePregnancyFilter;
+  }
 }

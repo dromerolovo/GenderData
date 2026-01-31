@@ -19,7 +19,7 @@ export class YearsFilter {
       const inputYears = this.availableYears();
       this.years.set(inputYears);
       if (inputYears.length > 0) {
-        this.selectedYear.set(inputYears[0]);
+        this.selectedYear.set(2023);
       }
     });
   }

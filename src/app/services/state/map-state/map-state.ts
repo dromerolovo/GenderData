@@ -25,7 +25,6 @@ export interface MapStateModel {
 })
 export class MapState {
 
-  //@TODO: The initial state of the map should be empty, and the map should render without any extrusion
   private mapStateSignal = signal<MapStateModel>({
     activeDataTopic: "human-trafficking",
     humanTraffickingFilter: { year: 2024, gender: 'female', metric: 'incidences', ageGroup: 'all' },
@@ -76,6 +75,18 @@ export class MapState {
     } else if(state.activeDataTopic == 'teenage-pregnancy') {
       const filter = state.teenagePregnancyFilter!;
       return data[filter.year][filter.ageGroup];
+    }
+  }
+
+  static getFilteredDataStatic(feature: any, DataTopic: DataTopic, filter: HumanTraffickingFilter | TeenagePregnancyFilter): any {
+    const topicKey = dataTopicMapping[DataTopic];
+    const data = feature.properties[topicKey];
+    if(DataTopic == 'human-trafficking') {
+      const htFilter = filter as HumanTraffickingFilter;
+      return data[htFilter.year][htFilter.gender][htFilter.metric][htFilter.ageGroup];
+    } else if(DataTopic == 'teenage-pregnancy') {
+      const tpFilter = filter as TeenagePregnancyFilter;
+      return data[tpFilter.year][tpFilter.ageGroup];
     }
   }
 

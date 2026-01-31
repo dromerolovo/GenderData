@@ -39,4 +39,5 @@ export class DepartmentsFilter {
   private emitSelection() {
     this.selectionChange.emit(this.departments());
   }
+
 }
