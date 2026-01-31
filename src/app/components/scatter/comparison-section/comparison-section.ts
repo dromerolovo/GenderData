@@ -43,12 +43,13 @@ export class ComparisonSection {
   readonly availableYearsList = [2019, 2020, 2021, 2022, 2023, 2024, 2025];
 
   constructor() {
-    const defaults = ScatterState.defaultComparison;
+    const defaults = this.scatterState.comparison();
+    // const defaults = ScatterState.defaultComparison;
     this.selectedTopicA.set(defaults.varA.topic);
     this.selectedTopicB.set(defaults.varB.topic);
     this.filtersA = { ...defaults.varA.filters };
     this.filtersB = { ...defaults.varB.filters };
-    this.selectedYear.set(defaults.varA.filters.year);
+    this.selectedYear.set(defaults.varA.filters['year']);
   }
 
   availableTopics = computed(() => {

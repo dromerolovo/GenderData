@@ -130,7 +130,7 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
           y: {
             type: 'logarithmic',
             afterBuildTicks: (axis) => {
-              const min = Math.max(axis.min, 0.001);;
+              const min = Math.max(axis.min, 0.001);
               const max = axis.max
               const ticks = [];
 
@@ -180,8 +180,8 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
             borderWidth: 1,
             callbacks: {
               title: (tooltipItems) => {
-                const dataIndex = tooltipItems[0].dataIndex;
-                return departmentData[dataIndex].department;
+                const dataPoint = tooltipItems[0].raw as DepartmentScatterPoint;
+                return dataPoint.department;
               },
               label: (context) => {
                 const adjustment = this.scatterState.departmentData().replacementForLogAdjustment;

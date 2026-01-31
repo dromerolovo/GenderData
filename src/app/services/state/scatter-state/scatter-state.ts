@@ -57,7 +57,7 @@ export class ScatterState {
     }
   }
 
-  private comparison = signal<ComparisonConfig>(ScatterState.defaultComparison);
+  public comparison = signal<ComparisonConfig>(ScatterState.defaultComparison);
   private geoFeatures = signal<any[]>([]);
   private platformId = inject(PLATFORM_ID);
 
