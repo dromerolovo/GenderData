@@ -1,5 +1,6 @@
-import { Component, output, signal } from '@angular/core';
+import { Component, output, signal, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { ScatterState } from '../../../services/state/scatter-state/scatter-state';
 
 export interface DepartmentSelection {
   name: string;
@@ -13,6 +14,7 @@ export interface DepartmentSelection {
   styleUrl: './departments-filter.scss',
 })
 export class DepartmentsFilter {
+  private scatterState = inject(ScatterState);
   selectionChange = output<DepartmentSelection[]>();
   collapsed = signal(false);
 
@@ -22,6 +24,14 @@ export class DepartmentsFilter {
     'San Martín', 'Ica', 'Ayacucho', 'Ucayali', 'Apurímac', 'Amazonas',
     'Tacna', 'Huancavelica', 'Pasco', 'Tumbes', 'Moquegua', 'Madre de Dios', 'Callao'
   ].map(name => ({ name, selected: true })));
+
+  onDepartmentHover(department: string) {
+    this.scatterState.hoveredDepartment.set(department);
+  }
+
+  onDepartmentLeave() {
+    this.scatterState.hoveredDepartment.set(null);
+  }
 
   toggleCollapse() {
     this.collapsed.update(v => !v);

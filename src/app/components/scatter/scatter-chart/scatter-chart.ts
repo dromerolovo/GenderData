@@ -15,13 +15,23 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
   private chart?: Chart;
   private scatterState = inject(ScatterState);
 
+  private varDataTopicMapping = {
+    'human-trafficking': 'Trafico de personas',
+    'teenage-pregnancy': 'Embarazo adolescente',
+  }
+
   constructor() {
     effect(() => {
+      const hovered = this.scatterState.hoveredDepartment();
+      const comparison = this.scatterState.comparison();
       const data = this.scatterState.departmentData();
     
 
       if (this.chart && data.points.length > 0) {
+        (this.chart.options.scales!['x'] as any).title!.text =  this.varDataTopicMapping[comparison.varA.topic];
+        (this.chart.options.scales!['y'] as any).title!.text = this.varDataTopicMapping[comparison.varB.topic];
         this.updateChartData(data.points);
+        this.updateHighlight(hovered);
       }
     });
   }
@@ -39,6 +49,8 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
   private createChart() {
     const ctx = this.scatterCanvas.nativeElement.getContext('2d');
     if (!ctx) return;
+
+    Chart.register(this.crosshairPlugin); 
 
     const departmentData = [
       { department: 'Lima', x: 45.2, y: 12.5 },
@@ -197,6 +209,33 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
     });
   }
 
+private updateHighlight(department: string | null) {                                                                                                     
+    if (!this.chart) return;
+    const dataset = this.chart.data.datasets[0].data as DepartmentScatterPoint[];
+
+    if (!department) {
+      this.chart.data.datasets[0].backgroundColor = 'rgba(237, 65, 146, 0.6)';
+      (this.chart.data.datasets[0] as any).pointRadius = 8;
+      (this.chart.options as any).crosshairPoint = null;
+    } else {
+      const pointIndex = dataset.findIndex(point => point.department === department);
+      if (pointIndex !== -1) {
+        const point = dataset[pointIndex];
+
+        const bgColors = dataset.map((_, i) =>
+          i === pointIndex ? '#ED4192' : 'rgba(237, 65, 146, 0.2)'
+        );
+        const radii = dataset.map((_, i) => i === pointIndex ? 12 : 6);
+
+        (this.chart.data.datasets[0] as any).backgroundColor = bgColors;
+        (this.chart.data.datasets[0] as any).pointRadius = radii;
+        (this.chart.options as any).crosshairPoint = point;
+      }
+    }
+
+    this.chart.update('none');
+  }
+
   private updateChartData(departmentData: DepartmentScatterPoint[]) {
     if (!this.chart) return;
 
@@ -210,4 +249,44 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
     }
     return point;
   }
+
+  private crosshairPlugin = {
+    id: 'crosshairPlugin',
+    afterDraw: (chart: Chart) => {
+      const point = (chart.options as any).crosshairPoint;
+      if (!point) return;
+
+      const ctx = chart.ctx;
+      const xScale = chart.scales['x'];
+      const yScale = chart.scales['y'];
+
+      const xPixel = xScale.getPixelForValue(point.x);
+      const yPixel = yScale.getPixelForValue(point.y);
+
+      ctx.save();
+      ctx.strokeStyle = 'rgba(237, 65, 146, 0.7)';
+      ctx.lineWidth = 1;
+      ctx.setLineDash([5, 5]);
+
+      ctx.beginPath();
+      ctx.moveTo(xPixel, yPixel);
+      ctx.lineTo(xPixel, yScale.bottom);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(xPixel, yPixel);
+      ctx.lineTo(xScale.left, yPixel);
+      ctx.stroke();
+
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#ED4192';
+      ctx.font = 'bold 12px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(point.x.toLocaleString(), xPixel, yScale.bottom + 20);
+      ctx.textAlign = 'right';
+      ctx.fillText(point.y.toLocaleString(), xScale.left - 10, yPixel + 4);
+
+      ctx.restore();
+    }
+  };
 }

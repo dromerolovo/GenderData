@@ -60,6 +60,7 @@ export class ScatterState {
   public comparison = signal<ComparisonConfig>(ScatterState.defaultComparison);
   private geoFeatures = signal<any[]>([]);
   private platformId = inject(PLATFORM_ID);
+   public hoveredDepartment = signal<string | null>(null);
 
   constructor() {
     if (isPlatformBrowser(this.platformId)) {
@@ -70,6 +71,7 @@ export class ScatterState {
       });
     }
   }
+
 
   departmentData = computed(() => {
     const comp = this.comparison();

@@ -8,7 +8,9 @@
 		<label
 			class="checkbox-item"
 			*ngFor="let dept of departments(); let i = index"
-			(click)="toggleDepartment(i)">
+			(click)="toggleDepartment(i)"
+			(mouseenter)="onDepartmentHover(dept.name)"
+    		(mouseleave)="onDepartmentLeave()">
 			<span class="checkbox" [class.checked]="dept.selected">
 				<span class="checkmark" *ngIf="dept.selected"></span>
 			</span>
