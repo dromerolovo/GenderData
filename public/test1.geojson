@@ -110,7 +110,8 @@
             "from16to19": 758,
             "totalBorn": 5179
           }
-        }
+        },
+        "departmentName": "Amazonas"
       },
       "geometry": {
         "type": "Polygon",
@@ -735,7 +736,8 @@
             "from16to19": 1578,
             "totalBorn": 16184
           }
-        }
+        },
+        "departmentName": "\u00C1ncash"
       },
       "geometry": {
         "type": "Polygon",
@@ -1284,7 +1286,8 @@
             "from16to19": 649,
             "totalBorn": 6798
           }
-        }
+        },
+        "departmentName": "Apur\u00EDmac"
       },
       "geometry": {
         "type": "Polygon",
@@ -1725,7 +1728,8 @@
             "from16to19": 782,
             "totalBorn": 16967
           }
-        }
+        },
+        "departmentName": "Arequipa"
       },
       "geometry": {
         "type": "Polygon",
@@ -2540,7 +2544,8 @@
             "from16to19": 1152,
             "totalBorn": 9359
           }
-        }
+        },
+        "departmentName": "Ayacucho"
       },
       "geometry": {
         "type": "Polygon",
@@ -3355,7 +3360,8 @@
             "from16to19": 2802,
             "totalBorn": 20081
           }
-        }
+        },
+        "departmentName": "Cajamarca"
       },
       "geometry": {
         "type": "Polygon",
@@ -3940,7 +3946,8 @@
             "from16to19": 887,
             "totalBorn": 12481
           }
-        }
+        },
+        "departmentName": "Callao"
       },
       "geometry": {
         "type": "Polygon",
@@ -4093,7 +4100,8 @@
             "from16to19": 1556,
             "totalBorn": 17170
           }
-        }
+        },
+        "departmentName": "Cusco"
       },
       "geometry": {
         "type": "Polygon",
@@ -5116,7 +5124,8 @@
             "from16to19": 965,
             "totalBorn": 6170
           }
-        }
+        },
+        "departmentName": "Huancavelica"
       },
       "geometry": {
         "type": "Polygon",
@@ -5645,7 +5654,8 @@
             "from16to19": 1855,
             "totalBorn": 12589
           }
-        }
+        },
+        "departmentName": "Hu\u00E1nuco"
       },
       "geometry": {
         "type": "Polygon",
@@ -6350,7 +6360,8 @@
             "from16to19": 1224,
             "totalBorn": 13755
           }
-        }
+        },
+        "departmentName": "Ica"
       },
       "geometry": {
         "type": "Polygon",
@@ -6871,7 +6882,8 @@
             "from16to19": 2235,
             "totalBorn": 19225
           }
-        }
+        },
+        "departmentName": "Jun\u00EDn"
       },
       "geometry": {
         "type": "Polygon",
@@ -7596,7 +7608,8 @@
             "from16to19": 2915,
             "totalBorn": 22958
           }
-        }
+        },
+        "departmentName": "La Libertad"
       },
       "geometry": {
         "type": "Polygon",
@@ -8237,7 +8250,8 @@
             "from16to19": 1724,
             "totalBorn": 15415
           }
-        }
+        },
+        "departmentName": "Lambayeque"
       },
       "geometry": {
         "type": "Polygon",
@@ -8570,7 +8584,8 @@
             "from16to19": 6213,
             "totalBorn": 114870
           }
-        }
+        },
+        "departmentName": "Lima"
       },
       "geometry": {
         "type": "Polygon",
@@ -9167,7 +9182,8 @@
             "from16to19": 4019,
             "totalBorn": 19215
           }
-        }
+        },
+        "departmentName": "Loreto"
       },
       "geometry": {
         "type": "Polygon",
@@ -10852,7 +10868,8 @@
             "from16to19": 432,
             "totalBorn": 3829
           }
-        }
+        },
+        "departmentName": "Madre de Dios"
       },
       "geometry": {
         "type": "Polygon",
@@ -11429,7 +11446,8 @@
             "from16to19": 95,
             "totalBorn": 1885
           }
-        }
+        },
+        "departmentName": "Moquegua"
       },
       "geometry": {
         "type": "Polygon",
@@ -11842,7 +11860,8 @@
             "from16to19": 527,
             "totalBorn": 4226
           }
-        }
+        },
+        "departmentName": "Pasco"
       },
       "geometry": {
         "type": "Polygon",
@@ -12463,7 +12482,8 @@
             "from16to19": 3077,
             "totalBorn": 24185
           }
-        }
+        },
+        "departmentName": "Piura"
       },
       "geometry": {
         "type": "Polygon",
@@ -13004,7 +13024,8 @@
             "from16to19": 1092,
             "totalBorn": 13639
           }
-        }
+        },
+        "departmentName": "Puno"
       },
       "geometry": {
         "type": "MultiPolygon",
@@ -13941,7 +13962,8 @@
             "from16to19": 2213,
             "totalBorn": 14257
           }
-        }
+        },
+        "departmentName": "San Mart\u00EDn"
       },
       "geometry": {
         "type": "Polygon",
@@ -14714,7 +14736,8 @@
             "from16to19": 131,
             "totalBorn": 3459
           }
-        }
+        },
+        "departmentName": "Tacna"
       },
       "geometry": {
         "type": "Polygon",
@@ -15039,7 +15062,8 @@
             "from16to19": 383,
             "totalBorn": 2692
           }
-        }
+        },
+        "departmentName": "Tumbes"
       },
       "geometry": {
         "type": "Polygon",
@@ -15288,7 +15312,8 @@
             "from16to19": 2304,
             "totalBorn": 12475
           }
-        }
+        },
+        "departmentName": "Ucayali"
       },
       "geometry": {
         "type": "Polygon",

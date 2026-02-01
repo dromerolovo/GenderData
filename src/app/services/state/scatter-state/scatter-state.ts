@@ -100,7 +100,7 @@ export class ScatterState {
 
   private computeScatterData(varA: VariableConfig, varB: VariableConfig): ScatterDataResult {
     const data =  this.geoFeatures().map(feature => ({
-      department: feature.properties['NOMBDEP'],
+      department: feature.properties['departmentName'],
       x: MapState.getFilteredDataStatic(feature, varA.topic, this.castFilter(varA)),
       y: MapState.getFilteredDataStatic(feature, varB.topic, this.castFilter(varB))
     }))

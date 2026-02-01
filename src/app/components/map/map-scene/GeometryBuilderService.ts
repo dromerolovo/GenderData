@@ -61,7 +61,7 @@ export class GeometryBuilderService {
       mesh.receiveShadow = true;
 
       mesh.userData = {
-        name: feature.properties['NOMBDEP'],
+        name: feature.properties['departmentName'],
         incidences: incidences
       };
 
