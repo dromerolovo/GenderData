@@ -100,8 +100,43 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
       type: 'scatter',
       data: data,
       options: {
+        animation: {
+          duration: 150
+        },
         responsive: true,
         maintainAspectRatio: false,
+        onHover: (event, elements) => {
+          if (elements.length > 0) {
+                const pointIndex = elements[0].index;                                                                                                                
+                const dataset = this.chart!.data.datasets[0].data as DepartmentScatterPoint[];
+                const point = dataset[pointIndex];
+
+                const bgColors = dataset.map((_, i) =>
+                  i === pointIndex ? '#ED4192' : 'rgba(237, 65, 146, 0.2)'
+                );
+                const borderColors = dataset.map((_, i) =>
+                  i === pointIndex ? '#fff' : '#ED4192'
+                );
+                const radii = dataset.map((_, i) => i === pointIndex ? 10 : 6);
+                const borderWidths = dataset.map((_, i) => i === pointIndex ? 2 : 1);
+
+                (this.chart!.data.datasets[0] as any).backgroundColor = bgColors;
+                (this.chart!.data.datasets[0] as any).borderColor = borderColors;
+                (this.chart!.data.datasets[0] as any).pointRadius = radii;
+                (this.chart!.data.datasets[0] as any).borderWidth = borderWidths;
+                (this.chart!.options as any).crosshairPoint = point;
+
+                this.chart!.update();
+              } else if (!this.scatterState.hoveredDepartment()) {
+                (this.chart!.data.datasets[0] as any).backgroundColor = 'rgba(237, 65, 146, 0.6)';
+                (this.chart!.data.datasets[0] as any).borderColor = '#ED4192';
+                (this.chart!.data.datasets[0] as any).pointRadius = 8;
+                (this.chart!.data.datasets[0] as any).borderWidth = 1;
+                (this.chart!.options as any).crosshairPoint = null;
+
+                this.chart!.update();
+              }
+        },
         scales: {
           x: {
             type: 'logarithmic',
@@ -136,7 +171,19 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
             },
             ticks: {
               color: 'rgba(255, 255, 255, 0.7)',
-              callback: (value) => Number(value).toLocaleString()
+              callback: function(value) {
+                const crosshairPoint = (this.chart.options as any).crosshairPoint;
+                if (crosshairPoint) {
+                  const xScale = this.chart.scales['x'];
+                  const tickPixel = xScale.getPixelForValue(value as number);
+                  const pointPixel = xScale.getPixelForValue(crosshairPoint.x);
+
+                  if (Math.abs(tickPixel - pointPixel) < 30) {
+                    return '';
+                  }
+                }
+                return Number(value).toLocaleString();
+              }
             }
           },
           y: {
@@ -171,7 +218,19 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
             },
             ticks: {
               color: 'rgba(255, 255, 255, 0.7)',
-              callback: (value) => Number(value).toLocaleString()
+              callback: function(value) {
+                const crosshairPoint = (this.chart.options as any).crosshairPoint;
+                if (crosshairPoint) {
+                  const yScale = this.chart.scales['y'];
+                  const tickPixel = yScale.getPixelForValue(value as number);
+                  const pointPixel = yScale.getPixelForValue(crosshairPoint.y);
+
+                  if (Math.abs(tickPixel - pointPixel) < 20) {
+                    return '';
+                  }
+                }
+                return Number(value).toLocaleString();
+              }
             }
           }
         },
@@ -195,13 +254,7 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
                 const dataPoint = tooltipItems[0].raw as DepartmentScatterPoint;
                 return dataPoint.department;
               },
-              label: (context) => {
-                const adjustment = this.scatterState.departmentData().replacementForLogAdjustment;
-                return [
-                  `Variable A: ${ this.adjustData(context.parsed.x!, adjustment) }`,
-                  `Variable B: ${context.parsed.y }`
-                ];
-              }
+              label: (context) => ''
             }
           }
         }
@@ -209,31 +262,49 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
     });
   }
 
-private updateHighlight(department: string | null) {                                                                                                     
-    if (!this.chart) return;
-    const dataset = this.chart.data.datasets[0].data as DepartmentScatterPoint[];
-
+private updateHighlight(department: string | null) {                                                                                                         if (!this.chart) return;
+    const dataset = this.chart.data.datasets[0].data as DepartmentScatterPoint[];                                                                          
+  
     if (!department) {
-      this.chart.data.datasets[0].backgroundColor = 'rgba(237, 65, 146, 0.6)';
+      this.chart.setActiveElements([]);  
+      this.chart.tooltip?.setActiveElements([], { x: 0, y: 0 });  
+      (this.chart.data.datasets[0] as any).backgroundColor = 'rgba(237, 65, 146, 0.6)';
+      (this.chart.data.datasets[0] as any).borderColor = '#ED4192';
       (this.chart.data.datasets[0] as any).pointRadius = 8;
+      (this.chart.data.datasets[0] as any).borderWidth = 1;
       (this.chart.options as any).crosshairPoint = null;
     } else {
       const pointIndex = dataset.findIndex(point => point.department === department);
       if (pointIndex !== -1) {
         const point = dataset[pointIndex];
 
+        this.chart.setActiveElements([
+          { datasetIndex: 0, index: pointIndex }
+        ]);
+
+        this.chart.tooltip?.setActiveElements(
+          [{ datasetIndex: 0, index: pointIndex }],
+          { x: this.chart.scales['x'].getPixelForValue(point.x), y: this.chart.scales['y'].getPixelForValue(point.y) }
+        );
+        
         const bgColors = dataset.map((_, i) =>
           i === pointIndex ? '#ED4192' : 'rgba(237, 65, 146, 0.2)'
         );
-        const radii = dataset.map((_, i) => i === pointIndex ? 12 : 6);
+        const borderColors = dataset.map((_, i) =>
+          i === pointIndex ? '#fff' : '#ED4192'
+        );
+        const radii = dataset.map((_, i) => i === pointIndex ? 10 : 6);
+        const borderWidths = dataset.map((_, i) => i === pointIndex ? 2 : 1);
 
         (this.chart.data.datasets[0] as any).backgroundColor = bgColors;
+        (this.chart.data.datasets[0] as any).borderColor = borderColors;
         (this.chart.data.datasets[0] as any).pointRadius = radii;
+        (this.chart.data.datasets[0] as any).borderWidth = borderWidths;
         (this.chart.options as any).crosshairPoint = point;
       }
     }
 
-    this.chart.update('none');
+    this.chart.update();
   }
 
   private updateChartData(departmentData: DepartmentScatterPoint[]) {
@@ -250,7 +321,7 @@ private updateHighlight(department: string | null) {
     return point;
   }
 
-  private crosshairPlugin = {
+private crosshairPlugin = {                                                                                                                              
     id: 'crosshairPlugin',
     afterDraw: (chart: Chart) => {
       const point = (chart.options as any).crosshairPoint;
@@ -268,23 +339,57 @@ private updateHighlight(department: string | null) {
       ctx.lineWidth = 1;
       ctx.setLineDash([5, 5]);
 
+      // Vertical line (to x-axis)
       ctx.beginPath();
       ctx.moveTo(xPixel, yPixel);
       ctx.lineTo(xPixel, yScale.bottom);
       ctx.stroke();
 
+      // Horizontal line (to y-axis)
       ctx.beginPath();
       ctx.moveTo(xPixel, yPixel);
       ctx.lineTo(xScale.left, yPixel);
       ctx.stroke();
 
       ctx.setLineDash([]);
-      ctx.fillStyle = '#ED4192';
       ctx.font = 'bold 12px sans-serif';
+
+      const adjustment = this.scatterState.departmentData().replacementForLogAdjustment;
+
+      const xValue = point.x === adjustment.replacement ? 0 : point.x;
+      const xText = xValue.toLocaleString();
+
+      const yText = point.y.toLocaleString();
+
+      const xTextWidth = ctx.measureText(xText).width;
+      const xPadding = 4;
+
+      // ctx.fillStyle = 'rgba(30, 30, 30, 0.9)';
+      // ctx.fillRect(
+      //   xPixel - xTextWidth / 2 - xPadding,
+      //   yScale.bottom + 8,
+      //   xTextWidth + xPadding * 2,
+      //   18
+      // );
+      ctx.fillStyle = '#ED4192';
       ctx.textAlign = 'center';
-      ctx.fillText(point.x.toLocaleString(), xPixel, yScale.bottom + 20);
+      ctx.textBaseline = 'top';
+      ctx.fillText(xText, xPixel, yScale.bottom + 15);
+
+      const yTextWidth = ctx.measureText(yText).width;
+      const yPadding = 4;
+
+      // ctx.fillStyle = 'rgba(30, 30, 30, 0.9)';
+      // ctx.fillRect(
+      //   xScale.left - yTextWidth - yPadding * 2 - 5,
+      //   yPixel - 9,
+      //   yTextWidth + yPadding * 2,
+      //   18
+      // );
+      ctx.fillStyle = '#ED4192';
       ctx.textAlign = 'right';
-      ctx.fillText(point.y.toLocaleString(), xScale.left - 10, yPixel + 4);
+      ctx.textBaseline = 'middle';
+      ctx.fillText(yText, xScale.left - 12, yPixel);
 
       ctx.restore();
     }
