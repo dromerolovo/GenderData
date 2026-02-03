@@ -60,7 +60,8 @@ export class ScatterState {
   public comparison = signal<ComparisonConfig>(ScatterState.defaultComparison);
   private geoFeatures = signal<any[]>([]);
   private platformId = inject(PLATFORM_ID);
-   public hoveredDepartment = signal<string | null>(null);
+  public hoveredDepartment = signal<string | null>(null);
+  public departmentsSelected = signal<string[]>([]);
 
   constructor() {
     if (isPlatformBrowser(this.platformId)) {
@@ -140,5 +141,9 @@ export class ScatterState {
       return variable.filters as HumanTraffickingFilter;
     }
     return variable.filters as TeenagePregnancyFilter;
+  }
+
+  public setDepartmentsSelected(departments: string[]) {
+    this.departmentsSelected.set(departments);
   }
 }

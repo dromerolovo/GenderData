@@ -23,7 +23,7 @@ export class DepartmentsFilter {
     'Lambayeque', 'Puno', 'Cajamarca', 'Loreto', 'Ancash', 'Huánuco',
     'San Martín', 'Ica', 'Ayacucho', 'Ucayali', 'Apurímac', 'Amazonas',
     'Tacna', 'Huancavelica', 'Pasco', 'Tumbes', 'Moquegua', 'Madre de Dios', 'Callao'
-  ].map(name => ({ name, selected: true })));
+  ].map(name => ({ name, selected: false })));
 
   onDepartmentHover(department: string) {
     this.scatterState.hoveredDepartment.set(department);
@@ -44,6 +44,7 @@ export class DepartmentsFilter {
       return updated;
     });
     this.emitSelection();
+    this.scatterState.setDepartmentsSelected(this.departments().filter(d => d.selected).map(d => d.name));
   }
 
   private emitSelection() {
