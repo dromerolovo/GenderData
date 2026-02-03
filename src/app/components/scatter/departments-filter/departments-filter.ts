@@ -1,4 +1,4 @@
-import { Component, output, signal, inject } from '@angular/core';
+import { Component, output, signal, inject, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ScatterState } from '../../../services/state/scatter-state/scatter-state';
 
@@ -18,12 +18,22 @@ export class DepartmentsFilter {
   selectionChange = output<DepartmentSelection[]>();
   collapsed = signal(false);
 
-  departments = signal<DepartmentSelection[]>([
+  departmentNames = [
     'Lima', 'Cusco', 'Arequipa', 'La Libertad', 'Piura', 'Junín',
     'Lambayeque', 'Puno', 'Cajamarca', 'Loreto', 'Áncash', 'Huánuco',
     'San Martín', 'Ica', 'Ayacucho', 'Ucayali', 'Apurímac', 'Amazonas',
     'Tacna', 'Huancavelica', 'Pasco', 'Tumbes', 'Moquegua', 'Madre de Dios', 'Callao'
-  ].map(name => ({ name, selected: false })));
+  ];
+
+  departments = computed<DepartmentSelection[]>(() => {
+    const selectedSet = new Set(this.scatterState.departmentsSelected());
+      return this.departmentNames.map(name => ({
+        name,
+        selected: selectedSet.has(name)
+        }));
+  });
+
+  
 
   onDepartmentHover(department: string) {
     this.scatterState.hoveredDepartment.set(department);
@@ -38,13 +48,16 @@ export class DepartmentsFilter {
   }
 
   toggleDepartment(index: number) {
-    this.departments.update(depts => {
-      const updated = [...depts];
-      updated[index] = { ...updated[index], selected: !updated[index].selected };
-      return updated;
-    });
-    this.emitSelection();
-    this.scatterState.setDepartmentsSelected(this.departments().filter(d => d.selected).map(d => d.name));
+      const dept = this.departments()[index];
+      const currentSelected = this.scatterState.departmentsSelected();
+
+      if (dept.selected) {
+        this.scatterState.setDepartmentsSelected(currentSelected.filter(d => d !== dept.name));
+      } else {
+        this.scatterState.setDepartmentsSelected([...currentSelected, dept.name]);
+      }
+
+      this.selectionChange.emit(this.departments());
   }
 
   private emitSelection() {
