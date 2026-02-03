@@ -20,7 +20,7 @@ export class DepartmentsFilter {
 
   departments = signal<DepartmentSelection[]>([
     'Lima', 'Cusco', 'Arequipa', 'La Libertad', 'Piura', 'Junín',
-    'Lambayeque', 'Puno', 'Cajamarca', 'Loreto', 'Ancash', 'Huánuco',
+    'Lambayeque', 'Puno', 'Cajamarca', 'Loreto', 'Áncash', 'Huánuco',
     'San Martín', 'Ica', 'Ayacucho', 'Ucayali', 'Apurímac', 'Amazonas',
     'Tacna', 'Huancavelica', 'Pasco', 'Tumbes', 'Moquegua', 'Madre de Dios', 'Callao'
   ].map(name => ({ name, selected: false })));
