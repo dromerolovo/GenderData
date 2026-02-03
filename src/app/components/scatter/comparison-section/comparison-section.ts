@@ -22,7 +22,7 @@ interface FilterConfig {
 }
 
 type TopicFiltersConfig = {
-  [key in DataTopic]: FilterConfig[];
+  [key in DataTopic | ""]: FilterConfig[];
 };
 
 @Component({
@@ -37,14 +37,13 @@ export class ComparisonSection {
   cardBCollapsed = false;
   private scatterState = inject(ScatterState);
   private selectedYear = signal<number>(2023);
-  selectedTopicA = signal<DataTopic | null>(null);
-  selectedTopicB = signal<DataTopic | null>(null);
+  selectedTopicA = signal<DataTopic | "">("");
+  selectedTopicB = signal<DataTopic | "">("");
 
   readonly availableYearsList = [2019, 2020, 2021, 2022, 2023, 2024, 2025];
 
   constructor() {
     const defaults = this.scatterState.comparison();
-    // const defaults = ScatterState.defaultComparison;
     this.selectedTopicA.set(defaults.varA.topic);
     this.selectedTopicB.set(defaults.varB.topic);
     this.filtersA = { ...defaults.varA.filters };
@@ -58,8 +57,6 @@ export class ComparisonSection {
     const selectedTopicB = this.selectedTopicB();
     
     const availableTopics = []
-
-
 
     if(HUMAN_TRAFFICKING_YEARS.includes(year as any)) {
       availableTopics.push({ label: 'Tráfico de Personas', value: 'human-trafficking' as DataTopic });
@@ -80,6 +77,7 @@ export class ComparisonSection {
   ];
 
   topicFilters: TopicFiltersConfig = {
+    "": [],
     'human-trafficking': [
       { 
         key: 'gender', 
@@ -127,23 +125,12 @@ export class ComparisonSection {
   filtersB: Record<string, any> = {};
 
   onTopicAChange(dataTopic: DataTopic | '') {
-    if(dataTopic == "") {
-      this.selectedTopicA.set(null);
-    } else {
-      this.selectedTopicA.set(dataTopic);
-    }
+    this.selectedTopicA.set(dataTopic);
     this.filtersA = {};
   }
 
   onTopicBChange(dataTopic: DataTopic | '') {
-    if(dataTopic == "") {
-      this.selectedTopicB.set(null);
-      this.filtersB = {};
-      return;
-    } else {
-      this.selectedTopicB.set(dataTopic);
-    }
-    
+    this.selectedTopicB.set(dataTopic);
     this.filtersB = {};
   }
 
@@ -157,9 +144,9 @@ export class ComparisonSection {
 
   processFilters() {
     this.scatterState.updateComparison(
-      this.selectedTopicA(),
+      this.selectedTopicA() || null,
       {...this.filtersA, year: this.selectedYear()},
-      this.selectedTopicB(),
+      this.selectedTopicB() || null,
       {...this.filtersB, year: this.selectedYear()}
     );
   }
@@ -167,6 +154,10 @@ export class ComparisonSection {
 
   onYearChange(number: number) {
     this.selectedYear.set(number);
+    this.filtersA = {};
+    this.filtersB = {};
+    this.selectedTopicA.set('');
+    this.selectedTopicB.set('');
   }
 
 }

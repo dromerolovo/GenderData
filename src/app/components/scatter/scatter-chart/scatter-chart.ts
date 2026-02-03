@@ -174,7 +174,7 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
             type: 'logarithmic',
             position: 'bottom',
             afterBuildTicks: (axis) => {
-              const min = Math.max(axis.min, 0.001);;
+              let min = Math.max(axis.min, 0.001);
               const max = axis.max;
               const ticks = [];
 
