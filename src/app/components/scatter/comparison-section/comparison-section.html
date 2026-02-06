@@ -1,13 +1,23 @@
-<div class="comparison-section">
-	<div class="section-header">
-        <div>
-            <div class="section-title">Comparación</div>
-    		<div class="section-subtitle">Selecciona dos variables y compara sus filtros</div>
-        </div>
-        <button (click)="processFilters()" class="btn-primary">Comparar</button>
+<div class="comparison-section" [class.section-collapsed]="!sectionVisible">
+	<div class="toggle-bar">
+		<nz-icon
+		  class="section-toggle"
+		  [nzType]="sectionVisible ? 'menu-fold' : 'menu-unfold'"
+		  nzTheme="outline"
+		  (click)="toggleSection()">
+		</nz-icon>
 	</div>
 
-	<div class="comparison-scroll">
+	<div class="section-body">
+		<div class="section-header">
+			<div>
+				<div class="section-title">Comparación</div>
+				<div class="section-subtitle">Selecciona dos variables y compara sus filtros</div>
+			</div>
+			<button (click)="processFilters()" class="btn-primary">Comparar</button>
+		</div>
+
+		<div class="comparison-scroll">
 		<div class="comparison-card">
 			<div class="card-body">
 				<app-years-filter
@@ -22,7 +32,7 @@
 						(departmentsChange)="0">
 					</app-departments-filter>
 				</div>
-		</div>
+			</div>
 		<div class="comparison-card card-spacing" [class.collapsed]="cardACollapsed">
 			<div class="card-header" (click)="cardACollapsed = !cardACollapsed">
 				<span class="card-title">Temática 1</span>
@@ -92,5 +102,6 @@
 				</ng-container>
 			</div>
 		</div>
+	</div>
 	</div>
 </div>

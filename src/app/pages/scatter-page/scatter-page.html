@@ -3,21 +3,12 @@
   <h1 class="page-title">Comparacion de variables</h1>
   <div class="content-area">
     <div class="scatter-content">
-        <nz-row [nzGutter]="16">
-            <nz-col [nzSpan]="8" class="comparison-column">
-                <app-comparison-section></app-comparison-section>
-            </nz-col>
-            <nz-col [nzSpan]="16">
-              <div 
-                [style.height.%]="100"
-                [style.width.%]="100"
-                [style.padding.px]="30"
-              >
-                <app-scatter-chart></app-scatter-chart>
-              </div>
-              
-            </nz-col>
-        </nz-row>
+      <div class="sidebar" [class.sidebar-collapsed]="!sidebarOpen">
+        <app-comparison-section (sectionVisibleChange)="sidebarOpen = $event"></app-comparison-section>
+      </div>
+      <div class="chart-area">
+        <app-scatter-chart></app-scatter-chart>
+      </div>
     </div>
   </div>
 </div>

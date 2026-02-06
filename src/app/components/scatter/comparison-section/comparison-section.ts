@@ -1,6 +1,7 @@
-import { Component, inject, signal, computed } from '@angular/core';
+import { Component, HostListener, inject, OnInit, output, signal, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { NzIconModule } from 'ng-zorro-antd/icon';
 import { ComparisonDropdown } from '../comparison-dropdown/comparison-dropdown';
 import { ScatterState } from '../../../services/state/scatter-state/scatter-state';
 import {
@@ -27,12 +28,14 @@ type TopicFiltersConfig = {
 
 @Component({
   selector: 'app-comparison-section',
-  imports: [CommonModule, FormsModule, ComparisonDropdown, YearsFilter, DepartmentsFilter, DepartmentsFilter],
+  imports: [CommonModule, FormsModule, NzIconModule, ComparisonDropdown, YearsFilter, DepartmentsFilter, DepartmentsFilter],
   templateUrl: './comparison-section.html',
   styleUrl: './comparison-section.scss',
 })
-export class ComparisonSection {
-  isOpen = true;
+export class ComparisonSection implements OnInit {
+  private static readonly COLLAPSE_BREAKPOINT = 1400;
+  sectionVisible = window.innerWidth >= ComparisonSection.COLLAPSE_BREAKPOINT;
+  sectionVisibleChange = output<boolean>();
   cardACollapsed = false;
   cardBCollapsed = false;
   private scatterState = inject(ScatterState);
@@ -41,6 +44,22 @@ export class ComparisonSection {
   selectedTopicB = signal<DataTopic | "">("");
 
   readonly availableYearsList = [2019, 2020, 2021, 2022, 2023, 2024, 2025];
+
+  ngOnInit(): void {
+    this.sectionVisible = window.innerWidth >= ComparisonSection.COLLAPSE_BREAKPOINT;
+    this.sectionVisibleChange.emit(this.sectionVisible);
+  }
+
+  @HostListener('window:resize')
+  onResize(): void {
+    this.sectionVisible = window.innerWidth >= ComparisonSection.COLLAPSE_BREAKPOINT;
+    this.sectionVisibleChange.emit(this.sectionVisible);
+  }
+
+  toggleSection(): void {
+    this.sectionVisible = !this.sectionVisible;
+    this.sectionVisibleChange.emit(this.sectionVisible);
+  }
 
   constructor() {
     const defaults = this.scatterState.comparison();
