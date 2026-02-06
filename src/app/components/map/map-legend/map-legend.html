@@ -1,11 +1,23 @@
-<nz-card 
+<nz-card
     *ngIf="legendState.legendState$().intervals.length >0"
     class="legend-card"
-    nzTitle="Leyenda"
+    [class.legend-collapsed]="!legendVisible"
+    [nzTitle]="legendTitleTpl"
     [nzSize]="'small'">
 
+<ng-template #legendTitleTpl>
+  <div class="legend-header">
+    <span *ngIf="legendVisible" class="legend-title">Leyenda</span>
+    <nz-icon
+      class="legend-toggle"
+      nzType="unordered-list"
+      nzTheme="outline"
+      (click)="toggleLegend()">
+    </nz-icon>
+  </div>
+</ng-template>
 
-    <div class="legend-items">
+    <div *ngIf="legendVisible" class="legend-items">
         <div class="legend-item" *ngFor="let interval of legendState.legendState$().intervals">
             <div class="legend-color" [style.background-color]="getColorHex(interval.color)"></div>
             <div class="legend-label">

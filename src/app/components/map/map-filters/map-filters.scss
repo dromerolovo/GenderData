@@ -10,6 +10,41 @@
   border: 1px solid rgba(255, 255, 255, 0.15);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
   border-radius: 8px;
+  transition: min-width 0.3s, max-width 0.3s;
+
+  &.filters-collapsed {
+    min-width: unset;
+    max-width: unset;
+
+    ::ng-deep .ant-card-head {
+      border-bottom: none;
+    }
+
+    ::ng-deep .ant-card-body {
+      display: none;
+    }
+  }
+}
+
+.filters-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.filters-title {
+  font-weight: 500;
+}
+
+.filter-toggle {
+  cursor: pointer;
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.85);
+  transition: color 0.2s;
+
+  &:hover {
+    color: #fff;
+  }
 }
 
 .filter-section {

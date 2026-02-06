@@ -1,8 +1,22 @@
-<nz-card 
+<nz-card
   class="filters-card"
-  nzTitle="Filtros"
+  [class.filters-collapsed]="!filtersVisible"
+  [nzTitle]="filtersTitleTpl"
   [nzSize]="'small'">
 
+<ng-template #filtersTitleTpl>
+  <div class="filters-header">
+    <span *ngIf="filtersVisible" class="filters-title">Filtros</span>
+    <nz-icon
+      class="filter-toggle"
+      nzType="filter"
+      nzTheme="outline"
+      (click)="toggleFilters()">
+    </nz-icon>
+  </div>
+</ng-template>
+
+  <div *ngIf="filtersVisible">
   <div *ngIf="isHumanTrafficking && currentHumanTraffickingFilter" class="filter-section">
     <div class="filter-group">
       <label class="filter-label">Año</label>
@@ -93,6 +107,7 @@
         </label>
       </nz-radio-group>
     </div>
+  </div>
   </div>
 
 </nz-card>
