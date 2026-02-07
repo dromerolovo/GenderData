@@ -34,7 +34,7 @@ type TopicFiltersConfig = {
 })
 export class ComparisonSection implements OnInit {
   private static readonly COLLAPSE_BREAKPOINT = 1400;
-  sectionVisible = window.innerWidth >= ComparisonSection.COLLAPSE_BREAKPOINT;
+  sectionVisible = true;
   sectionVisibleChange = output<boolean>();
   cardACollapsed = false;
   cardBCollapsed = false;

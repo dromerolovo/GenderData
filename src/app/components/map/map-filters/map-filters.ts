@@ -18,7 +18,7 @@ import { HumanTraffickingFilter, TeenagePregnancyFilter } from '../../../types/F
 export class MapFilters implements OnInit {
   private static readonly COLLAPSE_BREAKPOINT = 1400;
   public mapState = inject(MapState);
-  filtersVisible = window.innerWidth >= MapFilters.COLLAPSE_BREAKPOINT;
+  filtersVisible = true;
 
   ngOnInit(): void {
     this.filtersVisible = window.innerWidth >= MapFilters.COLLAPSE_BREAKPOINT;

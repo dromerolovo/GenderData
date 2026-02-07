@@ -13,7 +13,7 @@ import { LegendState } from '../../../services/state/leyend-state/legend-state';
 export class MapLegend implements OnInit {
     private static readonly COLLAPSE_BREAKPOINT = 1400;
     public legendState = inject(LegendState)
-    legendVisible = window.innerWidth >= MapLegend.COLLAPSE_BREAKPOINT;
+    legendVisible = true;
 
     ngOnInit(): void {
       this.legendVisible = window.innerWidth >= MapLegend.COLLAPSE_BREAKPOINT;
