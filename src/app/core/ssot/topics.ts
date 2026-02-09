@@ -1,4 +1,4 @@
-import { TopicDefinition, HumanTraffickingFilter, TeenagePregnancyFilter } from '../../types/FilterTypes';
+import { TopicShape } from '../../types/FilterTypes';
 
 export const TOPICS = {
   'human-trafficking': {
@@ -42,7 +42,7 @@ export const TOPICS = {
         ],
       },
     },
-  } as const satisfies TopicDefinition<HumanTraffickingFilter>,
+  },
 
   'teenage-pregnancy': {
     label: 'Embarazo Adolescente',
@@ -69,10 +69,19 @@ export const TOPICS = {
         ],
       },
     },
-  } as const satisfies TopicDefinition<TeenagePregnancyFilter>,
-} as const;
+  },
+} as const satisfies Record<string, TopicShape>;
 
 export type TopicKey = keyof typeof TOPICS;
+
+type OptionValues<F> = F extends { options: readonly { value: infer V }[] } ? V : never;
+
+export type TopicFilterState<T extends TopicKey> = {
+  [K in keyof typeof TOPICS[T]['filters']]: OptionValues<typeof TOPICS[T]['filters'][K]>;
+};
+
+export type HumanTraffickingFilter = TopicFilterState<'human-trafficking'>;
+export type TeenagePregnancyFilter = TopicFilterState<'teenage-pregnancy'>;
 
 export function getFilterOptions(topic: TopicKey, filterKey: string) {
   const filters = TOPICS[topic].filters as Record<string, { options: readonly { label: string; value: any }[] }>;

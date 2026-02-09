@@ -1,8 +1,7 @@
 import { Injectable, signal, computed, inject, PLATFORM_ID } from '@angular/core';
-import { TopicKey } from '../../../core/ssot/topics';
+import { TopicKey, HumanTraffickingFilter, TeenagePregnancyFilter } from '../../../core/ssot/topics';
 import * as d3 from 'd3';
 import { MapState } from '../map-state/map-state';
-import { HumanTraffickingFilter, TeenagePregnancyFilter } from '../../../types/FilterTypes';
 import { isPlatformBrowser } from '@angular/common';
 import { Data } from '@angular/router';
 

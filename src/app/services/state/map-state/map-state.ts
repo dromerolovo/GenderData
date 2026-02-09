@@ -1,6 +1,5 @@
 import { Injectable, signal } from '@angular/core';
-import { HumanTraffickingFilter, TeenagePregnancyFilter } from '../../../types/FilterTypes';
-import { TOPICS, buildDefaultFilter, TopicKey } from '../../../core/ssot/topics';
+import { TOPICS, buildDefaultFilter, TopicKey, HumanTraffickingFilter, TeenagePregnancyFilter } from '../../../core/ssot/topics';
 
 export interface MapStateModel {
   activeTopicKey: TopicKey;
