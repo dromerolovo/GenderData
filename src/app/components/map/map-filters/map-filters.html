@@ -17,97 +17,31 @@
 </ng-template>
 
   <div *ngIf="filtersVisible">
-  <div *ngIf="isHumanTrafficking && currentHumanTraffickingFilter" class="filter-section">
-    <div class="filter-group">
-      <label class="filter-label">Año</label>
-      <div class="year-buttons">
-        <button 
-          *ngFor="let year of humanTraffickingYears"
-          nz-button
-          [nzType]="currentHumanTraffickingFilter.year === year ? 'primary' : 'default'"
-          [nzSize]="'small'"
-          (click)="setHumanTraffickingYear(year)">
-          {{ year }}
-        </button>
+    <div class="filter-section">
+      <div *ngFor="let filter of activeTopicFilters" class="filter-group">
+        <label class="filter-label">{{ filter.label }}</label>
+
+        <div *ngIf="filter.key === 'year'" class="year-buttons">
+          <button *ngFor="let opt of filter.options"
+            nz-button
+            [nzType]="currentFilter[filter.key] === opt.value ? 'primary' : 'default'"
+            [nzSize]="'small'"
+            (click)="setFilterValue(filter.key, opt.value)">
+            {{ opt.label }}
+          </button>
+        </div>
+
+        <nz-radio-group *ngIf="filter.key !== 'year'"
+          [ngModel]="currentFilter[filter.key]"
+          (ngModelChange)="setFilterValue(filter.key, $event)"
+          class="filter-radio-group">
+          <label *ngFor="let opt of filter.options"
+            nz-radio [nzValue]="opt.value">
+            {{ opt.label }}
+          </label>
+        </nz-radio-group>
       </div>
     </div>
-
-    <div class="filter-group">
-      <label class="filter-label">Género</label>
-      <nz-radio-group 
-        [ngModel]="currentHumanTraffickingFilter.gender"
-        (ngModelChange)="setHumanTraffickingGender($event)"
-        class="filter-radio-group">
-        <label 
-          *ngFor="let gender of genders"
-          nz-radio 
-          [nzValue]="gender.value">
-          {{ gender.label }}
-        </label>
-      </nz-radio-group>
-    </div>
-
-    <div class="filter-group">
-      <label class="filter-label">Métrica</label>
-      <nz-radio-group 
-        [ngModel]="currentHumanTraffickingFilter.metric"
-        (ngModelChange)="setHumanTraffickingMetric($event)"
-        class="filter-radio-group">
-        <label 
-          *ngFor="let metric of metrics"
-          nz-radio 
-          [nzValue]="metric.value">
-          {{ metric.label }}
-        </label>
-      </nz-radio-group>
-    </div>
-
-    <div class="filter-group">
-      <label class="filter-label">Grupo de edad</label>
-      <nz-radio-group 
-        [ngModel]="currentHumanTraffickingFilter.ageGroup"
-        (ngModelChange)="setHumanTraffickingAgeGroup($event)"
-        class="filter-radio-group">
-        <label 
-          *ngFor="let group of humanTraffickingAgeGroups"
-          nz-radio 
-          [nzValue]="group.value">
-          {{ group.label }}
-        </label>
-      </nz-radio-group>
-    </div>
-  </div>
-
-  <div *ngIf="isTeenagePregnancy && currentTeenagePregnancyFilter" class="filter-section">
-    <div class="filter-group">
-      <label class="filter-label">Año</label>
-      <div class="year-buttons">
-        <button 
-          *ngFor="let year of teenagePregnancyYears"
-          nz-button
-          [nzType]="currentTeenagePregnancyFilter.year === year ? 'primary' : 'default'"
-          [nzSize]="'small'"
-          (click)="setTeenagePregnancyYear(year)">
-          {{ year }}
-        </button>
-      </div>
-    </div>
-
-    <div class="filter-group">
-      <label class="filter-label">Grupo de edad</label>
-      <nz-radio-group 
-        [ngModel]="currentTeenagePregnancyFilter.ageGroup"
-        (ngModelChange)="setTeenagePregnancyAgeGroup($event)"
-        class="filter-radio-group">
-        <label 
-          *ngFor="let group of teenagePregnancyAgeGroups"
-          nz-radio 
-          [nzValue]="group.value">
-          {{ group.label }}
-        </label>
-      </nz-radio-group>
-    </div>
-  </div>
   </div>
 
 </nz-card>

@@ -1,0 +1,108 @@
+import { TopicDefinition, HumanTraffickingFilter, TeenagePregnancyFilter } from '../../types/FilterTypes';
+
+export const TOPICS = {
+  'human-trafficking': {
+    label: 'Tráfico de Personas',
+    routeSlug: 'trafico-personas',
+    jsonKey: 'humanTraffickingData',
+    filters: {
+      year: {
+        key: 'year',
+        label: 'Año',
+        options: [
+          { label: '2023', value: 2023 },
+          { label: '2024', value: 2024 },
+        ],
+      },
+      gender: {
+        key: 'gender',
+        label: 'Género',
+        options: [
+          { label: 'Masculino', value: 'male' },
+          { label: 'Femenino', value: 'female' },
+        ],
+      },
+      metric: {
+        key: 'metric',
+        label: 'Métrica',
+        options: [
+          { label: 'Incidencias', value: 'incidences' },
+          { label: 'Por cada 1,000 hab.', value: 'perThousand' },
+        ],
+      },
+      ageGroup: {
+        key: 'ageGroup',
+        label: 'Grupo de Edad',
+        options: [
+          { label: 'Todas las edades', value: 'all' },
+          { label: 'Hasta 12 años', value: 'until12' },
+          { label: '12-17 años', value: 'from12to17' },
+          { label: '18-29 años', value: 'from18to29' },
+          { label: '30-59 años', value: 'from30to59' },
+        ],
+      },
+    },
+  } as const satisfies TopicDefinition<HumanTraffickingFilter>,
+
+  'teenage-pregnancy': {
+    label: 'Embarazo Adolescente',
+    routeSlug: 'embarazo-adolescente',
+    jsonKey: 'teenagePregnancyData',
+    filters: {
+      year: {
+        key: 'year',
+        label: 'Año',
+        options: [
+          { label: '2019', value: 2019 },
+          { label: '2020', value: 2020 },
+          { label: '2021', value: 2021 },
+          { label: '2022', value: 2022 },
+          { label: '2023', value: 2023 },
+        ],
+      },
+      ageGroup: {
+        key: 'ageGroup',
+        label: 'Grupo de Edad',
+        options: [
+          { label: 'Hasta 15 años', value: 'until15' },
+          { label: '16-19 años', value: 'from16to19' },
+        ],
+      },
+    },
+  } as const satisfies TopicDefinition<TeenagePregnancyFilter>,
+} as const;
+
+export type TopicKey = keyof typeof TOPICS;
+
+export function getFilterOptions(topic: TopicKey, filterKey: string) {
+  const filters = TOPICS[topic].filters as Record<string, { options: readonly { label: string; value: any }[] }>;
+  return filters[filterKey]?.options ?? [];
+}
+
+export function getTopicLabel(topic: TopicKey): string {
+  return TOPICS[topic].label;
+}
+
+export function getAllYears(): number[] {
+  const years = new Set<number>();
+  for (const topic of Object.values(TOPICS)) {
+    for (const opt of topic.filters.year.options) {
+      years.add(opt.value);
+    }
+  }
+  return [...years].sort((a, b) => a - b);
+}
+
+export function topicHasYear(topic: TopicKey, year: number): boolean {
+  return TOPICS[topic].filters.year.options.some(opt => opt.value === year);
+}
+
+export function buildDefaultFilter(topic: TopicKey): Record<string, any> {
+  return Object.fromEntries(
+    Object.entries(TOPICS[topic].filters).map(([key, descriptor]) => [key, descriptor.options[0].value])
+  );
+}
+
+export function getTopicBySlug(slug: string): TopicKey | undefined {
+  return (Object.keys(TOPICS) as TopicKey[]).find(key => TOPICS[key].routeSlug === slug);
+}

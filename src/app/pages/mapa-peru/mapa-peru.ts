@@ -3,6 +3,7 @@ import { ActivatedRoute } from '@angular/router';
 import { MapComponent } from '../../components/map/map';
 import { MapState } from '../../services/state/map-state/map-state';
 import { Subscription } from 'rxjs';
+import { getTopicBySlug, getTopicLabel } from '../../core/ssot/topics';
 
 @Component({
   selector: 'app-mapa-peru',
@@ -21,21 +22,11 @@ export class MapaPeru implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.routeSubscription = this.route.params.subscribe(params => {
       const topic = params['topic'];
-      
-      if (topic === 'trafico-personas') {
-        this.breadcrumb = 'Mapa Peru / Trafico de Personas';
-        this.pageTitle = 'Trafico de Personas';
-        this.mapState.setActiveDataTopic('human-trafficking');
-        if (!this.mapState.mapState$().humanTraffickingFilter) {
-          this.mapState.setHumanTraffickingFilter({year: 2024, gender: 'female', metric: 'incidences', ageGroup: 'all' } );
-        }
-      } else if (topic === 'embarazo-adolescente') {
-        this.breadcrumb = 'Mapa Peru / Embarazo adolescente';
-        this.pageTitle = 'Embarazo adolescente';
-        this.mapState.setActiveDataTopic('teenage-pregnancy');
-        if (!this.mapState.mapState$().teenagePregnancyFilter) {
-          this.mapState.setTeenagePregnancyFilter({ year: 2023, ageGroup: 'until15' });
-        }
+      const topicKey = getTopicBySlug(topic);
+      if (topicKey) {
+        this.breadcrumb = `Mapa Peru / ${getTopicLabel(topicKey)}`;
+        this.pageTitle = getTopicLabel(topicKey);
+        this.mapState.setActiveTopicKey(topicKey);
       }
     });
   }

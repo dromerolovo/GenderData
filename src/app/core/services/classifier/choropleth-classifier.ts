@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { DataTopic } from '../../../types/GeneralTypes';
+import { TopicKey } from '../../ssot/topics';
 import { EqualWidthClassifier } from './providers/EqualWidthClassifier';
 import { Log10Classifer } from './providers/Log10Classifer';
 import { IClassifierProvider } from './providers/IClassifierProvider';
@@ -28,7 +28,7 @@ export class ChoroplethClassifier {
     return this.intervals;
   }
 
-  loadData(incidences: number[], topic: DataTopic, filter: any) {
+  loadData(incidences: number[], topic: TopicKey, filter: any) {
     this.incidences = incidences;
     if(topic === 'human-trafficking') {
       if(filter.metric === 'incidences') {
@@ -79,7 +79,6 @@ export class ChoroplethClassifier {
           }
         }
     
-    // Default: if value is below all intervals, use the lowest color/height
     return {
       heightForExtrusion : this.extrusionVals[0] * scale,
       colorForExtrusion: this.colors[0]

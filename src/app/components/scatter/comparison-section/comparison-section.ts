@@ -4,27 +4,10 @@ import { FormsModule } from '@angular/forms';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { ComparisonDropdown } from '../comparison-dropdown/comparison-dropdown';
 import { ScatterState } from '../../../services/state/scatter-state/scatter-state';
-import {
-  GENDERS,
-  METRICS,
-  HUMAN_TRAFFICKING_AGE_GROUPS,
-  HUMAN_TRAFFICKING_YEARS,
-  TEENAGE_PREGNANCY_AGE_GROUPS,
-  TEENAGE_PREGNANCY_YEARS,
-  DataTopic
-} from '../../../types/GeneralTypes';
+import { FilterDescriptor } from '../../../types/FilterTypes';
+import { TOPICS, getAllYears, topicHasYear, getTopicLabel, TopicKey } from '../../../core/ssot/topics';
 import { YearsFilter } from '../years-filter/years-filter';
 import { DepartmentsFilter } from "../departments-filter/departments-filter";
-
-interface FilterConfig {
-  key: string;
-  label: string;
-  options: Array<{ label: string, value: string | number }>;
-}
-
-type TopicFiltersConfig = {
-  [key in DataTopic | ""]: FilterConfig[];
-};
 
 @Component({
   selector: 'app-comparison-section',
@@ -40,10 +23,10 @@ export class ComparisonSection implements OnInit {
   cardBCollapsed = false;
   private scatterState = inject(ScatterState);
   private selectedYear = signal<number>(2023);
-  selectedTopicA = signal<DataTopic | "">("");
-  selectedTopicB = signal<DataTopic | "">("");
+  selectedTopicA = signal<TopicKey | "">("");
+  selectedTopicB = signal<TopicKey | "">("");
 
-  readonly availableYearsList = [2019, 2020, 2021, 2022, 2023, 2024, 2025];
+  readonly availableYearsList = getAllYears();
 
   ngOnInit(): void {
     this.sectionVisible = window.innerWidth >= ComparisonSection.COLLAPSE_BREAKPOINT;
@@ -72,83 +55,38 @@ export class ComparisonSection implements OnInit {
 
   availableTopics = computed(() => {
     const year = this.selectedYear();
-    const selectedTopicA = this.selectedTopicA();
-    const selectedTopicB = this.selectedTopicB();
-    
-    const availableTopics = []
 
-    if(HUMAN_TRAFFICKING_YEARS.includes(year as any)) {
-      availableTopics.push({ label: 'Tráfico de Personas', value: 'human-trafficking' as DataTopic });
-    }
-
-    if(TEENAGE_PREGNANCY_YEARS.includes(year as any)) {
-      availableTopics.push({ label: 'Embarazo Adolescente', value: 'teenage-pregnancy' as DataTopic });
-    }
-
-    return availableTopics;
-    
+    return (Object.keys(TOPICS) as TopicKey[])
+      .filter(key => topicHasYear(key, year))
+      .map(key => ({ label: getTopicLabel(key), value: key }));
   })  
 
 
-  dataTopics = [
-    { label: 'Tráfico de Personas', value: 'human-trafficking' as DataTopic },
-    { label: 'Embarazo Adolescente', value: 'teenage-pregnancy' as DataTopic }
-  ];
+  dataTopics = (Object.keys(TOPICS) as TopicKey[]).map(key => ({
+    label: getTopicLabel(key),
+    value: key,
+  }));
 
-  topicFilters: TopicFiltersConfig = {
-    "": [],
-    'human-trafficking': [
-      { 
-        key: 'gender', 
-        label: 'Género', 
-        options: [
-          { label: 'Masculino', value: 'male' },
-          { label: 'Femenino', value: 'female' }
-        ]
-      },
-      { 
-        key: 'metric', 
-        label: 'Métrica', 
-        options: [
-          { label: 'Incidencias', value: 'incidences' },
-          { label: 'Por cada 1,000 hab.', value: 'perThousand' }
-        ]
-      },
-      { 
-        key: 'ageGroup', 
-        label: 'Grupo de Edad', 
-        options: [
-          { label: 'Todas las edades', value: 'all' },
-          { label: 'Hasta 12 años', value: 'until12' },
-          { label: '12-17 años', value: 'from12to17' },
-          { label: '18-29 años', value: 'from18to29' },
-          { label: '30-59 años', value: 'from30to59' }
-        ]
-      }
-    ],
-    'teenage-pregnancy': [
-      { 
-        key: 'ageGroup', 
-        label: 'Grupo de Edad', 
-        options: [
-          { label: 'Hasta 15 años', value: 'until15' },
-          { label: '16-19 años', value: 'from16to19' }
-        ]
-      }
-    ]
-  };
+  topicFilters = Object.fromEntries([
+    ['', []],
+    ...(Object.keys(TOPICS) as TopicKey[]).map(key => [
+      key,
+      (Object.values(TOPICS[key].filters) as FilterDescriptor<string | number>[])
+        .filter(f => f.key !== 'year'),
+    ]),
+  ]) as Record<TopicKey | '', FilterDescriptor<string | number>[]>;
 
 
 
   filtersA: Record<string, any> = {};
   filtersB: Record<string, any> = {};
 
-  onTopicAChange(dataTopic: DataTopic | '') {
+  onTopicAChange(dataTopic: TopicKey | '') {
     this.selectedTopicA.set(dataTopic);
     this.filtersA = {};
   }
 
-  onTopicBChange(dataTopic: DataTopic | '') {
+  onTopicBChange(dataTopic: TopicKey | '') {
     this.selectedTopicB.set(dataTopic);
     this.filtersB = {};
   }

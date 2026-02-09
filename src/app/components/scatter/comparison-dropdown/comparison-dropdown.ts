@@ -10,7 +10,7 @@ import { FormsModule } from '@angular/forms';
 })
 export class ComparisonDropdown {
   @Input() label!: string;
-  @Input() options!: Array<{ label: string, value: any }>;
+  @Input() options!: readonly { label: string; value: any }[];
   @Input() value: any = '';
   @Output() valueChange = new EventEmitter<any>();
 

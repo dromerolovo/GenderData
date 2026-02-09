@@ -1,6 +1,7 @@
 import { Component, OnDestroy, ElementRef, ViewChild, AfterViewInit, inject, effect } from '@angular/core';
 import { Chart, registerables, Scale, LinearScale, CartesianScaleOptions } from 'chart.js';
 import { ScatterState, DepartmentScatterPoint, ReferenceLogAdjustment } from '../../../services/state/scatter-state/scatter-state';
+import { TOPICS } from '../../../core/ssot/topics';
 
 Chart.register(...registerables);
 
@@ -15,9 +16,10 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
   private chart?: Chart;
   private scatterState = inject(ScatterState);
 
-  private varDataTopicMapping = {
-    'human-trafficking': 'Trafico de personas',
-    'teenage-pregnancy': 'Embarazo adolescente',
+  private get varDataTopicMapping() {
+    return Object.fromEntries(
+      Object.entries(TOPICS).map(([key, config]) => [key, config.label])
+    );
   }
 
   constructor() {
@@ -54,34 +56,6 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
 
     Chart.register(this.crosshairPlugin);
     Chart.register(this.multiTooltipPlugin); 
-
-    // const departmentData = [
-    //   { department: 'Lima', x: 45.2, y: 12.5 },
-    //   { department: 'Cusco', x: 38.1, y: 8.3 },
-    //   { department: 'Arequipa', x: 52.3, y: 15.2 },
-    //   { department: 'La Libertad', x: 41.5, y: 10.8 },
-    //   { department: 'Piura', x: 35.7, y: 9.2 },
-    //   { department: 'Junín', x: 28.4, y: 7.1 },
-    //   { department: 'Lambayeque', x: 33.9, y: 8.9 },
-    //   { department: 'Puno', x: 25.2, y: 6.5 },
-    //   { department: 'Cajamarca', x: 22.8, y: 5.8 },
-    //   { department: 'Loreto', x: 31.5, y: 8.2 },
-    //   { department: 'Ancash', x: 29.3, y: 7.6 },
-    //   { department: 'Huánuco', x: 18.7, y: 4.9 },
-    //   { department: 'San Martín', x: 26.4, y: 6.8 },
-    //   { department: 'Ica', x: 39.8, y: 10.3 },
-    //   { department: 'Ayacucho', x: 19.5, y: 5.1 },
-    //   { department: 'Ucayali', x: 24.1, y: 6.2 },
-    //   { department: 'Apurímac', x: 16.3, y: 4.2 },
-    //   { department: 'Amazonas', x: 17.9, y: 4.6 },
-    //   { department: 'Tacna', x: 42.7, y: 11.1 },
-    //   { department: 'Huancavelica', x: 14.2, y: 3.7 },
-    //   { department: 'Pasco', x: 20.6, y: 5.3 },
-    //   { department: 'Tumbes', x: 30.1, y: 7.8 },
-    //   { department: 'Moquegua', x: 37.4, y: 9.7 },
-    //   { department: 'Madre de Dios', x: 27.8, y: 7.2 },
-    //   { department: 'Callao', x: 48.9, y: 12.7 }
-    // ];
 
     const data = {
       datasets: [

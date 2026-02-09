@@ -60,7 +60,7 @@ export class MapComponent implements OnInit, OnDestroy {
       
       if (this.geoData) {
         const values = this.mapState.getFilteredDataSet(this.geoData.features);
-        this.classifier.loadData(values, state.activeDataTopic, this.mapState.getFilter());
+        this.classifier.loadData(values, state.activeTopicKey, this.mapState.getFilter());
         this.legendState.updateLegendState(this.classifier.getIntervals(), this.classifier.getColors());
         this.processGeoData(this.geoData);
       }
@@ -132,7 +132,7 @@ export class MapComponent implements OnInit, OnDestroy {
           this.geoData = data;
           const state = this.mapState.mapState$();
           const values = this.mapState.getFilteredDataSet(this.geoData.features);
-          this.classifier.loadData(values, state.activeDataTopic, this.mapState.getFilter());
+          this.classifier.loadData(values, state.activeTopicKey, this.mapState.getFilter());
           this.legendState.updateLegendState(this.classifier.getIntervals(), this.classifier.getColors());
           this.processGeoData(data);
         } else {

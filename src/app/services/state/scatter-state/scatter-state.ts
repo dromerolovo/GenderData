@@ -1,5 +1,5 @@
 import { Injectable, signal, computed, inject, PLATFORM_ID } from '@angular/core';
-import { DataTopic } from '../../../types/GeneralTypes';
+import { TopicKey } from '../../../core/ssot/topics';
 import * as d3 from 'd3';
 import { MapState } from '../map-state/map-state';
 import { HumanTraffickingFilter, TeenagePregnancyFilter } from '../../../types/FilterTypes';
@@ -18,7 +18,7 @@ export interface DepartmentScatterPoint {
 }
 
 export interface VariableConfig {
-  topic: DataTopic;
+  topic: TopicKey;
   filters: Record<string, any>;
 }
 
@@ -40,7 +40,7 @@ export class ScatterState {
 
     static readonly defaultComparison = {
     varA: {
-      topic: 'human-trafficking' as DataTopic,                                                                                                                                  
+      topic: 'human-trafficking' as TopicKey,                                                                                                                                  
       filters: {
         year: 2023,  
         gender: 'female',
@@ -49,7 +49,7 @@ export class ScatterState {
       }
     },
     varB: {
-      topic: 'teenage-pregnancy' as DataTopic,
+      topic: 'teenage-pregnancy' as TopicKey,
       filters: {
         year: 2023,
         ageGroup: 'until15'
@@ -85,9 +85,9 @@ export class ScatterState {
   });
 
   updateComparison(
-    topicA: DataTopic | null,
+    topicA: TopicKey | null,
     filtersA: Record<string, any>,
-    topicB: DataTopic | null,
+    topicB: TopicKey | null,
     filtersB: Record<string, any>
   ) {
     if (!topicA || !topicB) {

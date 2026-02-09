@@ -15,34 +15,11 @@
     <ul nz-menu nzTheme="dark" nzMode="inline" [nzInlineCollapsed]="isCollapsed">
       <li nz-submenu nzOpen nzTitle="Mapa Peru" nzIcon="bar-chart">
         <ul>
-          <li nz-submenu nzTitle="Trafico de Personas">
-            <ul>
-              <li nz-menu-item (click)="setTraficoFilter({ year: 2024, gender: 'female', metric: 'incidences', ageGroup: 'until12' })">
-                Hasta los 12 años
-              </li>
-              <li nz-menu-item (click)="setTraficoFilter({ year: 2024, gender: 'female', metric: 'incidences', ageGroup: 'from12to17' })">
-                De 12 a 17
-              </li>
-              <li nz-menu-item (click)="setTraficoFilter({ year: 2024, gender: 'female', metric: 'incidences', ageGroup: 'from18to29' })">
-                De 18 a 29
-              </li>
-              <li nz-menu-item (click)="setTraficoFilter({ year: 2024, gender: 'female', metric: 'incidences', ageGroup: 'from30to59' })">
-                De 30 a 59
-              </li>
-              <li nz-menu-item (click)="setTraficoFilter({ year: 2024, gender: 'female', metric: 'incidences', ageGroup: 'all' })">
-                Todos
-              </li>
-            </ul>
+          <li nz-menu-item (click)="setTraficoFilter({ year: 2024, gender: 'female', metric: 'incidences', ageGroup: 'all' })">
+            Trafico de Personas
           </li>
-          <li nz-submenu nzTitle="Emabarazo Adolescente">
-            <ul>
-              <li nz-menu-item (click)="setEmbarazoFilter({year: 2023, ageGroup: 'until15'})">
-                Hasta los 15
-              </li>
-              <li nz-menu-item (click)="setEmbarazoFilter({year: 2023, ageGroup: 'from16to19'})">
-                de 16 a 19
-              </li>
-            </ul>
+          <li nz-menu-item (click)="setEmbarazoFilter({year: 2023, ageGroup: 'until15'})">
+            Embarazo Adolescente
           </li>
         </ul>
       </li>

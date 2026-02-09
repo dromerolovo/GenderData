@@ -5,7 +5,6 @@ import { NzIconModule } from 'ng-zorro-antd/icon';
 import { NzLayoutModule } from 'ng-zorro-antd/layout';
 import { NzMenuModule } from 'ng-zorro-antd/menu';
 import {MapState} from './services/state/map-state/map-state';
-import { HumanTraffickingFilter, TeenagePregnancyFilter } from './types/FilterTypes';
 
 @Component({
   selector: 'app-root',
@@ -15,17 +14,17 @@ import { HumanTraffickingFilter, TeenagePregnancyFilter } from './types/FilterTy
 })
 export class App {
   isCollapsed = false;
-  
+
   private mapState = inject(MapState);
   private router = inject(Router);
 
-  setTraficoFilter(filter: HumanTraffickingFilter) {
-    this.mapState.setHumanTraffickingFilter(filter);
+  setTraficoFilter(filter: Record<string, any>) {
+    this.mapState.setFilter('human-trafficking', filter);
     this.router.navigate(['/mapa-peru/trafico-personas']);
   }
 
-  setEmbarazoFilter(filter: TeenagePregnancyFilter) {
-    this.mapState.setTeenagePregnancyFilter(filter);
+  setEmbarazoFilter(filter: Record<string, any>) {
+    this.mapState.setFilter('teenage-pregnancy', filter);
     this.router.navigate(['/mapa-peru/embarazo-adolescente']);
   }
 
