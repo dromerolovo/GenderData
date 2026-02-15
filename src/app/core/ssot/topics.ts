@@ -12,6 +12,9 @@ export const TOPICS = {
         options: [
           { label: '2023', value: 2023 },
           { label: '2024', value: 2024 },
+          { label: '2022', value: 2022 },
+          { label: '2021', value: 2021 },
+          { label: '2020', value: 2020 },
         ],
       },
       gender: {
@@ -35,15 +38,13 @@ export const TOPICS = {
         label: 'Grupo de Edad',
         options: [
           { label: 'Todas las edades', value: 'all' },
-          { label: 'Hasta 12 años', value: 'until12' },
-          { label: '12-17 años', value: 'from12to17' },
+          { label: 'Hasta 17 años', value: 'until17' },
           { label: '18-29 años', value: 'from18to29' },
           { label: '30-59 años', value: 'from30to59' },
         ],
       },
     },
   },
-
   'teenage-pregnancy': {
     label: 'Embarazo Adolescente',
     routeSlug: 'embarazo-adolescente',
@@ -64,12 +65,48 @@ export const TOPICS = {
         key: 'ageGroup',
         label: 'Grupo de Edad',
         options: [
-          { label: 'Hasta 15 años', value: 'until15' },
-          { label: '16-19 años', value: 'from16to19' },
+          { label: 'Hasta 14 años', value: 'until14' },
+          { label: '15-19 años', value: 'from15to19' },
         ],
       },
     },
   },
+  'rape': {
+    label: 'Violación',
+    routeSlug: 'violacion',
+    jsonKey: 'rapeData',
+    filters: {
+      year: {
+        key: 'year',
+        label: 'Año',
+        options: [
+          { label: '2019', value: 2019 },
+          { label: '2020', value: 2020 },
+          { label: '2021', value: 2021 },
+          { label: '2022', value: 2022 },
+          { label: '2023', value: 2023 },
+          { label: '2024', value: 2024 },
+        ]
+      },
+      gender: {
+        key: 'gender',
+        label: 'Género',
+        options: [
+          {label: 'Hombre', value: 'male'},
+          {label: 'Mujer', value: 'female'}
+        ]
+      },
+      ageGroup: {
+        key: 'ageGroup',
+        label: 'Grupo de Edad',
+        options: [
+          {label: 'Menores de 17', value: 'lessThan17'},
+          {label: 'De 18 a 59', value: 'from18to59'},
+          {label: 'Todas las edades', value: 'all'},
+        ]
+      }
+    }
+  }
 } as const satisfies Record<string, TopicShape>;
 
 export type TopicKey = keyof typeof TOPICS;
@@ -82,6 +119,7 @@ export type TopicFilterState<T extends TopicKey> = {
 
 export type HumanTraffickingFilter = TopicFilterState<'human-trafficking'>;
 export type TeenagePregnancyFilter = TopicFilterState<'teenage-pregnancy'>;
+export type RapeFilter = TopicFilterState<'rape'>;
 
 export function getFilterOptions(topic: TopicKey, filterKey: string) {
   const filters = TOPICS[topic].filters as Record<string, { options: readonly { label: string; value: any }[] }>;
@@ -105,6 +143,7 @@ export function getAllYears(): number[] {
 export function topicHasYear(topic: TopicKey, year: number): boolean {
   return TOPICS[topic].filters.year.options.some(opt => opt.value === year);
 }
+
 
 export function buildDefaultFilter(topic: TopicKey): Record<string, any> {
   return Object.fromEntries(

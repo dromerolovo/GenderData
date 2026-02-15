@@ -51,7 +51,7 @@ export class ScatterState {
       topic: 'teenage-pregnancy' as TopicKey,
       filters: {
         year: 2023,
-        ageGroup: 'until15'
+        ageGroup: 'until14'
       }
     }
   }

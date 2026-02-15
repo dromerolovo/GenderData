@@ -37,11 +37,14 @@ export class ChoroplethClassifier {
       } else {
         this.intervals = this.computeIntervals(incidences, new DownwardsHalfClassifier());
       }
-      
     }
 
     if(topic == 'teenage-pregnancy') {
-      this.intervals = this.computeIntervals(incidences, new JenksClassifier());
+      this.intervals = this.computeIntervals(incidences, new JenksClassifier(), true);
+    }
+
+    if(topic == 'rape') {
+      this.intervals = this.computeIntervals(incidences, new JenksClassifier(), true);
     }
   }
 

@@ -18,8 +18,11 @@
           <li nz-menu-item (click)="setTraficoFilter({ year: 2024, gender: 'female', metric: 'incidences', ageGroup: 'all' })">
             Trafico de Personas
           </li>
-          <li nz-menu-item (click)="setEmbarazoFilter({year: 2023, ageGroup: 'until15'})">
+          <li nz-menu-item (click)="setEmbarazoFilter({year: 2023, ageGroup: 'until14'})">
             Embarazo Adolescente
+          </li>
+          <li nz-menu-item (click)="setViolacionFilter({year: 2024, gender: 'female', ageGroup: 'lessThan17'})">
+            Violación
           </li>
         </ul>
       </li>

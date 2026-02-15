@@ -28,6 +28,11 @@ export class App {
     this.router.navigate(['/mapa-peru/embarazo-adolescente']);
   }
 
+  setViolacionFilter(filter: Record<string, any>) {
+    this.mapState.setFilter('rape', filter);
+    this.router.navigate(['/mapa-peru/violacion']);
+  }
+
   navigateToScatter() {
     this.router.navigate(['/comparacion']);
   }
