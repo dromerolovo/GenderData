@@ -46,6 +46,10 @@ export class ChoroplethClassifier {
     if(topic == 'rape') {
       this.intervals = this.computeIntervals(incidences, new JenksClassifier(), true);
     }
+
+    if(topic == 'feminicide') {
+      this.intervals = this.computeIntervals(incidences, new JenksClassifier(), true);
+    }
   }
 
   getValuesFromExtrusion(value : number) : any {

@@ -33,6 +33,11 @@ export class App {
     this.router.navigate(['/mapa-peru/violacion']);
   }
 
+  setFeminicidioFilter(filter: Record<string, any>) {
+    this.mapState.setFilter('feminicide', filter);
+    this.router.navigate(['/mapa-peru/feminicidio']);
+  }
+
   navigateToScatter() {
     this.router.navigate(['/comparacion']);
   }

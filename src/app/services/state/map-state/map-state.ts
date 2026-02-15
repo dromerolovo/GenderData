@@ -1,5 +1,5 @@
 import { Injectable, signal } from '@angular/core';
-import { TOPICS, buildDefaultFilter, TopicKey, HumanTraffickingFilter, TeenagePregnancyFilter, RapeFilter } from '../../../core/ssot/topics';
+import { TOPICS, buildDefaultFilter, TopicKey, HumanTraffickingFilter, TeenagePregnancyFilter, RapeFilter, FeminicideFilter } from '../../../core/ssot/topics';
 
 export interface MapStateModel {
   activeTopicKey: TopicKey;
@@ -72,6 +72,9 @@ export class MapState {
     } else if(state.activeTopicKey == 'rape') {
       const filter = state.filters['rape'] as RapeFilter;
       return data[filter.year][filter.gender][filter.ageGroup];
+    } else if(state.activeTopicKey == 'feminicide') {
+      const filter = state.filters['feminicide'] as FeminicideFilter;
+      return data[filter.year];
     }
   }
 
@@ -87,6 +90,9 @@ export class MapState {
     } else if(topic == 'rape') {
       const rFilter = filter as RapeFilter;
       return data[rFilter.year][rFilter.gender][rFilter.ageGroup]
+    } else if (topic == 'feminicide') {
+      const fFilter = filter as FeminicideFilter;
+      return data[fFilter.year];
     }
   }
 
