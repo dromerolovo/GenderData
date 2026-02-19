@@ -21,10 +21,10 @@
           <li nz-menu-item (click)="setEmbarazoFilter({year: 2023, ageGroup: 'until14'})">
             Embarazo Adolescente
           </li>
-          <li nz-menu-item (click)="setViolacionFilter({year: 2024, gender: 'female', ageGroup: 'lessThan17'})">
+          <li nz-menu-item (click)="setViolacionFilter({year: 2024, gender: 'female', metric: 'incidences', ageGroup: 'lessThan17'})">
             Violación
           </li>
-          <li nz-menu-item (click)="setFeminicidioFilter({year: 2024})">
+          <li nz-menu-item (click)="setFeminicidioFilter({year: 2024, metric: 'incidences'})">
             Feminicidio
           </li>
         </ul>

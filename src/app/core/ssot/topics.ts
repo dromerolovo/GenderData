@@ -30,7 +30,7 @@ export const TOPICS = {
         label: 'Métrica',
         options: [
           { label: 'Incidencias', value: 'incidences' },
-          { label: 'Por cada 1,000 hab.', value: 'perThousand' },
+          { label: 'Por cada 100,000 hab.', value: 'perHundredThousand' },
         ],
       },
       ageGroup: {
@@ -41,6 +41,7 @@ export const TOPICS = {
           { label: 'Hasta 17 años', value: 'until17' },
           { label: '18-29 años', value: 'from18to29' },
           { label: '30-59 años', value: 'from30to59' },
+          { label: '60 + años', value: 'from60plus' },
         ],
       },
     },
@@ -67,6 +68,7 @@ export const TOPICS = {
         options: [
           { label: 'Hasta 14 años', value: 'until14' },
           { label: '15-19 años', value: 'from15to19' },
+          { label: 'Todas las edades', value: 'all' }
         ],
       },
     },
@@ -95,6 +97,14 @@ export const TOPICS = {
           {label: 'Hombre', value: 'male'},
           {label: 'Mujer', value: 'female'}
         ]
+      },
+      metric: {
+        key: 'metric',
+        label: 'Métrica',
+        options: [
+          { label: 'Incidencias', value: 'incidences' },
+          { label: 'Por cada 100,000 hab', value: 'perHundredThousand' },
+        ],
       },
       ageGroup: {
         key: 'ageGroup',
@@ -127,7 +137,15 @@ export const TOPICS = {
           { label: '2023', value: 2023 },
           { label: '2024', value: 2024 },
         ]
-      }
+      },
+      metric: {
+        key: 'metric',
+        label: 'Métrica',
+        options: [
+          { label: 'Incidencias', value: 'incidences' },
+          { label: 'Por cada 100,000 hab', value: 'perHundredThousand' },
+        ],
+      },
     }
   }
 } as const satisfies Record<string, TopicShape>;

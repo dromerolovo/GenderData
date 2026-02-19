@@ -71,10 +71,10 @@ export class MapState {
       return data[filter.year][filter.ageGroup];
     } else if(state.activeTopicKey == 'rape') {
       const filter = state.filters['rape'] as RapeFilter;
-      return data[filter.year][filter.gender][filter.ageGroup];
+      return data[filter.year][filter.gender][filter.metric][filter.ageGroup];
     } else if(state.activeTopicKey == 'feminicide') {
       const filter = state.filters['feminicide'] as FeminicideFilter;
-      return data[filter.year];
+      return data[filter.year][filter.metric];
     }
   }
 
@@ -89,10 +89,10 @@ export class MapState {
       return data[tpFilter.year][tpFilter.ageGroup];
     } else if(topic == 'rape') {
       const rFilter = filter as RapeFilter;
-      return data[rFilter.year][rFilter.gender][rFilter.ageGroup]
+      return data[rFilter.year][rFilter.gender][rFilter.metric][rFilter.ageGroup]
     } else if (topic == 'feminicide') {
       const fFilter = filter as FeminicideFilter;
-      return data[fFilter.year];
+      return data[fFilter.year][fFilter.metric];
     }
   }
 
