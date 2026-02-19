@@ -30,8 +30,14 @@ export class ChoroplethClassifier {
 
   loadData(incidences: number[], topic: TopicKey, filter: any) {
     this.incidences = incidences;
+
+    if(incidences.every(v => v === 0)) {
+      this.intervals = [0];
+      return;
+    }
+
     if(topic === 'human-trafficking') {
-      if(filter.metric === 'incidences') {
+      if (filter.metric === 'incidences') {
         this.intervals = this.computeIntervals(incidences, new Log10Classifer(), true);
         return;
       } else {
@@ -52,7 +58,7 @@ export class ChoroplethClassifier {
         this.intervals = this.computeIntervals(incidences, new JenksClassifier());
         return;
       }
-      this.intervals = this.computeIntervals(incidences, new JenksClassifier(), true);
+      this.intervals = this.computeIntervals(incidences, new Log10Classifer(), true);
     }
 
     if (topic == 'feminicide') {

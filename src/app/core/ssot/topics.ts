@@ -115,7 +115,8 @@ export const TOPICS = {
         label: 'Grupo de Edad',
         options: [
           {label: 'Menores de 17', value: 'lessThan17'},
-          {label: 'De 18 a 59', value: 'from18to59'},
+          { label: 'De 18 a 59', value: 'from18to59' },
+          { label: 'De 60 a mas', value: 'moreThan60'},
           {label: 'Todas las edades', value: 'all'},
         ],
         optionFilter: {
