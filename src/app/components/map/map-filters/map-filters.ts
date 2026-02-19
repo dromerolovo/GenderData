@@ -6,8 +6,8 @@ import { NzIconModule } from 'ng-zorro-antd/icon';
 import { NzRadioModule } from 'ng-zorro-antd/radio';
 import { FormsModule } from '@angular/forms';
 import { MapState } from '../../../services/state/map-state/map-state';
-import { TOPICS } from '../../../core/ssot/topics';
-import { FilterDescriptor } from '../../../types/FilterTypes';
+import { TOPICS, getEffectiveOptions } from '../../../core/ssot/topics';
+import { FilterDescriptor, Option } from '../../../types/FilterTypes';
 
 @Component({
   selector: 'app-map-filters',
@@ -39,9 +39,27 @@ export class MapFilters implements OnInit {
     return this.mapState.getActiveFilter();
   }
 
+  getEffectiveOptions(filterKey: string): readonly Option<string | number>[] {
+    const topic = this.mapState.mapState$().activeTopicKey;
+    return getEffectiveOptions(topic, filterKey, this.currentFilter);
+  }
+
   setFilterValue(key: string, value: any): void {
     const topic = this.mapState.mapState$().activeTopicKey;
     this.mapState.updateFilterValue(topic, key, value);
+
+    if (key === 'metric') {
+      const updatedFilter = this.mapState.getActiveFilter();
+      const filters = TOPICS[topic].filters as Record<string, FilterDescriptor<string | number>>;
+      for (const [fKey, descriptor] of Object.entries(filters)) {
+        if (!descriptor.optionFilter) continue;
+        const effective = getEffectiveOptions(topic, fKey, updatedFilter);
+        const currentVal = updatedFilter[fKey];
+        if (!effective.some(opt => opt.value === currentVal)) {
+          this.mapState.updateFilterValue(topic, fKey, effective[0].value);
+        }
+      }
+    }
   }
 
   toggleFilters(): void {

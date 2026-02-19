@@ -5,7 +5,8 @@ import { NzIconModule } from 'ng-zorro-antd/icon';
 import { ComparisonDropdown } from '../comparison-dropdown/comparison-dropdown';
 import { ScatterState } from '../../../services/state/scatter-state/scatter-state';
 import { FilterDescriptor } from '../../../types/FilterTypes';
-import { TOPICS, getAllYears, topicHasYear, getTopicLabel, TopicKey } from '../../../core/ssot/topics';
+import { TOPICS, getAllYears, topicHasYear, getTopicLabel, getEffectiveOptions, TopicKey } from '../../../core/ssot/topics';
+import { Option } from '../../../types/FilterTypes';
 import { YearsFilter } from '../years-filter/years-filter';
 import { DepartmentsFilter } from "../departments-filter/departments-filter";
 
@@ -91,11 +92,28 @@ export class ComparisonSection implements OnInit {
     this.filtersB = {};
   }
 
+  getEffectiveOptionsFor(variable: 'A' | 'B', filterKey: string): readonly Option<string | number>[] {
+    const topic = variable === 'A' ? this.selectedTopicA() : this.selectedTopicB();
+    if (!topic) return [];
+    const filters = variable === 'A' ? this.filtersA : this.filtersB;
+    return getEffectiveOptions(topic as TopicKey, filterKey, filters);
+  }
+
   onFilterChange(variable: 'A' | 'B', key: string, value: any) {
-    if (variable === 'A') {
-      this.filtersA[key] = value;
-    } else {
-      this.filtersB[key] = value;
+    const filters = variable === 'A' ? this.filtersA : this.filtersB;
+    filters[key] = value;
+
+    if (key === 'metric') {
+      const topic = variable === 'A' ? this.selectedTopicA() : this.selectedTopicB();
+      if (!topic) return;
+      const topicFilters = TOPICS[topic as TopicKey].filters;
+      for (const [fKey, descriptor] of Object.entries(topicFilters)) {
+        if (!descriptor.optionFilter) continue;
+        const effective = getEffectiveOptions(topic as TopicKey, fKey, filters);
+        if (!effective.some(opt => opt.value === filters[fKey])) {
+          filters[fKey] = effective[0]?.value;
+        }
+      }
     }
   }
 

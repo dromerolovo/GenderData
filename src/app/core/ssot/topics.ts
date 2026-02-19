@@ -1,4 +1,4 @@
-import { TopicShape } from '../../types/FilterTypes';
+import { Option, TopicShape, FilterDescriptor } from '../../types/FilterTypes';
 
 export const TOPICS = {
   'human-trafficking': {
@@ -43,6 +43,10 @@ export const TOPICS = {
           { label: '30-59 años', value: 'from30to59' },
           { label: '60 + años', value: 'from60plus' },
         ],
+        optionFilter: {
+          dependsOnKey: 'metric',
+          allowedValues: { perHundredThousand: ['all'] }
+        }
       },
     },
   },
@@ -113,7 +117,11 @@ export const TOPICS = {
           {label: 'Menores de 17', value: 'lessThan17'},
           {label: 'De 18 a 59', value: 'from18to59'},
           {label: 'Todas las edades', value: 'all'},
-        ]
+        ],
+        optionFilter: {
+          dependsOnKey: 'metric',
+          allowedValues: { perHundredThousand: ['all'] }
+        }
       }
     }
   },
@@ -195,4 +203,21 @@ export function buildDefaultFilter(topic: TopicKey): Record<string, any> {
 
 export function getTopicBySlug(slug: string): TopicKey | undefined {
   return (Object.keys(TOPICS) as TopicKey[]).find(key => TOPICS[key].routeSlug === slug);
+}
+
+export function getEffectiveOptions(
+  topic: TopicKey,
+  filterKey: string,
+  currentFilter: Record<string, any>
+): readonly Option<string | number>[] {
+  const filters = TOPICS[topic].filters as Record<string, FilterDescriptor<string | number>>;
+  const filter = filters[filterKey];
+  const constraint = filter.optionFilter;
+  if (!constraint) return filter.options;
+
+  const depValue = currentFilter[constraint.dependsOnKey];
+  const allowed = constraint.allowedValues[depValue];
+  if (!allowed) return filter.options;
+
+  return filter.options.filter(opt => allowed.includes(opt.value as string | number));
 }

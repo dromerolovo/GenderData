@@ -39,15 +39,27 @@ export class ChoroplethClassifier {
       }
     }
 
-    if(topic == 'teenage-pregnancy') {
+    if (topic == 'teenage-pregnancy') {
+      if (filter.metric === 'perHundredThousand') {
+        this.intervals = this.computeIntervals(incidences, new JenksClassifier());
+        return;
+      }
       this.intervals = this.computeIntervals(incidences, new JenksClassifier(), true);
     }
 
-    if(topic == 'rape') {
+    if (topic == 'rape') {
+      if (filter.metric === 'perHundredThousand') {
+        this.intervals = this.computeIntervals(incidences, new JenksClassifier());
+        return;
+      }
       this.intervals = this.computeIntervals(incidences, new JenksClassifier(), true);
     }
 
-    if(topic == 'feminicide') {
+    if (topic == 'feminicide') {
+      if (filter.metric === 'perHundredThousand') {
+        this.intervals = this.computeIntervals(incidences, new JenksClassifier());
+        return;
+      }
       this.intervals = this.computeIntervals(incidences, new JenksClassifier(), true);
     }
   }

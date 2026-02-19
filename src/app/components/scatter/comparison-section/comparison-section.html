@@ -61,7 +61,7 @@
 					<app-comparison-dropdown
 						*ngFor="let filter of topicFilters[selectedTopicA()!]"
 						[label]="filter.label"
-						[options]="filter.options"
+						[options]="getEffectiveOptionsFor('A', filter.key)"
 						[value]="filtersA[filter.key] || ''"
 						(valueChange)="onFilterChange('A', filter.key, $event)">
 					</app-comparison-dropdown>
@@ -95,7 +95,7 @@
 					<app-comparison-dropdown
 						*ngFor="let filter of topicFilters[selectedTopicB()!]"
 						[label]="filter.label"
-						[options]="filter.options"
+						[options]="getEffectiveOptionsFor('B', filter.key)"
 						[value]="filtersB[filter.key] || ''"
 						(valueChange)="onFilterChange('B', filter.key, $event)">
 					</app-comparison-dropdown>

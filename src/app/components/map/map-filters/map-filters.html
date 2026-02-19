@@ -35,7 +35,7 @@
           [ngModel]="currentFilter[filter.key]"
           (ngModelChange)="setFilterValue(filter.key, $event)"
           class="filter-radio-group">
-          <label *ngFor="let opt of filter.options"
+          <label *ngFor="let opt of getEffectiveOptions(filter.key)"
             nz-radio [nzValue]="opt.value">
             {{ opt.label }}
           </label>

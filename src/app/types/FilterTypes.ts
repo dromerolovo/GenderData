@@ -4,10 +4,16 @@ export type Option<T extends string | number> = {
   value: T;
 };
 
+export type OptionFilter = {
+  dependsOnKey: string;
+  allowedValues: Record<string, (string | number)[]>;
+};
+
 export type FilterDescriptor<T extends string | number> = {
   key: string;
   label: string;
   options: readonly Option<T>[];
+  optionFilter?: OptionFilter;
 };
 
 export type TopicShape = {
