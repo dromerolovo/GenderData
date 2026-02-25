@@ -1,0 +1,81 @@
+@use '../../../../styles/tokens/colors' as *;
+@use '../../../../styles/tokens/typography' as *;
+
+.density-scale {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+}
+
+.density-title {
+  font-size: $font-body-medium;
+  font-weight: $font-weight-medium;
+  font-family: $font-family-base;
+  color: $color-purple-800;
+  margin: 0;
+
+  &__metric {
+    font-weight: $font-weight-light;
+  }
+}
+
+.scale-bar {
+  display: flex;
+  height: 14px;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.scale-segment {
+  flex: 1;
+}
+
+.scale-labels {
+  display: flex;
+  justify-content: space-between;
+}
+
+.scale-label {
+  font-size: $font-body-small;
+  font-family: $font-family-base;
+  font-weight: $font-weight-light;
+  color: $text-color;
+}
+
+.scale-divider {
+  border: none;
+  border-top: 1px solid $color-purple-100;
+  margin: 4px 0;
+}
+
+.metric-radio-group {
+  display: flex;
+  gap: 16px;
+
+  ::ng-deep label.ant-radio-wrapper {
+    color: $color-purple-800;
+    font-family: $font-family-base;
+    font-size: $font-body-small;
+    margin-right: 0;
+  }
+
+  ::ng-deep .ant-radio-checked .ant-radio-inner {
+    border-color: $color-purple-600;
+    background-color: $color-purple-600;
+  }
+
+  ::ng-deep .ant-radio-inner::after {
+    background-color: $color-purple-50;
+  }
+
+  ::ng-deep .ant-radio:hover .ant-radio-inner,
+  ::ng-deep .ant-radio-input:focus + .ant-radio-inner {
+    border-color: $color-purple-600;
+  }
+
+  ::ng-deep .ant-radio-inner {
+    border-color: $color-purple-300;
+    background-color: #ffffff;
+  }
+}

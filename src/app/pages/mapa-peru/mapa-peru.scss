@@ -24,7 +24,7 @@
 .content-area {
   display: grid;
   grid-template-columns: 1fr 2fr;
-  grid-template-rows: 440px 140px;
+  grid-template-rows: 400px 180px;
   grid-template-areas:
     "filter  map"
     "density map";

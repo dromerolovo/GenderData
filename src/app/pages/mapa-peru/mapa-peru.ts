@@ -5,10 +5,11 @@ import { MapState } from '../../services/state/map-state/map-state';
 import { Subscription } from 'rxjs';
 import { getTopicBySlug, getTopicLabel } from '../../core/ssot/topics';
 import { MapFilters } from "../../components/map/map-filters/map-filters";
+import { MapDensityScale } from "../../components/map/map-density-scale/map-density-scale";
 
 @Component({
   selector: 'app-mapa-peru',
-  imports: [MapComponent, MapFilters],
+  imports: [MapComponent, MapFilters, MapDensityScale],
   templateUrl: './mapa-peru.html',
   styleUrl: './mapa-peru.scss',
 })
