@@ -13,30 +13,46 @@
 
   <div *ngIf="filtersVisible">
     <div class="filter-section">
-      <p class="heading-small">Seleccione el indicador</p>
-      <div>
-        
+      <p class="heading-small heading-card">Seleccione el indicador</p>
+      <hr class="filter-divider">
+      <label class="filter-label filter-label--heading">Año</label>
+      <div class="dropdown">
+        <select class="dropdown-select"
+          [ngModel]="selectedYear()"
+          (ngModelChange)="selectedYear.set($event)">
+          @for (year of availabeYearsList; track year) {
+            <option [ngValue]="year">{{ year }}</option>
+          }
+        </select>
       </div>
-      <div *ngFor="let filter of activeTopicFilters" class="filter-group">
-        <label [class]="filter.key === 'year' ? 'filter-label filter-label--heading' : 'filter-label'">{{ filter.label }}</label>
 
-        <div *ngIf="filter.key === 'year'" class="year-dropdown">
-          <select class="year-select"
+      <label class="filter-label filter-label--heading">Temática</label>
+      <div class="dropdown">
+        <select class="dropdown-select"
+          [ngModel]="mapState.mapState$().activeTopicKey"
+          (ngModelChange)="mapState.setActiveTopicKey($event)">
+          <option disabled value="">Selecciona un indicador</option>
+          @for (topic of availableTopics(); track topic.value) {
+            <option [ngValue]="topic.value">{{ topic.label }}</option>
+          }
+        </select>
+      </div>
+      <div *ngIf="activeTopicFilters.length" class="filter-sub-card">
+        <div *ngFor="let filter of activeTopicFilters; let last = last" class="filter-group">
+          <label class="filter-label filter-label--sub">{{ filter.label }}</label>
+
+          <nz-radio-group *ngIf="filter.key !== 'year'"
             [ngModel]="currentFilter[filter.key]"
-            (ngModelChange)="setFilterValue(filter.key, $event)">
-            <option *ngFor="let opt of filter.options" [ngValue]="opt.value">{{ opt.label }}</option>
-          </select>
-        </div>
+            (ngModelChange)="setFilterValue(filter.key, $event)"
+            class="filter-radio-group">
+            <label *ngFor="let opt of getEffectiveOptions(filter.key)"
+              nz-radio [nzValue]="opt.value">
+              {{ opt.label }}
+            </label>
+          </nz-radio-group>
 
-        <nz-radio-group *ngIf="filter.key !== 'year'"
-          [ngModel]="currentFilter[filter.key]"
-          (ngModelChange)="setFilterValue(filter.key, $event)"
-          class="filter-radio-group">
-          <label *ngFor="let opt of getEffectiveOptions(filter.key)"
-            nz-radio [nzValue]="opt.value">
-            {{ opt.label }}
-          </label>
-        </nz-radio-group>
+          <div *ngIf="!last" class="filter-group-divider"></div>
+        </div>
       </div>
     </div>
   </div>
