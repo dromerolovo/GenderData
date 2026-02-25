@@ -4,10 +4,11 @@ import { MapComponent } from '../../components/map/map';
 import { MapState } from '../../services/state/map-state/map-state';
 import { Subscription } from 'rxjs';
 import { getTopicBySlug, getTopicLabel } from '../../core/ssot/topics';
+import { MapFilters } from "../../components/map/map-filters/map-filters";
 
 @Component({
   selector: 'app-mapa-peru',
-  imports: [MapComponent],
+  imports: [MapComponent, MapFilters],
   templateUrl: './mapa-peru.html',
   styleUrl: './mapa-peru.scss',
 })

@@ -1,8 +1,3 @@
-<nz-card
-  class="filters-card"
-  [class.filters-collapsed]="!filtersVisible"
-  [nzTitle]="filtersTitleTpl"
-  [nzSize]="'small'">
 
 <ng-template #filtersTitleTpl>
   <div class="filters-header">
@@ -18,17 +13,19 @@
 
   <div *ngIf="filtersVisible">
     <div class="filter-section">
+      <p class="heading-small">Seleccione el indicador</p>
+      <div>
+        
+      </div>
       <div *ngFor="let filter of activeTopicFilters" class="filter-group">
-        <label class="filter-label">{{ filter.label }}</label>
+        <label [class]="filter.key === 'year' ? 'filter-label filter-label--heading' : 'filter-label'">{{ filter.label }}</label>
 
-        <div *ngIf="filter.key === 'year'" class="year-buttons">
-          <button *ngFor="let opt of filter.options"
-            nz-button
-            [nzType]="currentFilter[filter.key] === opt.value ? 'primary' : 'default'"
-            [nzSize]="'small'"
-            (click)="setFilterValue(filter.key, opt.value)">
-            {{ opt.label }}
-          </button>
+        <div *ngIf="filter.key === 'year'" class="year-dropdown">
+          <select class="year-select"
+            [ngModel]="currentFilter[filter.key]"
+            (ngModelChange)="setFilterValue(filter.key, $event)">
+            <option *ngFor="let opt of filter.options" [ngValue]="opt.value">{{ opt.label }}</option>
+          </select>
         </div>
 
         <nz-radio-group *ngIf="filter.key !== 'year'"
@@ -44,4 +41,3 @@
     </div>
   </div>
 
-</nz-card>

@@ -1,6 +1,9 @@
+@use '../../../styles/tokens/colors' as *;
+
 .page-container {
   max-width: 1400px;
   margin: 0 auto;
+  padding-bottom: 24px;
 }
 
 .breadcrumb {
@@ -19,7 +22,35 @@
 }
 
 .content-area {
-  padding: 0;
-  height: calc(100vh - 140px);
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  grid-template-rows: 440px 140px;
+  grid-template-areas:
+    "filter  map"
+    "density map";
+  gap: 16px;
+}
+
+.filter-area {
+  grid-area: filter;
+  background: #ffffff;
+  border: 1px solid $color-purple-100;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.map-area {
+  grid-area: map;
+  background: #ffffff;
+  border: 1px solid $color-purple-100;
+  border-radius: 12px;
   overflow: hidden;
+}
+
+.density-area {
+  grid-area: density;
+  background: #ffffff;
+  border: 1px solid $color-purple-100;
+  border-radius: 12px;
+  padding: 16px;
 }

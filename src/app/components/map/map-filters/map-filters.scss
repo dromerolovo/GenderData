@@ -1,8 +1,7 @@
+@use '../../../../styles/tokens/colors' as *;
+@use '../../../../styles/tokens/typography' as *;
+
 .filters-card {
-  position: absolute;
-  top: 20px;
-  left: 20px;
-  z-index: 100;
   min-width: 280px;
   max-width: 320px;
   background: rgba(30, 30, 30, 0.95);
@@ -82,13 +81,34 @@
   }
 }
 
-.year-buttons {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
+.filter-label--heading {
+  font-size: $font-body-regular;
+  font-family: $font-family-base;
+  color: $text-color;
+  font-weight: $font-weight-light;
+}
 
-  button {
-    min-width: 50px;
-    max-width: 70px;
+.year-dropdown {
+  display: flex;
+  flex-direction: column;
+}
+
+.year-select {
+  width: 100%;
+  padding: 8px 12px;
+  background: $color-purple-50;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 400;
+  font-family: $font-family-base;
+  color: $color-purple-800;
+  cursor: pointer;
+  appearance: auto;
+
+  option {
+    font-size: $font-label-regular;
+    font-weight: $font-weight-regular;
+    background: $color-purple-50;
   }
 }

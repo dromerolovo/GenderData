@@ -57,3 +57,24 @@ h1 {
   font-family: $font-family-base;
   font-weight: 400;
 }
+
+.body-regular {
+  font-size: 16px;
+  color: #64748B;
+  font-family: $font-family-base;
+  font-weight: 400;
+}
+
+.label-regular {
+  font-size: 16px;
+  color: $color-purple-800;
+  font-family: $font-family-base;
+  font-weight: 400;
+}
+
+.heading-small {
+  font-family: $font-family-base;
+  font-weight: 600;
+  font-size: 16px;
+  color: $color-purple-800;
+}

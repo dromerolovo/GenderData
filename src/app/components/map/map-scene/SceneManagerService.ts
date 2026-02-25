@@ -9,7 +9,7 @@ export class SceneManagerService {
 
   initScene(container: HTMLElement): void {
     this.scene = new THREE.Scene();
-    this.scene.background = new THREE.Color(0x141414);
+    this.scene.background = new THREE.Color(0xffffff);
 
     this.camera = new THREE.PerspectiveCamera(
       60,
@@ -29,15 +29,15 @@ export class SceneManagerService {
   }
 
   private setupLighting(): void {
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.7);
+    const ambientLight = new THREE.AmbientLight(0xffffff, 1);
     this.scene.add(ambientLight);
 
-    const directionalLight = new THREE.DirectionalLight(0xffffff, 0.7);
+    const directionalLight = new THREE.DirectionalLight(0xffffff, 1);
     directionalLight.position.set(100, -100, 200);
     directionalLight.castShadow = true;
     this.scene.add(directionalLight);
 
-    const directionalLight2 = new THREE.DirectionalLight(0xffffff, 0.7);
+    const directionalLight2 = new THREE.DirectionalLight(0xffffff, 1);
     directionalLight2.position.set(-100, 100, 100);
     this.scene.add(directionalLight2);
   }
