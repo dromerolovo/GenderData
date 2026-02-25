@@ -33,7 +33,7 @@
   font-size: 18px;
   cursor: pointer;
   transition: all .3s;
-  color: rgba(255, 255, 255, 0.65);
+  color: $text-color;
 }
 
 .trigger:hover {
@@ -48,7 +48,6 @@
   padding: 0 24px;
   overflow: hidden;
   background: $color-light-background;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   transition: all .3s;
 }
 
@@ -75,8 +74,7 @@ nz-header {
   width: 100%;
   z-index: 2;
   background: $color-light-background;
-  box-shadow: none;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 1px 0 $color-purple-50;
 }
 
 .app-header {
@@ -116,13 +114,13 @@ nz-header {
 
 nz-content {
   margin: 0;
-  background: $color-light-background;
+  background: $color-purple-50;
   overflow: hidden !important;
 }
 
 .inner-content {
   padding: 24px;
-  background: $color-light-background;
+  background: $color-purple-50;
   min-height: calc(100vh - 64px);
   color: $text-color;
   overflow: hidden;
@@ -136,6 +134,7 @@ nz-content {
 ::ng-deep {
   .ant-menu-light {
     background: $color-light-background !important;
+    border-right: none !important;
   }
   
   .ant-menu-light .ant-menu-sub {
@@ -194,7 +193,8 @@ nz-content {
   flex: 1;
 }
 
-::ng-deep .ant-menu-inline {
+::ng-deep .ant-menu-inline,
+::ng-deep .ant-menu-inline-collapsed {
   display: flex;
   flex-direction: column;
   height: 100%;

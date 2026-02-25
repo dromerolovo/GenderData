@@ -16,7 +16,6 @@ export class MapaPeru implements OnInit, OnDestroy {
   private mapState = inject(MapState);
   private routeSubscription?: Subscription;
 
-  breadcrumb = '';
   pageTitle = '';
 
   ngOnInit(): void {
@@ -24,7 +23,6 @@ export class MapaPeru implements OnInit, OnDestroy {
       const topic = params['topic'];
       const topicKey = getTopicBySlug(topic);
       if (topicKey) {
-        this.breadcrumb = `Mapa Peru / ${getTopicLabel(topicKey)}`;
         this.pageTitle = getTopicLabel(topicKey);
         this.mapState.setActiveTopicKey(topicKey);
       }

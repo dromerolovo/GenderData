@@ -43,3 +43,17 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(255, 255, 255, 0.3);
 }
+
+h1 {
+  color: $color-purple-700 !important;
+  font-family: $font-family-base;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.body-small {
+  font-size: 14px;
+  color: #64748B;
+  font-family: $font-family-base;
+  font-weight: 400;
+}
