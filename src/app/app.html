@@ -1,39 +1,37 @@
 <nz-layout class="app-layout">
-  <nz-sider class="menu-sidebar"
-    nzCollapsible
-    nzWidth="250px"
-    nzBreakpoint="md"
-    [(nzCollapsed)]="isCollapsed"
-    [nzTrigger]="null"
-  >
+  <nz-sider class="menu-sidebar" nzCollapsible nzWidth="250px" nzBreakpoint="md" [(nzCollapsed)]="isCollapsed"
+    [nzTrigger]="null">
     <div class="sidebar-logo">
       <svg class="logo-icon" viewBox="0 0 24 24" focusable="false" width="32" height="32">
-        <path fill="#ED4192" d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/>
+        <path fill="#ED4192"
+          d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z" />
       </svg>
       <h1 *ngIf="!isCollapsed">Gen Data</h1>
     </div>
-    <ul nz-menu nzTheme="dark" nzMode="inline" [nzInlineCollapsed]="isCollapsed">
-      <li nz-submenu nzOpen nzTitle="Mapa Peru" nzIcon="bar-chart">
-        <ul>
-          <li nz-menu-item (click)="setTraficoFilter({ year: 2024, gender: 'female', metric: 'incidences', ageGroup: 'all' })">
-            Trafico de Personas
-          </li>
-          <li nz-menu-item (click)="setEmbarazoFilter({year: 2023, ageGroup: 'until14'})">
-            Embarazo Adolescente
-          </li>
-          <li nz-menu-item (click)="setViolacionFilter({year: 2024, gender: 'female', metric: 'incidences', ageGroup: 'lessThan17'})">
-            Violación
-          </li>
-          <li nz-menu-item (click)="setFeminicidioFilter({year: 2024, metric: 'incidences'})">
-            Feminicidio
-          </li>
-        </ul>
-      </li>
-      <li nz-menu-item (click)="navigateToScatter()">
-        <nz-icon nzType="line-chart" nzTheme="outline"></nz-icon>
-        <span>Comparacion</span>
-      </li>
-    </ul>
+    <div class="sidebar-nav">
+      <ul nz-menu nzTheme="light" nzMode="inline" [nzInlineCollapsed]="isCollapsed">
+        <div class="menu-spacer"></div>
+        <li nz-menu-item>
+          <nz-icon nzType="home" nzTheme="outline"></nz-icon>
+          <span>Home</span>
+        </li>
+        <li nz-menu-item
+          (click)="setTraficoFilter({ year: 2024, gender: 'female', metric: 'incidences', ageGroup: 'all' })">
+          <nz-icon nzType="compass" nzTheme="outline"></nz-icon>
+          <span>Mapa</span>
+        </li>
+        <li nz-menu-item (click)="navigateToScatter()">
+          <nz-icon nzType="line-chart" nzTheme="outline"></nz-icon>
+          <span>Comparacion</span>
+        </li>
+        <div class="menu-spacer"></div>
+        <li nz-menu-item class="bottom-item">
+          <nz-icon nzType="info-circle" nzTheme="outline"></nz-icon>
+          <span>Methodology</span>
+        </li>
+      </ul>
+    </div>
+
   </nz-sider>
   <nz-layout>
     <nz-header>

@@ -1,3 +1,7 @@
+
+@use '../styles/tokens/colors.scss' as *;
+@use '../styles/tokens/typography.scss' as *;
+
 :host {
   display: flex;
   text-rendering: optimizeLegibility;
@@ -7,7 +11,7 @@
 
 .app-layout {
   height: 100vh;
-  background: #141414;
+  background: $color-light-background;
 }
 
 .menu-sidebar {
@@ -15,7 +19,10 @@
   z-index: 10;
   min-height: 100vh;
   box-shadow: none;
-  background: #1f1f1f !important;
+  background: $color-light-background !important;
+  font-family: $font-family-base;
+  color: $text-color;
+  border-right: 2px solid $color-purple-50 !important;
 }
 
 .header-trigger {
@@ -30,7 +37,7 @@
 }
 
 .trigger:hover {
-  color: #ED4192;
+  color: $color-primary;
 }
 
 .sidebar-logo {
@@ -40,7 +47,7 @@
   height: 64px;
   padding: 0 24px;
   overflow: hidden;
-  background: #1f1f1f;
+  background: $color-light-background;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   transition: all .3s;
 }
@@ -55,7 +62,7 @@
 .sidebar-logo h1 {
   display: inline-block;
   margin: 0 0 0 12px;
-  color: #fff;
+  color: $text-color;
   font-weight: 600;
   font-size: 16px;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
@@ -67,7 +74,7 @@ nz-header {
   padding: 0;
   width: 100%;
   z-index: 2;
-  background: #1f1f1f;
+  background: $color-light-background;
   box-shadow: none;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
@@ -78,7 +85,7 @@ nz-header {
   justify-content: space-between;
   height: 64px;
   padding: 0;
-  background: #1f1f1f;
+  background: $color-light-background;
 }
 
 .header-right {
@@ -90,12 +97,12 @@ nz-header {
 
 .header-icon {
   font-size: 18px;
-  color: rgba(255, 255, 255, 0.65);
+  color: rgba(36, 36, 39, 0.65);
   cursor: pointer;
   transition: color 0.3s;
   
   &:hover {
-    color: #ED4192;
+    color: $color-primary;
   }
 }
 
@@ -103,63 +110,96 @@ nz-header {
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #ED4192 0%, #FF6B9D 100%);
+  background: linear-gradient(135deg, $color-primary 0%, $color-purple-500 100%);
   cursor: pointer;
 }
 
 nz-content {
   margin: 0;
-  background: #141414;
+  background: $color-light-background;
   overflow: hidden !important;
 }
 
 .inner-content {
   padding: 24px;
-  background: #141414;
+  background: $color-light-background;
   min-height: calc(100vh - 64px);
-  color: rgba(255, 255, 255, 0.85);
+  color: $text-color;
   overflow: hidden;
 }
 
+::ng-deep .ant-layout-sider-children {
+  display: flex;
+  flex-direction: column;
+}
+
 ::ng-deep {
-  .ant-menu-dark {
-    background: #1f1f1f !important;
+  .ant-menu-light {
+    background: $color-light-background !important;
   }
   
-  .ant-menu-dark .ant-menu-sub {
-    background: #1f1f1f !important;
+  .ant-menu-light .ant-menu-sub {
+    background: $color-light-background !important;
   }
   
-  .ant-menu-dark .ant-menu-inline .ant-menu-item,
-  .ant-menu-dark .ant-menu-inline .ant-menu-submenu-title {
-    background: #1f1f1f !important;
+  .ant-menu-light .ant-menu-inline .ant-menu-item,
+  .ant-menu-light .ant-menu-inline .ant-menu-submenu-title {
+    background: $color-light-background !important;
   }
   
-  .ant-menu-dark .ant-menu-item-selected,
-  .ant-menu-dark .ant-menu-item-selected a,
-  .ant-menu-dark .ant-menu-item-selected:active,
-  .ant-menu-dark .ant-menu-item-selected:focus {
-    background-color: transparent !important;
-    color: #ED4192 !important;
+  
+  .ant-menu-light .ant-menu-submenu-title:hover {
+    color: $color-primary !important;
+    background: $color-light-background !important;
   }
   
-  .ant-menu-dark .ant-menu-submenu-title:hover {
-    color: #ED4192 !important;
-    background: #1f1f1f !important;
+  .ant-menu-light .ant-menu-item:hover {
+    color: $color-primary !important;
+    background: $color-purple-50 !important;                                                                                                                            border-radius: 8px;                                                                                                                                             
+    width: calc(100% - 16px);
+    margin: 0 8px;
+  }
+
+  .ant-menu-light .ant-menu-item-selected,                                                                                                                            .ant-menu-light .ant-menu-item-selected a {
+    background-color: $color-purple-50 !important;                                                                                                                  
+    color: $color-primary !important;
+    border-radius: 8px;
+    width: calc(100% - 16px);
+    margin: 0 8px;
   }
   
-  .ant-menu-dark .ant-menu-item:hover {
-    color: #ED4192 !important;
-    background: #2a2a2a !important;
+  .ant-menu-light .ant-menu-item,
+  .ant-menu-light .ant-menu-submenu-title {
+    color: $text-color !important;
+  }
+
+  .ant-menu-light .ant-menu-item {
+    border-radius: 8px;
+    width: calc(100% - 16px);
+    margin: 0 8px 4px 8px !important; 
   }
   
-  .ant-menu-dark .ant-menu-item,
-  .ant-menu-dark .ant-menu-submenu-title {
-    color: rgba(255, 255, 255, 0.65);
-    background: #1f1f1f !important;
-  }
-  
-  .ant-menu-dark .ant-menu-item a {
+  .ant-menu-light .ant-menu-item a {
     color: inherit;
   }
+}
+
+.sidebar-nav {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-spacer {
+  flex: 1;
+}
+
+::ng-deep .ant-menu-inline {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.bottom-item {
+  margin-bottom: 24px !important;
 }
