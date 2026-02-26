@@ -1,3 +1,5 @@
+@use '../../../styles/tokens/colors' as *;
+
 :host {
   display: block;
   width: 100%;
@@ -82,9 +84,35 @@
   }
 }
 
+.map-label {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 1000;
+  background: #ffffff;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+
+  &__population {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: $color-purple-600;
+  }
+}
+
 app-map-display-controls {
   position: absolute;
   top: 20px;
   right: 20px;
   z-index: 1000;
+}
+
+app-map-density-scale {
+  position: absolute;
+  bottom: 30px;
+  left: 20px;
+  z-index: 1000;
+  min-width: 300px;
 }

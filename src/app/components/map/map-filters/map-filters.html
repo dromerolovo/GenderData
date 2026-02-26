@@ -15,17 +15,7 @@
     <div class="filter-section">
       <p class="heading-small heading-card">Seleccione el indicador</p>
       <hr class="filter-divider">
-      <label class="filter-label filter-label--heading">Año</label>
-      <div class="dropdown">
-        <select class="dropdown-select"
-          [ngModel]="selectedYear()"
-          (ngModelChange)="selectedYear.set($event)">
-          @for (year of availabeYearsList; track year) {
-            <option [ngValue]="year">{{ year }}</option>
-          }
-        </select>
-      </div>
-
+      
       <label class="filter-label filter-label--heading">Temática</label>
       <div class="dropdown">
         <select class="dropdown-select"
@@ -37,11 +27,22 @@
           }
         </select>
       </div>
+      <label class="filter-label filter-label--heading">Año</label>
+      <div class="dropdown">
+        <select class="dropdown-select"
+          [ngModel]="currentFilter['year']"
+          (ngModelChange)="setFilterValue('year', +$event)">
+          @for (opt of yearOptions; track opt.value) {
+            <option [ngValue]="opt.value">{{ opt.label }}</option>
+          }
+        </select>
+      </div>
+
       <div *ngIf="activeTopicFilters.length" class="filter-sub-card">
         <div *ngFor="let filter of activeTopicFilters; let last = last" class="filter-group">
           <label class="filter-label filter-label--sub">{{ filter.label }}</label>
 
-          <nz-radio-group *ngIf="filter.key !== 'year'"
+          <nz-radio-group
             [ngModel]="currentFilter[filter.key]"
             (ngModelChange)="setFilterValue(filter.key, $event)"
             class="filter-radio-group">

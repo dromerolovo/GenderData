@@ -1,5 +1,6 @@
 import { signal, Component, OnInit, OnDestroy, ElementRef, ViewChild, PLATFORM_ID, inject, ChangeDetectorRef, effect } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { NzIconModule } from 'ng-zorro-antd/icon';
 import * as d3 from 'd3';
 import { MapState } from '../../services/state/map-state/map-state';
 import { ChoroplethClassifier } from '../../core/services/classifier/choropleth-classifier';
@@ -13,11 +14,12 @@ import { GeometryBuilderService } from './map-scene/GeometryBuilderService';
 import { TooltipConnectorService } from './map-scene/TooltipConnectorService';
 import { MapFilters } from "./map-filters/map-filters";
 import { MapDisplayControls } from './map-display-controls/map-display-controls';
+import { MapDensityScale } from './map-density-scale/map-density-scale';
 
 @Component({
   selector: 'app-map',
   standalone: true,
-  imports: [CommonModule, MapLegend, MapFilters, MapDisplayControls],
+  imports: [CommonModule, NzIconModule, MapLegend, MapFilters, MapDisplayControls, MapDensityScale],
   providers: [
     SceneManagerService,
     CameraControllerService,
@@ -51,6 +53,7 @@ export class MapComponent implements OnInit, OnDestroy {
   get tooltipVisible() { return this.mouseHandler.tooltipVisible; }
   get tooltipContent() { return this.mouseHandler.tooltipContent; }
   get tooltipPosition() { return this.mouseHandler.tooltipPosition; }
+  get activeYear() { return this.mapState.getActiveFilter()['year']; }
   
 
   constructor() {
