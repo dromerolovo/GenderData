@@ -1,8 +1,12 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import * as THREE from 'three';
+import { MapState } from '../../../services/state/map-state/map-state';
 
 @Injectable()
 export class SceneManagerService {
+
+  mapState = inject(MapState);
+
   private scene!: THREE.Scene;
   private camera!: THREE.PerspectiveCamera;
   private renderer!: THREE.WebGLRenderer;
@@ -12,9 +16,9 @@ export class SceneManagerService {
     this.scene.background = new THREE.Color(0xffffff);
 
     this.camera = new THREE.PerspectiveCamera(
-      60,
+      40,
       window.innerWidth / window.innerHeight,
-      0.1,
+      0.2,
       2000
     );
     this.camera.position.set(0, -400, 300);
@@ -29,15 +33,15 @@ export class SceneManagerService {
   }
 
   private setupLighting(): void {
-    const ambientLight = new THREE.AmbientLight(0xffffff, 1);
+    const ambientLight = new THREE.AmbientLight(0xffffff, 1.5);
     this.scene.add(ambientLight);
 
-    const directionalLight = new THREE.DirectionalLight(0xffffff, 1);
+    const directionalLight = new THREE.DirectionalLight(0xffffff, 1.2);
     directionalLight.position.set(100, -100, 200);
     directionalLight.castShadow = true;
     this.scene.add(directionalLight);
 
-    const directionalLight2 = new THREE.DirectionalLight(0xffffff, 1);
+    const directionalLight2 = new THREE.DirectionalLight(0xffffff, 1.2);
     directionalLight2.position.set(-100, 100, 100);
     this.scene.add(directionalLight2);
   }

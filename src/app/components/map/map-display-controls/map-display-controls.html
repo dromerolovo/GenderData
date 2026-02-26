@@ -1,0 +1,15 @@
+<div class="controls-pill">
+  <button
+    class="control-btn"
+    [class.control-btn--active]="mapState.displayView$()=== '3d'"
+    (click)="setView('3d')">
+    <nz-icon nzType="scan" nzTheme="outline"></nz-icon>
+  </button>
+
+  <button
+    class="control-btn"
+    [class.control-btn--active]="mapState.displayView$() === '2d'"
+    (click)="setView('2d')">
+    <nz-icon nzType="global" nzTheme="outline"></nz-icon>
+  </button>
+</div>

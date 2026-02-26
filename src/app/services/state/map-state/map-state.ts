@@ -6,6 +6,8 @@ export interface MapStateModel {
   filters: Record<TopicKey, Record<string, any>>;
 }
 
+export type DisplayView = '3d' | '2d';
+
 @Injectable({
   providedIn: 'root',
 })
@@ -18,7 +20,15 @@ export class MapState {
     ) as Record<TopicKey, Record<string, any>>,
   });
 
+
   public mapState$ = this.mapStateSignal.asReadonly();
+
+  private displayViewSignal = signal<DisplayView>('2d');
+  public displayView$ = this.displayViewSignal.asReadonly();
+
+  setDisplayView(view: DisplayView): void {
+    this.displayViewSignal.set(view);
+  }
 
   setActiveTopicKey(topic: TopicKey) {
     this.mapStateSignal.update((state) => ({

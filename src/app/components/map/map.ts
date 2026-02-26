@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, ElementRef, ViewChild, PLATFORM_ID, inject, ChangeDetectorRef, effect } from '@angular/core';
+import { signal, Component, OnInit, OnDestroy, ElementRef, ViewChild, PLATFORM_ID, inject, ChangeDetectorRef, effect } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import * as d3 from 'd3';
 import { MapState } from '../../services/state/map-state/map-state';
@@ -12,11 +12,12 @@ import { MouseHandlerService } from './map-scene/MouseHandlerService';
 import { GeometryBuilderService } from './map-scene/GeometryBuilderService';
 import { TooltipConnectorService } from './map-scene/TooltipConnectorService';
 import { MapFilters } from "./map-filters/map-filters";
+import { MapDisplayControls } from './map-display-controls/map-display-controls';
 
 @Component({
   selector: 'app-map',
   standalone: true,
-  imports: [CommonModule, MapLegend, MapFilters],
+  imports: [CommonModule, MapLegend, MapFilters, MapDisplayControls],
   providers: [
     SceneManagerService,
     CameraControllerService,
@@ -50,6 +51,7 @@ export class MapComponent implements OnInit, OnDestroy {
   get tooltipVisible() { return this.mouseHandler.tooltipVisible; }
   get tooltipContent() { return this.mouseHandler.tooltipContent; }
   get tooltipPosition() { return this.mouseHandler.tooltipPosition; }
+  
 
   constructor() {
     effect(() => {

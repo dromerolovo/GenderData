@@ -13,9 +13,9 @@ export class CameraControllerService {
   }
 
   updateCameraPosition(): void {
-this.camera.position.x = this.cameraTarget.x + this.cameraDistance * Math.sin(this.cameraAngle.phi) * Math.cos(this.cameraAngle.theta);
-this.camera.position.y = this.cameraTarget.y + this.cameraDistance * Math.sin(this.cameraAngle.phi) * Math.sin(this.cameraAngle.theta);
-this.camera.position.z = this.cameraTarget.z + this.cameraDistance * Math.cos(this.cameraAngle.phi);
+    this.camera.position.x = this.cameraTarget.x + this.cameraDistance * Math.sin(this.cameraAngle.phi) * Math.cos(this.cameraAngle.theta);
+    this.camera.position.y = this.cameraTarget.y + this.cameraDistance * Math.sin(this.cameraAngle.phi) * Math.sin(this.cameraAngle.theta);
+    this.camera.position.z = this.cameraTarget.z + this.cameraDistance * Math.cos(this.cameraAngle.phi);
     this.camera.lookAt(this.cameraTarget);
   }
 

@@ -22,3 +22,4 @@ export type TopicShape = {
   jsonKey: string;
   filters: Record<string, FilterDescriptor<string | number>>;
 };
+
