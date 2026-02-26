@@ -51,4 +51,20 @@ handlePan(deltaX: number, deltaY: number): void {
     this.cameraAngle.theta += 0.003;
     this.updateCameraPosition();
   }
+
+  setTopDownView(): void {
+    this.cameraAngle.phi = 0.01;
+    this.cameraAngle.theta = 0;
+    this.cameraDistance = 200;
+    this.cameraTarget.set(0, 0, 0);
+    this.updateCameraPosition();
+  }
+
+  resetView(): void {
+    this.cameraAngle.phi = Math.PI / 10;
+    this.cameraAngle.theta = 0;
+    this.cameraDistance = 200;
+    this.cameraTarget.set(0, 0, 0);
+    this.updateCameraPosition();
+  }
 }

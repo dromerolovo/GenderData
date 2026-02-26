@@ -16,8 +16,8 @@ export class SceneManagerService {
     this.scene.background = new THREE.Color(0xffffff);
 
     this.camera = new THREE.PerspectiveCamera(
-      40,
-      window.innerWidth / window.innerHeight,
+      38,
+      container.clientWidth / container.clientHeight,
       0.2,
       2000
     );

@@ -56,15 +56,21 @@ export class MapComponent implements OnInit, OnDestroy {
   constructor() {
     effect(() => {
       const state = this.mapState.mapState$();
+      const view = this.mapState.displayView$();
       this.sceneManager.deleteAllMeshes();
       this.mouseHandler.clearHoveredMesh();
 
-      
+      if (view === '2d') {
+        this.cameraController.setTopDownView();
+      } else {
+        this.cameraController.resetView();
+      }
+
       if (this.geoData) {
         const values = this.mapState.getFilteredDataSet(this.geoData.features);
         this.classifier.loadData(values, state.activeTopicKey, this.mapState.getFilter());
         this.legendState.updateLegendState(this.classifier.getIntervals(), this.classifier.getColors());
-        this.processGeoData(this.geoData);
+        this.processGeoData(this.geoData, view);
       }
     });
   }
@@ -110,7 +116,7 @@ export class MapComponent implements OnInit, OnDestroy {
         this.cameraController.handlePan(result.deltaX, result.deltaY);
       } 
 
-      else if (result.isDragging && result.deltaX !== undefined && result.deltaY !== undefined) {
+      else if (result.isDragging && this.mapState.displayView$() === '3d' && result.deltaX !== undefined && result.deltaY !== undefined) {
         this.cameraController.handleDrag(result.deltaX, result.deltaY);
       }
     });
@@ -136,7 +142,7 @@ export class MapComponent implements OnInit, OnDestroy {
           const values = this.mapState.getFilteredDataSet(this.geoData.features);
           this.classifier.loadData(values, state.activeTopicKey, this.mapState.getFilter());
           this.legendState.updateLegendState(this.classifier.getIntervals(), this.classifier.getColors());
-          this.processGeoData(data);
+          this.processGeoData(data, this.mapState.displayView$());
         } else {
           this.processGeoData(this.createSampleData());
         }
@@ -147,7 +153,7 @@ export class MapComponent implements OnInit, OnDestroy {
     );
   }
 
-  private processGeoData(data: any): void {
+  private processGeoData(data: any, mode: '2d' | '3d' = '3d'): void {
     data.features.forEach((feature: any) => {
       const incidences = this.mapState.getFilteredData(feature);
       const values = this.classifier.getValuesFromExtrusion(incidences);
@@ -155,7 +161,8 @@ export class MapComponent implements OnInit, OnDestroy {
         feature,
         values.colorForExtrusion,
         values.heightForExtrusion,
-        incidences
+        incidences,
+        mode
       );
 
       meshes.forEach(mesh => { this.sceneManager.addToScene(mesh); });
@@ -182,7 +189,7 @@ export class MapComponent implements OnInit, OnDestroy {
   private animate(): void {
     this.animationId = requestAnimationFrame(() => this.animate());
 
-    if (this.autoRotate && !this.mouseHandler.isDraggingNow() && !this.mouseHandler.isPanningNow()) {
+    if (this.autoRotate && this.mapState.displayView$() === '3d' && !this.mouseHandler.isDraggingNow() && !this.mouseHandler.isPanningNow()) {
       this.cameraController.autoRotate();
     }
 
