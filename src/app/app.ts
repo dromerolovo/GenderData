@@ -18,24 +18,9 @@ export class App {
   private mapState = inject(MapState);
   private router = inject(Router);
 
-  setTraficoFilter(filter: Record<string, any>) {
-    this.mapState.setFilter('human-trafficking', filter);
-    this.router.navigate(['/mapa-peru/trafico-personas']);
-  }
-
-  setEmbarazoFilter(filter: Record<string, any>) {
-    this.mapState.setFilter('teenage-pregnancy', filter);
-    this.router.navigate(['/mapa-peru/embarazo-adolescente']);
-  }
-
-  setViolacionFilter(filter: Record<string, any>) {
-    this.mapState.setFilter('rape', filter);
-    this.router.navigate(['/mapa-peru/violacion']);
-  }
-
-  setFeminicidioFilter(filter: Record<string, any>) {
-    this.mapState.setFilter('feminicide', filter);
-    this.router.navigate(['/mapa-peru/feminicidio']);
+  navigateToMap() {
+    this.mapState.setFilter('human-trafficking', { year: 2024, gender: 'female', metric: 'incidences', ageGroup: 'all' })
+    this.router.navigate(['/mapa-peru']);
   }
 
   navigateToScatter() {

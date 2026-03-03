@@ -11,12 +11,13 @@
     <div class="sidebar-nav">
       <ul nz-menu nzTheme="light" nzMode="inline" [nzInlineCollapsed]="isCollapsed">
         <div class="menu-spacer"></div>
-        <li nz-menu-item>
+        <li nz-menu-item
+          (click)="navigateToMap()">
           <nz-icon nzType="home" nzTheme="outline"></nz-icon>
           <span>Home</span>
         </li>
         <li nz-menu-item
-          (click)="setTraficoFilter({ year: 2024, gender: 'female', metric: 'incidences', ageGroup: 'all' })">
+          (click)="navigateToMap()">
           <nz-icon nzType="compass" nzTheme="outline"></nz-icon>
           <span>Mapa</span>
         </li>
