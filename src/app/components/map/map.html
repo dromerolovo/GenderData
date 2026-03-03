@@ -12,6 +12,17 @@
 <div #canvasContainer class="canvas-container"></div>
 <app-map-density-scale></app-map-density-scale>
 
+<div class="year-filter-map">
+  <label class="filter-label">Año</label>
+  <select class="dropdown-select"
+    [ngModel]="currentFilter['year']"
+    (ngModelChange)="setYearFilterValue(+ $event)">
+    @for (opt of yearOptions; track opt.value) {
+      <option [value]="opt.value">{{ opt.label }}</option>
+    }
+  </select>
+</div>
+
 <!-- <app-map-legend></app-map-legend> -->
 
 <div *ngIf="tooltipVisible" 

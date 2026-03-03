@@ -27,17 +27,6 @@
           }
         </select>
       </div>
-      <label class="filter-label filter-label--heading">Año</label>
-      <div class="dropdown">
-        <select class="dropdown-select"
-          [ngModel]="currentFilter['year']"
-          (ngModelChange)="setFilterValue('year', +$event)">
-          @for (opt of yearOptions; track opt.value) {
-            <option [ngValue]="opt.value">{{ opt.label }}</option>
-          }
-        </select>
-      </div>
-
       <div *ngIf="activeTopicFilters.length" class="filter-sub-card">
         <div *ngFor="let filter of activeTopicFilters; let last = last" class="filter-group">
           <label class="filter-label filter-label--sub">{{ filter.label }}</label>

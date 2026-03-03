@@ -15,11 +15,13 @@ import { TooltipConnectorService } from './map-scene/TooltipConnectorService';
 import { MapFilters } from "./map-filters/map-filters";
 import { MapDisplayControls } from './map-display-controls/map-display-controls';
 import { MapDensityScale } from './map-density-scale/map-density-scale';
+import { FormsModule } from '@angular/forms';
+import { TOPICS } from '../../core/ssot/topics';
 
 @Component({
   selector: 'app-map',
   standalone: true,
-  imports: [CommonModule, NzIconModule, MapLegend, MapFilters, MapDisplayControls, MapDensityScale],
+  imports: [CommonModule, NzIconModule, MapLegend, MapFilters, MapDisplayControls, MapDensityScale, FormsModule],
   providers: [
     SceneManagerService,
     CameraControllerService,
@@ -213,5 +215,19 @@ export class MapComponent implements OnInit, OnDestroy {
 
   toggleAutoRotate(): void {
     this.autoRotate = !this.autoRotate;
+  }
+
+  setYearFilterValue(year: number): void {
+    const topic = this.mapState.mapState$().activeTopicKey;
+    this.mapState.updateFilterValue(topic, 'year', year);
+  }
+
+  get currentFilter(): Record<string, any> {
+    return this.mapState.getActiveFilter();
+  }
+
+  get yearOptions() {                                                                                                                                                  
+    const topic = this.mapState.mapState$().activeTopicKey;                                                                                                            
+    return TOPICS[topic].filters.year.options;
   }
 }
