@@ -162,12 +162,30 @@ export class MapComponent implements OnInit, OnDestroy {
   private processGeoData(data: any, mode: '2d' | '3d' = '3d'): void {
     const topic = this.mapState.mapState$().activeTopicKey;
     const filter = this.mapState.getFilter();
+    const selectedDepartment = this.departmentSelectionMode ? this.mapState.getSelectedDepartment() : null;
+    const normalizedSelectedDepartment = selectedDepartment
+      ? this.normalizeDepartmentName(selectedDepartment)
+      : null;
+    const hasSelectedDepartmentMatch = normalizedSelectedDepartment
+      ? data.features.some((feature: any) =>
+          this.normalizeDepartmentName(String(feature?.properties?.['departmentName'] ?? '')) === normalizedSelectedDepartment
+        )
+      : false;
+    const lowestDensityColor = this.classifier.getColors()[0];
+
     data.features.forEach((feature: any) => {
       const incidences = this.dataState.getFilteredData(feature, topic, filter);
       const values = this.classifier.getValuesFromExtrusion(incidences);
+      const featureDepartment = this.normalizeDepartmentName(String(feature?.properties?.['departmentName'] ?? ''));
+      const isSelectedDepartment = !!normalizedSelectedDepartment && featureDepartment === normalizedSelectedDepartment;
+      const colorForExtrusion =
+        normalizedSelectedDepartment && hasSelectedDepartmentMatch && !isSelectedDepartment
+          ? lowestDensityColor
+          : values.colorForExtrusion;
+
       const { meshes, borders } = this.geometryBuilder.createExtrudedRegion(
         feature,
-        values.colorForExtrusion,
+        colorForExtrusion,
         values.heightForExtrusion,
         incidences,
         mode

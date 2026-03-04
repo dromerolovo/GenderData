@@ -1,70 +1,62 @@
 <div class="page-container">
-  <h1 class="page-title">Mapa del Perú: Regional</h1>
-  <p class="body-small">Visualización interactiva regional del país.</p>
+    <h1 class="page-title">Mapa del Perú: Regional</h1>
+    <p class="body-small">Visualización interactiva regional del país.</p>
+    <div class="content-area">
+        <div class="filter-area">
+            <div class="filter-area__scroll">
+                <p class="heading-small heading-card">Seleccione un indicador</p>
+                <hr class="filter-divider">
+                <label class="filter-label filter-label--heading" for="department">Departamento</label>
+                <div class="dropdown">
+                    <select id="department" class="dropdown-select" [ngModel]="selectedDepartment"
+                        (ngModelChange)="onDepartmentChange($event)">
+                        @for (department of departments; track department) {
+                        <option [value]="department">{{ department }}</option>
+                        }
+                    </select>
+                </div>
 
-  <div class="content-area">
-    <div class="filter-area">
-      <div class="filter-area__scroll">
-        <section class="panel-block">
-          <h3 class="panel-title">Seleccione un Departamento</h3>
-          <label class="input-label" for="department">Departamento</label>
-          <select
-            id="department"
-            class="dropdown-select"
-            [ngModel]="selectedDepartment"
-            (ngModelChange)="onDepartmentChange($event)">
-            @for (department of departments; track department) {
-              <option [value]="department">{{ department }}</option>
-            }
-          </select>
-        </section>
+                <div class="metric-row">
+                    <p class="heading-small heading-card">{{ selectedDepartment }} / Indicadores</p>
+                    <nz-radio-group [ngModel]="selectedMetric" (ngModelChange)="selectedMetric = $event"
+                        class="filter-radio-group metric-radio-group">
+                        <label nz-radio nzValue="cases">Casos</label>
+                        <label nz-radio nzValue="rate">Tasa por 100 mil hab.</label>
+                    </nz-radio-group>
+                </div>
 
-        <section class="panel-block">
-          <h3 class="panel-title">{{ selectedDepartment }} / Indicadores</h3>
-          <div class="metric-toggle">
-            <label class="metric-option">
-              <input type="radio" name="metric" value="cases" [(ngModel)]="selectedMetric" />
-              <span>Casos</span>
-            </label>
-            <label class="metric-option">
-              <input type="radio" name="metric" value="rate" [(ngModel)]="selectedMetric" />
-              <span>Tasa por 100 mil hab.</span>
-            </label>
-          </div>
+                <ul class="summary-list">
+                    <li>Promedio Perú: 1.6</li>
+                    <li>↘ 37% vs Perú</li>
+                    <li>Ranking nacional: 18 de 24</li>
+                </ul>
 
-          <ul class="summary-list">
-            <li>Promedio Perú: 1.6</li>
-            <li>↘ 37% vs Perú</li>
-            <li>Ranking nacional: 18 de 24</li>
-          </ul>
-        </section>
+                <section class="cards-grid">
+                    @for (card of metricCards; track $index) {
+                    <article class="metric-card">
+                        <header class="metric-card__header">{{ card.title }}</header>
+                        <div class="mini-bars">
+                            @for (value of card.values; track $index) {
+                            <div class="mini-bars__col">
+                                <div class="mini-bars__bar" [style.height.%]="value * 2"></div>
+                            </div>
+                            }
+                        </div>
+                        <div class="mini-bars__years">
+                            <span>2020</span>
+                            <span>2021</span>
+                            <span>2022</span>
+                            <span>2023</span>
+                            <span>2024</span>
+                        </div>
+                    </article>
+                    }
+                </section>
+            </div>
+        </div>
 
-        <section class="cards-grid">
-          @for (card of metricCards; track $index) {
-            <article class="metric-card">
-              <header class="metric-card__header">{{ card.title }}</header>
-              <div class="mini-bars">
-                @for (value of card.values; track $index) {
-                  <div class="mini-bars__col">
-                    <div class="mini-bars__bar" [style.height.%]="value * 2"></div>
-                  </div>
-                }
-              </div>
-              <div class="mini-bars__years">
-                <span>2020</span>
-                <span>2021</span>
-                <span>2022</span>
-                <span>2023</span>
-                <span>2024</span>
-              </div>
-            </article>
-          }
-        </section>
-      </div>
+        <div class="map-area">
+            <app-map [departmentSelectionMode]="true"></app-map>
+        </div>
     </div>
-
-    <div class="map-area">
-      <app-map [departmentSelectionMode]="true"></app-map>
-    </div>
-  </div>
 </div>

@@ -1,11 +1,12 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { NzRadioModule } from 'ng-zorro-antd/radio';
 import { MapComponent } from '../../components/map/map';
 import { MapState } from '../../services/state/map-state/map-state';
 
 @Component({
   selector: 'app-department-detail',
-  imports: [MapComponent, FormsModule],
+  imports: [MapComponent, FormsModule, NzRadioModule],
   templateUrl: './department-detail.html',
   styleUrls: ['./department-detail.scss'],
 })
