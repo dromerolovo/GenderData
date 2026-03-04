@@ -1,6 +1,7 @@
-import { Component, OnInit, OnDestroy, ElementRef, ViewChild, PLATFORM_ID, inject, ChangeDetectorRef, effect } from '@angular/core';
+import { Component, OnInit, OnDestroy, ElementRef, ViewChild, PLATFORM_ID, inject, ChangeDetectorRef, effect, Input } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { NzIconModule } from 'ng-zorro-antd/icon';
+import * as THREE from 'three';
 import { MapState } from '../../services/state/map-state/map-state';
 import { DataState } from '../../services/state/data-state/data-state';
 import { ChoroplethClassifier } from '../../core/services/classifier/choropleth-classifier';
@@ -21,7 +22,7 @@ import { getFilterOptions, TOPICS } from '../../core/ssot/topics';
 @Component({
   selector: 'app-map',
   standalone: true,
-  imports: [CommonModule, NzIconModule, MapLegend, MapFilters, MapDisplayControls, MapDensityScale, FormsModule],
+  imports: [CommonModule, NzIconModule, MapDisplayControls, MapDensityScale, FormsModule],
   providers: [
     SceneManagerService,
     CameraControllerService,
@@ -34,6 +35,7 @@ import { getFilterOptions, TOPICS } from '../../core/ssot/topics';
 })
 export class MapComponent implements OnInit, OnDestroy {
   @ViewChild('canvasContainer', { static: true }) canvasContainer!: ElementRef;
+  @Input() departmentSelectionMode = false;
 
   private platformId = inject(PLATFORM_ID);
   private cdr = inject(ChangeDetectorRef);
@@ -82,7 +84,21 @@ export class MapComponent implements OnInit, OnDestroy {
         this.classifier.loadData(scaleValues, topic, filter);
         this.legendState.updateLegendState(this.classifier.getIntervals(), this.classifier.getColors());
         this.processGeoData(geoData, view);
+
+        if (this.departmentSelectionMode) {
+          const selectedDepartment = this.mapState.getSelectedDepartment();
+          if (selectedDepartment) {
+            this.focusSelectedDepartment(selectedDepartment);
+          }
+        }
       }
+    });
+
+    effect(() => {
+      if (!isPlatformBrowser(this.platformId) || !this.departmentSelectionMode) return;
+      const selectedDepartment = this.mapState.selectedDepartment$();
+      if (!selectedDepartment) return;
+      this.focusSelectedDepartment(selectedDepartment);
     });
   }
 
@@ -181,9 +197,17 @@ export class MapComponent implements OnInit, OnDestroy {
   private animate(): void {
     this.animationId = requestAnimationFrame(() => this.animate());
 
-    if (this.autoRotate && this.mapState.displayView$() === '3d' && !this.mouseHandler.isDraggingNow() && !this.mouseHandler.isPanningNow()) {
+    if (
+      this.autoRotate &&
+      this.mapState.displayView$() === '3d' &&
+      !this.mouseHandler.isDraggingNow() &&
+      !this.mouseHandler.isPanningNow() &&
+      !this.cameraController.isTransitioning()
+    ) {
       this.cameraController.autoRotate();
     }
+
+    this.cameraController.updateTransition();
 
     this.updateConnectorLine();
     
@@ -193,6 +217,34 @@ export class MapComponent implements OnInit, OnDestroy {
   private onWindowResize(): void {
     const container = this.canvasContainer.nativeElement;
     this.sceneManager.resize(container.clientWidth, container.clientHeight);
+  }
+
+  private normalizeDepartmentName(value: string): string {
+    return value
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .trim();
+  }
+
+  private focusSelectedDepartment(departmentName: string): void {
+    const scene = this.sceneManager.getScene();
+    if (!scene) return;
+
+    const normalizedTarget = this.normalizeDepartmentName(departmentName);
+    const departmentMeshes = scene.children.filter((object): object is THREE.Mesh => {
+      if (!(object instanceof THREE.Mesh)) return false;
+      if (object.name === 'connector') return false;
+      const meshName = String(object.userData?.['name'] ?? '');
+      return this.normalizeDepartmentName(meshName) === normalizedTarget;
+    });
+
+    if (!departmentMeshes.length) return;
+
+    const bounds = new THREE.Box3();
+    departmentMeshes.forEach(mesh => bounds.expandByObject(mesh));
+
+    this.cameraController.focusOnBounds(bounds, this.mapState.displayView$());
   }
 
   toggleAutoRotate(): void {
@@ -223,4 +275,8 @@ export class MapComponent implements OnInit, OnDestroy {
     const filter = this.mapState.getActiveFilter();        
     return getFilterOptions(topic, 'gender').find(opt => opt.value === filter['gender'])?.label ?? '';                                                                         
   }   
+
+  get departmentSelected() : string | null {
+    return this.mapState.getSelectedDepartment();
+  }
 }

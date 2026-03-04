@@ -26,4 +26,8 @@ export class App {
   navigateToScatter() {
     this.router.navigate(['/comparacion']);
   }
+
+  navigateToDepartmentDetail() {
+    this.router.navigate(['/departamento-detalle']);
+  }
 }

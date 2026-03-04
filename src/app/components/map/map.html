@@ -1,8 +1,13 @@
 <!-- <app-map-filters></app-map-filters> -->
 <app-map-display-controls></app-map-display-controls>
 
-<div class="map-label">
-  <p class="heading-small">{{ activeTopicLabel }} / {{ activeGenderLabel }}</p>
+<div class="map-label"> 
+  @if(!departmentSelectionMode) {
+    <p class="heading-small">{{ activeTopicLabel }} / {{ activeGenderLabel }}</p>
+  } @else {
+    <p class="heading-small">{{ departmentSelected }} / 2024 </p>
+  }
+  
   <div class="map-label__population">
     <nz-icon nzType="team" nzTheme="outline"></nz-icon>
     <span class="body-small">34.569.580 hab.</span>
@@ -12,23 +17,22 @@
 <div #canvasContainer class="canvas-container"></div>
 <app-map-density-scale></app-map-density-scale>
 
+@if(!departmentSelectionMode) {
 <div class="year-filter-map">
   <label class="filter-label">Año</label>
-  <select class="dropdown-select"
-    [ngModel]="currentFilter['year']"
-    (ngModelChange)="setYearFilterValue(+ $event)">
+  <select class="dropdown-select" [ngModel]="currentFilter['year']" (ngModelChange)="setYearFilterValue(+ $event)">
     @for (opt of yearOptions; track opt.value) {
-      <option [value]="opt.value">{{ opt.label }}</option>
+    <option [value]="opt.value">{{ opt.label }}</option>
     }
   </select>
 </div>
+}
+
+
 
 <!-- <app-map-legend></app-map-legend> -->
 
-<div *ngIf="tooltipVisible" 
-     class="tooltip" 
-     [style.left.px]="tooltipPosition.x" 
-     [style.top.px]="tooltipPosition.y">
+<div *ngIf="tooltipVisible" class="tooltip" [style.left.px]="tooltipPosition.x" [style.top.px]="tooltipPosition.y">
   <div class="tooltip-content">
     <h4>{{ tooltipContent.name }}</h4>
     <p>Incidencias: {{ tooltipContent.incidences }}</p>

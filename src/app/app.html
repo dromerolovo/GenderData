@@ -11,20 +11,23 @@
     <div class="sidebar-nav">
       <ul nz-menu nzTheme="light" nzMode="inline" [nzInlineCollapsed]="isCollapsed">
         <div class="menu-spacer"></div>
-        <li nz-menu-item
-          (click)="navigateToMap()">
+        <li nz-menu-item (click)="navigateToMap()">
           <nz-icon nzType="home" nzTheme="outline"></nz-icon>
           <span>Home</span>
         </li>
-        <li nz-menu-item
-          (click)="navigateToMap()">
+        <li nz-menu-item (click)="navigateToMap()">
           <nz-icon nzType="compass" nzTheme="outline"></nz-icon>
           <span>Mapa</span>
+        </li>
+        <li nz-menu-item (click)="navigateToDepartmentDetail()">
+          <nz-icon nzType="fund" nzTheme="outline"></nz-icon>
+          <span>Detalle</span>
         </li>
         <li nz-menu-item (click)="navigateToScatter()">
           <nz-icon nzType="line-chart" nzTheme="outline"></nz-icon>
           <span>Comparacion</span>
         </li>
+
         <div class="menu-spacer"></div>
         <li nz-menu-item class="bottom-item">
           <nz-icon nzType="info-circle" nzTheme="outline"></nz-icon>

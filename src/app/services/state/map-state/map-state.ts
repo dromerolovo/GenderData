@@ -23,8 +23,19 @@ export class MapState {
 
   public mapState$ = this.mapStateSignal.asReadonly();
 
+  private selectedDepartmentSignal = signal<string | null>(null);
+  public selectedDepartment$ = this.selectedDepartmentSignal.asReadonly();
+
   private displayViewSignal = signal<DisplayView>('2d');
   public displayView$ = this.displayViewSignal.asReadonly();
+
+  setSelectedDepartment(department: string | null): void {
+    this.selectedDepartmentSignal.set(department);
+  }
+
+  getSelectedDepartment(): string | null {
+    return this.selectedDepartmentSignal();
+  }
 
   setDisplayView(view: DisplayView): void {
     this.displayViewSignal.set(view);
