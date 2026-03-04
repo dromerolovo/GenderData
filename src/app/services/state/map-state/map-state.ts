@@ -1,5 +1,5 @@
 import { Injectable, signal } from '@angular/core';
-import { TOPICS, buildDefaultFilter, TopicKey, HumanTraffickingFilter, TeenagePregnancyFilter, RapeFilter, FeminicideFilter } from '../../../core/ssot/topics';
+import { TOPICS, buildDefaultFilter, TopicKey } from '../../../core/ssot/topics';
 
 export interface MapStateModel {
   activeTopicKey: TopicKey;
@@ -67,49 +67,5 @@ export class MapState {
 
   getFilter(): Record<string, any> {
     return this.getActiveFilter();
-  }
-
-  getFilteredData(feature: any): any {
-    const state = this.mapStateSignal();
-    const topicKey = TOPICS[state.activeTopicKey].jsonKey;
-    const data = feature.properties[topicKey];
-    if(state.activeTopicKey == 'human-trafficking') {
-      const filter = state.filters['human-trafficking'] as HumanTraffickingFilter;
-      return data[filter.year][filter.gender][filter.metric][filter.ageGroup];
-    } else if(state.activeTopicKey == 'teenage-pregnancy') {
-      const filter = state.filters['teenage-pregnancy'] as TeenagePregnancyFilter;
-      return data[filter.year][filter.ageGroup];
-    } else if(state.activeTopicKey == 'rape') {
-      const filter = state.filters['rape'] as RapeFilter;
-      return data[filter.year][filter.gender][filter.metric][filter.ageGroup];
-    } else if(state.activeTopicKey == 'feminicide') {
-      const filter = state.filters['feminicide'] as FeminicideFilter;
-      return data[filter.year][filter.metric];
-    }
-  }
-
-  static getFilteredDataStatic(feature: any, topic: TopicKey, filter: HumanTraffickingFilter | TeenagePregnancyFilter): any {
-    const topicKey = TOPICS[topic].jsonKey;
-    const data = feature.properties[topicKey];
-    if(topic == 'human-trafficking') {
-      const htFilter = filter as HumanTraffickingFilter;
-      return data[htFilter.year][htFilter.gender][htFilter.metric][htFilter.ageGroup];
-    } else if(topic == 'teenage-pregnancy') {
-      const tpFilter = filter as TeenagePregnancyFilter;
-      return data[tpFilter.year][tpFilter.ageGroup];
-    } else if(topic == 'rape') {
-      const rFilter = filter as RapeFilter;
-      return data[rFilter.year][rFilter.gender][rFilter.metric][rFilter.ageGroup]
-    } else if (topic == 'feminicide') {
-      const fFilter = filter as FeminicideFilter;
-      return data[fFilter.year][fFilter.metric];
-    }
-  }
-
-  getFilteredDataSet(features : any) : any {
-    const output = features.map((feature: any) => {
-      return this.getFilteredData(feature);
-    })
-    return output;
   }
 }

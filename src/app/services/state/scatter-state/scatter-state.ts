@@ -1,9 +1,6 @@
-import { Injectable, signal, computed, inject, PLATFORM_ID } from '@angular/core';
-import { TopicKey, HumanTraffickingFilter, TeenagePregnancyFilter } from '../../../core/ssot/topics';
-import * as d3 from 'd3';
-import { MapState } from '../map-state/map-state';
-import { isPlatformBrowser } from '@angular/common';
-import { Data } from '@angular/router';
+import { Injectable, signal, computed, inject } from '@angular/core';
+import { TopicKey } from '../../../core/ssot/topics';
+import { DataState } from '../data-state/data-state';
 
 export interface ScatterDataResult {
   points: DepartmentScatterPoint[];
@@ -56,21 +53,10 @@ export class ScatterState {
     }
   }
 
+  private dataState = inject(DataState);
   public comparison = signal<ComparisonConfig>(ScatterState.defaultComparison);
-  private geoFeatures = signal<any[]>([]);
-  private platformId = inject(PLATFORM_ID);
   public hoveredDepartment = signal<string | null>(null);
   public departmentsSelected = signal<string[]>([]);
-
-  constructor() {
-    if (isPlatformBrowser(this.platformId)) {
-      d3.json('test1.geojson').then((data: any) => {
-        if (data) {
-          this.geoFeatures.set(data.features);
-        }
-      });
-    }
-  }
 
 
   departmentData = computed(() => {
@@ -101,12 +87,13 @@ export class ScatterState {
   }
 
   private computeScatterData(varA: VariableConfig, varB: VariableConfig): ScatterDataResult {
-    const data =  this.geoFeatures().map(feature => ({
-      department: feature.properties['departmentName'],
-      x: MapState.getFilteredDataStatic(feature, varA.topic, this.castFilter(varA)),
-      y: MapState.getFilteredDataStatic(feature, varB.topic, this.castFilter(varB))
-    }))
-    
+    const features = this.dataState.geoData$()?.features ?? [];
+    const data: DepartmentScatterPoint[] = features.map((feature: any) => ({
+      department: feature.properties['departmentName'] as string,
+      x: this.dataState.getFilteredData(feature, varA.topic, varA.filters) as number,
+      y: this.dataState.getFilteredData(feature, varB.topic, varB.filters) as number
+    }));
+
     const secondLowestXValue = [...new Set(data.map(p => p.x))].sort((a, b) => a - b)[1];
     let replacement = 0;
 
@@ -133,13 +120,6 @@ export class ScatterState {
         reference: secondLowestXValue
       }
     };
-  }
-
-  private castFilter(variable: VariableConfig): HumanTraffickingFilter | TeenagePregnancyFilter {
-    if (variable.topic === 'human-trafficking') {
-      return variable.filters as HumanTraffickingFilter;
-    }
-    return variable.filters as TeenagePregnancyFilter;
   }
 
   public setDepartmentsSelected(departments: string[]) {

@@ -1,8 +1,8 @@
-import { signal, Component, OnInit, OnDestroy, ElementRef, ViewChild, PLATFORM_ID, inject, ChangeDetectorRef, effect } from '@angular/core';
+import { Component, OnInit, OnDestroy, ElementRef, ViewChild, PLATFORM_ID, inject, ChangeDetectorRef, effect } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { NzIconModule } from 'ng-zorro-antd/icon';
-import * as d3 from 'd3';
 import { MapState } from '../../services/state/map-state/map-state';
+import { DataState } from '../../services/state/data-state/data-state';
 import { ChoroplethClassifier } from '../../core/services/classifier/choropleth-classifier';
 import { MapLegend } from "./map-legend/map-legend";
 import { LegendState } from '../../services/state/leyend-state/legend-state';
@@ -47,8 +47,8 @@ export class MapComponent implements OnInit, OnDestroy {
   private geometryBuilder = inject(GeometryBuilderService);
   private tooltipConnector = inject(TooltipConnectorService);
 
+  private dataState = inject(DataState);
   private animationId?: number;
-  private geoData: any = null;
   
   autoRotate = true;
 
@@ -72,11 +72,16 @@ export class MapComponent implements OnInit, OnDestroy {
         this.cameraController.resetView();
       }
 
-      if (this.geoData) {
-        const values = this.mapState.getFilteredDataSet(this.geoData.features);
-        this.classifier.loadData(values, state.activeTopicKey, this.mapState.getFilter());
+      const geoData = this.dataState.geoData$();
+      if (geoData) {
+        const topic = state.activeTopicKey;
+        const filter = this.mapState.getFilter();
+        const scaleValues = this.dataState.topicHasGender(topic)
+          ? this.dataState.getGenderCombinedDataSet(geoData.features, topic, filter)
+          : this.dataState.getFilteredDataSet(geoData.features, topic, filter);
+        this.classifier.loadData(scaleValues, topic, filter);
         this.legendState.updateLegendState(this.classifier.getIntervals(), this.classifier.getColors());
-        this.processGeoData(this.geoData, view);
+        this.processGeoData(geoData, view);
       }
     });
   }
@@ -86,7 +91,6 @@ export class MapComponent implements OnInit, OnDestroy {
       this.sceneManager.initScene(this.canvasContainer.nativeElement);
       this.cameraController.setCamera(this.sceneManager.getCamera());
       this.setupControls();
-      this.loadData();
       this.animate();
     }
   }
@@ -139,29 +143,11 @@ export class MapComponent implements OnInit, OnDestroy {
     window.addEventListener('resize', () => this.onWindowResize());
   }
 
-  private loadData(): void {
-    d3.json('test1.geojson').then(
-      (data: any) => {
-        if (data) {
-          this.geoData = data;
-          const state = this.mapState.mapState$();
-          const values = this.mapState.getFilteredDataSet(this.geoData.features);
-          this.classifier.loadData(values, state.activeTopicKey, this.mapState.getFilter());
-          this.legendState.updateLegendState(this.classifier.getIntervals(), this.classifier.getColors());
-          this.processGeoData(data, this.mapState.displayView$());
-        } else {
-          this.processGeoData(this.createSampleData());
-        }
-      },
-      () => {
-        this.processGeoData(this.createSampleData());
-      }
-    );
-  }
-
   private processGeoData(data: any, mode: '2d' | '3d' = '3d'): void {
+    const topic = this.mapState.mapState$().activeTopicKey;
+    const filter = this.mapState.getFilter();
     data.features.forEach((feature: any) => {
-      const incidences = this.mapState.getFilteredData(feature);
+      const incidences = this.dataState.getFilteredData(feature, topic, filter);
       const values = this.classifier.getValuesFromExtrusion(incidences);
       const { meshes, borders } = this.geometryBuilder.createExtrudedRegion(
         feature,
@@ -207,11 +193,6 @@ export class MapComponent implements OnInit, OnDestroy {
   private onWindowResize(): void {
     const container = this.canvasContainer.nativeElement;
     this.sceneManager.resize(container.clientWidth, container.clientHeight);
-  }
-
-  private createSampleData(): any {
-    return {
-    };
   }
 
   toggleAutoRotate(): void {
