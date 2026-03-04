@@ -1,33 +1,22 @@
 <div *ngIf="legendState.legendState$().intervals.length > 0" class="density-scale">
 
-  <h3 class="heading-small">
-    Escala de Densidad
-  </h3>
+  <div class="density-header">
+    <h3 class="heading-small">Escala de Densidad /</h3>
+    <span class="density-label">{{ metricLabel }}</span>
+  </div>
 
-  <div class="scale-bar">
-    <div
-      *ngFor="let interval of legendState.legendState$().intervals"
-      class="scale-segment"
-      [style.background-color]="getColorHex(interval.color)">
+  <div class="scale-wrapper">
+    <div class="scale-bar">
+      <div *ngFor="let interval of legendState.legendState$().intervals" class="scale-segment"
+        [style.background-color]="getColorHex(interval.color)">
+      </div>
+    </div>
+
+    <div class="scale-labels">
+      <span class="body-xsmall">{{ scaleMin() }}</span>
+      <span class="body-xsmall">{{ scaleMid() }}</span>
+      <span class="body-xsmall">{{ scaleMax() }}</span>
     </div>
   </div>
-
-  <div class="scale-labels">
-    <span class="body-xsmall">{{ scaleMin() }}</span>
-    <span class="body-xsmall">{{ scaleMid() }}</span>
-    <span class="body-xsmall">{{ scaleMax() }}</span>
-  </div>
-
-  <!-- <ng-container *ngIf="metricOptions()">
-    <hr class="scale-divider">
-    <nz-radio-group
-      [ngModel]="currentMetric()"
-      (ngModelChange)="setMetric($event)"
-      class="metric-radio-group">
-      <label *ngFor="let opt of metricOptions()" nz-radio [nzValue]="opt.value">
-        {{ opt.label }}
-      </label>
-    </nz-radio-group>
-  </ng-container> -->
 
 </div>

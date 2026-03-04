@@ -47,6 +47,7 @@ export class SceneManagerService {
   }
 
   deleteAllMeshes(): void {
+    if (!this.scene) return;
     const objectsToRemove: THREE.Object3D[] = [];
     
     this.scene.children.forEach((object) => {

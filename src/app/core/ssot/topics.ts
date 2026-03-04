@@ -29,7 +29,7 @@ export const TOPICS = {
         key: 'metric',
         label: 'Métrica',
         options: [
-          { label: 'Incidencias', value: 'incidences' },
+          { label: 'Casos', value: 'incidences' },
           { label: 'Por cada 100,000 hab.', value: 'perHundredThousand' },
         ],
       },
@@ -106,7 +106,7 @@ export const TOPICS = {
         key: 'metric',
         label: 'Métrica',
         options: [
-          { label: 'Incidencias', value: 'incidences' },
+          { label: 'Casos', value: 'incidences' },
           { label: 'Por cada 100,000 hab', value: 'perHundredThousand' },
         ],
       },
@@ -151,7 +151,7 @@ export const TOPICS = {
         key: 'metric',
         label: 'Métrica',
         options: [
-          { label: 'Incidencias', value: 'incidences' },
+          { label: 'Casos', value: 'incidences' },
           { label: 'Por cada 100,000 hab', value: 'perHundredThousand' },
         ],
       },

@@ -61,4 +61,10 @@ export class MapDensityScale {
       }
     }
   }
+
+  get metricLabel(): string {
+    const options = this.metricOptions();
+    const current = this.currentMetric();
+    return options?.find(opt => opt.value === current)?.label ?? '';
+  }
 }

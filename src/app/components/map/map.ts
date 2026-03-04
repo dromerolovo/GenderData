@@ -16,7 +16,7 @@ import { MapFilters } from "./map-filters/map-filters";
 import { MapDisplayControls } from './map-display-controls/map-display-controls';
 import { MapDensityScale } from './map-density-scale/map-density-scale';
 import { FormsModule } from '@angular/forms';
-import { TOPICS } from '../../core/ssot/topics';
+import { getFilterOptions, TOPICS } from '../../core/ssot/topics';
 
 @Component({
   selector: 'app-map',
@@ -60,6 +60,7 @@ export class MapComponent implements OnInit, OnDestroy {
 
   constructor() {
     effect(() => {
+      if (!isPlatformBrowser(this.platformId)) return;
       const state = this.mapState.mapState$();
       const view = this.mapState.displayView$();
       this.sceneManager.deleteAllMeshes();
@@ -230,4 +231,15 @@ export class MapComponent implements OnInit, OnDestroy {
     const topic = this.mapState.mapState$().activeTopicKey;                                                                                                            
     return TOPICS[topic].filters.year.options;
   }
+
+  get activeTopicLabel(): string {
+    const topic = this.mapState.mapState$().activeTopicKey;
+    return TOPICS[topic].label;
+  }
+
+  get activeGenderLabel(): string {                                                                                                                                    
+    const topic = this.mapState.mapState$().activeTopicKey;                                                                                                            
+    const filter = this.mapState.getActiveFilter();        
+    return getFilterOptions(topic, 'gender').find(opt => opt.value === filter['gender'])?.label ?? '';                                                                         
+  }   
 }
