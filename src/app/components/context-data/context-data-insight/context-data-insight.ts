@@ -1,7 +1,6 @@
 import { Component, Input, OnChanges } from '@angular/core';
-import { DownwardsHalfClassifier } from '../../../core/services/classifier/providers/DownwardsHalfClassifier';
 
-const NUM_CLASSES = 4;
+const MIN_BAR_HEIGHT = 60;
 const MAX_BAR_HEIGHT = 100;
 
 @Component({
@@ -11,7 +10,7 @@ const MAX_BAR_HEIGHT = 100;
   styleUrls: ['./context-data-insight.scss'],
 })
 export class ContextDataInsight implements OnChanges {
-  @Input() dataHighlight!: Number;
+  @Input() dataHighlight!: String;
   @Input() description!: String;
   @Input() values!: [Number, Number, Number, Number, Number];
   @Input() years!: [Number, Number, Number, Number, Number];
@@ -25,17 +24,14 @@ export class ContextDataInsight implements OnChanges {
   private computeBarHeights() {
     if (!this.values) return;
     const nums = this.values.map(v => Number(v));
-    const classifier = new DownwardsHalfClassifier();
-    const intervals = classifier.getIntervals(nums, NUM_CLASSES);
+    const min = Math.min(...nums);
+    const max = Math.max(...nums);
+    const range = max - min;
 
-    this.barHeights = nums.map(v => {
-      let classIndex = 0;
-      for (let i = 0; i < intervals.length - 1; i++) {
-        if (v >= intervals[i]) {
-          classIndex = i;
-        }
-      }
-      return Math.min(((classIndex + 1) / NUM_CLASSES) * MAX_BAR_HEIGHT, MAX_BAR_HEIGHT);
-    });
+    this.barHeights = nums.map(v =>
+      range > 0
+        ? MIN_BAR_HEIGHT + ((v - min) / range) * (MAX_BAR_HEIGHT - MIN_BAR_HEIGHT)
+        : MAX_BAR_HEIGHT
+    );
   }
 }

@@ -1,1 +1,8 @@
-<p>context-data-area works!</p>
+@if (insight()) {
+  <app-context-data-insight
+    [dataHighlight]="insight()!.dataHighlight"
+    [description]="insight()!.description"
+    [values]="insight()!.values"
+    [years]="insight()!.years">
+  </app-context-data-insight>
+}

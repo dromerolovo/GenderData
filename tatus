@@ -1,0 +1,377 @@
+[33mcommit 9f651af5dd0c33be382b2fb1e2b38b0dd5841872[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mdev[m[33m)[m
+Author: Diego Romero-Lovo <dromerolovo@gmail.com>
+Date:   Tue Mar 10 13:20:13 2026 -0700
+
+    context data 3
+
+[33mcommit 42058158b34ae6226e33fd76b92ebdc7b03e04b2[m
+Author: Diego Romero-Lovo <dromerolovo@gmail.com>
+Date:   Mon Mar 9 22:27:34 2026 -0700
+
+    context data 2
+
+[33mcommit ab26116e741f1216180c991d0d62d5074e80f304[m
+Author: Diego Romero-Lovo <dromerolovo@gmail.com>
+Date:   Mon Mar 9 22:01:18 2026 -0700
+
+    context data 1
+
+[33mcommit 1e70f64418c04edcf924a22e1dc9b36fabd8c8c1[m[33m ([m[1;31morigin/dev[m[33m)[m
+Author: Diego Romero-Lovo <dromerolovo@gmail.com>
+Date:   Mon Mar 9 19:21:58 2026 -0700
+
+    department-detail 3
+
+[33mcommit a6ff647de25ef86db8c31fe07e996f4a3d62e41f[m
+Author: Diego Romero-Lovo <dromerolovo@gmail.com>
+Date:   Tue Mar 3 22:48:18 2026 -0800
+
+    department-detail 2
+
+[33mcommit 1fbf7938699c505500431668c6d9a414e35585bb[m
+Author: Diego Romero-Lovo <dromerolovo@gmail.com>
+Date:   Tue Mar 3 21:54:34 2026 -0800
+
+    department-detail
+
+[33mcommit 65502ca7eb7b1c8817672775ef14301320705cdf[m
+Author: Diego Romero-Lovo <dromerolovo@gmail.com>
+Date:   Tue Mar 3 16:37:18 2026 -0800
+
+    data state
+
+[33mcommit ff507ae99f8d3825afccdeca5aec76e52959df83[m
+Author: Diego Romero-Lovo <dromerolovo@gmail.com>
+Date:   Tue Mar 3 16:10:14 2026 -0800
+
+    dynamic labels
+
+[33mcommit ff093c37d1e4dfdb6783157db92868729e4a987c[m
+Author: Diego Romero-Lovo <dromerolovo@gmail.com>
+Date:   Tue Mar 3 13:14:17 2026 -0800
+
+    fix routes
+
+[33mcommit fdf75416182802df5e491f7155512197f43158f4[m
+Author: Diego Romero-Lovo <dromerolovo@gmail.com>
+Date:   Tue Mar 3 12:32:04 2026 -0800
+
+    year filter on map
+
+[33mcommit 02511527952dfe269ee6451cfadf4e1cb8c7e869[m
+Author: Diego Romero-Lovo <dromerolovo@gmail.com>
+Date:   Wed Feb 25 23:58:19 2026 -0800
+
+    ds impl 7
+
+[33mcommit bb7ed1f4d183388abb2baed50f4da291fffb340b[m
+Author: Diego Romero-Lovo <dromerolovo@gmail.com>
+Date:   Wed Feb 25 23:05:59 2026 -0800
+
+    ds impl 6
+
+[33mcommit 3c83b17a9be0f60bbe8285add1c70ab2926ab6c3[m
+Author: Diego Romero-Lovo <dromerolovo@gmail.com>
+Date:   Wed Feb 25 21:00:57 2026 -0800
+
+    ds impl 5
+
+[33mcommit e3cc0166a45d9859084e4859a23eb9b454ae6b0d[m
+Author: Diego Romero-Lovo <dromerolovo@gmail.com>
+Date:   Wed Feb 25 13:06:44 2026 -0800
+
+    ds impl 4
+
+[33mcommit f8e69efcf55713430babc4b3ac1960dff1603ff2[m
+Author: Diego Romero-Lovo <dromerolovo@gmail.com>
+Date:   Wed Feb 25 12:47:54 2026 -0800
+
+    ds impl 3
+
+[33mcommit ef719b511ff09e10b5172e5f2a5742f740d1b13c[m
+Author: Diego Romero-Lovo <dromerolovo@gmail.com>
+Date:   Tue Feb 24 23:25:02 2026 -0800
+
+    ds impl 2
+
+[33mcommit f8d24be2f033a5f55cad0d84b4a7d542c9b9c715[m
+Author: Diego Romero-Lovo <dromerolovo@gmail.com>
+Date:   Tue Feb 24 20:43:38 2026 -0800
+
+    ds impl 1
+
+[33mcommit 619251f385d4d75f9608c1aacf783dcca32899a5[m
+Author: Diego Romero-Lovo <dromerolovo@gmail.com>
+Date:   Tue Feb 24 17:51:33 2026 -0800
+
+    sidebar
+
+[33mcommit a358bfd55be18d64b793cc4c111aaef1cfe24ac5[m[33m ([m[1;31morigin/main[m[33m, [m[1;32mmain[m[33m)[m
+Author: Diego Romero-Lovo <dromerolovo@gmail.com>
+Date:   Wed Feb 18 22:18:25 2026 -0800
+
+    fix edge cases
+
+[33mcommit 2d3210ddcf4ee9afdb3d5f8f9dba0b55be2d371a[m[33m ([m[1;32mper-hundred-thousand[m[33m)[m
+Author: Diego Romero-Lovo <dromerolovo@gmail.com>
+Date:   Wed Feb 18 21:45:41 2026 -0800
+
+    per thousand complete
+
+[33mcommit 987c64652842c6eaa47f5fa696baf523bafffcef[m
+Author: Diego Romero-Lovo <dromerolovo@gmail.com>
+Date:   Wed Feb 18 20:50:46 2026 -0800
+
+    topics changed
+
+[33mcommit 52c13a1ed26542cd1e8fcb6ef68176648f9886fd[m
+Author: Diego Romero-Lovo <dromerolovo@gmail.com>
+Date:   Sat Feb 14 19:46:32 2026 -0800
+
+    feminicide
+
+[33mcommit df174280ba514bd76099265d3eec7eb6084a86e1[m
+Author: Diego Romero-Lovo <dromerolovo@gmail.com>
+Date:   Sat Feb 14 18:12:06 2026 -0800
+
+    violacion
+
+[33mcommit a7270e716501a7ccfe0b7d701c16dccb1ff16d8e[m[33m ([m[1;32mssot[m[33m)[m
+Author: Diego Romero-Lovo <dromerolovo@gmail.com>
+Date:   Mon Feb 9 10:54:08 2026 -0800
+
+    ssot wip 2
+
+[33mcommit 602373383bb3213bb8256f0a9f8bdfe6ed55b36a[m
+Author: Diego Romero-Lovo <dromerolovo@gmail.com>
+Date:   Sun Feb 8 23:27:10 2026 -0800
+
+    ssot wip 1
+
+[33mcommit 7e84986d9b251c0cce5034d7214f8e75a5fa2e69[m
+Author: Diego Romero-Lovo <dromerolovo@gmail.com>
+Date:   Fri Feb 6 16:02:47 2026 -0800
+
+    vercel changes
+
+[33mcommit d26068dbb1419587e150949754289c124a22ce95[m
+Author: Diego Romero-Lovo <dromerolovo@gmail.com>
+Date:   Fri Feb 6 15:44:11 2026 -0800
+
+    scatter graph resp
+
+[33mcommit 87fd8158dd29bc9be8e8d3ac553e5c87c83879f8[m
+Author: Diego Romero-Lovo <dromerolovo@gmail.com>
+Date:   Fri Feb 6 15:22:17 2026 -0800
+
+    map responsiveness
+
+[33mcommit 4280a3e664ef6f5d6438cb2bc08846498b222f66[m
+Author: Diego Romero-Lovo <dromerolovo@gmail.com>
+Date:   Mon Feb 2 20:22:08 2026 -0800
+
+    fix years filter
+
+[33mcommit 1713ff4523cfde42cd7b27d2131475e7cd520d14[m
+Author: Diego Romero-Lovo <dromerolovo@gmail.com>
+Date:   Mon Feb 2 18:45:00 2026 -0800
+
+    fix scatter initial state
+
+[33mcommit c1b5ac9d62d6dff86eef4a542a0799079ea19224[m
+Author: Diego Romero-Lovo <dromerolovo@gmail.com>
+Date:   Mon Feb 2 18:37:22 2026 -0800
+
+    fix departments filter checkbox
+
+[33mcommit b097338b74aec618e5282efd74c3adfed8efd400[m
+Author: Diego Romero-Lovo <dromerolovo@gmail.com>
+Date:   Mon Feb 2 17:57:52 2026 -0800
+
+    highlight effect
+
+[33mcommit 8043900941206cc0795cd715111510c053ed9309[m
+Author: Diego Romero-Lovo <dromerolovo@gmail.com>
+Date:   Mon Feb 2 17:17:10 2026 -0800
+
+    departments selected
+
+[33mcommit 103615fa24f90c594d1977cee3128a0553c00e88[m
+Author: Diego Romero-Lovo <dromerolovo@gmail.com>
+Date:   Sun Feb 1 16:59:40 2026 -0800
+
+    scatter state 5
+
+[33mcommit 9e0fa8eb0790405e71117190e05a23af8bfd865d[m
+Author: Diego Romero-Lovo <dromerolovo@gmail.com>
+Date:   Sun Feb 1 15:45:43 2026 -0800
+
+    scatter state 4
+
+[33mcommit ea93fc8912ce9b35ed9aff4b869064ba1e62f7f1[m
+Author: Diego Romero-Lovo <dromerolovo@gmail.com>
+Date:   Sun Feb 1 14:04:11 2026 -0800
+
+    departments name
+
+[33mcommit 8c58da54f978e5448335ff986e5e3610ffc4bc4a[m
+Author: Diego Romero-Lovo <dromerolovo@gmail.com>
+Date:   Sat Jan 31 11:20:47 2026 -0800
+
+    scatter state 3
+
+[33mcommit c526c62f12647316df5d0bccfb8bed68e938aa8c[m
+Author: Diego Romero-Lovo <dromerolovo@gmail.com>
+Date:   Sat Jan 31 01:02:50 2026 -0800
+
+    scatter state 2
+
+[33mcommit 3e8ebd37ca9c0056ef31a715189ecdcc09e33055[m
+Author: Diego Romero-Lovo <dromerolovo@gmail.com>
+Date:   Wed Jan 28 16:47:11 2026 -0800
+
+    scatter state 1
+
+[33mcommit 7ecca24307b1c3501fe10f92e0cda393a1e61f10[m
+Author: Diego Romero-Lovo <dromerolovo@gmail.com>
+Date:   Wed Jan 28 12:38:47 2026 -0800
+
+    fix intervals
+
+[33mcommit db5b1dfd289602af4b4f999a216e5d2a009b8dbb[m
+Author: Diego Romero-Lovo <dromerolovo@gmail.com>
+Date:   Mon Jan 26 22:45:43 2026 -0800
+
+    SSG
+
+[33mcommit 518ce2274aa59311c2e2fa59feb3f4a3176a480a[m
+Author: Diego Romero-Lovo <dromerolovo@gmail.com>
+Date:   Mon Jan 26 18:55:26 2026 -0800
+
+    comp var wip 4
+
+[33mcommit 405f6a36abd4112c148607f658015a0761fcf0ad[m
+Author: Diego Romero-Lovo <dromerolovo@gmail.com>
+Date:   Sun Jan 25 00:09:59 2026 -0800
+
+    comp var wip 3
+
+[33mcommit a360649d354b730072a69b9209e7fd8998bd9715[m
+Author: Diego Romero-Lovo <dromerolovo@gmail.com>
+Date:   Sat Jan 24 23:37:10 2026 -0800
+
+    comp var wip 2
+
+[33mcommit a1a0cf76d709d6e04fe185cc52d8ecd917bd3095[m
+Author: Diego Romero-Lovo <dromerolovo@gmail.com>
+Date:   Sat Jan 24 19:45:14 2026 -0800
+
+    comp var wip 1
+
+[33mcommit 33d78ba1acec70d9b67dc8b0d44a0ea3c8766f5d[m
+Author: Diego Romero-Lovo <dromerolovo@gmail.com>
+Date:   Sat Jan 24 15:47:29 2026 -0800
+
+    refactor union types
+
+[33mcommit 41c8059b2758fc6645e90f3cd698de9681aa6b55[m
+Author: Diego Romero-Lovo <dromerolovo@gmail.com>
+Date:   Sat Jan 24 12:59:17 2026 -0800
+
+    camera movement
+
+[33mcommit 6a6a3c297e4b1a0a0b4400acd50bdc21235957b0[m[33m ([m[1;32mtrafico-filters[m[33m)[m
+Author: Diego Romero-Lovo <dromerolovo@gmail.com>
+Date:   Fri Jan 23 18:19:29 2026 -0800
+
+    adding filters trafico
+
+[33mcommit 883cd1491a4edfe3f61e5ea49dfb3051e088f473[m
+Author: Diego Romero-Lovo <dromerolovo@gmail.com>
+Date:   Thu Jan 22 22:48:07 2026 -0800
+
+    filters component
+
+[33mcommit 2137db8bb7c16fa64584bc044f78caf5d5368492[m
+Author: Diego Romero-Lovo <dromerolovo@gmail.com>
+Date:   Thu Jan 22 22:08:51 2026 -0800
+
+    map central component
+
+[33mcommit cff573cbe95701ff93926fc19d3a95f7891ba48d[m
+Author: Diego Romero-Lovo <dromerolovo@gmail.com>
+Date:   Thu Jan 22 21:38:05 2026 -0800
+
+    embarazo
+
+[33mcommit 354f248dca40e96b684fd1629a3535432fe3db2f[m
+Author: Diego Romero-Lovo <dromerolovo@gmail.com>
+Date:   Thu Jan 22 16:54:23 2026 -0800
+
+    border
+
+[33mcommit cbd7a6444fe987de004fd7d99f5c44670821a33e[m
+Author: dromerolovo <dromerolovo@gmail.com>
+Date:   Tue Jan 20 12:23:21 2026 -0800
+
+    legend state
+
+[33mcommit ad7cfffa8d223fcf1f37bd43e203ab831739f014[m
+Author: dromerolovo <dromerolovo@gmail.com>
+Date:   Mon Jan 19 21:21:57 2026 -0800
+
+    classification strategy
+
+[33mcommit b5efc30ed6668c112e51cd661e0ae8e2676126dd[m
+Author: dromerolovo <dromerolovo@gmail.com>
+Date:   Thu Jan 8 22:09:23 2026 -0800
+
+    map state 3
+
+[33mcommit 8b0b2757da897078332d064613add3dbfd84c847[m
+Author: dromerolovo <dromerolovo@gmail.com>
+Date:   Thu Jan 8 17:57:55 2026 -0800
+
+    map state 2
+
+[33mcommit f4453867d7102ac9b9a3d1fb2a9a420c83445180[m
+Author: dromerolovo <dromerolovo@gmail.com>
+Date:   Thu Jan 8 17:29:54 2026 -0800
+
+    map state 1
+
+[33mcommit ea8a4c0b896d7122dea844ffeb32c1656cd0283f[m
+Author: dromerolovo <dromerolovo@gmail.com>
+Date:   Tue Jan 6 13:14:22 2026 -0800
+
+    raycasting & tooltip
+
+[33mcommit c7c7600fcd6cafcbbc6607c0c4f0e2573e9d0845[m
+Author: dromerolovo <dromerolovo@gmail.com>
+Date:   Mon Jan 5 22:22:09 2026 -0800
+
+    adding map 2
+
+[33mcommit 36d4a012f9cc526793a1deaa6eb26c1dd6613298[m
+Author: dromerolovo <dromerolovo@gmail.com>
+Date:   Mon Jan 5 21:11:43 2026 -0800
+
+    adding map 1
+
+[33mcommit 5672385f1a0b8bb9a62eab1acc6ef8cc334f7d66[m
+Author: dromerolovo <dromerolovo@gmail.com>
+Date:   Mon Jan 5 17:45:48 2026 -0800
+
+    set up 2
+
+[33mcommit 548c5720095e11b50ea690711ede411a7b2e94e2[m
+Author: dromerolovo <dromerolovo@gmail.com>
+Date:   Fri Jan 2 16:46:38 2026 -0800
+
+    set up 1
+
+[33mcommit c6b214b4036fa4c8a01aaf2e7eba67c35862cc00[m
+Author: dromerolovo <dromerolovo@gmail.com>
+Date:   Fri Jan 2 16:27:40 2026 -0800
+
+    initial commit
