@@ -7,8 +7,17 @@
         <app-map-filters></app-map-filters>
       </div>
     </div>
-    <div class="map-area">
+    <div class="right-column">
+      <div class="map-area">
         <app-map></app-map>
+      </div>
+      <div class="extra-area">
+        <app-context-data-insight 
+          [dataHighlight]="16" 
+          [description]="'There are multiple changes according to the data.'"
+          [values]="[1, 2, 6, 10, 15]"
+          [years]="[2018, 2019, 2020, 2021, 2022]"></app-context-data-insight>
+      </div>
     </div>
   </div>
 </div>

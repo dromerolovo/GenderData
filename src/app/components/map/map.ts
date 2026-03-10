@@ -157,10 +157,10 @@ export class MapComponent implements OnInit, OnDestroy {
       this.mouseHandler.handleMouseUp();
     });
 
-    canvas.addEventListener('wheel', (e: WheelEvent) => {
-      e.preventDefault();
-      this.cameraController.handleZoom(e.deltaY);
-    });
+    // canvas.addEventListener('wheel', (e: WheelEvent) => {
+    //   e.preventDefault();
+    //   this.cameraController.handleZoom(e.deltaY);
+    // });
 
     window.addEventListener('resize', () => this.onWindowResize());
   }

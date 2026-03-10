@@ -24,15 +24,11 @@
 .content-area {
   display: grid;
   grid-template-columns: 1fr 2fr;
-  grid-template-rows: 400px 180px;
-  grid-template-areas:
-    "filter  map"
-    "filter map";
+  height: calc(100vh - 215px);
   gap: 16px;
 }
 
 .filter-area {
-  grid-area: filter;
   background: #ffffff;
   border-radius: 12px;
   overflow: hidden;
@@ -43,12 +39,30 @@
   }
 }
 
+.right-column {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
 .map-area {
-  grid-area: map;
   background: #ffffff;
   box-shadow: 0 4px 24px rgba(139, 10, 245, 0.08), 0 1px 4px rgba(139, 10, 245, 0.04);
   border-radius: 12px;
   overflow: hidden;
+  height: calc(100vh - 215px);
+  flex-shrink: 0;
+}
+
+.extra-area {
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 24px rgba(139, 10, 245, 0.08), 0 1px 4px rgba(139, 10, 245, 0.04);
+  padding: 16px;
+  height: 320px;
+  flex-shrink: 0;
 }
 
 .density-area {
