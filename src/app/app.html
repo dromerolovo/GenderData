@@ -2,11 +2,8 @@
   <nz-sider class="menu-sidebar" nzCollapsible nzWidth="250px" nzBreakpoint="md" [(nzCollapsed)]="isCollapsed"
     [nzTrigger]="null">
     <div class="sidebar-logo">
-      <svg class="logo-icon" viewBox="0 0 24 24" focusable="false" width="32" height="32">
-        <path fill="#ED4192"
-          d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z" />
-      </svg>
-      <h1 *ngIf="!isCollapsed">Gen Data</h1>
+      <img class="logo-icon" src="svg/gender-data-logo.svg" alt="GenderData logo" />
+      <h1 class="logo" *ngIf="!isCollapsed">GenderData</h1>
     </div>
     <div class="sidebar-nav">
       <ul nz-menu nzTheme="light" nzMode="inline" [nzInlineCollapsed]="isCollapsed">

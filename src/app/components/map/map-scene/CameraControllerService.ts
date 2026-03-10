@@ -81,7 +81,7 @@ handlePan(deltaX: number, deltaY: number): void {
     this.updateCameraPosition();
   }
 
-  focusOnBounds(bounds: THREE.Box3, view: '2d' | '3d', padding = 1.3): void {
+  focusOnBounds(bounds: THREE.Box3, view: '2d' | '3d', padding = 1.5): void {
     if (!this.camera || bounds.isEmpty()) return;
 
     const size = new THREE.Vector3();

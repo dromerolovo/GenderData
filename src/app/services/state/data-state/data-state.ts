@@ -31,6 +31,8 @@ export class DataState {
       return data[filter['year']][filter['gender']][filter['metric']][filter['ageGroup']];
     } else if (topic === 'feminicide') {
       return data[filter['year']][filter['metric']];
+    } else if (topic === 'population') {
+      return data[filter['year']][filter['gender']];
     }
   }
 
@@ -45,6 +47,24 @@ export class DataState {
       ...this.getFilteredDataSet(features, topic, maleFilter),
       ...this.getFilteredDataSet(features, topic, femaleFilter),
     ];
+  }
+
+  getTotalPopulation(year: number): number | null {
+    const geoData = this.geoDataSignal();
+    if (!geoData) return null;
+    return geoData.features.reduce((sum: number, f: any) => {
+      return sum + (this.getFilteredData(f, 'population', { year, gender: 'all' }) ?? 0);
+    }, 0);
+  }
+
+  getDepartmentValue(department: string, topic: TopicKey, filter: Record<string, any>): number | null {
+    const geoData = this.geoDataSignal();
+    if (!geoData) return null;
+    const feature = geoData.features.find(
+      (f: any) => f.properties['departmentName'] === department
+    );
+    if (!feature) return null;
+    return this.getFilteredData(feature, topic, filter);
   }
 
   topicHasGender(topic: TopicKey): boolean {

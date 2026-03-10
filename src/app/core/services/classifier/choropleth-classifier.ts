@@ -68,6 +68,11 @@ export class ChoroplethClassifier {
       }
       this.intervals = this.computeIntervals(incidences, new JenksClassifier(), true);
     }
+
+    if (topic == 'population') {
+      this.intervals = this.computeIntervals(incidences, new Log10Classifer(), true);
+      return;
+    }
   }
 
   getValuesFromExtrusion(value : number) : any {

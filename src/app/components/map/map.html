@@ -9,8 +9,8 @@
   }
   
   <div class="map-label__population">
-    <nz-icon nzType="team" nzTheme="outline"></nz-icon>
-    <span class="body-small">34.569.580 hab.</span>
+    <img class="logo-icon" src="svg/population.svg" alt="Population icon" />
+    <span class="body-small">{{ departmentValue !== null ? (departmentValue | number) + ' hab.' : '' }}</span>
   </div>
 </div>
 

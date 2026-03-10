@@ -1,71 +1,61 @@
+@use '../../../styles/tokens/colors' as *;
+
 .page-container {
   max-width: 1400px;
   margin: 0 auto;
-  height: 100vh;
+  padding-bottom: 24px;
 }
-
 
 .page-title {
   font-size: 32px;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.85);
+  color: $color-purple-800;
+  margin: 0;
+}
+
+.body-small {
   margin: 0 0 24px 0;
-  padding-bottom: 16px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .content-area {
-  padding: 0;
-  height: calc(100vh - 140px);
-  overflow: hidden;
-}
-
-.scatter-content {
-  height: 100%;
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  grid-template-rows: calc(100vh - 220px);
   gap: 16px;
+  transition: grid-template-columns 0.3s ease;
+
+  &--collapsed {
+    grid-template-columns: 44px 1fr;
+  }
 }
 
-.sidebar {
-  width: 400px;
-  min-width: 400px;
-  height: 100%;
+.filter-area {
+  background: #ffffff;
+  border: 1px solid $color-purple-100;
+  border-radius: 12px;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  position: relative;
-  overflow: hidden;
-  transition: width 0.3s ease, min-width 0.3s ease;
 
-  &::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    right: 0;
-    bottom: 100px;
-    width: 1px;
-    background: rgba(255, 255, 255, 0.08);
-    transition: opacity 0.3s ease;
-  }
-
-  &.sidebar-collapsed {
-    width: 44px;
-    min-width: 44px;
-
-    &::after {
-      opacity: 0;
-    }
+  &__scroll {
+    flex: 1;
+    min-height: 0;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
   }
 }
 
-.sidebar > app-comparison-section {
-  height: 100%;
-  min-height: 0;
+.filter-area__scroll > app-comparison-section {
   display: block;
+  flex: 1;
+  min-height: 0;
 }
 
 .chart-area {
-  flex: 1;
-  min-width: 0;
-  height: 100%;
-  padding: 30px;
+  background: #ffffff;
+  border: 1px solid $color-purple-100;
+  border-radius: 12px;
+  overflow: auto;
+  padding: 24px;
 }

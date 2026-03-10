@@ -166,17 +166,17 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
             title: {
               display: true,
               text: 'Variable A',
-              color: 'rgba(255, 255, 255, 0.85)',
+              color: '#3D046C',
               font: {
                 size: 14,
                 weight: 'bold'
               }
             },
             grid: {
-              color: 'rgba(255, 255, 255, 0.1)'
+              color: '#E8CEFD'
             },
             ticks: {
-              color: 'rgba(255, 255, 255, 0.7)',
+              color: '#64748B',
               callback: function(value) {
                 const crosshairPoint = (this.chart.options as any).crosshairPoint;
                 if (crosshairPoint) {
@@ -213,17 +213,17 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
             title: {
               display: true,
               text: 'Variable B',
-              color: 'rgba(255, 255, 255, 0.85)',
+              color: '#3D046C',
               font: {
                 size: 14,
                 weight: 'bold'
               }
             },
             grid: {
-              color: 'rgba(255, 255, 255, 0.1)'
+              color: '#E8CEFD'
             },
             ticks: {
-              color: 'rgba(255, 255, 255, 0.7)',
+              color: '#64748B',
               callback: function(value) {
                 const crosshairPoint = (this.chart.options as any).crosshairPoint;
                 if (crosshairPoint) {
@@ -243,7 +243,7 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
         plugins: {
           legend: {
             labels: {
-              color: 'rgba(255, 255, 255, 0.85)',
+              color: '#3D046C',
               font: {
                 size: 14
               }

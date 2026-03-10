@@ -65,6 +65,10 @@ export class MapDensityScale {
   get metricLabel(): string {
     const options = this.metricOptions();
     const current = this.currentMetric();
-    return options?.find(opt => opt.value === current)?.label ?? '';
+    const activeTopic = this.mapState.mapState$().activeTopicKey;
+    if(activeTopic === 'population') {
+      return "Población";
+    }
+    return options?.find(opt => opt.value === current)?.label ?? 'Casos';
   }
 }

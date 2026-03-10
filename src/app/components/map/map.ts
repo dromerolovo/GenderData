@@ -78,9 +78,11 @@ export class MapComponent implements OnInit, OnDestroy {
       if (geoData) {
         const topic = state.activeTopicKey;
         const filter = this.mapState.getFilter();
-        const scaleValues = this.dataState.topicHasGender(topic)
+        const gender = filter['gender'];
+        const scaleValues = this.dataState.topicHasGender(topic) && gender !== 'all'
           ? this.dataState.getGenderCombinedDataSet(geoData.features, topic, filter)
           : this.dataState.getFilteredDataSet(geoData.features, topic, filter);
+        console.log('Scale values:', scaleValues);
         this.classifier.loadData(scaleValues, topic, filter);
         this.legendState.updateLegendState(this.classifier.getIntervals(), this.classifier.getColors());
         this.processGeoData(geoData, view);
@@ -104,6 +106,10 @@ export class MapComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     if (isPlatformBrowser(this.platformId)) {
+      if (this.departmentSelectionMode) {
+        this.mapState.setActiveTopicKey('population');
+        this.mapState.setFilter('population', { year: 2024, gender: 'all' });
+      }
       this.sceneManager.initScene(this.canvasContainer.nativeElement);
       this.cameraController.setCamera(this.sceneManager.getCamera());
       this.setupControls();
@@ -291,10 +297,22 @@ export class MapComponent implements OnInit, OnDestroy {
   get activeGenderLabel(): string {                                                                                                                                    
     const topic = this.mapState.mapState$().activeTopicKey;                                                                                                            
     const filter = this.mapState.getActiveFilter();        
-    return getFilterOptions(topic, 'gender').find(opt => opt.value === filter['gender'])?.label ?? '';                                                                         
+    return getFilterOptions(topic, 'gender').find(opt => opt.value === filter['gender'])?.label ?? 'Mujer';                                                                         
   }   
 
   get departmentSelected() : string | null {
     return this.mapState.getSelectedDepartment();
+  }
+
+  get departmentValue(): number | null {
+    if (this.departmentSelectionMode) {
+      const department = this.mapState.getSelectedDepartment();
+      if (!department) return null;
+      const topic = this.mapState.mapState$().activeTopicKey;
+      const filter = this.mapState.getActiveFilter();
+      return this.dataState.getDepartmentValue(department, topic, filter);
+    }
+    const year = this.mapState.getActiveFilter()['year'];
+    return this.dataState.getTotalPopulation(year);
   }
 }

@@ -1,13 +1,14 @@
 <div class="page-container">
-  <h1 class="page-title">Comparacion de variables</h1>
-  <div class="content-area">
-    <div class="scatter-content">
-      <div class="sidebar" [class.sidebar-collapsed]="!sidebarOpen">
+  <h1 class="page-title">Comparación de variables</h1>
+  <p class="body-small">Exploración y comparación de indicadores por departamento.</p>
+  <div class="content-area" [class.content-area--collapsed]="!sidebarOpen">
+    <div class="filter-area">
+      <div class="filter-area__scroll">
         <app-comparison-section (sectionVisibleChange)="sidebarOpen = $event"></app-comparison-section>
       </div>
-      <div class="chart-area">
-        <app-scatter-chart></app-scatter-chart>
-      </div>
+    </div>
+    <div class="chart-area">
+      <app-scatter-chart></app-scatter-chart>
     </div>
   </div>
 </div>
