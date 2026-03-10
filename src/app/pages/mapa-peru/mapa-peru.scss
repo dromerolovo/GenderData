@@ -34,9 +34,9 @@
 .filter-area {
   grid-area: filter;
   background: #ffffff;
-  border: 1px solid $color-purple-100;
   border-radius: 12px;
   overflow: hidden;
+  box-shadow: 0 4px 24px rgba(139, 10, 245, 0.08), 0 1px 4px rgba(139, 10, 245, 0.04);
 
   &__scroll {
     padding: 16px;
@@ -46,7 +46,7 @@
 .map-area {
   grid-area: map;
   background: #ffffff;
-  border: 1px solid $color-purple-100;
+  box-shadow: 0 4px 24px rgba(139, 10, 245, 0.08), 0 1px 4px rgba(139, 10, 245, 0.04);
   border-radius: 12px;
   overflow: hidden;
 }
