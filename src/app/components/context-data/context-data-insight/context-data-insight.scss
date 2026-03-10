@@ -1,9 +1,85 @@
 @use '../../../styles/tokens/colors' as *;
 @use '../../../styles/tokens/typography' as *;
 
-.insight-label {
+.insight-label-var1 {
     font-size: 48px;
     font-weight: 500;
     font-family: $font-family-base;
-    
+    color: $color-purple-800;
+}
+
+.insight-label-var2 {
+    font-size: 48px;
+    font-weight: 500;
+    font-family: $font-family-base;
+    color: $color-pink-secondary-800;
+}
+
+.insight-label-var3 {
+    font-size: 48px;
+    font-weight: 500;
+    font-family: $font-family-base;
+    color: $color-orange-secondary-800;
+}
+
+.insight-description {
+    font-size: $font-body-small;
+    font-family: $font-family-base;
+    color: #1C0231;
+}
+
+.insight-card {
+    background: $color-purple-50;
+    border-radius: 16px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: fit-content;
+    min-width: 220px;
+
+    .insight-description {
+        margin: 0;
+        max-width: 180px;
+    }
+}
+
+.insight-chart {
+    margin-top: 12px;
+}
+
+.bars-area {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    height: 80px;
+}
+
+.bar-column {
+    flex: 1;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.bar {
+    width: 100%;
+    min-height: 8px;
+    border-radius: 4px 4px 0 0;
+    background: linear-gradient(to top, $color-purple-400, $color-purple-100);
+}
+
+.bars-labels {
+    display: flex;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.bar-label {
+    flex: 1;
+    text-align: center;
+    font-size: 11px;
+    font-family: $font-family-base;
+    color: $color-purple-900;
 }
