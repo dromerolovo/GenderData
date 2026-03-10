@@ -23,6 +23,7 @@ export class MapFilters implements OnInit {
 
   availableTopics = computed(() =>
     (Object.keys(TOPICS) as TopicKey[])
+      .filter(key => key !== 'population')
       .map(key => ({ label: getTopicLabel(key), value: key }))
   );
 

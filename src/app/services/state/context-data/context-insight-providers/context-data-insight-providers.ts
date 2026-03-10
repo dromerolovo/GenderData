@@ -50,9 +50,11 @@ export class FiveYearInsightProvider implements IContextInsightProvider {
         const yr1 = values[0];
         const growth = yr1 ? ((yr5 - yr1) / yr1) * 100 : 0;
 
+        const growthDescription = growth >= 0 ? 'crecieron' : 'disminuyeron';
+
         return {
-            dataHighlight: `${Math.round(growth)}`,
-            description: `En los ultimos 5 años, los casos de ${TOPICS[topic].label.toLocaleLowerCase()} crecieron en ${Math.round(growth)}%`,
+            dataHighlight: `${Math.abs(Math.round(growth))}`,
+            description: `En los ultimos 5 años, los casos de ${TOPICS[topic].label.toLocaleLowerCase()} ${growthDescription} en ${Math.abs(Math.round(growth))}%`,
             values,
             years: lastFiveYears,
         };

@@ -2,7 +2,7 @@ import { Option, TopicShape, FilterDescriptor } from '../../types/FilterTypes';
 
 export const TOPICS = {
   'human-trafficking': {
-    label: 'Tráfico de Personas',
+    label: 'Trata de Personas',
     routeSlug: 'trafico-personas',
     jsonKey: 'humanTraffickingData',
     filters: {
@@ -24,8 +24,9 @@ export const TOPICS = {
         key: 'gender',
         label: 'Género',
         options: [
-          { label: 'Masculino', value: 'male' },
           { label: 'Femenino', value: 'female' },
+          { label: 'Masculino', value: 'male' },
+          
         ],
       },
       metric: {
@@ -102,8 +103,9 @@ export const TOPICS = {
         key: 'gender',
         label: 'Género',
         options: [
-          {label: 'Hombre', value: 'male'},
-          {label: 'Mujer', value: 'female'}
+          {label: 'Mujer', value: 'female'},
+          {label: 'Hombre', value: 'male'}
+          
         ]
       },
       metric: {

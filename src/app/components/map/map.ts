@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, ElementRef, ViewChild, PLATFORM_ID, inject, ChangeDetectorRef, effect, Input } from '@angular/core';
+import { Component, OnInit, OnDestroy, ElementRef, ViewChild, PLATFORM_ID, inject, ChangeDetectorRef, effect, Input, HostListener } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import * as THREE from 'three';
@@ -17,7 +17,7 @@ import { MapFilters } from "./map-filters/map-filters";
 import { MapDisplayControls } from './map-display-controls/map-display-controls';
 import { MapDensityScale } from './map-density-scale/map-density-scale';
 import { FormsModule } from '@angular/forms';
-import { getFilterOptions, TOPICS } from '../../core/ssot/topics';
+import { getFilterOptions, TOPICS, TopicKey } from '../../core/ssot/topics';
 
 @Component({
   selector: 'app-map',
@@ -51,7 +51,8 @@ export class MapComponent implements OnInit, OnDestroy {
 
   private dataState = inject(DataState);
   private animationId?: number;
-  
+  private previousTopicKey?: TopicKey;
+
   autoRotate = true;
 
   get tooltipVisible() { return this.mouseHandler.tooltipVisible; }
@@ -107,6 +108,7 @@ export class MapComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     if (isPlatformBrowser(this.platformId)) {
       if (this.departmentSelectionMode) {
+        this.previousTopicKey = this.mapState.mapState$().activeTopicKey;
         this.mapState.setActiveTopicKey('population');
         this.mapState.setFilter('population', { year: 2024, gender: 'all' });
       }
@@ -122,6 +124,9 @@ export class MapComponent implements OnInit, OnDestroy {
       cancelAnimationFrame(this.animationId);
     }
     this.sceneManager.dispose();
+    if (this.departmentSelectionMode && this.previousTopicKey) {
+      this.mapState.setActiveTopicKey(this.previousTopicKey);
+    }
   }
 
   private setupControls(): void {
@@ -157,10 +162,6 @@ export class MapComponent implements OnInit, OnDestroy {
       this.mouseHandler.handleMouseUp();
     });
 
-    canvas.addEventListener('mouseleave', () => {
-      this.mouseHandler.clearHoveredMesh();
-      this.cdr.detectChanges();
-    });
 
     // canvas.addEventListener('wheel', (e: WheelEvent) => {
     //   e.preventDefault();
@@ -274,6 +275,11 @@ export class MapComponent implements OnInit, OnDestroy {
     departmentMeshes.forEach(mesh => bounds.expandByObject(mesh));
 
     this.cameraController.focusOnBounds(bounds, this.mapState.displayView$());
+  }
+
+  @HostListener('mouseleave')
+  onHostMouseLeave(): void {
+    this.mouseHandler.clearHoveredMesh();
   }
 
   toggleAutoRotate(): void {
