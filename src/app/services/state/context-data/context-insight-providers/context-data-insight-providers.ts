@@ -61,9 +61,10 @@ export class CasesPerDayInsightProvider implements IContextInsightProvider {
         const lastYearValue = values[values.length - 1];
         const casesPerDay = lastYearValue / 365;
 
+
         return {
-            dataHighlight: `${Math.round(casesPerDay)}/día`,
-            description: `En Perú, cada 24 horas ${Math.round(casesPerDay)} ${TOPICS[topic].slogan1}`,
+            dataHighlight: `${Math.ceil(casesPerDay)}/día`,
+            description: `En Perú, cada 24 horas ${Math.ceil(casesPerDay)} ${TOPICS[topic].slogan1}`,
             values: values,
             years: lastFiveYears,
         };
