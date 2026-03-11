@@ -1,11 +1,11 @@
-<div class="insight-card">
-  <span class="insight-label-var1">{{ dataHighlight }}</span>
+<div [class]="cardClass">
+  <span [class]="labelClass">{{ dataHighlight }}</span>
   <p class="insight-description">{{ description }}</p>
   <div class="insight-chart">
     <div class="bars-area">
       @for (height of barHeights; track $index) {
         <div class="bar-column">
-          <div class="bar" [style.height.%]="height"></div>
+          <div [class]="barClass" [style.height.%]="height"></div>
         </div>
       }
     </div>

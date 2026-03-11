@@ -14,6 +14,11 @@ export class ContextDataInsight implements OnChanges {
   @Input() description!: String;
   @Input() values!: [Number, Number, Number, Number, Number];
   @Input() years!: [Number, Number, Number, Number, Number];
+  @Input() variant: 1 | 2 | 3 = 1;
+
+  get labelClass(): string { return `insight-label-var${this.variant}`; }
+  get cardClass(): string { return `insight-card insight-card--var${this.variant}`; }
+  get barClass(): string { return `bar bar--var${this.variant}`; }
 
   barHeights: number[] = [];
 

@@ -5,6 +5,8 @@ import { DataState } from '../../../services/state/data-state/data-state';
 import { ContextDataInsight as ContextDataInsightType } from '../../../services/state/context-data/context-insight-providers/context-data-insight';
 import { ContextDataInsight } from '../context-data-insight/context-data-insight';
 
+type InsightEntry = { data: ContextDataInsightType; variant: 1 | 2 | 3 };
+
 @Component({
   selector: 'app-context-data-area',
   imports: [ContextDataInsight],
@@ -18,17 +20,17 @@ export class ContextDataArea {
 
   private activeTopic = computed(() => this.mapState.mapState$().activeTopicKey);
 
-  insight = signal<ContextDataInsightType[] | null>(null);
+  insights = signal<InsightEntry[] | null>(null);
 
   constructor() {
     effect(() => {
       this.activeTopic();
       this.dataState.geoData$();
       untracked(() => {
-        this.insight.set([
-          this.contextDataBuilder.buildContextDataInsight('five-year-growth'),
-          this.contextDataBuilder.buildContextDataInsight('cases-per-hour'),
-          this.contextDataBuilder.buildContextDataInsight('five-year-growth'),
+        this.insights.set([
+          { data: this.contextDataBuilder.buildContextDataInsight('five-year-growth'), variant: 1 },
+          { data: this.contextDataBuilder.buildContextDataInsight('cases-per-hour'), variant: 2 },
+          { data: this.contextDataBuilder.buildContextDataInsight('five-year-growth'), variant: 3 },
         ]);
       });
     });

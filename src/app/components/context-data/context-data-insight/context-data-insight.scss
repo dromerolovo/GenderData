@@ -34,7 +34,6 @@
 }
 
 .insight-card {
-    background: $color-purple-50;
     border-radius: 16px;
     padding: 24px;
     display: flex;
@@ -73,7 +72,10 @@
     width: 15px;
     min-height: 8px;
     border-radius: 4px 4px 0 0;
-    background: linear-gradient(to top, $color-purple-400, $color-purple-100);
+
+    &--var1 { background: linear-gradient(to top, $color-purple-100, $color-purple-400); }
+    &--var2 { background: linear-gradient(to top, $color-purple-100, $color-pink-secondary-400); }
+    &--var3 { background: linear-gradient(to top, $color-pink-secondary-100, $color-orange-secondary-400); }
 }
 
 .bars-labels {
@@ -89,3 +91,7 @@
     font-family: $font-family-base;
     color: $color-purple-900;
 }
+
+.insight-card--var1 { background: $color-purple-50; }
+.insight-card--var2 { background: $color-pink-secondary-50; }
+.insight-card--var3 { background: $color-orange-secondary-50; }
