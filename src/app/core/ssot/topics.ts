@@ -5,6 +5,7 @@ export const TOPICS = {
     label: 'Trata de Personas',
     routeSlug: 'trafico-personas',
     jsonKey: 'humanTraffickingData',
+    slogan1: 'personas son traficadas',
     filters: {
       year: {
         key: 'year',
@@ -58,6 +59,7 @@ export const TOPICS = {
     label: 'Embarazo Adolescente',
     routeSlug: 'embarazo-adolescente',
     jsonKey: 'teenagePregnancyData',
+    slogan1: 'embarazos adolescentes se reportan',
     filters: {
       year: {
         key: 'year',
@@ -86,6 +88,7 @@ export const TOPICS = {
     label: 'Violación',
     routeSlug: 'violacion',
     jsonKey: 'rapeData',
+    slogan1: 'personas son violadas',
     filters: {
       year: {
         key: 'year',
@@ -136,6 +139,7 @@ export const TOPICS = {
     label: 'Feminicidio',
     routeSlug: 'feminicidio',
     jsonKey: 'feminicideData',
+    slogan1: 'feminicidios se producen',
     filters: {
       year: {
         key: 'year',
@@ -167,6 +171,7 @@ export const TOPICS = {
     label: 'Población',
     routeSlug: 'poblacion',
     jsonKey: 'populationData',
+    slogan1: '',
     filters: {
       year: {
         key: 'year',

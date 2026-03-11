@@ -70,4 +70,13 @@ export class DataState {
   topicHasGender(topic: TopicKey): boolean {
     return 'gender' in TOPICS[topic].filters;
   }
+
+  getTotalForTopicAndYear(topic: TopicKey, year: number): number {
+    const geoData = this.geoDataSignal();
+    if (!geoData) return 0;
+    const topicKey = TOPICS[topic].jsonKey;
+    return geoData.features.reduce((sum: number, f: any) => {
+      return sum + (f.properties[topicKey]?.[year]?.['total'] ?? 0);
+    }, 0);
+  }
 }

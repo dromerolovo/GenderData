@@ -1,5 +1,7 @@
 :host {
-  display: block;
+  display: flex;
+  flex-direction: row;
+  gap: 16px;
   background: #ffffff;
   border-radius: 12px;
   box-shadow: 0 4px 24px rgba(139, 10, 245, 0.08), 0 1px 4px rgba(139, 10, 245, 0.04);

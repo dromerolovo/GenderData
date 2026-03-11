@@ -6,4 +6,4 @@ export type ContextDataInsight = {
 }
 
 
-export type ContextDataInsightType = 'five-year-growth';
+export type ContextDataInsightType = 'five-year-growth' | 'cases-per-hour';

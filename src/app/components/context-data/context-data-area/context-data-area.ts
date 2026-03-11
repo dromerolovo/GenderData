@@ -18,14 +18,18 @@ export class ContextDataArea {
 
   private activeTopic = computed(() => this.mapState.mapState$().activeTopicKey);
 
-  insight = signal<ContextDataInsightType | null>(null);
+  insight = signal<ContextDataInsightType[] | null>(null);
 
   constructor() {
     effect(() => {
       this.activeTopic();
       this.dataState.geoData$();
       untracked(() => {
-        this.insight.set(this.contextDataBuilder.buildContextDataInsight('five-year-growth'));
+        this.insight.set([
+          this.contextDataBuilder.buildContextDataInsight('five-year-growth'),
+          this.contextDataBuilder.buildContextDataInsight('cases-per-hour'),
+          this.contextDataBuilder.buildContextDataInsight('five-year-growth'),
+        ]);
       });
     });
   }
