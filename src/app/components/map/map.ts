@@ -85,7 +85,10 @@ export class MapComponent implements OnInit, OnDestroy {
           : this.dataState.getFilteredDataSet(geoData.features, topic, filter);
         console.log('Scale values:', scaleValues);
         this.classifier.loadData(scaleValues, topic, filter);
-        this.legendState.updateLegendState(this.classifier.getIntervals(), this.classifier.getColors());
+        const validValues = scaleValues.filter((v): v is number => v != null);
+        const dataMin = validValues.length ? Math.min(...validValues) : 0;
+        const dataMax = validValues.length ? Math.max(...validValues) : 0;
+        this.legendState.updateLegendState(this.classifier.getIntervals(), this.classifier.getColors(), dataMin, dataMax);
         this.processGeoData(geoData, view);
 
         if (this.departmentSelectionMode) {

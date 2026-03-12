@@ -10,6 +10,8 @@ export interface LegendInterval {
 
 export interface LegendStateModel {
   intervals: LegendInterval[];
+  dataMin: number;
+  dataMax: number;
 }
 
 @Injectable({
@@ -18,16 +20,18 @@ export interface LegendStateModel {
 export class LegendState {
   private legendStateSignal = signal<LegendStateModel>({
     intervals: [],
+    dataMin: 0,
+    dataMax: 0,
   });
 
   public legendState$ = this.legendStateSignal.asReadonly();
 
-  updateLegendState(intervals: number[], colors: number[]) {
+  updateLegendState(intervals: number[], colors: number[], dataMin: number, dataMax: number) {
     const legendIntervals: LegendInterval[] = intervals.map((min, index) => ({
       min: min,
       max: index < intervals.length - 1 ? intervals[index + 1] : null,
       color: colors[index],
     }))
-    this.legendStateSignal.set({ intervals: legendIntervals });
+    this.legendStateSignal.set({ intervals: legendIntervals, dataMin, dataMax });
   }
 }

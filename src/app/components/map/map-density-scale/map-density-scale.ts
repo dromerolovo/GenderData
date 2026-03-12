@@ -17,15 +17,9 @@ export class MapDensityScale {
   public legendState = inject(LegendState);
   public mapState = inject(MapState);
 
-  readonly scaleMin = computed(() => {
-    const intervals = this.legendState.legendState$().intervals;
-    return intervals.length ? intervals[0].min : 0;
-  });
+  readonly scaleMin = computed(() => this.legendState.legendState$().dataMin);
 
-  readonly scaleMax = computed(() => {
-    const intervals = this.legendState.legendState$().intervals;
-    return intervals.length ? intervals[intervals.length - 1].min : 0;
-  });
+  readonly scaleMax = computed(() => this.legendState.legendState$().dataMax);
 
   readonly scaleMid = computed(() =>
     Math.round((this.scaleMin() + this.scaleMax()) / 2)
