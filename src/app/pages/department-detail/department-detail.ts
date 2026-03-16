@@ -13,7 +13,7 @@ import { MapState } from '../../services/state/map-state/map-state';
 export class DepartmentDetail implements OnInit {
   private mapState = inject(MapState);
 
-  selectedDepartment = 'Lima';
+  selectedDepartment = '';
   selectedMetric: 'cases' | 'rate' = 'cases';
 
   readonly departments = [
@@ -52,6 +52,8 @@ export class DepartmentDetail implements OnInit {
   ];
 
   ngOnInit(): void {
+    const existing = this.mapState.getSelectedDepartment();
+    this.selectedDepartment = existing ?? 'Lima';
     this.mapState.setSelectedDepartment(this.selectedDepartment);
   }
 

@@ -1,6 +1,7 @@
 import { Component, OnInit, OnDestroy, ElementRef, ViewChild, PLATFORM_ID, inject, ChangeDetectorRef, effect, Input, HostListener } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { NzIconModule } from 'ng-zorro-antd/icon';
+import { Router } from '@angular/router';
 import * as THREE from 'three';
 import { MapState } from '../../services/state/map-state/map-state';
 import { DataState } from '../../services/state/data-state/data-state';
@@ -50,6 +51,7 @@ export class MapComponent implements OnInit, OnDestroy {
   // private tooltipConnector = inject(TooltipConnectorService);
 
   private dataState = inject(DataState);
+  private router = inject(Router);
   private animationId?: number;
   private previousTopicKey?: TopicKey;
 
@@ -140,10 +142,12 @@ export class MapComponent implements OnInit, OnDestroy {
     });
 
     canvas.addEventListener('mousedown', (e: MouseEvent) => {
+      if (this.departmentSelectionMode) return;
       this.mouseHandler.handleMouseDown(e);
     });
 
     canvas.addEventListener('mousemove', (e: MouseEvent) => {
+      if (this.departmentSelectionMode) return;
       const result = this.mouseHandler.handleMouseMove(
         e,
         canvas,
@@ -162,7 +166,26 @@ export class MapComponent implements OnInit, OnDestroy {
     });
 
     canvas.addEventListener('mouseup', () => {
+      if (this.departmentSelectionMode) return;
       this.mouseHandler.handleMouseUp();
+    });
+
+    canvas.addEventListener('dblclick', (e: MouseEvent) => {
+      const rect = canvas.getBoundingClientRect();
+      const mouse = new THREE.Vector2(
+        ((e.clientX - rect.left) / rect.width) * 2 - 1,
+        -((e.clientY - rect.top) / rect.height) * 2 + 1
+      );
+      const raycaster = new THREE.Raycaster();
+      raycaster.setFromCamera(mouse, this.sceneManager.getCamera());
+      const intersects = raycaster.intersectObjects(this.sceneManager.getScene().children);
+      if (intersects.length > 0) {
+        const name = intersects[0].object.userData?.['name'];
+        if (name) {
+          this.mapState.setSelectedDepartment(name);
+          this.router.navigate(['/perfil-regional']);
+        }
+      }
     });
 
 
@@ -193,10 +216,16 @@ export class MapComponent implements OnInit, OnDestroy {
       const values = this.classifier.getValuesFromExtrusion(incidences);
       const featureDepartment = this.normalizeDepartmentName(String(feature?.properties?.['departmentName'] ?? ''));
       const isSelectedDepartment = !!normalizedSelectedDepartment && featureDepartment === normalizedSelectedDepartment;
-      const colorForExtrusion =
-        normalizedSelectedDepartment && hasSelectedDepartmentMatch && !isSelectedDepartment
-          ? lowestDensityColor
-          : values.colorForExtrusion;
+
+      let colorForExtrusion: number;
+      if (this.departmentSelectionMode) {
+        colorForExtrusion = isSelectedDepartment ? 0xEB476F : lowestDensityColor;
+      } else {
+        colorForExtrusion =
+          normalizedSelectedDepartment && hasSelectedDepartmentMatch && !isSelectedDepartment
+            ? lowestDensityColor
+            : values.colorForExtrusion;
+      }
 
       const { meshes, borders } = this.geometryBuilder.createExtrudedRegion(
         feature,

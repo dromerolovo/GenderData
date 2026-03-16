@@ -12,15 +12,15 @@
           <nz-icon nzType="home" nzTheme="outline"></nz-icon>
           <span>Home</span>
         </li>
-        <li nz-menu-item (click)="navigateToMap()">
+        <li nz-menu-item (click)="navigateToMap()" routerLinkActive="ant-menu-item-selected" [routerLinkActiveOptions]="{exact:true}" routerLink="/mapa-peru">
           <nz-icon nzType="compass" nzTheme="outline"></nz-icon>
           <span>Indicadores</span>
         </li>
-        <li nz-menu-item (click)="navigateToDepartmentDetail()">
+        <li nz-menu-item routerLink="/perfil-regional" routerLinkActive="ant-menu-item-selected" [routerLinkActiveOptions]="{exact:true}">
           <nz-icon nzType="fund" nzTheme="outline"></nz-icon>
           <span>Perfil regional</span>
         </li>
-        <li nz-menu-item (click)="navigateToScatter()">
+        <li nz-menu-item routerLink="/comparacion" routerLinkActive="ant-menu-item-selected" [routerLinkActiveOptions]="{exact:true}">
           <nz-icon nzType="line-chart" nzTheme="outline"></nz-icon>
           <span>Comparación</span>
         </li>

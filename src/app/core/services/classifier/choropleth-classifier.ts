@@ -80,7 +80,7 @@ export class ChoroplethClassifier {
   }
 
   private computeIntervals(incidences: number[], strategy: IClassifierProvider, asIntegers: boolean = false) : number[] {
-    const intervals = strategy.getIntervals(incidences, this.colors.length - 1);
+    const intervals = strategy.getIntervals(incidences, this.colors.length);
 
     if(asIntegers) {
       const fixedIntervals = intervals.map((val) => Math.floor(val));

@@ -15,7 +15,9 @@
 </div>
 
 <div #canvasContainer class="canvas-container"></div>
-<app-map-density-scale></app-map-density-scale>
+@if(!departmentSelectionMode) {
+  <app-map-density-scale></app-map-density-scale>
+}
 
 @if(!departmentSelectionMode) {
 <div class="year-filter-map">
@@ -32,7 +34,7 @@
 
 <!-- <app-map-legend></app-map-legend> -->
 
-<div *ngIf="tooltipVisible" class="tooltip" [style.left.px]="tooltipPosition.x" [style.top.px]="tooltipPosition.y">
+<div *ngIf="tooltipVisible && !departmentSelectionMode" class="tooltip" [style.left.px]="tooltipPosition.x" [style.top.px]="tooltipPosition.y">
   <div class="tooltip-content">
     <h4>{{ tooltipContent.name }}</h4>
     <p>{{ activeMetricLabel }}: {{ formattedTooltipValue }}</p>

@@ -7,7 +7,7 @@ export class DownwardsHalfClassifier implements IClassifierProvider {
         let max = sorted[sorted.length - 1];
 
         let maxPrep = max
-        for(let i = 0; i < numberOfClasses; i++) {
+        for(let i = 0; i < numberOfClasses - 1; i++) {
             let value = maxPrep / Math.pow(2, i);
             intervals.push(value);
         }
