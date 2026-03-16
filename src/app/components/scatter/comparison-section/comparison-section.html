@@ -1,20 +1,17 @@
 <div class="comparison-section" [class.section-collapsed]="!sectionVisible">
-	<div class="toggle-bar">
+	<!-- <div class="toggle-bar">
 		<nz-icon
 		  class="section-toggle"
 		  [nzType]="sectionVisible ? 'menu-fold' : 'menu-unfold'"
 		  nzTheme="outline"
 		  (click)="toggleSection()">
 		</nz-icon>
-	</div>
+	</div> -->
 
 	<div class="section-body">
 		<div class="section-header">
-			<div>
-				<div class="section-title">Comparación</div>
-				<div class="section-subtitle">Selecciona dos variables y compara sus filtros</div>
-			</div>
-			<button (click)="processFilters()" class="btn-primary">Comparar</button>
+			<p class="heading-small heading-card">Seleccione dos indicadores</p>
+			<!-- <button (click)="processFilters()" class="btn-primary">Comparar</button> -->
 		</div>
 
 		<div class="comparison-scroll">

@@ -1,6 +1,6 @@
 <div class="page-container">
   <h1 class="page-title">Comparación de variables</h1>
-  <p class="body-small">Exploración y comparación de indicadores por departamento.</p>
+  <p class="page-description body-small">Exploración y comparación de indicadores por departamento.</p>
   <div class="content-area" [class.content-area--collapsed]="!sidebarOpen">
     <div class="filter-area">
       <div class="filter-area__scroll">
@@ -8,6 +8,13 @@
       </div>
     </div>
     <div class="chart-area">
+      <div class="chart-label">
+        <p class="heading-small">Perú</p>
+        <div class="chart-label__population">
+          <img class="population-icon" src="svg/population.svg" alt="Population icon" />
+          <span class="population-text body-small">{{ totalPopulation !== null ? (totalPopulation | number) + ' hab.' : '' }}</span>
+        </div>
+      </div>
       <app-scatter-chart></app-scatter-chart>
     </div>
   </div>
