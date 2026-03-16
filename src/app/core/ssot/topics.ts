@@ -242,7 +242,11 @@ export function topicHasYear(topic: TopicKey, year: number): boolean {
 
 export function buildDefaultFilter(topic: TopicKey): Record<string, any> {
   return Object.fromEntries(
-    Object.entries(TOPICS[topic].filters).map(([key, descriptor]) => [key, descriptor.options[0].value])
+    Object.entries(TOPICS[topic].filters).map(([key, descriptor]) => {
+      const options = descriptor.options;
+      const defaultValue = key === 'year' ? options[options.length - 1].value : options[0].value;
+      return [key, defaultValue];
+    })
   );
 }
 

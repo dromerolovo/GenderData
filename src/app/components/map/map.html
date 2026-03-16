@@ -35,6 +35,6 @@
 <div *ngIf="tooltipVisible" class="tooltip" [style.left.px]="tooltipPosition.x" [style.top.px]="tooltipPosition.y">
   <div class="tooltip-content">
     <h4>{{ tooltipContent.name }}</h4>
-    <p>{{ activeMetricLabel }}: {{ tooltipContent.incidences }}</p>
+    <p>{{ activeMetricLabel }}: {{ formattedTooltipValue }}</p>
   </div>
 </div>

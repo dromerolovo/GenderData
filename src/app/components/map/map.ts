@@ -308,6 +308,16 @@ export class MapComponent implements OnInit, OnDestroy {
     return TOPICS[topic].label;
   }
 
+  get formattedTooltipValue(): string {
+    const val = this.mouseHandler.tooltipContent.incidences;
+    const topic = this.mapState.mapState$().activeTopicKey;
+    const filters = TOPICS[topic].filters as Record<string, any>;
+    const isPerThousand = filters['metric'] && this.mapState.getActiveFilter()['metric'] === 'perHundredThousand';
+    return isPerThousand
+      ? val.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })
+      : Math.round(val).toLocaleString('en-US');
+  }
+
   get activeMetricLabel(): string {
     const topic = this.mapState.mapState$().activeTopicKey;
     const filters = TOPICS[topic].filters as Record<string, any>;

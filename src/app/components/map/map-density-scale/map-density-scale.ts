@@ -17,13 +17,24 @@ export class MapDensityScale {
   public legendState = inject(LegendState);
   public mapState = inject(MapState);
 
-  readonly scaleMin = computed(() => this.legendState.legendState$().dataMin);
-
-  readonly scaleMax = computed(() => this.legendState.legendState$().dataMax);
-
-  readonly scaleMid = computed(() =>
-    Math.round((this.scaleMin() + this.scaleMax()) / 2)
+  private readonly isPerThousand = computed(() =>
+    this.mapState.getActiveFilter()['metric'] === 'perHundredThousand'
   );
+
+  private formatScale(val: number): string {
+    return this.isPerThousand()
+      ? val.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })
+      : Math.round(val).toLocaleString('en-US');
+  }
+
+  readonly scaleMin = computed(() => this.formatScale(this.legendState.legendState$().dataMin));
+
+  readonly scaleMax = computed(() => this.formatScale(this.legendState.legendState$().dataMax));
+
+  readonly scaleMid = computed(() => {
+    const mid = (this.legendState.legendState$().dataMin + this.legendState.legendState$().dataMax) / 2;
+    return this.formatScale(mid);
+  });
 
   readonly metricOptions = computed(() => {
     const topic = this.mapState.mapState$().activeTopicKey;
