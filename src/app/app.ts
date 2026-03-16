@@ -28,6 +28,6 @@ export class App {
   }
 
   navigateToDepartmentDetail() {
-    this.router.navigate(['/departamento-detalle']);
+    this.router.navigate(['/perfil-regional']);
   }
 }

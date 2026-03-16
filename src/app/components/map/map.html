@@ -3,7 +3,7 @@
 
 <div class="map-label"> 
   @if(!departmentSelectionMode) {
-    <p class="heading-small">{{ activeTopicLabel }} / {{ activeGenderLabel }}</p>
+    <p class="heading-small">{{ activeTopicLabel }} {{ activeGenderLabel }}</p>
   } @else {
     <p class="heading-small">{{ departmentSelected }} / 2024 </p>
   }
@@ -35,6 +35,6 @@
 <div *ngIf="tooltipVisible" class="tooltip" [style.left.px]="tooltipPosition.x" [style.top.px]="tooltipPosition.y">
   <div class="tooltip-content">
     <h4>{{ tooltipContent.name }}</h4>
-    <p>Incidencias: {{ tooltipContent.incidences }}</p>
+    <p>{{ activeMetricLabel }}: {{ tooltipContent.incidences }}</p>
   </div>
 </div>

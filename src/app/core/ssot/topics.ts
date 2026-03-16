@@ -25,8 +25,8 @@ export const TOPICS = {
         key: 'gender',
         label: 'Género',
         options: [
-          { label: 'Femenino', value: 'female' },
-          { label: 'Masculino', value: 'male' },
+          { label: 'Mujer', value: 'female' },
+          { label: 'Hombre', value: 'male' },
           
         ],
       },
@@ -43,7 +43,7 @@ export const TOPICS = {
         label: 'Grupo de Edad',
         options: [
           { label: 'Todas las edades', value: 'all' },
-          { label: 'Hasta 17 años', value: 'until17' },
+          { label: 'De 0 a 17 años', value: 'until17' },
           { label: '18-29 años', value: 'from18to29' },
           { label: '30-59 años', value: 'from30to59' },
           { label: '60 + años', value: 'from60plus' },
@@ -77,7 +77,7 @@ export const TOPICS = {
         key: 'ageGroup',
         label: 'Grupo de Edad',
         options: [
-          { label: 'Hasta 14 años', value: 'until14' },
+          { label: 'De 0 a 14 años', value: 'until14' },
           { label: '15-19 años', value: 'from15to19' },
           { label: 'Todas las edades', value: 'all' }
         ],
@@ -85,7 +85,7 @@ export const TOPICS = {
     },
   },
   'rape': {
-    label: 'Violación',
+    label: 'Violación Sexual',
     routeSlug: 'violacion',
     jsonKey: 'rapeData',
     slogan1: 'personas son violadas',
@@ -123,9 +123,9 @@ export const TOPICS = {
         key: 'ageGroup',
         label: 'Grupo de Edad',
         options: [
-          {label: 'Menores de 17', value: 'lessThan17'},
-          { label: 'De 18 a 59', value: 'from18to59' },
-          { label: 'De 60 a mas', value: 'moreThan60'},
+          {label: 'De 0 a 17 años', value: 'lessThan17'},
+          { label: 'De 18 a 59 años', value: 'from18to59' },
+          { label: '60 + años', value: 'moreThan60'},
           {label: 'Todas las edades', value: 'all'},
         ],
         optionFilter: {
@@ -193,8 +193,8 @@ export const TOPICS = {
         key: 'gender',
         label: 'Género',
         options: [
-          { label: 'Masculino', value: 'male' },
-          { label: 'Femenino', value: 'female' },
+          { label: 'Hombre', value: 'male' },
+          { label: 'Mujer', value: 'female' },
           { label: 'Todos', value: 'all'}, 
         ],
       }

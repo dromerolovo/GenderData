@@ -12,7 +12,7 @@ import { SceneManagerService } from './map-scene/SceneManagerService';
 import { CameraControllerService } from './map-scene/CameraControllerService';
 import { MouseHandlerService } from './map-scene/MouseHandlerService';
 import { GeometryBuilderService } from './map-scene/GeometryBuilderService';
-import { TooltipConnectorService } from './map-scene/TooltipConnectorService';
+// import { TooltipConnectorService } from './map-scene/TooltipConnectorService';
 import { MapFilters } from "./map-filters/map-filters";
 import { MapDisplayControls } from './map-display-controls/map-display-controls';
 import { MapDensityScale } from './map-density-scale/map-density-scale';
@@ -28,7 +28,7 @@ import { getFilterOptions, TOPICS, TopicKey } from '../../core/ssot/topics';
     CameraControllerService,
     MouseHandlerService,
     GeometryBuilderService,
-    TooltipConnectorService
+    // TooltipConnectorService
   ],
   templateUrl: './map.html',
   styleUrls: ['./map.scss']
@@ -47,7 +47,7 @@ export class MapComponent implements OnInit, OnDestroy {
   private cameraController = inject(CameraControllerService);
   private mouseHandler = inject(MouseHandlerService);
   private geometryBuilder = inject(GeometryBuilderService);
-  private tooltipConnector = inject(TooltipConnectorService);
+  // private tooltipConnector = inject(TooltipConnectorService);
 
   private dataState = inject(DataState);
   private animationId?: number;
@@ -211,21 +211,21 @@ export class MapComponent implements OnInit, OnDestroy {
     });
   }
 
-  private updateConnectorLine(): void {
-    this.sceneManager.removeFromScene('connector');
-    
-    const hoveredMesh = this.mouseHandler.getHoveredMesh();
-    if (!hoveredMesh || !this.tooltipVisible) return;
-    
-    const line = this.tooltipConnector.createConnectorLine(
-      hoveredMesh,
-      this.tooltipPosition,
-      this.sceneManager.getCamera(),
-      this.canvasContainer.nativeElement
-    );
-    
-    this.sceneManager.addToScene(line);
-  }
+  // private updateConnectorLine(): void {
+  //   this.sceneManager.removeFromScene('connector');
+  //
+  //   const hoveredMesh = this.mouseHandler.getHoveredMesh();
+  //   if (!hoveredMesh || !this.tooltipVisible) return;
+  //
+  //   const line = this.tooltipConnector.createConnectorLine(
+  //     hoveredMesh,
+  //     this.tooltipPosition,
+  //     this.sceneManager.getCamera(),
+  //     this.canvasContainer.nativeElement
+  //   );
+  //
+  //   this.sceneManager.addToScene(line);
+  // }
 
   private animate(): void {
     this.animationId = requestAnimationFrame(() => this.animate());
@@ -242,7 +242,7 @@ export class MapComponent implements OnInit, OnDestroy {
 
     this.cameraController.updateTransition();
 
-    this.updateConnectorLine();
+    // this.updateConnectorLine();
     
     this.sceneManager.render();
   }
@@ -308,10 +308,21 @@ export class MapComponent implements OnInit, OnDestroy {
     return TOPICS[topic].label;
   }
 
-  get activeGenderLabel(): string {                                                                                                                                    
-    const topic = this.mapState.mapState$().activeTopicKey;                                                                                                            
-    const filter = this.mapState.getActiveFilter();        
-    return getFilterOptions(topic, 'gender').find(opt => opt.value === filter['gender'])?.label ?? 'Mujer';                                                                         
+  get activeMetricLabel(): string {
+    const topic = this.mapState.mapState$().activeTopicKey;
+    const filters = TOPICS[topic].filters as Record<string, any>;
+    if (!filters['metric']) return 'Casos';
+    const filter = this.mapState.getActiveFilter();
+    return getFilterOptions(topic, 'metric').find(opt => opt.value === filter['metric'])?.label ?? 'Casos';
+  }
+
+  get activeGenderLabel(): string {
+    const topic = this.mapState.mapState$().activeTopicKey;
+    const filters = TOPICS[topic].filters as Record<string, any>;
+    if (!filters['gender']) return '';
+    const filter = this.mapState.getActiveFilter();
+    const label = getFilterOptions(topic, 'gender').find(opt => opt.value === filter['gender'])?.label ?? 'Mujer';
+    return `/ ${label}`;
   }   
 
   get departmentSelected() : string | null {

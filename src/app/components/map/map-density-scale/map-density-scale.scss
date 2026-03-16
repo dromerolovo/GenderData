@@ -10,15 +10,19 @@
 
 .density-header {
   display: flex;
-  align-items: baseline;
-  gap: 8px;
+  flex-direction: column;
+  gap: 0;
+
+  h3 {
+    margin: 0;
+  }
 }
 
 .density-label {
   font-size: $font-body-small;
   font-family: $font-family-base;
   font-weight: $font-weight-light;
-  color: $color-purple-500;
+  color: $color-purple-800;
 }
 
 .density-title {
