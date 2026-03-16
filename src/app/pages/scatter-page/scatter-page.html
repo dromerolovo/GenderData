@@ -15,6 +15,9 @@
           <span class="population-text body-small">{{ totalPopulation !== null ? (totalPopulation | number) + ' hab.' : '' }}</span>
         </div>
       </div>
+      <div class="chart-year-slider">
+        <app-years-slider></app-years-slider>
+      </div>
       <app-scatter-chart></app-scatter-chart>
     </div>
   </div>

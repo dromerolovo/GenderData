@@ -1,0 +1,30 @@
+<div class="years-slider">
+	<p class="year-label">Año</p>
+
+	<div class="slider-shell">
+		<span class="year-value">{{ minYear }}</span>
+
+		<input
+			class="year-range"
+			type="range"
+			[min]="minYear"
+			[max]="maxYear"
+			[step]="1"
+			[value]="currentYear"
+			(input)="onYearInput($event)"
+			aria-label="Seleccionar año"
+		/>
+
+		<span class="year-value">{{ maxYear }}</span>
+	</div>
+
+	<button
+		type="button"
+		class="play-button"
+		[class.play-button--playing]="isPlaying"
+		(click)="togglePlay()"
+		[attr.aria-label]="isPlaying ? 'Pausar reproducción' : 'Reproducir años'"
+	>
+		<span class="play-icon" aria-hidden="true"></span>
+	</button>
+</div>

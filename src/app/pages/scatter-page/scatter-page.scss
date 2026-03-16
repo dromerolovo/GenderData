@@ -61,6 +61,76 @@
   position: relative;
 }
 
+.chart-year-slider {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 10;
+  width: 280px;
+
+  ::ng-deep .years-slider {
+    gap: 8px;
+    width: 100%;
+  }
+
+  ::ng-deep .year-label {
+    font-size: 13px;
+  }
+
+  ::ng-deep .slider-shell {
+    min-height: 36px;
+    padding: 0 12px;
+    gap: 8px;
+    background: $color-purple-50;
+  }
+
+  ::ng-deep .year-value {
+    font-size: 13px;
+    min-width: auto;
+  }
+
+  ::ng-deep .year-range::-webkit-slider-thumb {
+    width: 14px;
+    height: 14px;
+    margin-top: -1px;
+    box-shadow: none;
+  }
+
+  ::ng-deep .year-range::-webkit-slider-runnable-track {
+    height: 6px;
+    background: #ffffff;
+  }
+
+  ::ng-deep .year-range::-moz-range-track {
+    height: 6px;
+    background: #ffffff;
+  }
+
+  ::ng-deep .play-button {
+    width: 36px;
+    height: 36px;
+    background: $color-purple-50;
+  }
+
+  ::ng-deep .play-icon {
+    width: 16px;
+    height: 16px;
+    border: none;
+  }
+
+  ::ng-deep .play-icon::before {
+    border-top-width: 5px;
+    border-bottom-width: 5px;
+    border-left-width: 8px;
+  }
+
+  ::ng-deep .play-button--playing .play-icon::before {
+    width: 7px;
+    height: 9px;
+    background: linear-gradient(to right, $color-purple-800 0 2px, transparent 2px 5px, $color-purple-800 5px 7px);
+  }
+}
+
 .chart-label {
   position: absolute;
   top: 20px;
