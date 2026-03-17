@@ -328,8 +328,9 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
   private updateChartData(departmentData: DepartmentScatterPoint[]) {
     if (!this.chart) return;
 
-    const radii = this.computePopulationRadii(departmentData);
-    this.chart.data.datasets[0].data = departmentData;
+    const sorted = [...departmentData].sort((a, b) => a.population - b.population);
+    const radii = this.computePopulationRadii(sorted);
+    this.chart.data.datasets[0].data = sorted;
     (this.chart.data.datasets[0] as any).pointRadius = radii;
     (this.chart.data.datasets[0] as any).pointHoverRadius = radii;
     this.chart.update();
