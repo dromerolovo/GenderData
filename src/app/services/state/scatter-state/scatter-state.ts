@@ -94,32 +94,31 @@ export class ScatterState {
       y: this.dataState.getFilteredData(feature, varB.topic, varB.filters) as number
     }));
 
-    const secondLowestXValue = [...new Set(data.map(p => p.x))].sort((a, b) => a - b)[1];
-    let replacement = 0;
+    const xReplacement = this.computeZeroReplacement(data.map(p => p.x));
+    const yReplacement = this.computeZeroReplacement(data.map(p => p.y));
 
-    if(secondLowestXValue > 0.99) {
-      replacement = 0.09;
-    } else {
-      replacement = secondLowestXValue / 2;
-    }
+    const adjustData = data.map(p => ({
+      ...p,
+      x: p.x === 0 ? xReplacement : p.x,
+      y: p.y === 0 ? yReplacement : p.y,
+    }));
 
-    const adjustData = data.map(scatterPoint => {
-      if(scatterPoint.x === 0) {
-        return {
-          ...scatterPoint,
-          x: replacement
-        }
-      }
-      return scatterPoint;
-    })
+    const secondLowestXValue = [...new Set(data.map(p => p.x))].filter(v => v > 0).sort((a, b) => a - b)[0] ?? xReplacement;
 
     return {
       points: adjustData,
       replacementForLogAdjustment: {
-        replacement: replacement,
+        replacement: xReplacement,
         reference: secondLowestXValue
       }
     };
+  }
+
+  private computeZeroReplacement(values: number[]): number {
+    const positiveValues = [...new Set(values)].filter(v => v > 0).sort((a, b) => a - b);
+    if (positiveValues.length === 0) return 0.001;
+    const lowest = positiveValues[0];
+    return lowest > 0.99 ? 0.09 : lowest / 2;
   }
 
   public setDepartmentsSelected(departments: string[]) {

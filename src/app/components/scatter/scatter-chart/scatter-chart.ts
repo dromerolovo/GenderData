@@ -148,19 +148,16 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
             type: 'logarithmic',
             position: 'bottom',
             afterBuildTicks: (axis) => {
-              let min = Math.max(axis.min, 0.001);
+              const min = Math.max(axis.min, 0.001);
               const max = axis.max;
+              const count = 9;
+              const logMin = Math.log10(min);
+              const logMax = Math.log10(max);
               const ticks = [];
-
-              let value = Math.pow(2, Math.floor(Math.log2(min)));
-              if (value <= 0) value = 1;
-              while (value <= max && ticks.length < 20) {
-                if (value >= min) {
-                  ticks.push({ value });
-                }
-                value *= 2;
+              for (let i = 0; i < count; i++) {
+                const logVal = logMin + (i / (count - 1)) * (logMax - logMin);
+                ticks.push({ value: Math.pow(10, logVal) });
               }
-
               axis.ticks = ticks;
             },
             title: {
@@ -196,18 +193,15 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
             type: 'logarithmic',
             afterBuildTicks: (axis) => {
               const min = Math.max(axis.min, 0.001);
-              const max = axis.max
+              const max = axis.max;
+              const count = 6;
+              const logMin = Math.log10(min);
+              const logMax = Math.log10(max);
               const ticks = [];
-
-              let value = Math.pow(2, Math.floor(Math.log2(min)));
-              if (value <= 0) value = 1;
-              while (value <= max && ticks.length < 20) {
-                if (value >= min) {
-                  ticks.push({ value });
-                }
-                value *= 2;
+              for (let i = 0; i < count; i++) {
+                const logVal = logMin + (i / (count - 1)) * (logMax - logMin);
+                ticks.push({ value: Math.pow(10, logVal) });
               }
-
               axis.ticks = ticks;
             },
             title: {
