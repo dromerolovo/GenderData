@@ -189,7 +189,7 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
                 if ((this.chart.options as any).xHasZero && index === 0) {
                   return '0';
                 }
-                return Number(value).toLocaleString();
+                return Number(value).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
               }
             }
           },
@@ -244,7 +244,7 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
                 if ((this.chart.options as any).yHasZero && index === 0) {
                   return '0';
                 }
-                return Number(value).toLocaleString();
+                return Number(value).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
               }
             }
           }
@@ -384,9 +384,9 @@ private crosshairPlugin = {
       const adjustment = this.scatterState.departmentData().replacementForLogAdjustment;
 
       const xValue = point.x === adjustment.replacement ? 0 : point.x;
-      const xText = xValue.toLocaleString();
+      const xText = xValue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-      const yText = point.y.toLocaleString();
+      const yText = point.y.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
       const xTextWidth = ctx.measureText(xText).width;
       const xPadding = 4;
