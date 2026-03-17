@@ -26,7 +26,7 @@ export class DataState {
     if (topic === 'human-trafficking') {
       return data[filter['year']][filter['gender']][filter['metric']][filter['ageGroup']];
     } else if (topic === 'teenage-pregnancy') {
-      return data[filter['year']][filter['ageGroup']];
+      return data[filter['year']][filter['metric']][filter['ageGroup']];
     } else if (topic === 'rape') {
       return data[filter['year']][filter['gender']][filter['metric']][filter['ageGroup']];
     } else if (topic === 'feminicide') {

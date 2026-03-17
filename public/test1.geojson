@@ -153,39 +153,111 @@
         },
         "teenagePregnancyData": {
           "2019": {
-            "until14": 17,
-            "from15to19": 971,
-            "all": 988,
+            "incidences": {
+              "until14": 17,
+              "from15to19": 971,
+              "all": 988
+            },
+            "perThousand": {
+              "until14": 0.79,
+              "from15to19": 54.35,
+              "all": 55.14
+            },
+            "perHundredThousand": {
+              "until14": 79.04,
+              "from15to19": 5434.600101,
+              "all": 5513.640101
+            },
             "total": 988
           },
           "2020": {
-            "until14": 22,
-            "from15to19": 848,
-            "all": 870,
+            "incidences": {
+              "until14": 22,
+              "from15to19": 848,
+              "all": 870
+            },
+            "perThousand": {
+              "until14": 0.92,
+              "from15to19": 45.59,
+              "all": 46.510000000000005
+            },
+            "perHundredThousand": {
+              "until14": 92.43,
+              "from15to19": 4559.139785,
+              "all": 4651.569785000001
+            },
             "total": 870
           },
           "2021": {
-            "until14": 28,
-            "from15to19": 953,
-            "all": 981,
+            "incidences": {
+              "until14": 28,
+              "from15to19": 953,
+              "all": 981
+            },
+            "perThousand": {
+              "until14": 1.19,
+              "from15to19": 50.25,
+              "all": 51.44
+            },
+            "perHundredThousand": {
+              "until14": 119.39,
+              "from15to19": 5025.311116,
+              "all": 5144.701116
+            },
             "total": 981
           },
           "2022": {
-            "until14": 26,
-            "from15to19": 875,
-            "all": 901,
+            "incidences": {
+              "until14": 26,
+              "from15to19": 875,
+              "all": 901
+            },
+            "perThousand": {
+              "until14": 1.17,
+              "from15to19": 45.62,
+              "all": 46.79
+            },
+            "perHundredThousand": {
+              "until14": 117.25,
+              "from15to19": 4562.281662,
+              "all": 4679.531662
+            },
             "total": 901
           },
           "2023": {
-            "until14": 22,
-            "from15to19": 758,
-            "all": 780,
+            "incidences": {
+              "until14": 22,
+              "from15to19": 758,
+              "all": 780
+            },
+            "perThousand": {
+              "until14": 1.05,
+              "from15to19": 38.24,
+              "all": 39.29
+            },
+            "perHundredThousand": {
+              "until14": 104.71,
+              "from15to19": 3823.648103,
+              "all": 3928.358103
+            },
             "total": 780
           },
           "2024": {
-            "until14": 46,
-            "from15to19": 925,
-            "all": 971,
+            "incidences": {
+              "until14": 46,
+              "from15to19": 925,
+              "all": 971
+            },
+            "perThousand": {
+              "until14": 2.2,
+              "from15to19": 46.88,
+              "all": 49.080000000000005
+            },
+            "perHundredThousand": {
+              "until14": 219.65,
+              "from15to19": 4688.054331,
+              "all": 4907.704331
+            },
             "total": 971
           }
         },
@@ -1123,39 +1195,111 @@
         },
         "teenagePregnancyData": {
           "2019": {
-            "until14": 41,
-            "from15to19": 1929,
-            "all": 1970,
+            "incidences": {
+              "until14": 41,
+              "from15to19": 1929,
+              "all": 1970
+            },
+            "perThousand": {
+              "until14": 0.75,
+              "from15to19": 38.15,
+              "all": 38.9
+            },
+            "perHundredThousand": {
+              "until14": 75.37,
+              "from15to19": 3815.495381,
+              "all": 3890.865381
+            },
             "total": 1970
           },
           "2020": {
-            "until14": 41,
-            "from15to19": 1813,
-            "all": 1854,
+            "incidences": {
+              "until14": 41,
+              "from15to19": 1813,
+              "all": 1854
+            },
+            "perThousand": {
+              "until14": 0.78,
+              "from15to19": 40.88,
+              "all": 41.660000000000004
+            },
+            "perHundredThousand": {
+              "until14": 78.06,
+              "from15to19": 4088.213408,
+              "all": 4166.273408
+            },
             "total": 1854
           },
           "2021": {
-            "until14": 32,
-            "from15to19": 1640,
-            "all": 1672,
+            "incidences": {
+              "until14": 32,
+              "from15to19": 1640,
+              "all": 1672
+            },
+            "perThousand": {
+              "until14": 0.62,
+              "from15to19": 36.71,
+              "all": 37.33
+            },
+            "perHundredThousand": {
+              "until14": 61.72,
+              "from15to19": 3671.285622,
+              "all": 3733.0056219999997
+            },
             "total": 1672
           },
           "2022": {
-            "until14": 43,
-            "from15to19": 1753,
-            "all": 1796,
+            "incidences": {
+              "until14": 43,
+              "from15to19": 1753,
+              "all": 1796
+            },
+            "perThousand": {
+              "until14": 0.84,
+              "from15to19": 38.43,
+              "all": 39.27
+            },
+            "perHundredThousand": {
+              "until14": 83.79,
+              "from15to19": 3842.781358,
+              "all": 3926.571358
+            },
             "total": 1796
           },
           "2023": {
-            "until14": 33,
-            "from15to19": 1578,
-            "all": 1611,
+            "incidences": {
+              "until14": 33,
+              "from15to19": 1578,
+              "all": 1611
+            },
+            "perThousand": {
+              "until14": 0.64,
+              "from15to19": 32.27,
+              "all": 32.910000000000004
+            },
+            "perHundredThousand": {
+              "until14": 64.06,
+              "from15to19": 3227.389864,
+              "all": 3291.449864
+            },
             "total": 1611
           },
           "2024": {
-            "until14": 49,
-            "from15to19": 1611,
-            "all": 1660,
+            "incidences": {
+              "until14": 49,
+              "from15to19": 1611,
+              "all": 1660
+            },
+            "perThousand": {
+              "until14": 0.96,
+              "from15to19": 33.07,
+              "all": 34.03
+            },
+            "perHundredThousand": {
+              "until14": 95.51,
+              "from15to19": 3306.989634,
+              "all": 3402.4996340000002
+            },
             "total": 1660
           }
         },
@@ -2017,39 +2161,111 @@
         },
         "teenagePregnancyData": {
           "2019": {
-            "until14": 14,
-            "from15to19": 806,
-            "all": 820,
+            "incidences": {
+              "until14": 14,
+              "from15to19": 806,
+              "all": 820
+            },
+            "perThousand": {
+              "until14": 0.57,
+              "from15to19": 40.78,
+              "all": 41.35
+            },
+            "perHundredThousand": {
+              "until14": 57.49,
+              "from15to19": 4078.121838,
+              "all": 4135.611838
+            },
             "total": 820
           },
           "2020": {
-            "until14": 6,
-            "from15to19": 790,
-            "all": 796,
+            "incidences": {
+              "until14": 6,
+              "from15to19": 790,
+              "all": 796
+            },
+            "perThousand": {
+              "until14": 0.26,
+              "from15to19": 44.21,
+              "all": 44.47
+            },
+            "perHundredThousand": {
+              "until14": 26.5,
+              "from15to19": 4420.817012,
+              "all": 4447.317012
+            },
             "total": 796
           },
           "2021": {
-            "until14": 11,
-            "from15to19": 683,
-            "all": 694,
+            "incidences": {
+              "until14": 11,
+              "from15to19": 683,
+              "all": 694
+            },
+            "perThousand": {
+              "until14": 0.5,
+              "from15to19": 37.77,
+              "all": 38.27
+            },
+            "perHundredThousand": {
+              "until14": 49.76,
+              "from15to19": 3776.819288,
+              "all": 3826.5792880000004
+            },
             "total": 694
           },
           "2022": {
-            "until14": 6,
-            "from15to19": 819,
-            "all": 825,
+            "incidences": {
+              "until14": 6,
+              "from15to19": 819,
+              "all": 825
+            },
+            "perThousand": {
+              "until14": 0.27,
+              "from15to19": 44.13,
+              "all": 44.400000000000006
+            },
+            "perHundredThousand": {
+              "until14": 27.02,
+              "from15to19": 4412.715517,
+              "all": 4439.735517
+            },
             "total": 825
           },
           "2023": {
-            "until14": 12,
-            "from15to19": 649,
-            "all": 661,
+            "incidences": {
+              "until14": 12,
+              "from15to19": 649,
+              "all": 661
+            },
+            "perThousand": {
+              "until14": 0.62,
+              "from15to19": 32.63,
+              "all": 33.25
+            },
+            "perHundredThousand": {
+              "until14": 62.28,
+              "from15to19": 3263.274336,
+              "all": 3325.554336
+            },
             "total": 661
           },
           "2024": {
-            "until14": 10,
-            "from15to19": 686,
-            "all": 696,
+            "incidences": {
+              "until14": 10,
+              "from15to19": 686,
+              "all": 696
+            },
+            "perThousand": {
+              "until14": 0.53,
+              "from15to19": 35.3,
+              "all": 35.83
+            },
+            "perHundredThousand": {
+              "until14": 53.27,
+              "from15to19": 3530.259366,
+              "all": 3583.529366
+            },
             "total": 696
           }
         },
@@ -2803,39 +3019,111 @@
         },
         "teenagePregnancyData": {
           "2019": {
-            "until14": 23,
-            "from15to19": 1276,
-            "all": 1299,
+            "incidences": {
+              "until14": 23,
+              "from15to19": 1276,
+              "all": 1299
+            },
+            "perThousand": {
+              "until14": 0.44,
+              "from15to19": 22.67,
+              "all": 23.110000000000003
+            },
+            "perHundredThousand": {
+              "until14": 43.53,
+              "from15to19": 2266.671404,
+              "all": 2310.2014040000004
+            },
             "total": 1299
           },
           "2020": {
-            "until14": 20,
-            "from15to19": 1194,
-            "all": 1214,
+            "incidences": {
+              "until14": 20,
+              "from15to19": 1194,
+              "all": 1214
+            },
+            "perThousand": {
+              "until14": 0.36,
+              "from15to19": 21.44,
+              "all": 21.8
+            },
+            "perHundredThousand": {
+              "until14": 35.92,
+              "from15to19": 2144.204005,
+              "all": 2180.124005
+            },
             "total": 1214
           },
           "2021": {
-            "until14": 12,
-            "from15to19": 841,
-            "all": 853,
+            "incidences": {
+              "until14": 12,
+              "from15to19": 841,
+              "all": 853
+            },
+            "perThousand": {
+              "until14": 0.23,
+              "from15to19": 15.7,
+              "all": 15.93
+            },
+            "perHundredThousand": {
+              "until14": 22.52,
+              "from15to19": 1570.23096,
+              "all": 1592.75096
+            },
             "total": 853
           },
           "2022": {
-            "until14": 26,
-            "from15to19": 857,
-            "all": 883,
+            "incidences": {
+              "until14": 26,
+              "from15to19": 857,
+              "all": 883
+            },
+            "perThousand": {
+              "until14": 0.46,
+              "from15to19": 14.9,
+              "all": 15.360000000000001
+            },
+            "perHundredThousand": {
+              "until14": 46.18,
+              "from15to19": 1490.279275,
+              "all": 1536.4592750000002
+            },
             "total": 883
           },
           "2023": {
-            "until14": 17,
-            "from15to19": 782,
-            "all": 799,
+            "incidences": {
+              "until14": 17,
+              "from15to19": 782,
+              "all": 799
+            },
+            "perThousand": {
+              "until14": 0.28,
+              "from15to19": 13.57,
+              "all": 13.85
+            },
+            "perHundredThousand": {
+              "until14": 27.91,
+              "from15to19": 1357.473918,
+              "all": 1385.383918
+            },
             "total": 799
           },
           "2024": {
-            "until14": 28,
-            "from15to19": 854,
-            "all": 882,
+            "incidences": {
+              "until14": 28,
+              "from15to19": 854,
+              "all": 882
+            },
+            "perThousand": {
+              "until14": 0.44,
+              "from15to19": 14.31,
+              "all": 14.75
+            },
+            "perHundredThousand": {
+              "until14": 44.42,
+              "from15to19": 1430.725415,
+              "all": 1475.1454150000002
+            },
             "total": 882
           }
         },
@@ -3963,39 +4251,111 @@
         },
         "teenagePregnancyData": {
           "2019": {
-            "until14": 36,
-            "from15to19": 1802,
-            "all": 1838,
+            "incidences": {
+              "until14": 36,
+              "from15to19": 1802,
+              "all": 1838
+            },
+            "perThousand": {
+              "until14": 0.97,
+              "from15to19": 53.45,
+              "all": 54.42
+            },
+            "perHundredThousand": {
+              "until14": 96.51,
+              "from15to19": 5344.802017,
+              "all": 5441.312017
+            },
             "total": 1838
           },
           "2020": {
-            "until14": 26,
-            "from15to19": 1696,
-            "all": 1722,
+            "incidences": {
+              "until14": 26,
+              "from15to19": 1696,
+              "all": 1722
+            },
+            "perThousand": {
+              "until14": 0.75,
+              "from15to19": 58.67,
+              "all": 59.42
+            },
+            "perHundredThousand": {
+              "until14": 75.19,
+              "from15to19": 5866.888059,
+              "all": 5942.0780589999995
+            },
             "total": 1722
           },
           "2021": {
-            "until14": 34,
-            "from15to19": 1515,
-            "all": 1549,
+            "incidences": {
+              "until14": 34,
+              "from15to19": 1515,
+              "all": 1549
+            },
+            "perThousand": {
+              "until14": 1,
+              "from15to19": 52.12,
+              "all": 53.12
+            },
+            "perHundredThousand": {
+              "until14": 99.94,
+              "from15to19": 5211.73759,
+              "all": 5311.677589999999
+            },
             "total": 1549
           },
           "2022": {
-            "until14": 42,
-            "from15to19": 1483,
-            "all": 1525,
+            "incidences": {
+              "until14": 42,
+              "from15to19": 1483,
+              "all": 1525
+            },
+            "perThousand": {
+              "until14": 1.25,
+              "from15to19": 50.74,
+              "all": 51.99
+            },
+            "perHundredThousand": {
+              "until14": 124.9,
+              "from15to19": 5073.554567,
+              "all": 5198.454567
+            },
             "total": 1525
           },
           "2023": {
-            "until14": 18,
-            "from15to19": 1152,
-            "all": 1170,
+            "incidences": {
+              "until14": 18,
+              "from15to19": 1152,
+              "all": 1170
+            },
+            "perThousand": {
+              "until14": 0.6,
+              "from15to19": 36.71,
+              "all": 37.31
+            },
+            "perHundredThousand": {
+              "until14": 60.49,
+              "from15to19": 3671.128107,
+              "all": 3731.618107
+            },
             "total": 1170
           },
           "2024": {
-            "until14": 38,
-            "from15to19": 1118,
-            "all": 1156,
+            "incidences": {
+              "until14": 38,
+              "from15to19": 1118,
+              "all": 1156
+            },
+            "perThousand": {
+              "until14": 1.27,
+              "from15to19": 35.28,
+              "all": 36.550000000000004
+            },
+            "perHundredThousand": {
+              "until14": 126.72,
+              "from15to19": 3527.704152,
+              "all": 3654.4241519999996
+            },
             "total": 1156
           }
         },
@@ -5123,39 +5483,111 @@
         },
         "teenagePregnancyData": {
           "2019": {
-            "until14": 77,
-            "from15to19": 3113,
-            "all": 3190,
+            "incidences": {
+              "until14": 77,
+              "from15to19": 3113,
+              "all": 3190
+            },
+            "perThousand": {
+              "until14": 1.01,
+              "from15to19": 44.9,
+              "all": 45.91
+            },
+            "perHundredThousand": {
+              "until14": 100.86,
+              "from15to19": 4489.860674,
+              "all": 4590.720673999999
+            },
             "total": 3190
           },
           "2020": {
-            "until14": 65,
-            "from15to19": 2740,
-            "all": 2805,
+            "incidences": {
+              "until14": 65,
+              "from15to19": 2740,
+              "all": 2805
+            },
+            "perThousand": {
+              "until14": 0.82,
+              "from15to19": 41.89,
+              "all": 42.71
+            },
+            "perHundredThousand": {
+              "until14": 82.03,
+              "from15to19": 4189.154066,
+              "all": 4271.184066
+            },
             "total": 2805
           },
           "2021": {
-            "until14": 101,
-            "from15to19": 3249,
-            "all": 3350,
+            "incidences": {
+              "until14": 101,
+              "from15to19": 3249,
+              "all": 3350
+            },
+            "perThousand": {
+              "until14": 1.3,
+              "from15to19": 49.12,
+              "all": 50.419999999999995
+            },
+            "perHundredThousand": {
+              "until14": 129.93,
+              "from15to19": 4912.3815,
+              "all": 5042.311500000001
+            },
             "total": 3350
           },
           "2022": {
-            "until14": 113,
-            "from15to19": 3406,
-            "all": 3519,
+            "incidences": {
+              "until14": 113,
+              "from15to19": 3406,
+              "all": 3519
+            },
+            "perThousand": {
+              "until14": 1.49,
+              "from15to19": 50.38,
+              "all": 51.870000000000005
+            },
+            "perHundredThousand": {
+              "until14": 149.36,
+              "from15to19": 5038.387006,
+              "all": 5187.747006
+            },
             "total": 3519
           },
           "2023": {
-            "until14": 80,
-            "from15to19": 2802,
-            "all": 2882,
+            "incidences": {
+              "until14": 80,
+              "from15to19": 2802,
+              "all": 2882
+            },
+            "perThousand": {
+              "until14": 1.18,
+              "from15to19": 42.92,
+              "all": 44.1
+            },
+            "perHundredThousand": {
+              "until14": 118.25,
+              "from15to19": 4292.410919,
+              "all": 4410.660919
+            },
             "total": 2882
           },
           "2024": {
-            "until14": 134,
-            "from15to19": 3023,
-            "all": 3157,
+            "incidences": {
+              "until14": 134,
+              "from15to19": 3023,
+              "all": 3157
+            },
+            "perThousand": {
+              "until14": 1.99,
+              "from15to19": 47.05,
+              "all": 49.04
+            },
+            "perHundredThousand": {
+              "until14": 198.51,
+              "from15to19": 4704.838685,
+              "all": 4903.348685
+            },
             "total": 3157
           }
         },
@@ -6053,39 +6485,111 @@
         },
         "teenagePregnancyData": {
           "2019": {
-            "until14": 28,
-            "from15to19": 1431,
-            "all": 1459,
+            "incidences": {
+              "until14": 28,
+              "from15to19": 1431,
+              "all": 1459
+            },
+            "perThousand": {
+              "until14": 0.69,
+              "from15to19": 33.33,
+              "all": 34.019999999999996
+            },
+            "perHundredThousand": {
+              "until14": 68.73,
+              "from15to19": 3332.94515,
+              "all": 3401.67515
+            },
             "total": 1459
           },
           "2020": {
-            "until14": 30,
-            "from15to19": 1254,
-            "all": 1284,
+            "incidences": {
+              "until14": 30,
+              "from15to19": 1254,
+              "all": 1284
+            },
+            "perThousand": {
+              "until14": 0.74,
+              "from15to19": 32.72,
+              "all": 33.46
+            },
+            "perHundredThousand": {
+              "until14": 74.36,
+              "from15to19": 3271.674189,
+              "all": 3346.034189
+            },
             "total": 1284
           },
           "2021": {
-            "until14": 24,
-            "from15to19": 953,
-            "all": 977,
+            "incidences": {
+              "until14": 24,
+              "from15to19": 953,
+              "all": 977
+            },
+            "perThousand": {
+              "until14": 0.59,
+              "from15to19": 24.45,
+              "all": 25.04
+            },
+            "perHundredThousand": {
+              "until14": 59.4,
+              "from15to19": 2444.718075,
+              "all": 2504.1180750000003
+            },
             "total": 977
           },
           "2022": {
-            "until14": 24,
-            "from15to19": 915,
-            "all": 939,
+            "incidences": {
+              "until14": 24,
+              "from15to19": 915,
+              "all": 939
+            },
+            "perThousand": {
+              "until14": 0.59,
+              "from15to19": 22.72,
+              "all": 23.31
+            },
+            "perHundredThousand": {
+              "until14": 59,
+              "from15to19": 2271.768007,
+              "all": 2330.768007
+            },
             "total": 939
           },
           "2023": {
-            "until14": 20,
-            "from15to19": 886,
-            "all": 906,
+            "incidences": {
+              "until14": 20,
+              "from15to19": 886,
+              "all": 906
+            },
+            "perThousand": {
+              "until14": 0.4,
+              "from15to19": 18.93,
+              "all": 19.33
+            },
+            "perHundredThousand": {
+              "until14": 40.07,
+              "from15to19": 1892.515379,
+              "all": 1932.5853789999999
+            },
             "total": 906
           },
           "2024": {
-            "until14": 29,
-            "from15to19": 944,
-            "all": 973,
+            "incidences": {
+              "until14": 29,
+              "from15to19": 944,
+              "all": 973
+            },
+            "perThousand": {
+              "until14": 0.56,
+              "from15to19": 19.4,
+              "all": 19.959999999999997
+            },
+            "perHundredThousand": {
+              "until14": 55.9,
+              "from15to19": 1939.712742,
+              "all": 1995.612742
+            },
             "total": 973
           }
         },
@@ -6551,39 +7055,111 @@
         },
         "teenagePregnancyData": {
           "2019": {
-            "until14": 51,
-            "from15to19": 2436,
-            "all": 2487,
+            "incidences": {
+              "until14": 51,
+              "from15to19": 2436,
+              "all": 2487
+            },
+            "perThousand": {
+              "until14": 0.82,
+              "from15to19": 41.5,
+              "all": 42.32
+            },
+            "perHundredThousand": {
+              "until14": 82.15,
+              "from15to19": 4150.05622,
+              "all": 4232.20622
+            },
             "total": 2487
           },
           "2020": {
-            "until14": 40,
-            "from15to19": 2218,
-            "all": 2258,
+            "incidences": {
+              "until14": 40,
+              "from15to19": 2218,
+              "all": 2258
+            },
+            "perThousand": {
+              "until14": 0.61,
+              "from15to19": 38.99,
+              "all": 39.6
+            },
+            "perHundredThousand": {
+              "until14": 61.15,
+              "from15to19": 3898.889045,
+              "all": 3960.039045
+            },
             "total": 2258
           },
           "2021": {
-            "until14": 43,
-            "from15to19": 1871,
-            "all": 1914,
+            "incidences": {
+              "until14": 43,
+              "from15to19": 1871,
+              "all": 1914
+            },
+            "perThousand": {
+              "until14": 0.67,
+              "from15to19": 32.52,
+              "all": 33.190000000000005
+            },
+            "perHundredThousand": {
+              "until14": 66.51,
+              "from15to19": 3252.385836,
+              "all": 3318.895836
+            },
             "total": 1914
           },
           "2022": {
-            "until14": 44,
-            "from15to19": 2020,
-            "all": 2064,
+            "incidences": {
+              "until14": 44,
+              "from15to19": 2020,
+              "all": 2064
+            },
+            "perThousand": {
+              "until14": 0.69,
+              "from15to19": 34.53,
+              "all": 35.22
+            },
+            "perHundredThousand": {
+              "until14": 69.02,
+              "from15to19": 3452.519314,
+              "all": 3521.539314
+            },
             "total": 2064
           },
           "2023": {
-            "until14": 28,
-            "from15to19": 1556,
-            "all": 1584,
+            "incidences": {
+              "until14": 28,
+              "from15to19": 1556,
+              "all": 1584
+            },
+            "perThousand": {
+              "until14": 0.48,
+              "from15to19": 25.53,
+              "all": 26.01
+            },
+            "perHundredThousand": {
+              "until14": 47.54,
+              "from15to19": 2552.995997,
+              "all": 2600.535997
+            },
             "total": 1584
           },
           "2024": {
-            "until14": 53,
-            "from15to19": 1708,
-            "all": 1761,
+            "incidences": {
+              "until14": 53,
+              "from15to19": 1708,
+              "all": 1761
+            },
+            "perThousand": {
+              "until14": 0.89,
+              "from15to19": 27.79,
+              "all": 28.68
+            },
+            "perHundredThousand": {
+              "until14": 89.36,
+              "from15to19": 2778.636386,
+              "all": 2867.9963860000003
+            },
             "total": 1761
           }
         },
@@ -7919,39 +8495,111 @@
         },
         "teenagePregnancyData": {
           "2019": {
-            "until14": 5,
-            "from15to19": 1282,
-            "all": 1287,
+            "incidences": {
+              "until14": 5,
+              "from15to19": 1282,
+              "all": 1287
+            },
+            "perThousand": {
+              "until14": 0.17,
+              "from15to19": 50.42,
+              "all": 50.59
+            },
+            "perHundredThousand": {
+              "until14": 16.87,
+              "from15to19": 5042.281219,
+              "all": 5059.151219
+            },
             "total": 1287
           },
           "2020": {
-            "until14": 17,
-            "from15to19": 1199,
-            "all": 1216,
+            "incidences": {
+              "until14": 17,
+              "from15to19": 1199,
+              "all": 1216
+            },
+            "perThousand": {
+              "until14": 0.76,
+              "from15to19": 66.02,
+              "all": 66.78
+            },
+            "perHundredThousand": {
+              "until14": 76.2,
+              "from15to19": 6602.422907,
+              "all": 6678.622907
+            },
             "total": 1216
           },
           "2021": {
-            "until14": 6,
-            "from15to19": 1232,
-            "all": 1238,
+            "incidences": {
+              "until14": 6,
+              "from15to19": 1232,
+              "all": 1238
+            },
+            "perThousand": {
+              "until14": 0.28,
+              "from15to19": 68.51,
+              "all": 68.79
+            },
+            "perHundredThousand": {
+              "until14": 28.02,
+              "from15to19": 6850.533808,
+              "all": 6878.553808000001
+            },
             "total": 1238
           },
           "2022": {
-            "until14": 23,
-            "from15to19": 1160,
-            "all": 1183,
+            "incidences": {
+              "until14": 23,
+              "from15to19": 1160,
+              "all": 1183
+            },
+            "perThousand": {
+              "until14": 1.13,
+              "from15to19": 64.97,
+              "all": 66.1
+            },
+            "perHundredThousand": {
+              "until14": 113.29,
+              "from15to19": 6496.779614,
+              "all": 6610.069614
+            },
             "total": 1183
           },
           "2023": {
-            "until14": 18,
-            "from15to19": 965,
-            "all": 983,
+            "incidences": {
+              "until14": 18,
+              "from15to19": 965,
+              "all": 983
+            },
+            "perThousand": {
+              "until14": 1.21,
+              "from15to19": 56.38,
+              "all": 57.59
+            },
+            "perHundredThousand": {
+              "until14": 120.61,
+              "from15to19": 5637.999533,
+              "all": 5758.609533
+            },
             "total": 983
           },
           "2024": {
-            "until14": 26,
-            "from15to19": 825,
-            "all": 851,
+            "incidences": {
+              "until14": 26,
+              "from15to19": 825,
+              "all": 851
+            },
+            "perThousand": {
+              "until14": 1.73,
+              "from15to19": 47.95,
+              "all": 49.68
+            },
+            "perHundredThousand": {
+              "until14": 173.43,
+              "from15to19": 4795.396419,
+              "all": 4968.826419
+            },
             "total": 851
           }
         },
@@ -8793,39 +9441,111 @@
         },
         "teenagePregnancyData": {
           "2019": {
-            "until14": 83,
-            "from15to19": 2326,
-            "all": 2409,
+            "incidences": {
+              "until14": 83,
+              "from15to19": 2326,
+              "all": 2409
+            },
+            "perThousand": {
+              "until14": 1.84,
+              "from15to19": 56.93,
+              "all": 58.77
+            },
+            "perHundredThousand": {
+              "until14": 183.84,
+              "from15to19": 5693.026899,
+              "all": 5876.866899000001
+            },
             "total": 2409
           },
           "2020": {
-            "until14": 50,
-            "from15to19": 2099,
-            "all": 2149,
+            "incidences": {
+              "until14": 50,
+              "from15to19": 2099,
+              "all": 2149
+            },
+            "perThousand": {
+              "until14": 1.22,
+              "from15to19": 59.26,
+              "all": 60.48
+            },
+            "perHundredThousand": {
+              "until14": 122.38,
+              "from15to19": 5926.365125,
+              "all": 6048.745125
+            },
             "total": 2149
           },
           "2021": {
-            "until14": 65,
-            "from15to19": 2253,
-            "all": 2318,
+            "incidences": {
+              "until14": 65,
+              "from15to19": 2253,
+              "all": 2318
+            },
+            "perThousand": {
+              "until14": 1.63,
+              "from15to19": 63.61,
+              "all": 65.24
+            },
+            "perHundredThousand": {
+              "until14": 163.45,
+              "from15to19": 6360.8131,
+              "all": 6524.2631
+            },
             "total": 2318
           },
           "2022": {
-            "until14": 78,
-            "from15to19": 2219,
-            "all": 2297,
+            "incidences": {
+              "until14": 78,
+              "from15to19": 2219,
+              "all": 2297
+            },
+            "perThousand": {
+              "until14": 1.98,
+              "from15to19": 62.49,
+              "all": 64.47
+            },
+            "perHundredThousand": {
+              "until14": 197.7,
+              "from15to19": 6249.119941,
+              "all": 6446.819941
+            },
             "total": 2297
           },
           "2023": {
-            "until14": 67,
-            "from15to19": 1855,
-            "all": 1922,
+            "incidences": {
+              "until14": 67,
+              "from15to19": 1855,
+              "all": 1922
+            },
+            "perThousand": {
+              "until14": 1.99,
+              "from15to19": 53.45,
+              "all": 55.440000000000005
+            },
+            "perHundredThousand": {
+              "until14": 199.49,
+              "from15to19": 5345.051145,
+              "all": 5544.541145
+            },
             "total": 1922
           },
           "2024": {
-            "until14": 79,
-            "from15to19": 1842,
-            "all": 1921,
+            "incidences": {
+              "until14": 79,
+              "from15to19": 1842,
+              "all": 1921
+            },
+            "perThousand": {
+              "until14": 2.3,
+              "from15to19": 51.65,
+              "all": 53.949999999999996
+            },
+            "perHundredThousand": {
+              "until14": 229.51,
+              "from15to19": 5164.87214,
+              "all": 5394.382140000001
+            },
             "total": 1921
           }
         },
@@ -9843,39 +10563,111 @@
         },
         "teenagePregnancyData": {
           "2019": {
-            "until14": 31,
-            "from15to19": 1470,
-            "all": 1501,
+            "incidences": {
+              "until14": 31,
+              "from15to19": 1470,
+              "all": 1501
+            },
+            "perThousand": {
+              "until14": 0.89,
+              "from15to19": 40.77,
+              "all": 41.660000000000004
+            },
+            "perHundredThousand": {
+              "until14": 88.88,
+              "from15to19": 4076.765212,
+              "all": 4165.645211999999
+            },
             "total": 1501
           },
           "2020": {
-            "until14": 22,
-            "from15to19": 1350,
-            "all": 1372,
+            "incidences": {
+              "until14": 22,
+              "from15to19": 1350,
+              "all": 1372
+            },
+            "perThousand": {
+              "until14": 0.5,
+              "from15to19": 33.22,
+              "all": 33.72
+            },
+            "perHundredThousand": {
+              "until14": 50.5,
+              "from15to19": 3322.095627,
+              "all": 3372.595627
+            },
             "total": 1372
           },
           "2021": {
-            "until14": 29,
-            "from15to19": 1224,
-            "all": 1253,
+            "incidences": {
+              "until14": 29,
+              "from15to19": 1224,
+              "all": 1253
+            },
+            "perThousand": {
+              "until14": 0.66,
+              "from15to19": 29.51,
+              "all": 30.17
+            },
+            "perHundredThousand": {
+              "until14": 66.24,
+              "from15to19": 2950.890812,
+              "all": 3017.130812
+            },
             "total": 1253
           },
           "2022": {
-            "until14": 43,
-            "from15to19": 1340,
-            "all": 1383,
+            "incidences": {
+              "until14": 43,
+              "from15to19": 1340,
+              "all": 1383
+            },
+            "perThousand": {
+              "until14": 0.98,
+              "from15to19": 31.52,
+              "all": 32.5
+            },
+            "perHundredThousand": {
+              "until14": 98.29,
+              "from15to19": 3152.125332,
+              "all": 3250.415332
+            },
             "total": 1383
           },
           "2023": {
-            "until14": 34,
-            "from15to19": 1224,
-            "all": 1258,
+            "incidences": {
+              "until14": 34,
+              "from15to19": 1224,
+              "all": 1258
+            },
+            "perThousand": {
+              "until14": 0.73,
+              "from15to19": 29.83,
+              "all": 30.56
+            },
+            "perHundredThousand": {
+              "until14": 73.1,
+              "from15to19": 2982.892236,
+              "all": 3055.992236
+            },
             "total": 1258
           },
           "2024": {
-            "until14": 52,
-            "from15to19": 1361,
-            "all": 1413,
+            "incidences": {
+              "until14": 52,
+              "from15to19": 1361,
+              "all": 1413
+            },
+            "perThousand": {
+              "until14": 1.1,
+              "from15to19": 32.48,
+              "all": 33.58
+            },
+            "perHundredThousand": {
+              "until14": 109.52,
+              "from15to19": 3247.512467,
+              "all": 3357.032467
+            },
             "total": 1413
           }
         },
@@ -10709,39 +11501,111 @@
         },
         "teenagePregnancyData": {
           "2019": {
-            "until14": 83,
-            "from15to19": 2522,
-            "all": 2605,
+            "incidences": {
+              "until14": 83,
+              "from15to19": 2522,
+              "all": 2605
+            },
+            "perThousand": {
+              "until14": 1.22,
+              "from15to19": 38.87,
+              "all": 40.089999999999996
+            },
+            "perHundredThousand": {
+              "until14": 122.26,
+              "from15to19": 3886.996594,
+              "all": 4009.2565940000004
+            },
             "total": 2605
           },
           "2020": {
-            "until14": 72,
-            "from15to19": 2302,
-            "all": 2374,
+            "incidences": {
+              "until14": 72,
+              "from15to19": 2302,
+              "all": 2374
+            },
+            "perThousand": {
+              "until14": 1.12,
+              "from15to19": 39.77,
+              "all": 40.89
+            },
+            "perHundredThousand": {
+              "until14": 112.33,
+              "from15to19": 3976.713252,
+              "all": 4089.043252
+            },
             "total": 2374
           },
           "2021": {
-            "until14": 92,
-            "from15to19": 2522,
-            "all": 2614,
+            "incidences": {
+              "until14": 92,
+              "from15to19": 2522,
+              "all": 2614
+            },
+            "perThousand": {
+              "until14": 1.45,
+              "from15to19": 43.36,
+              "all": 44.81
+            },
+            "perHundredThousand": {
+              "until14": 144.53,
+              "from15to19": 4336.015405,
+              "all": 4480.545405
+            },
             "total": 2614
           },
           "2022": {
-            "until14": 123,
-            "from15to19": 2625,
-            "all": 2748,
+            "incidences": {
+              "until14": 123,
+              "from15to19": 2625,
+              "all": 2748
+            },
+            "perThousand": {
+              "until14": 1.95,
+              "from15to19": 44.81,
+              "all": 46.760000000000005
+            },
+            "perHundredThousand": {
+              "until14": 195.43,
+              "from15to19": 4480.97506,
+              "all": 4676.40506
+            },
             "total": 2748
           },
           "2023": {
-            "until14": 77,
-            "from15to19": 2235,
-            "all": 2312,
+            "incidences": {
+              "until14": 77,
+              "from15to19": 2235,
+              "all": 2312
+            },
+            "perThousand": {
+              "until14": 1.27,
+              "from15to19": 37.28,
+              "all": 38.550000000000004
+            },
+            "perHundredThousand": {
+              "until14": 126.83,
+              "from15to19": 3727.547157,
+              "all": 3854.377157
+            },
             "total": 2312
           },
           "2024": {
-            "until14": 156,
-            "from15to19": 2349,
-            "all": 2505,
+            "incidences": {
+              "until14": 156,
+              "from15to19": 2349,
+              "all": 2505
+            },
+            "perThousand": {
+              "until14": 2.51,
+              "from15to19": 38.38,
+              "all": 40.89
+            },
+            "perHundredThousand": {
+              "until14": 251.44,
+              "from15to19": 3837.670931,
+              "all": 4089.110931
+            },
             "total": 2505
           }
         },
@@ -11779,39 +12643,111 @@
         },
         "teenagePregnancyData": {
           "2019": {
-            "until14": 62,
-            "from15to19": 3198,
-            "all": 3260,
+            "incidences": {
+              "until14": 62,
+              "from15to19": 3198,
+              "all": 3260
+            },
+            "perThousand": {
+              "until14": 0.71,
+              "from15to19": 36.19,
+              "all": 36.9
+            },
+            "perHundredThousand": {
+              "until14": 70.75,
+              "from15to19": 3619.284744,
+              "all": 3690.034744
+            },
             "total": 3260
           },
           "2020": {
-            "until14": 61,
-            "from15to19": 2915,
-            "all": 2976,
+            "incidences": {
+              "until14": 61,
+              "from15to19": 2915,
+              "all": 2976
+            },
+            "perThousand": {
+              "until14": 0.74,
+              "from15to19": 39.15,
+              "all": 39.89
+            },
+            "perHundredThousand": {
+              "until14": 74.08,
+              "from15to19": 3915.221683,
+              "all": 3989.301683
+            },
             "total": 2976
           },
           "2021": {
-            "until14": 78,
-            "from15to19": 3247,
-            "all": 3325,
+            "incidences": {
+              "until14": 78,
+              "from15to19": 3247,
+              "all": 3325
+            },
+            "perThousand": {
+              "until14": 0.95,
+              "from15to19": 43.09,
+              "all": 44.040000000000006
+            },
+            "perHundredThousand": {
+              "until14": 94.94,
+              "from15to19": 4309.452393,
+              "all": 4404.392392999999
+            },
             "total": 3325
           },
           "2022": {
-            "until14": 92,
-            "from15to19": 3442,
-            "all": 3534,
+            "incidences": {
+              "until14": 92,
+              "from15to19": 3442,
+              "all": 3534
+            },
+            "perThousand": {
+              "until14": 1.12,
+              "from15to19": 44.68,
+              "all": 45.8
+            },
+            "perHundredThousand": {
+              "until14": 111.98,
+              "from15to19": 4467.750938,
+              "all": 4579.730938
+            },
             "total": 3534
           },
           "2023": {
-            "until14": 93,
-            "from15to19": 2914,
-            "all": 3007,
+            "incidences": {
+              "until14": 93,
+              "from15to19": 2914,
+              "all": 3007
+            },
+            "perThousand": {
+              "until14": 0.99,
+              "from15to19": 33.23,
+              "all": 34.22
+            },
+            "perHundredThousand": {
+              "until14": 98.75,
+              "from15to19": 3322.577335,
+              "all": 3421.327335
+            },
             "total": 3007
           },
           "2024": {
-            "until14": 146,
-            "from15to19": 3125,
-            "all": 3271,
+            "incidences": {
+              "until14": 146,
+              "from15to19": 3125,
+              "all": 3271
+            },
+            "perThousand": {
+              "until14": 1.49,
+              "from15to19": 34.22,
+              "all": 35.71
+            },
+            "perHundredThousand": {
+              "until14": 149,
+              "from15to19": 3422.407184,
+              "all": 3571.407184
+            },
             "total": 3271
           }
         },
@@ -12765,39 +13701,111 @@
         },
         "teenagePregnancyData": {
           "2019": {
-            "until14": 51,
-            "from15to19": 2090,
-            "all": 2141,
+            "incidences": {
+              "until14": 51,
+              "from15to19": 2090,
+              "all": 2141
+            },
+            "perThousand": {
+              "until14": 0.89,
+              "from15to19": 35.14,
+              "all": 36.03
+            },
+            "perHundredThousand": {
+              "until14": 88.96,
+              "from15to19": 3514.376997,
+              "all": 3603.336997
+            },
             "total": 2141
           },
           "2020": {
-            "until14": 26,
-            "from15to19": 1708,
-            "all": 1734,
+            "incidences": {
+              "until14": 26,
+              "from15to19": 1708,
+              "all": 1734
+            },
+            "perThousand": {
+              "until14": 0.46,
+              "from15to19": 33.68,
+              "all": 34.14
+            },
+            "perHundredThousand": {
+              "until14": 46.26,
+              "from15to19": 3368.43766,
+              "all": 3414.6976600000003
+            },
             "total": 1734
           },
           "2021": {
-            "until14": 45,
-            "from15to19": 1903,
-            "all": 1948,
+            "incidences": {
+              "until14": 45,
+              "from15to19": 1903,
+              "all": 1948
+            },
+            "perThousand": {
+              "until14": 0.81,
+              "from15to19": 37.04,
+              "all": 37.85
+            },
+            "perHundredThousand": {
+              "until14": 80.53,
+              "from15to19": 3703.559543,
+              "all": 3784.089543
+            },
             "total": 1948
           },
           "2022": {
-            "until14": 51,
-            "from15to19": 1987,
-            "all": 2038,
+            "incidences": {
+              "until14": 51,
+              "from15to19": 1987,
+              "all": 2038
+            },
+            "perThousand": {
+              "until14": 0.92,
+              "from15to19": 37.75,
+              "all": 38.67
+            },
+            "perHundredThousand": {
+              "until14": 92.43,
+              "from15to19": 3774.911184,
+              "all": 3867.341184
+            },
             "total": 2038
           },
           "2023": {
-            "until14": 41,
-            "from15to19": 1724,
-            "all": 1765,
+            "incidences": {
+              "until14": 41,
+              "from15to19": 1724,
+              "all": 1765
+            },
+            "perThousand": {
+              "until14": 0.71,
+              "from15to19": 31.47,
+              "all": 32.18
+            },
+            "perHundredThousand": {
+              "until14": 70.76,
+              "from15to19": 3146.731889,
+              "all": 3217.4918890000004
+            },
             "total": 1765
           },
           "2024": {
-            "until14": 66,
-            "from15to19": 1936,
-            "all": 2002,
+            "incidences": {
+              "until14": 66,
+              "from15to19": 1936,
+              "all": 2002
+            },
+            "perThousand": {
+              "until14": 1.1,
+              "from15to19": 34.21,
+              "all": 35.31
+            },
+            "perHundredThousand": {
+              "until14": 110.28,
+              "from15to19": 3420.555133,
+              "all": 3530.835133
+            },
             "total": 2002
           }
         },
@@ -13443,39 +14451,111 @@
         },
         "teenagePregnancyData": {
           "2019": {
-            "until14": 161,
-            "from15to19": 10277,
-            "all": 10438,
+            "incidences": {
+              "until14": 161,
+              "from15to19": 10277,
+              "all": 10438
+            },
+            "perThousand": {
+              "until14": 0.4,
+              "from15to19": 23.19,
+              "all": 23.59
+            },
+            "perHundredThousand": {
+              "until14": 40.17,
+              "from15to19": 2318.676434,
+              "all": 2358.846434
+            },
             "total": 10438
           },
           "2020": {
-            "until14": 157,
-            "from15to19": 9030,
-            "all": 9187,
+            "incidences": {
+              "until14": 157,
+              "from15to19": 9030,
+              "all": 9187
+            },
+            "perThousand": {
+              "until14": 0.45,
+              "from15to19": 25.01,
+              "all": 25.46
+            },
+            "perHundredThousand": {
+              "until14": 44.8,
+              "from15to19": 2501.156404,
+              "all": 2545.956404
+            },
             "total": 9187
           },
           "2021": {
-            "until14": 147,
-            "from15to19": 7010,
-            "all": 7157,
+            "incidences": {
+              "until14": 147,
+              "from15to19": 7010,
+              "all": 7157
+            },
+            "perThousand": {
+              "until14": 0.42,
+              "from15to19": 19.24,
+              "all": 19.66
+            },
+            "perHundredThousand": {
+              "until14": 42.38,
+              "from15to19": 1924.111505,
+              "all": 1966.4915050000002
+            },
             "total": 7157
           },
           "2022": {
-            "until14": 161,
-            "from15to19": 6988,
-            "all": 7149,
+            "incidences": {
+              "until14": 161,
+              "from15to19": 6988,
+              "all": 7149
+            },
+            "perThousand": {
+              "until14": 0.47,
+              "from15to19": 18.69,
+              "all": 19.16
+            },
+            "perHundredThousand": {
+              "until14": 46.58,
+              "from15to19": 1868.858948,
+              "all": 1915.438948
+            },
             "total": 7149
           },
           "2023": {
-            "until14": 167,
-            "from15to19": 6213,
-            "all": 6380,
+            "incidences": {
+              "until14": 167,
+              "from15to19": 6213,
+              "all": 6380
+            },
+            "perThousand": {
+              "until14": 0.39,
+              "from15to19": 15.19,
+              "all": 15.58
+            },
+            "perHundredThousand": {
+              "until14": 38.94,
+              "from15to19": 1519.04862,
+              "all": 1557.98862
+            },
             "total": 6380
           },
           "2024": {
-            "until14": 253,
-            "from15to19": 7108,
-            "all": 7361,
+            "incidences": {
+              "until14": 253,
+              "from15to19": 7108,
+              "all": 7361
+            },
+            "perThousand": {
+              "until14": 0.56,
+              "from15to19": 16.6,
+              "all": 17.16
+            },
+            "perHundredThousand": {
+              "until14": 56.34,
+              "from15to19": 1660.414029,
+              "all": 1716.754029
+            },
             "total": 7361
           }
         },
@@ -14385,39 +15465,111 @@
         },
         "teenagePregnancyData": {
           "2019": {
-            "until14": 188,
-            "from15to19": 3811,
-            "all": 3999,
+            "incidences": {
+              "until14": 188,
+              "from15to19": 3811,
+              "all": 3999
+            },
+            "perThousand": {
+              "until14": 3.22,
+              "from15to19": 71.63,
+              "all": 74.85
+            },
+            "perHundredThousand": {
+              "until14": 322.43,
+              "from15to19": 7162.995264,
+              "all": 7485.425264
+            },
             "total": 3999
           },
           "2020": {
-            "until14": 210,
-            "from15to19": 3687,
-            "all": 3897,
+            "incidences": {
+              "until14": 210,
+              "from15to19": 3687,
+              "all": 3897
+            },
+            "perThousand": {
+              "until14": 3.68,
+              "from15to19": 79.3,
+              "all": 82.98
+            },
+            "perHundredThousand": {
+              "until14": 368.48,
+              "from15to19": 7930.055491,
+              "all": 8298.535491
+            },
             "total": 3897
           },
           "2021": {
-            "until14": 259,
-            "from15to19": 4682,
-            "all": 4941,
+            "incidences": {
+              "until14": 259,
+              "from15to19": 4682,
+              "all": 4941
+            },
+            "perThousand": {
+              "until14": 4.58,
+              "from15to19": 99.22,
+              "all": 103.8
+            },
+            "perHundredThousand": {
+              "until14": 458.03,
+              "from15to19": 9921.80381,
+              "all": 10379.83381
+            },
             "total": 4941
           },
           "2022": {
-            "until14": 237,
-            "from15to19": 4380,
-            "all": 4617,
+            "incidences": {
+              "until14": 237,
+              "from15to19": 4380,
+              "all": 4617
+            },
+            "perThousand": {
+              "until14": 4.25,
+              "from15to19": 91.14,
+              "all": 95.39
+            },
+            "perHundredThousand": {
+              "until14": 424.85,
+              "from15to19": 9113.987265,
+              "all": 9538.837265
+            },
             "total": 4617
           },
           "2023": {
-            "until14": 224,
-            "from15to19": 4007,
-            "all": 4231,
+            "incidences": {
+              "until14": 224,
+              "from15to19": 4007,
+              "all": 4231
+            },
+            "perThousand": {
+              "until14": 3.63,
+              "from15to19": 75.59,
+              "all": 79.22
+            },
+            "perHundredThousand": {
+              "until14": 363.24,
+              "from15to19": 7559.37895,
+              "all": 7922.61895
+            },
             "total": 4231
           },
           "2024": {
-            "until14": 283,
-            "from15to19": 4307,
-            "all": 4590,
+            "incidences": {
+              "until14": 283,
+              "from15to19": 4307,
+              "all": 4590
+            },
+            "perThousand": {
+              "until14": 4.59,
+              "from15to19": 81.42,
+              "all": 86.01
+            },
+            "perHundredThousand": {
+              "until14": 459.21,
+              "from15to19": 8141.623032,
+              "all": 8600.833032
+            },
             "total": 4590
           }
         },
@@ -16415,39 +17567,111 @@
         },
         "teenagePregnancyData": {
           "2019": {
-            "until14": 11,
-            "from15to19": 331,
-            "all": 342,
+            "incidences": {
+              "until14": 11,
+              "from15to19": 331,
+              "all": 342
+            },
+            "perThousand": {
+              "until14": 1.63,
+              "from15to19": 49.94,
+              "all": 51.57
+            },
+            "perHundredThousand": {
+              "until14": 163.28,
+              "from15to19": 4993.964997,
+              "all": 5157.244997
+            },
             "total": 342
           },
           "2020": {
-            "until14": 12,
-            "from15to19": 362,
-            "all": 374,
+            "incidences": {
+              "until14": 12,
+              "from15to19": 362,
+              "all": 374
+            },
+            "perThousand": {
+              "until14": 1.78,
+              "from15to19": 60.71,
+              "all": 62.49
+            },
+            "perHundredThousand": {
+              "until14": 178.09,
+              "from15to19": 6070.769747,
+              "all": 6248.859747
+            },
             "total": 374
           },
           "2021": {
-            "until14": 14,
-            "from15to19": 417,
-            "all": 431,
+            "incidences": {
+              "until14": 14,
+              "from15to19": 417,
+              "all": 431
+            },
+            "perThousand": {
+              "until14": 2.07,
+              "from15to19": 68,
+              "all": 70.07
+            },
+            "perHundredThousand": {
+              "until14": 206.95,
+              "from15to19": 6800.391389,
+              "all": 7007.341389
+            },
             "total": 431
           },
           "2022": {
-            "until14": 24,
-            "from15to19": 408,
-            "all": 432,
+            "incidences": {
+              "until14": 24,
+              "from15to19": 408,
+              "all": 432
+            },
+            "perThousand": {
+              "until14": 3.53,
+              "from15to19": 64.73,
+              "all": 68.26
+            },
+            "perHundredThousand": {
+              "until14": 352.94,
+              "from15to19": 6473.108044,
+              "all": 6826.048043999999
+            },
             "total": 432
           },
           "2023": {
-            "until14": 16,
-            "from15to19": 432,
-            "all": 448,
+            "incidences": {
+              "until14": 16,
+              "from15to19": 432,
+              "all": 448
+            },
+            "perThousand": {
+              "until14": 1.76,
+              "from15to19": 58.21,
+              "all": 59.97
+            },
+            "perHundredThousand": {
+              "until14": 176.17,
+              "from15to19": 5820.533549,
+              "all": 5996.703549
+            },
             "total": 448
           },
           "2024": {
-            "until14": 36,
-            "from15to19": 463,
-            "all": 499,
+            "incidences": {
+              "until14": 36,
+              "from15to19": 463,
+              "all": 499
+            },
+            "perThousand": {
+              "until14": 4.1,
+              "from15to19": 64.72,
+              "all": 68.82
+            },
+            "perHundredThousand": {
+              "until14": 409.79,
+              "from15to19": 6471.90383,
+              "all": 6881.69383
+            },
             "total": 499
           }
         },
@@ -17337,39 +18561,111 @@
         },
         "teenagePregnancyData": {
           "2019": {
-            "until14": 4,
-            "from15to19": 131,
-            "all": 135,
+            "incidences": {
+              "until14": 4,
+              "from15to19": 131,
+              "all": 135
+            },
+            "perThousand": {
+              "until14": 0.58,
+              "from15to19": 19.28,
+              "all": 19.86
+            },
+            "perHundredThousand": {
+              "until14": 58.07,
+              "from15to19": 1927.604473,
+              "all": 1985.674473
+            },
             "total": 135
           },
           "2020": {
-            "until14": 0,
-            "from15to19": 143,
-            "all": 143,
+            "incidences": {
+              "until14": 0,
+              "from15to19": 143,
+              "all": 143
+            },
+            "perThousand": {
+              "until14": 0,
+              "from15to19": 23.33,
+              "all": 23.33
+            },
+            "perHundredThousand": {
+              "until14": 0,
+              "from15to19": 2333.170175,
+              "all": 2333.170175
+            },
             "total": 143
           },
           "2021": {
-            "until14": 4,
-            "from15to19": 92,
-            "all": 96,
+            "incidences": {
+              "until14": 4,
+              "from15to19": 92,
+              "all": 96
+            },
+            "perThousand": {
+              "until14": 0.61,
+              "from15to19": 14.91,
+              "all": 15.52
+            },
+            "perHundredThousand": {
+              "until14": 60.96,
+              "from15to19": 1491.327606,
+              "all": 1552.287606
+            },
             "total": 96
           },
           "2022": {
-            "until14": 3,
-            "from15to19": 85,
-            "all": 88,
+            "incidences": {
+              "until14": 3,
+              "from15to19": 85,
+              "all": 88
+            },
+            "perThousand": {
+              "until14": 0.45,
+              "from15to19": 13.6,
+              "all": 14.049999999999999
+            },
+            "perHundredThousand": {
+              "until14": 45.26,
+              "from15to19": 1359.782435,
+              "all": 1405.042435
+            },
             "total": 88
           },
           "2023": {
-            "until14": 3,
-            "from15to19": 95,
-            "all": 98,
+            "incidences": {
+              "until14": 3,
+              "from15to19": 95,
+              "all": 98
+            },
+            "perThousand": {
+              "until14": 0.39,
+              "from15to19": 13.38,
+              "all": 13.770000000000001
+            },
+            "perHundredThousand": {
+              "until14": 38.63,
+              "from15to19": 1338.028169,
+              "all": 1376.658169
+            },
             "total": 98
           },
           "2024": {
-            "until14": 5,
-            "from15to19": 113,
-            "all": 118,
+            "incidences": {
+              "until14": 5,
+              "from15to19": 113,
+              "all": 118
+            },
+            "perThousand": {
+              "until14": 0.66,
+              "from15to19": 16.29,
+              "all": 16.95
+            },
+            "perHundredThousand": {
+              "until14": 65.96,
+              "from15to19": 1629.181084,
+              "all": 1695.141084
+            },
             "total": 118
           }
         },
@@ -18095,39 +19391,111 @@
         },
         "teenagePregnancyData": {
           "2019": {
-            "until14": 21,
-            "from15to19": 600,
-            "all": 621,
+            "incidences": {
+              "until14": 21,
+              "from15to19": 600,
+              "all": 621
+            },
+            "perThousand": {
+              "until14": 1.38,
+              "from15to19": 41.53,
+              "all": 42.910000000000004
+            },
+            "perHundredThousand": {
+              "until14": 138.1,
+              "from15to19": 4152.536508,
+              "all": 4290.6365080000005
+            },
             "total": 621
           },
           "2020": {
-            "until14": 27,
-            "from15to19": 592,
-            "all": 619,
+            "incidences": {
+              "until14": 27,
+              "from15to19": 592,
+              "all": 619
+            },
+            "perThousand": {
+              "until14": 1.99,
+              "from15to19": 52.67,
+              "all": 54.660000000000004
+            },
+            "perHundredThousand": {
+              "until14": 199.19,
+              "from15to19": 5267.372542,
+              "all": 5466.562542
+            },
             "total": 619
           },
           "2021": {
-            "until14": 29,
-            "from15to19": 589,
-            "all": 618,
+            "incidences": {
+              "until14": 29,
+              "from15to19": 589,
+              "all": 618
+            },
+            "perThousand": {
+              "until14": 2.19,
+              "from15to19": 52.17,
+              "all": 54.36
+            },
+            "perHundredThousand": {
+              "until14": 219.36,
+              "from15to19": 5216.54415,
+              "all": 5435.904149999999
+            },
             "total": 618
           },
           "2022": {
-            "until14": 32,
-            "from15to19": 617,
-            "all": 649,
+            "incidences": {
+              "until14": 32,
+              "from15to19": 617,
+              "all": 649
+            },
+            "perThousand": {
+              "until14": 2.51,
+              "from15to19": 54.45,
+              "all": 56.96
+            },
+            "perHundredThousand": {
+              "until14": 251.16,
+              "from15to19": 5444.758207,
+              "all": 5695.918207
+            },
             "total": 649
           },
           "2023": {
-            "until14": 22,
-            "from15to19": 527,
-            "all": 549,
+            "incidences": {
+              "until14": 22,
+              "from15to19": 527,
+              "all": 549
+            },
+            "perThousand": {
+              "until14": 1.79,
+              "from15to19": 47.44,
+              "all": 49.23
+            },
+            "perHundredThousand": {
+              "until14": 178.98,
+              "from15to19": 4743.901341,
+              "all": 4922.881340999999
+            },
             "total": 549
           },
           "2024": {
-            "until14": 36,
-            "from15to19": 539,
-            "all": 575,
+            "incidences": {
+              "until14": 36,
+              "from15to19": 539,
+              "all": 575
+            },
+            "perThousand": {
+              "until14": 3,
+              "from15to19": 49.7,
+              "all": 52.7
+            },
+            "perHundredThousand": {
+              "until14": 300.45,
+              "from15to19": 4969.574037,
+              "all": 5270.024037
+            },
             "total": 575
           }
         },
@@ -19061,39 +20429,111 @@
         },
         "teenagePregnancyData": {
           "2019": {
-            "until14": 62,
-            "from15to19": 3198,
-            "all": 3260,
+            "incidences": {
+              "until14": 62,
+              "from15to19": 3198,
+              "all": 3260
+            },
+            "perThousand": {
+              "until14": 0.68,
+              "from15to19": 36.82,
+              "all": 37.5
+            },
+            "perHundredThousand": {
+              "until14": 67.97,
+              "from15to19": 3682.422707,
+              "all": 3750.392707
+            },
             "total": 3260
           },
           "2020": {
-            "until14": 32,
-            "from15to19": 2893,
-            "all": 2925,
+            "incidences": {
+              "until14": 32,
+              "from15to19": 2893,
+              "all": 2925
+            },
+            "perThousand": {
+              "until14": 0.35,
+              "from15to19": 35.25,
+              "all": 35.6
+            },
+            "perHundredThousand": {
+              "until14": 34.76,
+              "from15to19": 3525.340287,
+              "all": 3560.100287
+            },
             "total": 2925
           },
           "2021": {
-            "until14": 83,
-            "from15to19": 4125,
-            "all": 4208,
+            "incidences": {
+              "until14": 83,
+              "from15to19": 4125,
+              "all": 4208
+            },
+            "perThousand": {
+              "until14": 0.91,
+              "from15to19": 49.72,
+              "all": 50.629999999999995
+            },
+            "perHundredThousand": {
+              "until14": 90.79,
+              "from15to19": 4971.55667,
+              "all": 5062.34667
+            },
             "total": 4208
           },
           "2022": {
-            "until14": 89,
-            "from15to19": 4000,
-            "all": 4089,
+            "incidences": {
+              "until14": 89,
+              "from15to19": 4000,
+              "all": 4089
+            },
+            "perThousand": {
+              "until14": 0.98,
+              "from15to19": 47.97,
+              "all": 48.949999999999996
+            },
+            "perHundredThousand": {
+              "until14": 98.39,
+              "from15to19": 4797.25597,
+              "all": 4895.6459700000005
+            },
             "total": 4089
           },
           "2023": {
-            "until14": 67,
-            "from15to19": 3077,
-            "all": 3144,
+            "incidences": {
+              "until14": 67,
+              "from15to19": 3077,
+              "all": 3144
+            },
+            "perThousand": {
+              "until14": 0.67,
+              "from15to19": 33.18,
+              "all": 33.85
+            },
+            "perHundredThousand": {
+              "until14": 67.1,
+              "from15to19": 3318.021049,
+              "all": 3385.121049
+            },
             "total": 3144
           },
           "2024": {
-            "until14": 122,
-            "from15to19": 3660,
-            "all": 3782,
+            "incidences": {
+              "until14": 122,
+              "from15to19": 3660,
+              "all": 3782
+            },
+            "perThousand": {
+              "until14": 1.22,
+              "from15to19": 39.5,
+              "all": 40.72
+            },
+            "perHundredThousand": {
+              "until14": 122.2,
+              "from15to19": 3950.094975,
+              "all": 4072.294975
+            },
             "total": 3782
           }
         },
@@ -19947,39 +21387,111 @@
         },
         "teenagePregnancyData": {
           "2019": {
-            "until14": 21,
-            "from15to19": 1734,
-            "all": 1755,
+            "incidences": {
+              "until14": 21,
+              "from15to19": 1734,
+              "all": 1755
+            },
+            "perThousand": {
+              "until14": 0.29,
+              "from15to19": 24.21,
+              "all": 24.5
+            },
+            "perHundredThousand": {
+              "until14": 28.96,
+              "from15to19": 2420.638244,
+              "all": 2449.5982440000002
+            },
             "total": 1755
           },
           "2020": {
-            "until14": 14,
-            "from15to19": 1669,
-            "all": 1683,
+            "incidences": {
+              "until14": 14,
+              "from15to19": 1669,
+              "all": 1683
+            },
+            "perThousand": {
+              "until14": 0.25,
+              "from15to19": 31.93,
+              "all": 32.18
+            },
+            "perHundredThousand": {
+              "until14": 24.86,
+              "from15to19": 3192.852907,
+              "all": 3217.712907
+            },
             "total": 1683
           },
           "2021": {
-            "until14": 17,
-            "from15to19": 1345,
-            "all": 1362,
+            "incidences": {
+              "until14": 17,
+              "from15to19": 1345,
+              "all": 1362
+            },
+            "perThousand": {
+              "until14": 0.31,
+              "from15to19": 25.97,
+              "all": 26.279999999999998
+            },
+            "perHundredThousand": {
+              "until14": 31.01,
+              "from15to19": 2597.22705,
+              "all": 2628.23705
+            },
             "total": 1362
           },
           "2022": {
-            "until14": 19,
-            "from15to19": 1459,
-            "all": 1478,
+            "incidences": {
+              "until14": 19,
+              "from15to19": 1459,
+              "all": 1478
+            },
+            "perThousand": {
+              "until14": 0.35,
+              "from15to19": 28.71,
+              "all": 29.060000000000002
+            },
+            "perHundredThousand": {
+              "until14": 35.24,
+              "from15to19": 2871.481992,
+              "all": 2906.721992
+            },
             "total": 1478
           },
           "2023": {
-            "until14": 21,
-            "from15to19": 1092,
-            "all": 1113,
+            "incidences": {
+              "until14": 21,
+              "from15to19": 1092,
+              "all": 1113
+            },
+            "perThousand": {
+              "until14": 0.42,
+              "from15to19": 21.44,
+              "all": 21.860000000000003
+            },
+            "perHundredThousand": {
+              "until14": 41.72,
+              "from15to19": 2143.530151,
+              "all": 2185.2501509999997
+            },
             "total": 1113
           },
           "2024": {
-            "until14": 27,
-            "from15to19": 1126,
-            "all": 1153,
+            "incidences": {
+              "until14": 27,
+              "from15to19": 1126,
+              "all": 1153
+            },
+            "perThousand": {
+              "until14": 0.54,
+              "from15to19": 22.25,
+              "all": 22.79
+            },
+            "perHundredThousand": {
+              "until14": 54.05,
+              "from15to19": 2225.384403,
+              "all": 2279.434403
+            },
             "total": 1153
           }
         },
@@ -21229,39 +22741,111 @@
         },
         "teenagePregnancyData": {
           "2019": {
-            "until14": 91,
-            "from15to19": 2405,
-            "all": 2496,
+            "incidences": {
+              "until14": 91,
+              "from15to19": 2405,
+              "all": 2496
+            },
+            "perThousand": {
+              "until14": 2.14,
+              "from15to19": 62.84,
+              "all": 64.98
+            },
+            "perHundredThousand": {
+              "until14": 213.89,
+              "from15to19": 6284.460007,
+              "all": 6498.350007
+            },
             "total": 2496
           },
           "2020": {
-            "until14": 83,
-            "from15to19": 2165,
-            "all": 2248,
+            "incidences": {
+              "until14": 83,
+              "from15to19": 2165,
+              "all": 2248
+            },
+            "perThousand": {
+              "until14": 1.85,
+              "from15to19": 55.51,
+              "all": 57.36
+            },
+            "perHundredThousand": {
+              "until14": 185.12,
+              "from15to19": 5550.57044,
+              "all": 5735.69044
+            },
             "total": 2248
           },
           "2021": {
-            "until14": 98,
-            "from15to19": 2555,
-            "all": 2653,
+            "incidences": {
+              "until14": 98,
+              "from15to19": 2555,
+              "all": 2653
+            },
+            "perThousand": {
+              "until14": 2.19,
+              "from15to19": 64.37,
+              "all": 66.56
+            },
+            "perHundredThousand": {
+              "until14": 218.89,
+              "from15to19": 6436.903232,
+              "all": 6655.793232
+            },
             "total": 2653
           },
           "2022": {
-            "until14": 130,
-            "from15to19": 2672,
-            "all": 2802,
+            "incidences": {
+              "until14": 130,
+              "from15to19": 2672,
+              "all": 2802
+            },
+            "perThousand": {
+              "until14": 2.93,
+              "from15to19": 66.23,
+              "all": 69.16000000000001
+            },
+            "perHundredThousand": {
+              "until14": 292.91,
+              "from15to19": 6622.713528,
+              "all": 6915.623528
+            },
             "total": 2802
           },
           "2023": {
-            "until14": 101,
-            "from15to19": 2213,
-            "all": 2314,
+            "incidences": {
+              "until14": 101,
+              "from15to19": 2213,
+              "all": 2314
+            },
+            "perThousand": {
+              "until14": 2.18,
+              "from15to19": 52.98,
+              "all": 55.16
+            },
+            "perHundredThousand": {
+              "until14": 217.97,
+              "from15to19": 5297.553502,
+              "all": 5515.523502
+            },
             "total": 2314
           },
           "2024": {
-            "until14": 155,
-            "from15to19": 2314,
-            "all": 2469,
+            "incidences": {
+              "until14": 155,
+              "from15to19": 2314,
+              "all": 2469
+            },
+            "perThousand": {
+              "until14": 3.25,
+              "from15to19": 53.87,
+              "all": 57.12
+            },
+            "perHundredThousand": {
+              "until14": 324.85,
+              "from15to19": 5386.782131,
+              "all": 5711.632131
+            },
             "total": 2469
           }
         },
@@ -22347,39 +23931,111 @@
         },
         "teenagePregnancyData": {
           "2019": {
-            "until14": 8,
-            "from15to19": 268,
-            "all": 276,
+            "incidences": {
+              "until14": 8,
+              "from15to19": 268,
+              "all": 276
+            },
+            "perThousand": {
+              "until14": 0.53,
+              "from15to19": 17.86,
+              "all": 18.39
+            },
+            "perHundredThousand": {
+              "until14": 53.49,
+              "from15to19": 1785.952286,
+              "all": 1839.442286
+            },
             "total": 276
           },
           "2020": {
-            "until14": 1,
-            "from15to19": 236,
-            "all": 237,
+            "incidences": {
+              "until14": 1,
+              "from15to19": 236,
+              "all": 237
+            },
+            "perThousand": {
+              "until14": 0.08,
+              "from15to19": 18.51,
+              "all": 18.59
+            },
+            "perHundredThousand": {
+              "until14": 8.02,
+              "from15to19": 1850.54497,
+              "all": 1858.56497
+            },
             "total": 237
           },
           "2021": {
-            "until14": 2,
-            "from15to19": 148,
-            "all": 150,
+            "incidences": {
+              "until14": 2,
+              "from15to19": 148,
+              "all": 150
+            },
+            "perThousand": {
+              "until14": 0.16,
+              "from15to19": 11.56,
+              "all": 11.72
+            },
+            "perHundredThousand": {
+              "until14": 16.11,
+              "from15to19": 1155.798516,
+              "all": 1171.908516
+            },
             "total": 150
           },
           "2022": {
-            "until14": 4,
-            "from15to19": 196,
-            "all": 200,
+            "incidences": {
+              "until14": 4,
+              "from15to19": 196,
+              "all": 200
+            },
+            "perThousand": {
+              "until14": 0.32,
+              "from15to19": 15.17,
+              "all": 15.49
+            },
+            "perHundredThousand": {
+              "until14": 32.38,
+              "from15to19": 1516.675694,
+              "all": 1549.0556940000001
+            },
             "total": 200
           },
           "2023": {
-            "until14": 3,
-            "from15to19": 131,
-            "all": 134,
+            "incidences": {
+              "until14": 3,
+              "from15to19": 131,
+              "all": 134
+            },
+            "perThousand": {
+              "until14": 0.2,
+              "from15to19": 8.71,
+              "all": 8.91
+            },
+            "perHundredThousand": {
+              "until14": 19.83,
+              "from15to19": 870.7790481,
+              "all": 890.6090481
+            },
             "total": 134
           },
           "2024": {
-            "until14": 7,
-            "from15to19": 158,
-            "all": 165,
+            "incidences": {
+              "until14": 7,
+              "from15to19": 158,
+              "all": 165
+            },
+            "perThousand": {
+              "until14": 0.46,
+              "from15to19": 10.45,
+              "all": 10.91
+            },
+            "perHundredThousand": {
+              "until14": 46.09,
+              "from15to19": 1044.628099,
+              "all": 1090.718099
+            },
             "total": 165
           }
         },
@@ -23017,39 +24673,111 @@
         },
         "teenagePregnancyData": {
           "2019": {
-            "until14": 8,
-            "from15to19": 562,
-            "all": 570,
+            "incidences": {
+              "until14": 8,
+              "from15to19": 562,
+              "all": 570
+            },
+            "perThousand": {
+              "until14": 0.78,
+              "from15to19": 54.84,
+              "all": 55.620000000000005
+            },
+            "perHundredThousand": {
+              "until14": 78.39,
+              "from15to19": 5483.996877,
+              "all": 5562.386877
+            },
             "total": 570
           },
           "2020": {
-            "until14": 4,
-            "from15to19": 536,
-            "all": 540,
+            "incidences": {
+              "until14": 4,
+              "from15to19": 536,
+              "all": 540
+            },
+            "perThousand": {
+              "until14": 0.39,
+              "from15to19": 58.02,
+              "all": 58.410000000000004
+            },
+            "perHundredThousand": {
+              "until14": 39.38,
+              "from15to19": 5802.121671,
+              "all": 5841.501671
+            },
             "total": 540
           },
           "2021": {
-            "until14": 10,
-            "from15to19": 554,
-            "all": 564,
+            "incidences": {
+              "until14": 10,
+              "from15to19": 554,
+              "all": 564
+            },
+            "perThousand": {
+              "until14": 0.99,
+              "from15to19": 59.1,
+              "all": 60.09
+            },
+            "perHundredThousand": {
+              "until14": 98.68,
+              "from15to19": 5909.963729,
+              "all": 6008.643729
+            },
             "total": 564
           },
           "2022": {
-            "until14": 7,
-            "from15to19": 544,
-            "all": 551,
+            "incidences": {
+              "until14": 7,
+              "from15to19": 544,
+              "all": 551
+            },
+            "perThousand": {
+              "until14": 0.7,
+              "from15to19": 56.87,
+              "all": 57.57
+            },
+            "perHundredThousand": {
+              "until14": 69.56,
+              "from15to19": 5687.401986,
+              "all": 5756.961986
+            },
             "total": 551
           },
           "2023": {
-            "until14": 10,
-            "from15to19": 383,
-            "all": 393,
+            "incidences": {
+              "until14": 10,
+              "from15to19": 383,
+              "all": 393
+            },
+            "perThousand": {
+              "until14": 0.78,
+              "from15to19": 34.48,
+              "all": 35.26
+            },
+            "perHundredThousand": {
+              "until14": 78.06,
+              "from15to19": 3448.275862,
+              "all": 3526.335862
+            },
             "total": 393
           },
           "2024": {
-            "until14": 21,
-            "from15to19": 487,
-            "all": 508,
+            "incidences": {
+              "until14": 21,
+              "from15to19": 487,
+              "all": 508
+            },
+            "perThousand": {
+              "until14": 1.72,
+              "from15to19": 46.02,
+              "all": 47.74
+            },
+            "perHundredThousand": {
+              "until14": 171.72,
+              "from15to19": 4601.719739,
+              "all": 4773.439739
+            },
             "total": 508
           }
         },
@@ -23611,39 +25339,111 @@
         },
         "teenagePregnancyData": {
           "2019": {
-            "until14": 117,
-            "from15to19": 1943,
-            "all": 2060,
+            "incidences": {
+              "until14": 117,
+              "from15to19": 1943,
+              "all": 2060
+            },
+            "perThousand": {
+              "until14": 4.51,
+              "from15to19": 79.72,
+              "all": 84.23
+            },
+            "perHundredThousand": {
+              "until14": 451.15,
+              "from15to19": 7972.263253,
+              "all": 8423.413253
+            },
             "total": 2060
           },
           "2020": {
-            "until14": 120,
-            "from15to19": 1872,
-            "all": 1992,
+            "incidences": {
+              "until14": 120,
+              "from15to19": 1872,
+              "all": 1992
+            },
+            "perThousand": {
+              "until14": 4.23,
+              "from15to19": 79.65,
+              "all": 83.88000000000001
+            },
+            "perHundredThousand": {
+              "until14": 423.1,
+              "from15to19": 7965.279551,
+              "all": 8388.379551
+            },
             "total": 1992
           },
           "2021": {
-            "until14": 165,
-            "from15to19": 2462,
-            "all": 2627,
+            "incidences": {
+              "until14": 165,
+              "from15to19": 2462,
+              "all": 2627
+            },
+            "perThousand": {
+              "until14": 5.77,
+              "from15to19": 102.13,
+              "all": 107.89999999999999
+            },
+            "perHundredThousand": {
+              "until14": 577.35,
+              "from15to19": 10212.80126,
+              "all": 10790.15126
+            },
             "total": 2627
           },
           "2022": {
-            "until14": 181,
-            "from15to19": 2536,
-            "all": 2717,
+            "incidences": {
+              "until14": 181,
+              "from15to19": 2536,
+              "all": 2717
+            },
+            "perThousand": {
+              "until14": 6.33,
+              "from15to19": 101.95,
+              "all": 108.28
+            },
+            "perHundredThousand": {
+              "until14": 633.13,
+              "from15to19": 10194.56504,
+              "all": 10827.695039999999
+            },
             "total": 2717
           },
           "2023": {
-            "until14": 153,
-            "from15to19": 2301,
-            "all": 2454,
+            "incidences": {
+              "until14": 153,
+              "from15to19": 2301,
+              "all": 2454
+            },
+            "perThousand": {
+              "until14": 4.51,
+              "from15to19": 80.32,
+              "all": 84.83
+            },
+            "perHundredThousand": {
+              "until14": 451.22,
+              "from15to19": 8031.693951,
+              "all": 8482.913951
+            },
             "total": 2454
           },
           "2024": {
-            "until14": 199,
-            "from15to19": 2389,
-            "all": 2588,
+            "incidences": {
+              "until14": 199,
+              "from15to19": 2389,
+              "all": 2588
+            },
+            "perThousand": {
+              "until14": 5.76,
+              "from15to19": 81.89,
+              "all": 87.65
+            },
+            "perHundredThousand": {
+              "until14": 575.89,
+              "from15to19": 8189.35966,
+              "all": 8765.24966
+            },
             "total": 2588
           }
         },

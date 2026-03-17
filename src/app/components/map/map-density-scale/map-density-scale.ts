@@ -17,9 +17,10 @@ export class MapDensityScale {
   public legendState = inject(LegendState);
   public mapState = inject(MapState);
 
-  private readonly isPerThousand = computed(() =>
-    this.mapState.getActiveFilter()['metric'] === 'perHundredThousand'
-  );
+  private readonly isPerThousand = computed(() => {
+    const metric = this.mapState.getActiveFilter()['metric'];
+    return metric === 'perHundredThousand' || metric === 'perThousand';
+  });
 
   private formatScale(val: number): string {
     return this.isPerThousand()

@@ -40,7 +40,7 @@ export class ScatterState {
       filters: {
         year: 2023,  
         gender: 'female',
-        metric: 'incidences',
+        metric: 'perHundredThousand',
         ageGroup: 'all'
       }
     },
