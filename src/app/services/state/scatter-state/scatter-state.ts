@@ -11,6 +11,7 @@ export interface DepartmentScatterPoint {
   department: string;
   x: number;
   y: number;
+  population: number;
 }
 
 export interface VariableConfig {
@@ -88,10 +89,12 @@ export class ScatterState {
 
   private computeScatterData(varA: VariableConfig, varB: VariableConfig): ScatterDataResult {
     const features = this.dataState.geoData$()?.features ?? [];
+    const populationYear = varA.filters['year'] ?? varB.filters['year'] ?? 2023;
     const data: DepartmentScatterPoint[] = features.map((feature: any) => ({
       department: feature.properties['departmentName'] as string,
       x: this.dataState.getFilteredData(feature, varA.topic, varA.filters) as number,
-      y: this.dataState.getFilteredData(feature, varB.topic, varB.filters) as number
+      y: this.dataState.getFilteredData(feature, varB.topic, varB.filters) as number,
+      population: this.dataState.getFilteredData(feature, 'population', { year: populationYear, gender: 'all' }) as number
     }));
 
     const xReplacement = this.computeZeroReplacement(data.map(p => p.x));
