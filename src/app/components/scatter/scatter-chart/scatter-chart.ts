@@ -1,6 +1,6 @@
 import { Component, OnDestroy, ElementRef, ViewChild, AfterViewInit, inject, effect } from '@angular/core';
 import { Chart, registerables, Scale, LinearScale, CartesianScaleOptions } from 'chart.js';
-import { ScatterState, DepartmentScatterPoint, ReferenceLogAdjustment } from '../../../services/state/scatter-state/scatter-state';
+import { ScatterState, DepartmentScatterPoint, ReferenceLogAdjustment, AxisRange } from '../../../services/state/scatter-state/scatter-state';
 import { TOPICS } from '../../../core/ssot/topics';
 
 Chart.register(...registerables);
@@ -12,9 +12,14 @@ Chart.register(...registerables);
   styleUrl: './scatter-chart.scss',
 })
 export class ScatterChart implements AfterViewInit, OnDestroy {
+  private static readonly AXIS_PADDING_FRACTION = 0.12;
   @ViewChild('scatterCanvas', { static: false }) scatterCanvas!: ElementRef<HTMLCanvasElement>;
   private chart?: Chart;
   private scatterState = inject(ScatterState);
+  private xGlobalRange: AxisRange | null = null;
+  private yGlobalRange: AxisRange | null = null;
+  private xHasZero = false;
+  private yHasZero = false;
 
   private get varDataTopicMapping() {
     return Object.fromEntries(
@@ -32,6 +37,12 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
       if (this.chart && data.points.length > 0) {
         (this.chart.options.scales!['x'] as any).title!.text = this.varDataTopicMapping[comparison.varA.topic];
         (this.chart.options.scales!['y'] as any).title!.text = this.varDataTopicMapping[comparison.varB.topic];
+        this.xGlobalRange = data.xRange;
+        this.yGlobalRange = data.yRange;
+        this.xHasZero = data.xHasZero;
+        this.yHasZero = data.yHasZero;
+        (this.chart.options as any).xHasZero = data.xHasZero;
+        (this.chart.options as any).yHasZero = data.yHasZero;
         this.updateChartData(data.points);
         this.updateHighlight(hovered, selected);
       }
@@ -39,8 +50,15 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
   }
 
   ngAfterViewInit() {
+    const data = this.scatterState.departmentData();
+    this.xGlobalRange = data.xRange;
+    this.yGlobalRange = data.yRange;
+    this.xHasZero = data.xHasZero;
+    this.yHasZero = data.yHasZero;
     this.createChart();
-    this.updateChartData(this.scatterState.departmentData().points);
+    (this.chart!.options as any).xHasZero = data.xHasZero;
+    (this.chart!.options as any).yHasZero = data.yHasZero;
+    this.updateChartData(data.points);
     this.updateHighlight(this.scatterState.hoveredDepartment(), this.scatterState.departmentsSelected());
   }
 
@@ -123,9 +141,10 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
             type: 'logarithmic',
             position: 'bottom',
             afterDataLimits: (axis) => {
-              const logMin = Math.log10(Math.max(axis.min, 0.001));
-              const logMax = Math.log10(axis.max);
-              const padding = (logMax - logMin) * 0.12;
+              const range = this.xGlobalRange;
+              const logMin = Math.log10(Math.max(range?.min ?? axis.min, 0.001));
+              const logMax = Math.log10(range?.max ?? axis.max);
+              const padding = (logMax - logMin) * ScatterChart.AXIS_PADDING_FRACTION;
               axis.min = Math.pow(10, logMin - padding);
               axis.max = Math.pow(10, logMax + padding);
             },
@@ -156,7 +175,7 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
             },
             ticks: {
               color: '#64748B',
-              callback: function(value) {
+              callback: function(value, index) {
                 const crosshairPoint = (this.chart.options as any).crosshairPoint;
                 if (crosshairPoint) {
                   const xScale = this.chart.scales['x'];
@@ -167,6 +186,9 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
                     return '';
                   }
                 }
+                if ((this.chart.options as any).xHasZero && index === 0) {
+                  return '0';
+                }
                 return Number(value).toLocaleString();
               }
             }
@@ -174,9 +196,10 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
           y: {
             type: 'logarithmic',
             afterDataLimits: (axis) => {
-              const logMin = Math.log10(Math.max(axis.min, 0.001));
-              const logMax = Math.log10(axis.max);
-              const padding = (logMax - logMin) * 0.12;
+              const range = this.yGlobalRange;
+              const logMin = Math.log10(Math.max(range?.min ?? axis.min, 0.001));
+              const logMax = Math.log10(range?.max ?? axis.max);
+              const padding = (logMax - logMin) * ScatterChart.AXIS_PADDING_FRACTION;
               axis.min = Math.pow(10, logMin - padding);
               axis.max = Math.pow(10, logMax + padding);
             },
@@ -207,7 +230,7 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
             },
             ticks: {
               color: '#64748B',
-              callback: function(value) {
+              callback: function(value, index) {
                 const crosshairPoint = (this.chart.options as any).crosshairPoint;
                 if (crosshairPoint) {
                   const yScale = this.chart.scales['y'];
@@ -217,6 +240,9 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
                   if (Math.abs(tickPixel - pointPixel) < 20) {
                     return '';
                   }
+                }
+                if ((this.chart.options as any).yHasZero && index === 0) {
+                  return '0';
                 }
                 return Number(value).toLocaleString();
               }

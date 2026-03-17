@@ -1,10 +1,19 @@
 import { Injectable, signal, computed, inject } from '@angular/core';
-import { TopicKey } from '../../../core/ssot/topics';
+import { TopicKey, TOPICS } from '../../../core/ssot/topics';
 import { DataState } from '../data-state/data-state';
+
+export interface AxisRange {
+  min: number;
+  max: number;
+}
 
 export interface ScatterDataResult {
   points: DepartmentScatterPoint[];
   replacementForLogAdjustment: ReferenceLogAdjustment;
+  xRange: AxisRange;
+  yRange: AxisRange;
+  xHasZero: boolean;
+  yHasZero: boolean;
 }
 
 export interface DepartmentScatterPoint {
@@ -34,6 +43,8 @@ export interface ReferenceLogAdjustment {
   providedIn: 'root',
 })
 export class ScatterState {
+  private static readonly AXIS_PADDING_FRACTION = 0.12;
+  private static readonly ZERO_OFFSET_FRACTION = 0.002;
 
     static readonly defaultComparison = {
     varA: {
@@ -90,31 +101,71 @@ export class ScatterState {
   private computeScatterData(varA: VariableConfig, varB: VariableConfig): ScatterDataResult {
     const features = this.dataState.geoData$()?.features ?? [];
     const populationYear = varA.filters['year'] ?? varB.filters['year'] ?? 2023;
-    const data: DepartmentScatterPoint[] = features.map((feature: any) => ({
-      department: feature.properties['departmentName'] as string,
-      x: this.dataState.getFilteredData(feature, varA.topic, varA.filters) as number,
-      y: this.dataState.getFilteredData(feature, varB.topic, varB.filters) as number,
-      population: this.dataState.getFilteredData(feature, 'population', { year: populationYear, gender: 'all' }) as number
-    }));
 
-    const xReplacement = this.computeZeroReplacement(data.map(p => p.x));
-    const yReplacement = this.computeZeroReplacement(data.map(p => p.y));
+    const xRange = this.computeGlobalRange(varA, features);
+    const yRange = this.computeGlobalRange(varB, features);
 
-    const adjustData = data.map(p => ({
-      ...p,
-      x: p.x === 0 ? xReplacement : p.x,
-      y: p.y === 0 ? yReplacement : p.y,
-    }));
+    const xReplacement = this.computeZeroReplacementFromGlobalRange(xRange);
+    const yReplacement = this.computeZeroReplacementFromGlobalRange(yRange);
 
-    const secondLowestXValue = [...new Set(data.map(p => p.x))].filter(v => v > 0).sort((a, b) => a - b)[0] ?? xReplacement;
+    let xHasZero = false;
+    let yHasZero = false;
+
+    const data: DepartmentScatterPoint[] = features.map((feature: any) => {
+      const rawX = this.dataState.getFilteredData(feature, varA.topic, varA.filters) as number;
+      const rawY = this.dataState.getFilteredData(feature, varB.topic, varB.filters) as number;
+      if (rawX === 0) xHasZero = true;
+      if (rawY === 0) yHasZero = true;
+      return {
+        department: feature.properties['departmentName'] as string,
+        x: rawX === 0 ? xReplacement : rawX,
+        y: rawY === 0 ? yReplacement : rawY,
+        population: this.dataState.getFilteredData(feature, 'population', { year: populationYear, gender: 'all' }) as number
+      };
+    });
+
+    const secondLowestXValue = [...new Set(data.map(p => p.x))].filter(v => v > xReplacement).sort((a, b) => a - b)[0] ?? xReplacement;
 
     return {
-      points: adjustData,
+      points: data,
       replacementForLogAdjustment: {
         replacement: xReplacement,
         reference: secondLowestXValue
-      }
+      },
+      xRange,
+      yRange,
+      xHasZero,
+      yHasZero,
     };
+  }
+
+  private computeGlobalRange(varConfig: VariableConfig, features: any[]): AxisRange {
+    const years = (TOPICS[varConfig.topic].filters as any).year.options.map((o: any) => o.value as number);
+    let globalMin = Infinity;
+    let globalMax = -Infinity;
+
+    for (const year of years) {
+      const filtersForYear = { ...varConfig.filters, year };
+      for (const feature of features) {
+        const val = this.dataState.getFilteredData(feature, varConfig.topic, filtersForYear) as number;
+        if (val != null && val > 0) {
+          if (val < globalMin) globalMin = val;
+          if (val > globalMax) globalMax = val;
+        }
+      }
+    }
+
+    if (globalMin === Infinity) return { min: 0.001, max: 1 };
+    return { min: globalMin, max: globalMax };
+  }
+
+  private computeZeroReplacementFromGlobalRange(range: AxisRange): number {
+    const logMin = Math.log10(Math.max(range.min, 0.001));
+    const logMax = Math.log10(range.max);
+    const logRange = logMax - logMin || 1;
+    // Keep zero points almost on the axis start so they visually cluster near the y-axis line.
+    const axisMinLog = logMin - ScatterState.AXIS_PADDING_FRACTION * logRange;
+    return Math.pow(10, axisMinLog + ScatterState.ZERO_OFFSET_FRACTION * logRange);
   }
 
   private computeZeroReplacement(values: number[]): number {
