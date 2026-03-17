@@ -2,9 +2,16 @@
   <h1 class="page-title">Comparación de variables</h1>
   <p class="page-description body-small">Exploración y comparación de indicadores por departamento.</p>
   <div class="content-area" [class.content-area--collapsed]="!sidebarOpen">
-    <div class="filter-area">
-      <div class="filter-area__scroll">
-        <app-comparison-section (sectionVisibleChange)="sidebarOpen = $event"></app-comparison-section>
+    <div class="left-column">
+      <div class="filter-area">
+        <div class="filter-area__scroll">
+          <app-comparison-section (sectionVisibleChange)="sidebarOpen = $event"></app-comparison-section>
+        </div>
+      </div>
+      <div class="departments-area">
+        <div class="departments-area__scroll">
+          <app-departments-filter></app-departments-filter>
+        </div>
       </div>
     </div>
     <div class="chart-area">

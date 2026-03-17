@@ -2,17 +2,14 @@ import { Component, HostListener, inject, OnInit, output, signal, computed } fro
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { NzIconModule } from 'ng-zorro-antd/icon';
-import { ComparisonDropdown } from '../comparison-dropdown/comparison-dropdown';
 import { ScatterState } from '../../../services/state/scatter-state/scatter-state';
 import { FilterDescriptor } from '../../../types/FilterTypes';
 import { TOPICS, getAllYears, topicHasYear, getTopicLabel, getEffectiveOptions, TopicKey } from '../../../core/ssot/topics';
 import { Option } from '../../../types/FilterTypes';
-import { YearsFilter } from '../years-filter/years-filter';
-import { DepartmentsFilter } from "../departments-filter/departments-filter";
 
 @Component({
   selector: 'app-comparison-section',
-  imports: [CommonModule, FormsModule, NzIconModule, ComparisonDropdown, YearsFilter, DepartmentsFilter, DepartmentsFilter],
+  imports: [CommonModule, FormsModule, NzIconModule],
   templateUrl: './comparison-section.html',
   styleUrl: './comparison-section.scss',
 })

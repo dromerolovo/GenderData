@@ -3,13 +3,14 @@ import { CommonModule } from '@angular/common';
 import { ComparisonSection } from '../../components/scatter/comparison-section/comparison-section';
 import { ScatterChart } from '../../components/scatter/scatter-chart/scatter-chart';
 import { YearsSlider } from '../../components/scatter/years-slider/years-slider';
+import { DepartmentsFilter } from '../../components/scatter/departments-filter/departments-filter';
 import { DataState } from '../../services/state/data-state/data-state';
 import { MapState } from '../../services/state/map-state/map-state';
 import { ScatterState } from '../../services/state/scatter-state/scatter-state';
 
 @Component({
   selector: 'app-scatter-page',
-  imports: [CommonModule, ComparisonSection, ScatterChart, YearsSlider],
+  imports: [CommonModule, ComparisonSection, ScatterChart, YearsSlider, DepartmentsFilter],
   templateUrl: './scatter-page.html',
   styleUrl: './scatter-page.scss',
 })
