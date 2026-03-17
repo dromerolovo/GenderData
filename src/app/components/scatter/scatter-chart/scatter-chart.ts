@@ -63,10 +63,7 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
           label: 'Departamentos del Perú',
           data: [],
           backgroundColor: 'rgba(237, 65, 146, 0.6)',
-          borderColor: '#ED4192',
-          pointHoverBackgroundColor: '#ED4192',
-          pointHoverBorderColor: '#fff',
-          pointHoverBorderWidth: 2
+          borderColor: '#ED4192'
         }
       ]
     };
@@ -85,6 +82,8 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
           const selectedDepts = this.scatterState.departmentsSelected();
           const selectedSet = new Set(selectedDepts);
 
+          this.chart!.setActiveElements([]);
+
           if (elements.length > 0) {
             const pointIndex = elements[0].index;
             const point = dataset[pointIndex];
@@ -93,21 +92,10 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
             const bgColors = dataset.map((p, i) =>
               i === pointIndex || selectedSet.has(p.department) ? '#ED4192' : 'rgba(237, 65, 146, 0.2)'
             );
-            const borderColors = dataset.map((p, i) =>
-              i === pointIndex || selectedSet.has(p.department) ? '#fff' : '#ED4192'
-            );
-            const radii = dataset.map((p, i) =>
-              i === pointIndex || selectedSet.has(p.department) ? baseRadii[i] : baseRadii[i]
-            );
-            const borderWidths = dataset.map((p, i) =>
-              i === pointIndex || selectedSet.has(p.department) ? 2 : 1
-            );
 
             (this.chart!.data.datasets[0] as any).backgroundColor = bgColors;
-            (this.chart!.data.datasets[0] as any).borderColor = borderColors;
-            (this.chart!.data.datasets[0] as any).pointRadius = radii;
-            (this.chart!.data.datasets[0] as any).pointHoverRadius = radii;
-            (this.chart!.data.datasets[0] as any).borderWidth = borderWidths;
+            (this.chart!.data.datasets[0] as any).pointRadius = baseRadii;
+            (this.chart!.data.datasets[0] as any).pointHoverRadius = baseRadii;
             (this.chart!.options as any).crosshairPoint = point;
             (this.chart!.options as any).hoveredPointOnChart = point;
 
@@ -118,25 +106,12 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
               const bgColors = dataset.map((p) =>
                 selectedSet.has(p.department) ? '#ED4192' : 'rgba(237, 65, 146, 0.2)'
               );
-              const borderColors = dataset.map((p) =>
-                selectedSet.has(p.department) ? '#fff' : '#ED4192'
-              );
-              const borderWidths = dataset.map((p) =>
-                selectedSet.has(p.department) ? 2 : 1
-              );
-
               (this.chart!.data.datasets[0] as any).backgroundColor = bgColors;
-              (this.chart!.data.datasets[0] as any).borderColor = borderColors;
-              (this.chart!.data.datasets[0] as any).pointRadius = baseRadii;
-              (this.chart!.data.datasets[0] as any).pointHoverRadius = baseRadii;
-              (this.chart!.data.datasets[0] as any).borderWidth = borderWidths;
             } else {
               (this.chart!.data.datasets[0] as any).backgroundColor = 'rgba(237, 65, 146, 0.6)';
-              (this.chart!.data.datasets[0] as any).borderColor = '#ED4192';
-              (this.chart!.data.datasets[0] as any).pointRadius = baseRadii;
-              (this.chart!.data.datasets[0] as any).pointHoverRadius = baseRadii;
-              (this.chart!.data.datasets[0] as any).borderWidth = 1;
             }
+            (this.chart!.data.datasets[0] as any).pointRadius = baseRadii;
+            (this.chart!.data.datasets[0] as any).pointHoverRadius = baseRadii;
             (this.chart!.options as any).crosshairPoint = null;
             (this.chart!.options as any).hoveredPointOnChart = null;
 
@@ -265,10 +240,8 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
     if (highlightedSet.size === 0) {
       this.chart.setActiveElements([]);
       (this.chart.data.datasets[0] as any).backgroundColor = 'rgba(237, 65, 146, 0.6)';
-      (this.chart.data.datasets[0] as any).borderColor = '#ED4192';
       (this.chart.data.datasets[0] as any).pointRadius = baseRadii;
       (this.chart.data.datasets[0] as any).pointHoverRadius = baseRadii;
-      (this.chart.data.datasets[0] as any).borderWidth = 1;
       (this.chart.options as any).crosshairPoint = null;
       (this.chart.options as any).hoveredFromList = null;
     } else {
@@ -295,18 +268,10 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
       const bgColors = dataset.map((point) =>
         highlightedSet.has(point.department) ? '#ED4192' : 'rgba(237, 65, 146, 0.2)'
       );
-      const borderColors = dataset.map((point) =>
-        highlightedSet.has(point.department) ? '#fff' : '#ED4192'
-      );
-      const borderWidths = dataset.map((point) =>
-        highlightedSet.has(point.department) ? 2 : 1
-      );
 
       (this.chart.data.datasets[0] as any).backgroundColor = bgColors;
-      (this.chart.data.datasets[0] as any).borderColor = borderColors;
       (this.chart.data.datasets[0] as any).pointRadius = baseRadii;
       (this.chart.data.datasets[0] as any).pointHoverRadius = baseRadii;
-      (this.chart.data.datasets[0] as any).borderWidth = borderWidths;
     }
 
     this.chart.update();
