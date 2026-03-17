@@ -49,9 +49,9 @@ export class ComparisonSection implements OnInit {
     const defaults = this.scatterState.comparison();
     this.selectedTopicA.set(defaults.varA.topic);
     this.selectedTopicB.set(defaults.varB.topic);
-    this.filtersA = { ...defaults.varA.filters };
-    this.filtersB = { ...defaults.varB.filters };
     this.selectedYear.set(defaults.varA.filters['year']);
+    this.filtersA = this.initFilters(defaults.varA.topic);
+    this.filtersB = this.initFilters(defaults.varB.topic);
   }
 
   availableTopics = computed(() => {
@@ -73,7 +73,7 @@ export class ComparisonSection implements OnInit {
     ...(Object.keys(TOPICS) as TopicKey[]).map(key => [
       key,
       (Object.values(TOPICS[key].filters) as FilterDescriptor<string | number>[])
-        .filter(f => f.key !== 'year'),
+        .filter(f => f.key !== 'year' && f.key !== 'metric'),
     ]),
   ]) as Record<TopicKey | '', FilterDescriptor<string | number>[]>;
 
@@ -82,14 +82,31 @@ export class ComparisonSection implements OnInit {
   filtersA: Record<string, any> = {};
   filtersB: Record<string, any> = {};
 
+  private initFilters(topic: TopicKey | ''): Record<string, any> {
+    const filters: Record<string, any> = {};
+    if (!topic) return filters;
+    const topicDef = TOPICS[topic as TopicKey].filters as Record<string, any>;
+    if ('metric' in topicDef) {
+      filters['metric'] = 'perHundredThousand';
+    }
+    for (const [key] of Object.entries(topicDef)) {
+      if (key === 'year' || key === 'metric') continue;
+      const effective = getEffectiveOptions(topic as TopicKey, key, filters);
+      filters[key] = effective[0]?.value;
+    }
+    return filters;
+  }
+
   onTopicAChange(dataTopic: TopicKey | '') {
     this.selectedTopicA.set(dataTopic);
-    this.filtersA = {};
+    this.filtersA = this.initFilters(dataTopic);
+    this.syncScatterState();
   }
 
   onTopicBChange(dataTopic: TopicKey | '') {
     this.selectedTopicB.set(dataTopic);
-    this.filtersB = {};
+    this.filtersB = this.initFilters(dataTopic);
+    this.syncScatterState();
   }
 
   getEffectiveOptionsFor(variable: 'A' | 'B', filterKey: string): readonly Option<string | number>[] {
@@ -115,6 +132,19 @@ export class ComparisonSection implements OnInit {
         }
       }
     }
+
+    this.syncScatterState();
+  }
+
+  private syncScatterState(): void {
+    const topicA = this.selectedTopicA();
+    const topicB = this.selectedTopicB();
+    if (!topicA || !topicB) return;
+    const currentYear = this.scatterState.comparison().varA.filters['year'];
+    this.scatterState.comparison.set({
+      varA: { topic: topicA, filters: { ...this.filtersA, year: currentYear } },
+      varB: { topic: topicB, filters: { ...this.filtersB, year: currentYear } },
+    });
   }
 
   processFilters() {

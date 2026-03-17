@@ -7,7 +7,7 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
   styleUrl: './years-slider.scss',
 })
 export class YearsSlider {
-  @Input() minYear = 2019;
+  @Input() minYear = 2020;
   @Input() maxYear = 2024;
   @Input() currentYear = 2024;
 
@@ -26,5 +26,4 @@ export class YearsSlider {
     this.isPlaying = !this.isPlaying;
     this.playChange.emit(this.isPlaying);
   }
-
 }

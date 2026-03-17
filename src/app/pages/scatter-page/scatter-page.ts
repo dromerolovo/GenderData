@@ -5,6 +5,7 @@ import { ScatterChart } from '../../components/scatter/scatter-chart/scatter-cha
 import { YearsSlider } from '../../components/scatter/years-slider/years-slider';
 import { DataState } from '../../services/state/data-state/data-state';
 import { MapState } from '../../services/state/map-state/map-state';
+import { ScatterState } from '../../services/state/scatter-state/scatter-state';
 
 @Component({
   selector: 'app-scatter-page',
@@ -17,10 +18,19 @@ export class ScatterPage {
 
   private dataState = inject(DataState);
   private mapState = inject(MapState);
+  private scatterState = inject(ScatterState);
 
   get totalPopulation(): number | null {
     const year = this.mapState.getActiveFilter()['year'];
     return this.dataState.getTotalPopulation(year);
+  }
+
+  onYearChange(year: number): void {
+    const current = this.scatterState.comparison();
+    this.scatterState.comparison.set({
+      varA: { ...current.varA, filters: { ...current.varA.filters, year } },
+      varB: { ...current.varB, filters: { ...current.varB.filters, year } },
+    });
   }
 }
 

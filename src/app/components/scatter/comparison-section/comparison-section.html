@@ -15,34 +15,33 @@
 		</div>
 
 		<div class="comparison-scroll">
-		<div class="comparison-card">
+		<!-- <div class="comparison-card">
 			<div class="card-body">
 				<app-years-filter
 					[availableYears]="availableYearsList"
 					(selectionChange)="onYearChange($event)">
 				</app-years-filter>
 			</div>
-		</div>
-			<div class="comparison-card">
+		</div> -->
+			<!-- <div class="comparison-card">
 				<div class="card-body">
 					<app-departments-filter
 						(departmentsChange)="0">
 					</app-departments-filter>
 				</div>
-			</div>
+			</div> -->
 		<div class="comparison-card card-spacing" [class.collapsed]="cardACollapsed">
 			<div class="card-header" (click)="cardACollapsed = !cardACollapsed">
-				<span class="card-title">Temática 1</span>
+				<span class="card-title">Indicador 1</span>
 				<span class="collapse-icon" [class.rotated]="!cardACollapsed">&#9662;</span>
 			</div>
 			<div class="card-body" *ngIf="!cardACollapsed">
 				<div class="form-group">
-					<label>Temática</label>
 					<select
 						[ngModel]="selectedTopicA()"
 						(ngModelChange)="onTopicAChange($event)"
 						name="topicA"
-						class="custom-select">
+						class="dropdown-select">
 						@if(availableTopics().length === 0){
 							<option disabled value="">No hay temas disponibles</option>
 						} @else {
@@ -54,31 +53,35 @@
 					</select>
 				</div>
 
-				<ng-container *ngIf="selectedTopicA()">
-					<app-comparison-dropdown
-						*ngFor="let filter of topicFilters[selectedTopicA()!]"
-						[label]="filter.label"
-						[options]="getEffectiveOptionsFor('A', filter.key)"
-						[value]="filtersA[filter.key] || ''"
-						(valueChange)="onFilterChange('A', filter.key, $event)">
-					</app-comparison-dropdown>
-				</ng-container>
+				<div class="filter-sub-card" *ngIf="selectedTopicA() && topicFilters[selectedTopicA()!].length">
+					<div *ngFor="let filter of topicFilters[selectedTopicA()!]; let last = last" class="filter-group">
+						<label class="filter-label--sub">{{ filter.label }}</label>
+						<select
+							[ngModel]="filtersA[filter.key]"
+							(ngModelChange)="onFilterChange('A', filter.key, $event)"
+							class="filter-select-white">
+							<option *ngFor="let opt of getEffectiveOptionsFor('A', filter.key)" [value]="opt.value">
+								{{ opt.label }}
+							</option>
+						</select>
+						<div *ngIf="!last" class="filter-group-divider"></div>
+					</div>
+				</div>
 			</div>
 		</div>
 
 		<div class="comparison-card card-spacing" [class.collapsed]="cardBCollapsed">
 			<div class="card-header" (click)="cardBCollapsed = !cardBCollapsed">
-				<span class="card-title">Temática 2</span>
+				<span class="card-title">Indicador 2</span>
 				<span class="collapse-icon" [class.rotated]="!cardBCollapsed">&#9662;</span>
 			</div>
 			<div class="card-body" *ngIf="!cardBCollapsed">
 				<div class="form-group">
-					<label>Temática</label>
 					<select
 						[ngModel]="selectedTopicB()"
 						(ngModelChange)="onTopicBChange($event)"
 						name="topicB"
-						class="custom-select">
+						class="dropdown-select">
 						@if(availableTopics().length === 0){
 							<option disabled value="">No hay temas disponibles</option>
 						} @else {
@@ -88,15 +91,20 @@
 					</select>
 				</div>
 
-				<ng-container *ngIf="selectedTopicB()">
-					<app-comparison-dropdown
-						*ngFor="let filter of topicFilters[selectedTopicB()!]"
-						[label]="filter.label"
-						[options]="getEffectiveOptionsFor('B', filter.key)"
-						[value]="filtersB[filter.key] || ''"
-						(valueChange)="onFilterChange('B', filter.key, $event)">
-					</app-comparison-dropdown>
-				</ng-container>
+				<div class="filter-sub-card" *ngIf="selectedTopicB() && topicFilters[selectedTopicB()!].length">
+					<div *ngFor="let filter of topicFilters[selectedTopicB()!]; let last = last" class="filter-group">
+						<label class="filter-label--sub">{{ filter.label }}</label>
+						<select
+							[ngModel]="filtersB[filter.key]"
+							(ngModelChange)="onFilterChange('B', filter.key, $event)"
+							class="filter-select-white">
+							<option *ngFor="let opt of getEffectiveOptionsFor('B', filter.key)" [value]="opt.value">
+								{{ opt.label }}
+							</option>
+						</select>
+						<div *ngIf="!last" class="filter-group-divider"></div>
+					</div>
+				</div>
 			</div>
 		</div>
 	</div>
