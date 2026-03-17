@@ -122,6 +122,13 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
           x: {
             type: 'logarithmic',
             position: 'bottom',
+            afterDataLimits: (axis) => {
+              const logMin = Math.log10(Math.max(axis.min, 0.001));
+              const logMax = Math.log10(axis.max);
+              const padding = (logMax - logMin) * 0.12;
+              axis.min = Math.pow(10, logMin - padding);
+              axis.max = Math.pow(10, logMax + padding);
+            },
             afterBuildTicks: (axis) => {
               const min = Math.max(axis.min, 0.001);
               const max = axis.max;
@@ -166,6 +173,13 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
           },
           y: {
             type: 'logarithmic',
+            afterDataLimits: (axis) => {
+              const logMin = Math.log10(Math.max(axis.min, 0.001));
+              const logMax = Math.log10(axis.max);
+              const padding = (logMax - logMin) * 0.12;
+              axis.min = Math.pow(10, logMin - padding);
+              axis.max = Math.pow(10, logMax + padding);
+            },
             afterBuildTicks: (axis) => {
               const min = Math.max(axis.min, 0.001);
               const max = axis.max;
