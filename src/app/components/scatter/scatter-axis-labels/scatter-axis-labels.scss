@@ -1,0 +1,43 @@
+@use '../../../../styles/tokens/colors' as *;
+@use '../../../../styles/tokens/typography' as *;
+
+:host {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 12;
+}
+
+.axis-label {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0;
+  white-space: nowrap;
+  font-family: $font-family-base;
+  font-size: $font-heading-xsmall;
+  font-weight: $font-weight-medium;
+  line-height: 1;
+}
+
+.axis-label__primary {
+  color: $color-purple-500;
+}
+
+.axis-label__secondary {
+  color: $color-purple-800;
+}
+
+.axis-label--x {
+  position: absolute;
+  left: 55%;
+  bottom: 48px;
+  transform: translateX(-50%);
+}
+
+.axis-label--y {
+  position: absolute;
+  left: -60px;
+  top: 55%;
+  transform: translateY(-50%) rotate(-90deg);
+  transform-origin: center;
+}

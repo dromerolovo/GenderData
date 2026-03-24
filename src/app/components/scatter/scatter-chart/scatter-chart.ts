@@ -1,7 +1,6 @@
 import { Component, OnDestroy, ElementRef, ViewChild, AfterViewInit, inject, effect } from '@angular/core';
 import { Chart, registerables, Scale, LinearScale, CartesianScaleOptions } from 'chart.js';
 import { ScatterState, DepartmentScatterPoint, ReferenceLogAdjustment, AxisRange } from '../../../services/state/scatter-state/scatter-state';
-import { TOPICS } from '../../../core/ssot/topics';
 
 Chart.register(...registerables);
 
@@ -15,10 +14,13 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
   private static readonly AXIS_PADDING_FRACTION = 0.12;
   private static readonly FONT_FAMILY_BASE = '"Plus Jakarta Sans", sans-serif';
   private static readonly BUBBLE_BORDER_COLOR = '#EB476F';
-  private static readonly BUBBLE_FILL_ACTIVE = 'rgba(245, 163, 183, 0.42)';
-  private static readonly BUBBLE_FILL_INACTIVE = 'rgba(245, 163, 183, 0.2)';
+  private static readonly BUBBLE_FILL_ACTIVE = 'rgba(245, 163, 183, 0.32)';
+  private static readonly BUBBLE_FILL_INACTIVE = 'rgba(245, 163, 183, 0.14)';
   private static readonly HOVER_BORDER_COLOR = '#F6833C';
   private static readonly HOVER_FILL_ACTIVE = '#F6833C';
+  private static readonly SELECTED_BORDER_COLOR = '#F6833C';
+  private static readonly SELECTED_FILL_ACTIVE = '#F6833C';
+  private static readonly GRID_LINE_COLOR = 'rgba(191, 181, 163, 0.28)';
   @ViewChild('scatterCanvas', { static: false }) scatterCanvas!: ElementRef<HTMLCanvasElement>;
   private chart?: Chart;
   private scatterState = inject(ScatterState);
@@ -27,22 +29,13 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
   private xHasZero = false;
   private yHasZero = false;
 
-  private get varDataTopicMapping() {
-    return Object.fromEntries(
-      Object.entries(TOPICS).map(([key, config]) => [key, config.label])
-    );
-  }
-
   constructor() {
     effect(() => {
       const hovered = this.scatterState.hoveredDepartment();
       const selected = this.scatterState.departmentsSelected();
-      const comparison = this.scatterState.comparison();
       const data = this.scatterState.departmentData();
 
-      if (this.chart && data.points.length > 0) {
-        (this.chart.options.scales!['x'] as any).title!.text = this.varDataTopicMapping[comparison.varA.topic];
-        (this.chart.options.scales!['y'] as any).title!.text = this.varDataTopicMapping[comparison.varB.topic];
+      if (this.chart) {
         this.xGlobalRange = data.xRange;
         this.yGlobalRange = data.yRange;
         this.xHasZero = data.xHasZero;
@@ -112,8 +105,8 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
           padding: {
             top: 40,
             right: 52,
-            bottom: 28,
-            left: 36,
+            bottom: 42,
+            left: 50,
           },
         },
         onHover: (event, elements) => {
@@ -132,11 +125,15 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
               i === pointIndex
                 ? ScatterChart.HOVER_FILL_ACTIVE
                 : selectedSet.has(p.department)
-                  ? ScatterChart.BUBBLE_FILL_ACTIVE
+                  ? ScatterChart.SELECTED_FILL_ACTIVE
                   : ScatterChart.BUBBLE_FILL_INACTIVE
             );
             const borderColors = dataset.map((p, i) =>
-              i === pointIndex ? ScatterChart.HOVER_BORDER_COLOR : ScatterChart.BUBBLE_BORDER_COLOR
+              i === pointIndex
+                ? ScatterChart.HOVER_BORDER_COLOR
+                : selectedSet.has(p.department)
+                  ? ScatterChart.SELECTED_BORDER_COLOR
+                  : ScatterChart.BUBBLE_BORDER_COLOR
             );
 
             (this.chart!.data.datasets[0] as any).backgroundColor = bgColors;
@@ -152,14 +149,20 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
             if (selectedSet.size > 0) {
               const bgColors = dataset.map((p) =>
                 selectedSet.has(p.department)
-                  ? ScatterChart.BUBBLE_FILL_ACTIVE
+                  ? ScatterChart.SELECTED_FILL_ACTIVE
                   : ScatterChart.BUBBLE_FILL_INACTIVE
               );
+              const borderColors = dataset.map((p) =>
+                selectedSet.has(p.department)
+                  ? ScatterChart.SELECTED_BORDER_COLOR
+                  : ScatterChart.BUBBLE_BORDER_COLOR
+              );
               (this.chart!.data.datasets[0] as any).backgroundColor = bgColors;
+              (this.chart!.data.datasets[0] as any).pointBorderColor = borderColors;
             } else {
               (this.chart!.data.datasets[0] as any).backgroundColor = ScatterChart.BUBBLE_FILL_ACTIVE;
+              (this.chart!.data.datasets[0] as any).pointBorderColor = ScatterChart.BUBBLE_BORDER_COLOR;
             }
-            (this.chart!.data.datasets[0] as any).pointBorderColor = ScatterChart.BUBBLE_BORDER_COLOR;
             (this.chart!.data.datasets[0] as any).pointRadius = baseRadii;
             (this.chart!.data.datasets[0] as any).pointHoverRadius = baseRadii;
             (this.chart!.options as any).crosshairPoint = null;
@@ -197,20 +200,10 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
               axis.ticks = ticks;
             },
             title: {
-              display: true,
-              text: 'Variable A',
-              color: '#3D046C',
-              font: {
-                family: ScatterChart.FONT_FAMILY_BASE,
-                size: 14,
-                weight: 'bold'
-              },
-              padding: {
-                top: 22,
-              },
+              display: false,
             },
             grid: {
-              color: '#E8CEFD',
+                color: ScatterChart.GRID_LINE_COLOR,
               drawTicks: false,
             },
             ticks: {
@@ -230,7 +223,7 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
                     return '';
                   }
                 }
-                if ((this.chart.options as any).xHasZero && index === 0) {
+                if (index === 0) {
                   return '0';
                 }
                 return Number(value).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -264,20 +257,10 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
               axis.ticks = ticks;
             },
             title: {
-              display: true,
-              text: 'Variable B',
-              color: '#3D046C',
-              font: {
-                family: ScatterChart.FONT_FAMILY_BASE,
-                size: 14,
-                weight: 'bold'
-              },
-              padding: {
-                bottom: 22,
-              },
+              display: false,
             },
             grid: {
-              color: '#E8CEFD',
+                color: ScatterChart.GRID_LINE_COLOR,
               drawTicks: false,
             },
             ticks: {
@@ -297,7 +280,7 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
                     return '';
                   }
                 }
-                if ((this.chart.options as any).yHasZero && index === 0) {
+                if (index === 0) {
                   return '0';
                 }
                 return Number(value).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -380,14 +363,16 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
         hoveredDepartment && point.department === hoveredDepartment
           ? ScatterChart.HOVER_FILL_ACTIVE
           : highlightedSet.has(point.department)
-            ? ScatterChart.BUBBLE_FILL_ACTIVE
+            ? ScatterChart.SELECTED_FILL_ACTIVE
             : ScatterChart.BUBBLE_FILL_INACTIVE
       );
 
       const borderColors = dataset.map((point) =>
         hoveredDepartment && point.department === hoveredDepartment
           ? ScatterChart.HOVER_BORDER_COLOR
-          : ScatterChart.BUBBLE_BORDER_COLOR
+          : highlightedSet.has(point.department)
+            ? ScatterChart.SELECTED_BORDER_COLOR
+            : ScatterChart.BUBBLE_BORDER_COLOR
       );
 
       (this.chart.data.datasets[0] as any).backgroundColor = bgColors;
@@ -476,7 +461,7 @@ private crosshairPlugin = {
       ctx.fillStyle = ScatterChart.HOVER_BORDER_COLOR;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'top';
-      ctx.fillText(xText, xPixel, yScale.bottom + 15);
+      ctx.fillText(xText, xPixel, yScale.bottom + 19);
 
       const yTextWidth = ctx.measureText(yText).width;
       const yPadding = 4;
@@ -484,7 +469,7 @@ private crosshairPlugin = {
       ctx.fillStyle = ScatterChart.HOVER_BORDER_COLOR;
       ctx.textAlign = 'right';
       ctx.textBaseline = 'middle';
-      ctx.fillText(yText, xScale.left - 12, yPixel);
+      ctx.fillText(yText, xScale.left - 28, yPixel);
 
       ctx.restore();
     }
@@ -575,7 +560,7 @@ private crosshairPlugin = {
       if (!chartArea) return;
 
       ctx.save();
-      ctx.strokeStyle = '#E8CEFD';
+      ctx.strokeStyle = ScatterChart.GRID_LINE_COLOR;
       ctx.lineWidth = 1;
       ctx.strokeRect(
         chartArea.left,
