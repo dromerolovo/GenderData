@@ -1,7 +1,7 @@
 import { Component, Input, OnChanges } from '@angular/core';
 
-const MIN_BAR_HEIGHT = 60;
-const MAX_BAR_HEIGHT = 100;
+const MIN_BAR_HEIGHT = 12;
+const MAX_BAR_HEIGHT = 72;
 
 @Component({
   selector: 'app-context-data-insight',
@@ -19,6 +19,17 @@ export class ContextDataInsight implements OnChanges {
   get labelClass(): string { return `insight-label-var${this.variant}`; }
   get cardClass(): string { return `insight-card insight-card--var${this.variant}`; }
   get barClass(): string { return `bar bar--var${this.variant}`; }
+  get highlightMain(): string {
+    const text = String(this.dataHighlight ?? '');
+    const slashIndex = text.indexOf('/');
+    return slashIndex >= 0 ? text.slice(0, slashIndex) : text;
+  }
+
+  get highlightSuffix(): string {
+    const text = String(this.dataHighlight ?? '');
+    const slashIndex = text.indexOf('/');
+    return slashIndex >= 0 ? text.slice(slashIndex) : '';
+  }
 
   barHeights: number[] = [];
 

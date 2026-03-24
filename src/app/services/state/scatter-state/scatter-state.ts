@@ -163,7 +163,6 @@ export class ScatterState {
     const logMin = Math.log10(Math.max(range.min, 0.001));
     const logMax = Math.log10(range.max);
     const logRange = logMax - logMin || 1;
-    // Keep zero points almost on the axis start so they visually cluster near the y-axis line.
     const axisMinLog = logMin - ScatterState.AXIS_PADDING_FRACTION * logRange;
     return Math.pow(10, axisMinLog + ScatterState.ZERO_OFFSET_FRACTION * logRange);
   }

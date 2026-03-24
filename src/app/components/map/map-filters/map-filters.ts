@@ -8,10 +8,11 @@ import { FormsModule } from '@angular/forms';
 import { MapState } from '../../../services/state/map-state/map-state';
 import { TOPICS, getEffectiveOptions, getTopicLabel, TopicKey } from '../../../core/ssot/topics';
 import { FilterDescriptor, Option } from '../../../types/FilterTypes';
+import { GenderSwitcher } from '../../common/gender-switcher/gender-switcher';
 
 @Component({
   selector: 'app-map-filters',
-  imports: [CommonModule, NzCardModule, NzButtonModule, NzIconModule, NzRadioModule, FormsModule],
+  imports: [CommonModule, NzCardModule, NzButtonModule, NzIconModule, NzRadioModule, FormsModule, GenderSwitcher],
   templateUrl: './map-filters.html',
   styleUrl: './map-filters.scss',
 })
@@ -31,6 +32,8 @@ export class MapFilters implements OnInit {
     if (isPlatformBrowser(this.platformId)) {
       this.filtersVisible = window.innerWidth >= MapFilters.COLLAPSE_BREAKPOINT;
     }
+
+    this.ensureFemaleDefaultForActiveTopic();
   }
 
   @HostListener('window:resize')
@@ -44,7 +47,16 @@ export class MapFilters implements OnInit {
     const topic = this.mapState.mapState$().activeTopicKey;
     const filters = TOPICS[topic].filters as Record<string, FilterDescriptor<string | number>>;
     const all = Object.values(filters).filter(f => f.key !== 'year');
-    return [...all.filter(f => f.key === 'metric'), ...all.filter(f => f.key !== 'metric')];
+
+    const metric = all.find(f => f.key === 'metric');
+    const gender = all.find(f => f.key === 'gender');
+    const rest = all.filter(f => f.key !== 'metric' && f.key !== 'gender');
+
+    return [
+      ...(gender ? [gender] : []),
+      ...(metric ? [metric] : []),
+      ...rest,
+    ];
   }
 
   get currentFilter(): Record<string, any> {
@@ -71,6 +83,44 @@ export class MapFilters implements OnInit {
           this.mapState.updateFilterValue(topic, fKey, effective[0].value);
         }
       }
+    }
+  }
+
+  isGenderFilter(filterKey: string): boolean {
+    return filterKey === 'gender';
+  }
+
+  isOnlyWomanMode(filterKey: string): boolean {
+    const options = this.getEffectiveOptions(filterKey);
+    const hasMale = options.some(opt => opt.value === 'male');
+    const hasFemale = options.some(opt => opt.value === 'female');
+    return hasFemale && !hasMale;
+  }
+
+  toSwitcherGender(genderValue: unknown): 'hombre' | 'mujer' {
+    return genderValue === 'male' ? 'hombre' : 'mujer';
+  }
+
+  onGenderChange(filterKey: string, switcherGender: string): void {
+    const genderValue = switcherGender === 'hombre' ? 'male' : 'female';
+    this.setFilterValue(filterKey, genderValue);
+  }
+
+  onTopicChange(topic: TopicKey): void {
+    this.mapState.setActiveTopicKey(topic);
+    this.ensureFemaleDefaultForActiveTopic();
+  }
+
+  private ensureFemaleDefaultForActiveTopic(): void {
+    const topic = this.mapState.mapState$().activeTopicKey;
+    const filters = TOPICS[topic].filters as Record<string, FilterDescriptor<string | number>>;
+    if (!filters['gender']) {
+      return;
+    }
+
+    const currentGender = this.mapState.getActiveFilter()['gender'];
+    if (currentGender !== 'female') {
+      this.mapState.updateFilterValue(topic, 'gender', 'female');
     }
   }
 

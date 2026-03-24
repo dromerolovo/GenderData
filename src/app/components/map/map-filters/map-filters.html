@@ -20,7 +20,7 @@
       <div class="dropdown">
         <select class="dropdown-select"
           [ngModel]="mapState.mapState$().activeTopicKey"
-          (ngModelChange)="mapState.setActiveTopicKey($event)">
+          (ngModelChange)="onTopicChange($event)">
           <option disabled value="">Selecciona un indicador</option>
           @for (topic of availableTopics(); track topic.value) {
             <option [ngValue]="topic.value">{{ topic.label }}</option>
@@ -28,21 +28,38 @@
         </select>
       </div>
       <div *ngIf="activeTopicFilters.length" class="filter-sub-card">
-        <div *ngFor="let filter of activeTopicFilters; let last = last" class="filter-group">
-          <label class="filter-label filter-label--sub">{{ filter.label }}</label>
-
-          <nz-radio-group
-            [ngModel]="currentFilter[filter.key]"
-            (ngModelChange)="setFilterValue(filter.key, $event)"
-            class="filter-radio-group">
-            <label *ngFor="let opt of getEffectiveOptions(filter.key)"
-              nz-radio [nzValue]="opt.value">
-              {{ opt.label }}
+        <ng-container *ngFor="let filter of activeTopicFilters; let last = last">
+          <div
+            class="filter-group"
+            [class.filter-group--gender]="isGenderFilter(filter.key)">
+            <label
+              class="filter-label filter-label--sub"
+              [class.filter-label--gender-inline]="isGenderFilter(filter.key)">
+              {{ filter.label }}
             </label>
-          </nz-radio-group>
+
+            @if (isGenderFilter(filter.key)) {
+              <app-gender-switcher
+                class="filter-gender-switcher"
+                [modeOnlyWoman]="isOnlyWomanMode(filter.key)"
+                [selectedGender]="toSwitcherGender(currentFilter[filter.key])"
+                (genderChange)="onGenderChange(filter.key, $event)">
+              </app-gender-switcher>
+            } @else {
+              <nz-radio-group
+                [ngModel]="currentFilter[filter.key]"
+                (ngModelChange)="setFilterValue(filter.key, $event)"
+                class="filter-radio-group">
+                <label *ngFor="let opt of getEffectiveOptions(filter.key)"
+                  nz-radio [nzValue]="opt.value">
+                  {{ opt.label }}
+                </label>
+              </nz-radio-group>
+            }
+          </div>
 
           <div *ngIf="!last" class="filter-group-divider"></div>
-        </div>
+        </ng-container>
       </div>
     </div>
   </div>

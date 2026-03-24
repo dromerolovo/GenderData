@@ -1,5 +1,5 @@
 <div [class]="cardClass">
-  <span [class]="labelClass">{{ dataHighlight }}</span>
+  <span [class]="labelClass">{{ highlightMain }}@if (highlightSuffix) {<span class="insight-label-suffix">{{ highlightSuffix }}</span>}</span>
   <p class="insight-description">{{ description }}</p>
   <div class="insight-chart">
     <div class="bars-area">
