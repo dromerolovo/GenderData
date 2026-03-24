@@ -4,7 +4,7 @@ import { NzRadioModule } from 'ng-zorro-antd/radio';
 import { MapComponent } from '../../components/map/map';
 import { MapState } from '../../services/state/map-state/map-state';
 import { ContextDataRegionalArea } from '../../components/context-data-regional/context-data-regional-area/context-data-regional-area';
-import { TOPICS, TopicKey } from '../../core/ssot/topics';
+import { TOPICS, TopicKey, getEffectiveOptions } from '../../core/ssot/topics';
 import { FilterDescriptor } from '../../types/FilterTypes';
 
 @Component({
@@ -51,6 +51,7 @@ export class DepartmentDetail implements OnInit {
     const existing = this.mapState.getSelectedDepartment();
     this.selectedDepartment = existing ?? 'Lima';
     this.mapState.setSelectedDepartment(this.selectedDepartment);
+    this.applyDefaultYearToRegionalTopics();
     this.applyMetricToRegionalTopics(this.selectedMetric);
   }
 
@@ -79,6 +80,39 @@ export class DepartmentDetail implements OnInit {
       const hasOption = metricFilter.options.some(option => option.value === metricValue);
       if (hasOption) {
         this.mapState.updateFilterValue(topic, 'metric', metricValue);
+        this.normalizeDependentFilters(topic);
+      }
+    }
+  }
+
+  private normalizeDependentFilters(topic: TopicKey): void {
+    const filters = TOPICS[topic].filters as Record<string, FilterDescriptor<string | number>>;
+    const currentFilter = this.mapState.mapState$().filters[topic] ?? {};
+
+    for (const [filterKey, descriptor] of Object.entries(filters)) {
+      if (!descriptor.optionFilter) {
+        continue;
+      }
+
+      const effectiveOptions = getEffectiveOptions(topic, filterKey, currentFilter);
+      const currentValue = currentFilter[filterKey];
+
+      if (!effectiveOptions.some(option => option.value === currentValue)) {
+        this.mapState.updateFilterValue(topic, filterKey, effectiveOptions[0].value);
+        currentFilter[filterKey] = effectiveOptions[0].value;
+      }
+    }
+  }
+
+  private applyDefaultYearToRegionalTopics(): void {
+    const regionalTopics = (Object.keys(TOPICS) as TopicKey[]).filter(topic => topic !== 'population');
+
+    for (const topic of regionalTopics) {
+      const yearOptions = TOPICS[topic].filters.year.options;
+      const defaultYear = yearOptions[yearOptions.length - 1]?.value;
+
+      if (defaultYear !== undefined) {
+        this.mapState.updateFilterValue(topic, 'year', defaultYear);
       }
     }
   }
