@@ -20,6 +20,7 @@ export class ContextDataRegionalInsight implements OnChanges {
   @Input() values!: [number, number, number, number, number];
   @Input() years!: [number, number, number, number, number];
   @Input() diffPercentage?: number;
+  @Input() departmentRank?: number;
 
   selectedYear = computed(() => {
     const state = this.mapState.mapState$();
@@ -92,6 +93,10 @@ export class ContextDataRegionalInsight implements OnChanges {
 
   get absDiffPercentage(): number {
     return Math.abs(this.diffPercentage ?? 0);
+  }
+
+  get hasDepartmentRank(): boolean {
+    return this.departmentRank !== undefined && this.departmentRank !== null;
   }
 
 }

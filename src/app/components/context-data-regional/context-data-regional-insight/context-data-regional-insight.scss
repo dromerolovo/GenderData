@@ -146,3 +146,12 @@
 .comparison-line__value {
 	font-weight: $font-weight-bold;
 }
+
+.ranking-line {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	font-family: $font-family-base;
+	font-size: $font-body-small;
+	color: $color-purple-900;
+}

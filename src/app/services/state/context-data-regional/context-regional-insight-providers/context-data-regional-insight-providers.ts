@@ -1,6 +1,7 @@
 import { TOPICS } from '../../../../core/ssot/topics';
 import { DataState } from '../../data-state/data-state';
 import { MapState } from '../../map-state/map-state';
+import { DepartmentRankingCacheService } from '../department-ranking-cache.service';
 import { ContextDataRegionalInsight, RegionalTopicKey } from './context-data-regional-insight';
 import { IContextRegionalInsightProvider } from './i-context-regional-insight-provider';
 
@@ -8,6 +9,7 @@ export class DepartmentTopicInsightProvider implements IContextRegionalInsightPr
   constructor(
     private mapState: MapState,
     private dataState: DataState,
+    private rankingCache: DepartmentRankingCacheService,
     private topic: RegionalTopicKey,
   ) {}
 
@@ -35,12 +37,12 @@ export class DepartmentTopicInsightProvider implements IContextRegionalInsightPr
     const totalYearAndGenderValue = this.dataState.getTotalForTopicYearAndGender(this.topic, currentFilter);
     const avg = totalYearAndGenderValue / geoData!.features.length;
 
-    console.log('Department Value:', departmentValue);
-    console.log('Average Value:', avg);
-
     const diff = avg - (departmentValue ?? 0);
     const diffPercentage = avg ? (diff / avg) * -100 : 0;
-    console.log(diffPercentage);
+
+    const ranking = department
+      ? this.rankingCache.getDepartmentRanking(this.topic, currentFilter, geoData, department, this.dataState)
+      : null;
 
 
 
@@ -51,7 +53,8 @@ export class DepartmentTopicInsightProvider implements IContextRegionalInsightPr
       years,
       selectedGender,
       modeOnlyWoman: !hasGender,
-      diffPercentage: diffPercentage
+      diffPercentage,
+      departmentRank: ranking?.rank,
     };
   }
 

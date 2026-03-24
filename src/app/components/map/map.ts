@@ -85,7 +85,6 @@ export class MapComponent implements OnInit, OnDestroy {
         const scaleValues = this.dataState.topicHasGender(topic) && gender !== 'all'
           ? this.dataState.getGenderCombinedDataSet(geoData.features, topic, filter)
           : this.dataState.getFilteredDataSet(geoData.features, topic, filter);
-        console.log('Scale values:', scaleValues);
         this.classifier.loadData(scaleValues, topic, filter);
         const validValues = scaleValues.filter((v): v is number => v != null);
         const dataMin = validValues.length ? Math.min(...validValues) : 0;
