@@ -19,7 +19,9 @@
 
 .content-area {
   display: grid;
-  grid-template-columns: 1fr 2fr;
+  grid-template-columns:
+    minmax(0, calc(((100% - 16px) / 3) - 30px))
+    minmax(0, calc((((100% - 16px) * 2) / 3) + 30px));
   gap: 16px;
   align-items: start;
   transition: grid-template-columns 0.3s ease;
@@ -32,6 +34,7 @@
 .left-column {
   display: flex;
   flex-direction: column;
+  min-width: 0;
   gap: 16px;
   max-height: calc(100vh - 220px);
   overflow-y: auto;
@@ -84,6 +87,7 @@
 .chart-area {
   background: #ffffff;
   border-radius: 12px;
+  min-width: 0;
   overflow: auto;
   padding: 80px 24px 24px 24px;
   height: calc(100vh - 220px);

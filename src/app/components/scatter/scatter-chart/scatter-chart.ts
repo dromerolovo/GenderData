@@ -13,6 +13,12 @@ Chart.register(...registerables);
 })
 export class ScatterChart implements AfterViewInit, OnDestroy {
   private static readonly AXIS_PADDING_FRACTION = 0.12;
+  private static readonly FONT_FAMILY_BASE = '"Plus Jakarta Sans", sans-serif';
+  private static readonly BUBBLE_BORDER_COLOR = '#EB476F';
+  private static readonly BUBBLE_FILL_ACTIVE = 'rgba(245, 163, 183, 0.42)';
+  private static readonly BUBBLE_FILL_INACTIVE = 'rgba(245, 163, 183, 0.2)';
+  private static readonly HOVER_BORDER_COLOR = '#F6833C';
+  private static readonly HOVER_FILL_ACTIVE = '#F6833C';
   @ViewChild('scatterCanvas', { static: false }) scatterCanvas!: ElementRef<HTMLCanvasElement>;
   private chart?: Chart;
   private scatterState = inject(ScatterState);
@@ -73,15 +79,19 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
     if (!ctx) return;
 
     Chart.register(this.crosshairPlugin);
-    Chart.register(this.multiTooltipPlugin); 
+    Chart.register(this.multiTooltipPlugin);
+    Chart.register(this.chartAreaBorderPlugin);
+    Chart.register(this.legendSpacingPlugin);
 
     const data = {
       datasets: [
         {
           label: 'Departamentos del Perú',
           data: [],
-          backgroundColor: 'rgba(237, 65, 146, 0.6)',
-          borderColor: '#ED4192'
+          backgroundColor: ScatterChart.BUBBLE_FILL_ACTIVE,
+          borderColor: ScatterChart.BUBBLE_BORDER_COLOR,
+          pointBorderColor: ScatterChart.BUBBLE_BORDER_COLOR,
+          pointBorderWidth: 1,
         }
       ]
     };
@@ -90,11 +100,22 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
       type: 'scatter',
       data: data,
       options: {
+        font: {
+          family: ScatterChart.FONT_FAMILY_BASE,
+        },
         animation: {
           duration: 150
         },
         responsive: true,
         maintainAspectRatio: false,
+        layout: {
+          padding: {
+            top: 40,
+            right: 52,
+            bottom: 28,
+            left: 36,
+          },
+        },
         onHover: (event, elements) => {
           const dataset = this.chart!.data.datasets[0].data as DepartmentScatterPoint[];
           const selectedDepts = this.scatterState.departmentsSelected();
@@ -108,10 +129,18 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
 
             const baseRadii = this.computePopulationRadii(dataset);
             const bgColors = dataset.map((p, i) =>
-              i === pointIndex || selectedSet.has(p.department) ? '#ED4192' : 'rgba(237, 65, 146, 0.2)'
+              i === pointIndex
+                ? ScatterChart.HOVER_FILL_ACTIVE
+                : selectedSet.has(p.department)
+                  ? ScatterChart.BUBBLE_FILL_ACTIVE
+                  : ScatterChart.BUBBLE_FILL_INACTIVE
+            );
+            const borderColors = dataset.map((p, i) =>
+              i === pointIndex ? ScatterChart.HOVER_BORDER_COLOR : ScatterChart.BUBBLE_BORDER_COLOR
             );
 
             (this.chart!.data.datasets[0] as any).backgroundColor = bgColors;
+            (this.chart!.data.datasets[0] as any).pointBorderColor = borderColors;
             (this.chart!.data.datasets[0] as any).pointRadius = baseRadii;
             (this.chart!.data.datasets[0] as any).pointHoverRadius = baseRadii;
             (this.chart!.options as any).crosshairPoint = point;
@@ -122,12 +151,15 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
             const baseRadii = this.computePopulationRadii(dataset);
             if (selectedSet.size > 0) {
               const bgColors = dataset.map((p) =>
-                selectedSet.has(p.department) ? '#ED4192' : 'rgba(237, 65, 146, 0.2)'
+                selectedSet.has(p.department)
+                  ? ScatterChart.BUBBLE_FILL_ACTIVE
+                  : ScatterChart.BUBBLE_FILL_INACTIVE
               );
               (this.chart!.data.datasets[0] as any).backgroundColor = bgColors;
             } else {
-              (this.chart!.data.datasets[0] as any).backgroundColor = 'rgba(237, 65, 146, 0.6)';
+              (this.chart!.data.datasets[0] as any).backgroundColor = ScatterChart.BUBBLE_FILL_ACTIVE;
             }
+            (this.chart!.data.datasets[0] as any).pointBorderColor = ScatterChart.BUBBLE_BORDER_COLOR;
             (this.chart!.data.datasets[0] as any).pointRadius = baseRadii;
             (this.chart!.data.datasets[0] as any).pointHoverRadius = baseRadii;
             (this.chart!.options as any).crosshairPoint = null;
@@ -140,6 +172,9 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
           x: {
             type: 'logarithmic',
             position: 'bottom',
+            border: {
+              display: false,
+            },
             afterDataLimits: (axis) => {
               const range = this.xGlobalRange;
               const logMin = Math.log10(Math.max(range?.min ?? axis.min, 0.001));
@@ -166,15 +201,24 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
               text: 'Variable A',
               color: '#3D046C',
               font: {
+                family: ScatterChart.FONT_FAMILY_BASE,
                 size: 14,
                 weight: 'bold'
-              }
+              },
+              padding: {
+                top: 22,
+              },
             },
             grid: {
-              color: '#E8CEFD'
+              color: '#E8CEFD',
+              drawTicks: false,
             },
             ticks: {
               color: '#64748B',
+              font: {
+                family: ScatterChart.FONT_FAMILY_BASE,
+              },
+              padding: 18,
               callback: function(value, index) {
                 const crosshairPoint = (this.chart.options as any).crosshairPoint;
                 if (crosshairPoint) {
@@ -195,6 +239,9 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
           },
           y: {
             type: 'logarithmic',
+            border: {
+              display: false,
+            },
             afterDataLimits: (axis) => {
               const range = this.yGlobalRange;
               const logMin = Math.log10(Math.max(range?.min ?? axis.min, 0.001));
@@ -221,15 +268,24 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
               text: 'Variable B',
               color: '#3D046C',
               font: {
+                family: ScatterChart.FONT_FAMILY_BASE,
                 size: 14,
                 weight: 'bold'
-              }
+              },
+              padding: {
+                bottom: 22,
+              },
             },
             grid: {
-              color: '#E8CEFD'
+              color: '#E8CEFD',
+              drawTicks: false,
             },
             ticks: {
               color: '#64748B',
+              font: {
+                family: ScatterChart.FONT_FAMILY_BASE,
+              },
+              padding: 28,
               callback: function(value, index) {
                 const crosshairPoint = (this.chart.options as any).crosshairPoint;
                 if (crosshairPoint) {
@@ -251,11 +307,25 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
         },
         plugins: {
           legend: {
+            align: 'end',
             labels: {
               color: '#3D046C',
+              usePointStyle: true,
+              pointStyle: 'circle',
+              padding: 18,
               font: {
+                family: ScatterChart.FONT_FAMILY_BASE,
                 size: 14
-              }
+              },
+              generateLabels: (chart) => {
+                const labels = Chart.defaults.plugins.legend.labels.generateLabels(chart);
+                return labels.map((label) => ({
+                  ...label,
+                  fillStyle: ScatterChart.BUBBLE_FILL_ACTIVE,
+                  strokeStyle: ScatterChart.BUBBLE_BORDER_COLOR,
+                  lineWidth: 1,
+                }));
+              },
             }
           },
           tooltip: {
@@ -279,7 +349,8 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
 
     if (highlightedSet.size === 0) {
       this.chart.setActiveElements([]);
-      (this.chart.data.datasets[0] as any).backgroundColor = 'rgba(237, 65, 146, 0.6)';
+      (this.chart.data.datasets[0] as any).backgroundColor = ScatterChart.BUBBLE_FILL_ACTIVE;
+      (this.chart.data.datasets[0] as any).pointBorderColor = ScatterChart.BUBBLE_BORDER_COLOR;
       (this.chart.data.datasets[0] as any).pointRadius = baseRadii;
       (this.chart.data.datasets[0] as any).pointHoverRadius = baseRadii;
       (this.chart.options as any).crosshairPoint = null;
@@ -306,10 +377,21 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
       }
 
       const bgColors = dataset.map((point) =>
-        highlightedSet.has(point.department) ? '#ED4192' : 'rgba(237, 65, 146, 0.2)'
+        hoveredDepartment && point.department === hoveredDepartment
+          ? ScatterChart.HOVER_FILL_ACTIVE
+          : highlightedSet.has(point.department)
+            ? ScatterChart.BUBBLE_FILL_ACTIVE
+            : ScatterChart.BUBBLE_FILL_INACTIVE
+      );
+
+      const borderColors = dataset.map((point) =>
+        hoveredDepartment && point.department === hoveredDepartment
+          ? ScatterChart.HOVER_BORDER_COLOR
+          : ScatterChart.BUBBLE_BORDER_COLOR
       );
 
       (this.chart.data.datasets[0] as any).backgroundColor = bgColors;
+      (this.chart.data.datasets[0] as any).pointBorderColor = borderColors;
       (this.chart.data.datasets[0] as any).pointRadius = baseRadii;
       (this.chart.data.datasets[0] as any).pointHoverRadius = baseRadii;
     }
@@ -362,7 +444,7 @@ private crosshairPlugin = {
       const yPixel = yScale.getPixelForValue(point.y);
 
       ctx.save();
-      ctx.strokeStyle = 'rgba(237, 65, 146, 0.7)';
+      ctx.strokeStyle = ScatterChart.HOVER_BORDER_COLOR;
       ctx.lineWidth = 1;
       ctx.setLineDash([5, 5]);
 
@@ -379,7 +461,7 @@ private crosshairPlugin = {
       ctx.stroke();
 
       ctx.setLineDash([]);
-      ctx.font = 'bold 12px sans-serif';
+      ctx.font = `700 12px ${ScatterChart.FONT_FAMILY_BASE}`;
 
       const adjustment = this.scatterState.departmentData().replacementForLogAdjustment;
 
@@ -391,7 +473,7 @@ private crosshairPlugin = {
       const xTextWidth = ctx.measureText(xText).width;
       const xPadding = 4;
 
-      ctx.fillStyle = '#ED4192';
+      ctx.fillStyle = ScatterChart.HOVER_BORDER_COLOR;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'top';
       ctx.fillText(xText, xPixel, yScale.bottom + 15);
@@ -399,7 +481,7 @@ private crosshairPlugin = {
       const yTextWidth = ctx.measureText(yText).width;
       const yPadding = 4;
 
-      ctx.fillStyle = '#ED4192';
+      ctx.fillStyle = ScatterChart.HOVER_BORDER_COLOR;
       ctx.textAlign = 'right';
       ctx.textBaseline = 'middle';
       ctx.fillText(yText, xScale.left - 12, yPixel);
@@ -450,7 +532,7 @@ private crosshairPlugin = {
       tooltipPoints.forEach((pt) => {
         const text = pt.department;
         const padding = 8;
-        ctx.font = 'bold 12px sans-serif';
+        ctx.font = `700 12px ${ScatterChart.FONT_FAMILY_BASE}`;
         const textMetrics = ctx.measureText(text);
         const boxWidth = textMetrics.width + padding * 2;
         const boxHeight = 24;
@@ -467,7 +549,7 @@ private crosshairPlugin = {
           tooltipY = pt.y + 12;
         }
         
-        ctx.fillStyle = 'rgba(0, 0, 0, 0.85)';
+        ctx.fillStyle = '#B8143C';
         ctx.strokeStyle = 'rgba(255, 255, 255, 0.3)';
         ctx.lineWidth = 1;
         ctx.beginPath();
@@ -483,6 +565,42 @@ private crosshairPlugin = {
       });
 
       ctx.restore();
+    }
+  };
+
+  private chartAreaBorderPlugin = {
+    id: 'chartAreaBorderPlugin',
+    beforeDatasetsDraw: (chart: Chart) => {
+      const { chartArea, ctx } = chart;
+      if (!chartArea) return;
+
+      ctx.save();
+      ctx.strokeStyle = '#E8CEFD';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(
+        chartArea.left,
+        chartArea.top,
+        chartArea.right - chartArea.left,
+        chartArea.bottom - chartArea.top
+      );
+      ctx.restore();
+    }
+  };
+
+  private legendSpacingPlugin = {
+    id: 'legendSpacingPlugin',
+    beforeInit: (chart: Chart) => {
+      const chartWithLegend = chart as Chart & { legend?: { fit: () => void; height: number; __extraSpacingApplied?: boolean } };
+      const legend = chartWithLegend.legend;
+      if (!legend || legend.__extraSpacingApplied) return;
+
+      const originalFit = legend.fit;
+      legend.fit = function fitWithExtraSpacing(this: { fit: () => void; height: number }) {
+        originalFit.bind(this)();
+        this.height += 22;
+      };
+
+      legend.__extraSpacingApplied = true;
     }
   };
 }
