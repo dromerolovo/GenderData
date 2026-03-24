@@ -3,10 +3,13 @@ import { FormsModule } from '@angular/forms';
 import { NzRadioModule } from 'ng-zorro-antd/radio';
 import { MapComponent } from '../../components/map/map';
 import { MapState } from '../../services/state/map-state/map-state';
+import { ContextDataRegionalArea } from '../../components/context-data-regional/context-data-regional-area/context-data-regional-area';
+import { TOPICS, TopicKey } from '../../core/ssot/topics';
+import { FilterDescriptor } from '../../types/FilterTypes';
 
 @Component({
   selector: 'app-department-detail',
-  imports: [MapComponent, FormsModule, NzRadioModule],
+  imports: [MapComponent, FormsModule, NzRadioModule, ContextDataRegionalArea],
   templateUrl: './department-detail.html',
   styleUrls: ['./department-detail.scss'],
 })
@@ -44,21 +47,39 @@ export class DepartmentDetail implements OnInit {
     'Ucayali',
   ];
 
-  readonly metricCards = [
-    { title: 'Data', values: [12, 10, 18, 22, 35] },
-    { title: 'Data', values: [9, 11, 20, 24, 38] },
-    { title: 'Data', values: [7, 8, 14, 17, 29] },
-    { title: 'Data', values: [6, 9, 13, 16, 27] },
-  ];
-
   ngOnInit(): void {
     const existing = this.mapState.getSelectedDepartment();
     this.selectedDepartment = existing ?? 'Lima';
     this.mapState.setSelectedDepartment(this.selectedDepartment);
+    this.applyMetricToRegionalTopics(this.selectedMetric);
   }
 
   onDepartmentChange(department: string): void {
     this.selectedDepartment = department;
     this.mapState.setSelectedDepartment(department);
+  }
+
+  onMetricChange(metric: 'cases' | 'rate'): void {
+    this.selectedMetric = metric;
+    this.applyMetricToRegionalTopics(metric);
+  }
+
+  private applyMetricToRegionalTopics(metric: 'cases' | 'rate'): void {
+    const metricValue = metric === 'cases' ? 'incidences' : 'perHundredThousand';
+    const regionalTopics = (Object.keys(TOPICS) as TopicKey[]).filter(topic => topic !== 'population');
+
+    for (const topic of regionalTopics) {
+      const filters = TOPICS[topic].filters as Record<string, FilterDescriptor<string | number>>;
+      const metricFilter = filters['metric'];
+
+      if (!metricFilter) {
+        continue;
+      }
+
+      const hasOption = metricFilter.options.some(option => option.value === metricValue);
+      if (hasOption) {
+        this.mapState.updateFilterValue(topic, 'metric', metricValue);
+      }
+    }
   }
 }

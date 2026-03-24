@@ -320,7 +320,21 @@ export class MapComponent implements OnInit, OnDestroy {
 
   setYearFilterValue(year: number): void {
     const topic = this.mapState.mapState$().activeTopicKey;
-    this.mapState.updateFilterValue(topic, 'year', year);
+    const normalizedYear = this.departmentSelectionMode
+      ? Math.min(2024, Math.max(2020, year))
+      : year;
+
+    if (!this.departmentSelectionMode) {
+      this.mapState.updateFilterValue(topic, 'year', normalizedYear);
+      return;
+    }
+
+    const regionalTopics = (Object.keys(TOPICS) as TopicKey[]).filter(currentTopic => currentTopic !== 'population');
+    regionalTopics.forEach(currentTopic => {
+      this.mapState.updateFilterValue(currentTopic, 'year', normalizedYear);
+    });
+
+    this.mapState.updateFilterValue('population', 'year', normalizedYear);
   }
 
   get currentFilter(): Record<string, any> {
@@ -329,7 +343,16 @@ export class MapComponent implements OnInit, OnDestroy {
 
   get yearOptions() {                                                                                                                                                  
     const topic = this.mapState.mapState$().activeTopicKey;                                                                                                            
-    return TOPICS[topic].filters.year.options;
+    const options = TOPICS[topic].filters.year.options;
+
+    if (!this.departmentSelectionMode) {
+      return options;
+    }
+
+    return options.filter(option => {
+      const year = Number(option.value);
+      return year >= 2020 && year <= 2024;
+    });
   }
 
   get activeTopicLabel(): string {

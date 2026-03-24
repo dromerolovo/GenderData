@@ -79,4 +79,12 @@ export class DataState {
       return sum + (f.properties[topicKey]?.[year]?.['total'] ?? 0);
     }, 0);
   }
+
+  getTotalForTopicYearAndGender(topic: TopicKey, filter: Record<string, any>): number {
+    const geoData = this.geoDataSignal();
+    if (!geoData) return 0;
+    return geoData.features.reduce((sum: number, f: any) => {
+      return sum + (this.getFilteredData(f, topic, filter) ?? 0);
+    }, 0);
+  }
 }

@@ -1,1 +1,47 @@
-<p>context-data-regional-insight works!</p>
+<article class="regional-insight-card">
+	<div class="regional-insight-card__top">
+		<div class="regional-insight-card__label-group">
+			<img src="/svg/Indicadores.svg" alt="" aria-hidden="true" class="regional-insight-card__label-icon">
+			<span class="regional-insight-card__label">{{ label }}</span>
+		</div>
+		<ng-content select="app-gender-switcher"></ng-content>
+	</div>
+
+	<div class="insight-metrics">
+		<div class="cases-line">
+			<span>{{ metricLabel }}:</span><span class="cases-value">{{ selectedYearCases() | number:(isRateMetric() ? '1.1-2' : '1.0-0') }}</span>
+		</div>
+
+		@if (hasDiffPercentage) {
+			<div class="comparison-line">
+				<img
+					src="/svg/arrow.svg"
+					alt="Tendencia"
+					class="comparison-line__arrow"
+					[class.comparison-line__arrow--negative]="!isDiffPositive"
+				/>
+				<span class="comparison-line__text-group">
+					<span class="comparison-line__value">{{ absDiffPercentage | number:'1.0-0' }}%</span>
+					<span>vs Perú</span>
+				</span>
+			</div>
+		}
+	</div>
+    
+
+	<div class="insight-chart">
+		<div class="bars-area">
+			@for (height of barHeights; track $index) {
+				<div class="bar-column">
+					<div class="bar" [class.bar--active]="years[$index] === selectedYear()" [style.height.%]="height"></div>
+				</div>
+			}
+		</div>
+
+		<div class="bars-labels">
+			@for (year of years; track $index) {
+				<span class="bar-label" [class.bar-label--active]="year === selectedYear()">{{ year }}</span>
+			}
+		</div>
+	</div>
+</article>

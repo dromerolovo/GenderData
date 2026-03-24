@@ -5,7 +5,7 @@
   @if(!departmentSelectionMode) {
     <p class="heading-small">{{ activeTopicLabel }} {{ activeGenderLabel }}</p>
   } @else {
-    <p class="heading-small">{{ departmentSelected }} / 2024 </p>
+    <p class="heading-small">{{ departmentSelected }} / {{ activeYear }} </p>
   }
   
   <div class="map-label__population">
@@ -19,7 +19,6 @@
   <app-map-density-scale></app-map-density-scale>
 }
 
-@if(!departmentSelectionMode) {
 <div class="year-filter-map">
   <label class="filter-label">Año</label>
   <select class="dropdown-select" [ngModel]="currentFilter['year']" (ngModelChange)="setYearFilterValue(+ $event)">
@@ -28,7 +27,6 @@
     }
   </select>
 </div>
-}
 
 
 

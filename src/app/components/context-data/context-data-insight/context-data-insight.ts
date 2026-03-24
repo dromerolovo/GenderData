@@ -44,10 +44,14 @@ export class ContextDataInsight implements OnChanges {
     const max = Math.max(...nums);
     const range = max - min;
 
+    if (range === 0) {
+      const fallbackHeight = max === 0 ? MIN_BAR_HEIGHT : MAX_BAR_HEIGHT;
+      this.barHeights = nums.map(() => fallbackHeight);
+      return;
+    }
+
     this.barHeights = nums.map(v =>
-      range > 0
-        ? MIN_BAR_HEIGHT + ((v - min) / range) * (MAX_BAR_HEIGHT - MIN_BAR_HEIGHT)
-        : MAX_BAR_HEIGHT
+      MIN_BAR_HEIGHT + ((v - min) / range) * (MAX_BAR_HEIGHT - MIN_BAR_HEIGHT)
     );
   }
 }

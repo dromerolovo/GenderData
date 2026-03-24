@@ -4,7 +4,7 @@
     <div class="content-area">
         <div class="filter-area">
             <div class="filter-area__scroll">
-                <p class="heading-small heading-card">Seleccione un indicador</p>
+                <p class="heading-small heading-card">Seleccione un departamento</p>
                 <hr class="filter-divider">
                 <label class="filter-label filter-label--heading" for="department">Departamento</label>
                 <div class="dropdown">
@@ -18,34 +18,16 @@
 
                 <div class="metric-row">
                     <p class="heading-small heading-card">{{ selectedDepartment }} / Indicadores</p>
-                    <nz-radio-group [ngModel]="selectedMetric" (ngModelChange)="selectedMetric = $event"
+                    <nz-radio-group
+                        [ngModel]="selectedMetric"
+                        (ngModelChange)="onMetricChange($event)"
                         class="filter-radio-group metric-radio-group">
                         <label nz-radio nzValue="cases">Casos</label>
                         <label nz-radio nzValue="rate">Tasa por 100 mil hab.</label>
                     </nz-radio-group>
                 </div>
 
-                <section class="cards-grid">
-                    @for (card of metricCards; track $index) {
-                    <article class="metric-card">
-                        <header class="metric-card__header">{{ card.title }}</header>
-                        <div class="mini-bars">
-                            @for (value of card.values; track $index) {
-                            <div class="mini-bars__col">
-                                <div class="mini-bars__bar" [style.height.%]="value * 2"></div>
-                            </div>
-                            }
-                        </div>
-                        <div class="mini-bars__years">
-                            <span>2020</span>
-                            <span>2021</span>
-                            <span>2022</span>
-                            <span>2023</span>
-                            <span>2024</span>
-                        </div>
-                    </article>
-                    }
-                </section>
+                <app-context-data-regional-area></app-context-data-regional-area>
             </div>
         </div>
 

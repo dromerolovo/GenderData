@@ -1,1 +1,18 @@
-<p>context-data-regional-area works!</p>
+@if (insights()) {
+	<div class="regional-insights-grid">
+		@for (entry of insights()!; track entry.data.topic) {
+			<app-context-data-regional-insight
+				[topic]="entry.data.topic"
+				[label]="entry.data.label"
+				[diffPercentage]="entry.data.diffPercentage"
+				[values]="entry.data.values"
+				[years]="entry.data.years">
+				<app-gender-switcher
+					[modeOnlyWoman]="entry.data.modeOnlyWoman"
+					[selectedGender]="entry.data.selectedGender"
+					(genderChange)="onGenderChange(entry.data.topic, $event)">
+				</app-gender-switcher>
+			</app-context-data-regional-insight>
+		}
+	</div>
+}
