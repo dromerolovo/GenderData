@@ -13,6 +13,8 @@ Chart.register(...registerables);
 export class ScatterChart implements AfterViewInit, OnDestroy {
   private static readonly AXIS_PADDING_FRACTION = 0.12;
   private static readonly FONT_FAMILY_BASE = '"Plus Jakarta Sans", sans-serif';
+  private static readonly X_AXIS_RESERVED_HEIGHT = 72;
+  private static readonly Y_AXIS_RESERVED_WIDTH = 88;
   private static readonly BUBBLE_BORDER_COLOR = '#EB476F';
   private static readonly BUBBLE_FILL_ACTIVE = 'rgba(245, 163, 183, 0.32)';
   private static readonly BUBBLE_FILL_INACTIVE = 'rgba(245, 163, 183, 0.14)';
@@ -202,6 +204,9 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
             title: {
               display: false,
             },
+            afterFit: (scale: any) => {
+              scale.height = ScatterChart.X_AXIS_RESERVED_HEIGHT;
+            },
             grid: {
                 color: ScatterChart.GRID_LINE_COLOR,
               drawTicks: false,
@@ -258,6 +263,9 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
             },
             title: {
               display: false,
+            },
+            afterFit: (scale: any) => {
+              scale.width = ScatterChart.Y_AXIS_RESERVED_WIDTH;
             },
             grid: {
                 color: ScatterChart.GRID_LINE_COLOR,

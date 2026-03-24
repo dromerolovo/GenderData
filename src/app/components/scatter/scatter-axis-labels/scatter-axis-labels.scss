@@ -30,13 +30,13 @@
 .axis-label--x {
   position: absolute;
   left: 55%;
-  bottom: 48px;
+  bottom: 60px;
   transform: translateX(-50%);
 }
 
 .axis-label--y {
   position: absolute;
-  left: -60px;
+  left: -75px;
   top: 55%;
   transform: translateY(-50%) rotate(-90deg);
   transform-origin: center;
