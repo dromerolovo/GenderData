@@ -27,6 +27,10 @@ export class ScatterPage {
     return this.dataState.getTotalPopulation(year);
   }
 
+  get currentScatterYear(): number {
+    return this.scatterState.comparison().varA.filters['year'] ?? 2024;
+  }
+
   onYearChange(year: number): void {
     const current = this.scatterState.comparison();
     this.scatterState.comparison.set({

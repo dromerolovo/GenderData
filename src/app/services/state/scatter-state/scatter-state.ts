@@ -35,6 +35,8 @@ export interface ComparisonConfig {
 
 export interface ReferenceLogAdjustment {
   replacement: number;
+  xReplacement: number;
+  yReplacement: number;
   reference: number;
 }
 
@@ -50,7 +52,7 @@ export class ScatterState {
     varA: {
       topic: 'human-trafficking' as TopicKey,                                                                                                                                  
       filters: {
-        year: 2023,  
+        year: 2024,
         gender: 'female',
         metric: 'perHundredThousand',
         ageGroup: 'all'
@@ -59,7 +61,7 @@ export class ScatterState {
     varB: {
       topic: 'teenage-pregnancy' as TopicKey,
       filters: {
-        year: 2023,
+        year: 2024,
         ageGroup: 'until14'
       }
     }
@@ -130,6 +132,8 @@ export class ScatterState {
       points: data,
       replacementForLogAdjustment: {
         replacement: xReplacement,
+        xReplacement,
+        yReplacement,
         reference: secondLowestXValue
       },
       xRange,

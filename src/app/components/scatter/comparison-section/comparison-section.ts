@@ -20,7 +20,7 @@ export class ComparisonSection implements OnInit {
   cardACollapsed = false;
   cardBCollapsed = false;
   private scatterState = inject(ScatterState);
-  private selectedYear = signal<number>(2023);
+  private selectedYear = signal<number>(2024);
   selectedTopicA = signal<TopicKey | "">("");
   selectedTopicB = signal<TopicKey | "">("");
 

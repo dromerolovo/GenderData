@@ -416,8 +416,8 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
     this.chart.update();
   }
 
-  private adjustData(point: number, adjustment: ReferenceLogAdjustment): number {
-    if (point == adjustment.replacement) {
+  private adjustData(point: number, replacement: number): number {
+    if (point === replacement) {
       return 0;
     }
     return point;
@@ -458,10 +458,11 @@ private crosshairPlugin = {
 
       const adjustment = this.scatterState.departmentData().replacementForLogAdjustment;
 
-      const xValue = point.x === adjustment.replacement ? 0 : point.x;
+      const xValue = this.adjustData(point.x, adjustment.xReplacement);
       const xText = xValue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-      const yText = point.y.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const yValue = this.adjustData(point.y, adjustment.yReplacement);
+      const yText = yValue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
       const xTextWidth = ctx.measureText(xText).width;
       const xPadding = 4;
@@ -516,8 +517,8 @@ private crosshairPlugin = {
             department: dept,
             x: chart.scales['x'].getPixelForValue(point.x),
             y: chart.scales['y'].getPixelForValue(point.y),
-            dataX: point.x === adjustment.replacement ? 0 : point.x,
-            dataY: point.y
+            dataX: this.adjustData(point.x, adjustment.xReplacement),
+            dataY: this.adjustData(point.y, adjustment.yReplacement)
           };
         })
         .filter((pt): pt is NonNullable<typeof pt> => pt !== null);
