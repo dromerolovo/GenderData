@@ -87,4 +87,13 @@ export class DataState {
       return sum + (this.getFilteredData(f, topic, filter) ?? 0);
     }, 0);
   }
+
+  getAverageForTopicFilter(topic: TopicKey, filter: Record<string, any>): number {
+    const geoData = this.geoDataSignal();
+    if (!geoData) return 0;
+    const values = this.getFilteredDataSet(geoData.features, topic, filter)
+      .filter((v): v is number => v != null);
+    if (!values.length) return 0;
+    return values.reduce((sum: number, v: number) => sum + v, 0) / values.length;
+  }
 }

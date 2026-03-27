@@ -8,10 +8,17 @@
     <p class="heading-small">{{ departmentSelected }} / {{ activeYear }} </p>
   }
   
-  <div class="map-label__population">
-    <img class="logo-icon" src="svg/population.svg" alt="Population icon" />
-    <span class="body-small">{{ departmentValue !== null ? (departmentValue | number) + ' hab.' : '' }}</span>
-  </div>
+  @if (departmentSelectionMode) {
+    <div class="map-label__population">
+      <img class="logo-icon" src="svg/Indicadores.svg" alt="Population icon" />
+      <span class="body-small">{{ departmentValue !== null ? (departmentValue | number) + ' hab.' : '' }}</span>
+    </div>
+  } @else if (yearSummaryDisplay) {
+    <div class="map-label__population">
+      <img class="logo-icon" src="svg/Indicadores.svg" alt="Indicadores icon" />
+      <span class="body-small">{{ yearSummaryDisplay }}</span>
+    </div>
+  }
 </div>
 
 <div #canvasContainer class="canvas-container"></div>

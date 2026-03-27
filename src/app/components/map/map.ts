@@ -390,6 +390,21 @@ export class MapComponent implements OnInit, OnDestroy {
     return this.mapState.getSelectedDepartment();
   }
 
+  get yearSummaryDisplay(): string {
+    const topic = this.mapState.mapState$().activeTopicKey;
+    if (topic === 'population') return '';
+    const filter = this.mapState.getActiveFilter();
+    const metric = filter['metric'];
+    const isRate = metric === 'perThousand' || metric === 'perHundredThousand';
+    const val = isRate
+      ? this.dataState.getAverageForTopicFilter(topic, filter)
+      : this.dataState.getTotalForTopicYearAndGender(topic, filter);
+    const formatted = isRate
+      ? val.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })
+      : Math.round(val).toLocaleString('en-US');
+    return isRate ? `Tasa Nacional: ${formatted}` : `${formatted} Casos`;
+  }
+
   get departmentValue(): number | null {
     if (this.departmentSelectionMode) {
       const department = this.mapState.getSelectedDepartment();
