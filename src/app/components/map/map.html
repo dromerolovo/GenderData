@@ -11,12 +11,12 @@
   @if (departmentSelectionMode) {
     <div class="map-label__population">
       <img class="logo-icon" src="svg/Indicadores.svg" alt="Population icon" />
-      <span class="body-small">{{ departmentValue !== null ? (departmentValue | number) + ' hab.' : '' }}</span>
+      <span class="body-small map-label-value">{{ departmentValue !== null ? (departmentValue | number) + ' hab.' : '' }}</span>
     </div>
   } @else if (yearSummaryDisplay) {
     <div class="map-label__population">
       <img class="logo-icon" src="svg/Indicadores.svg" alt="Indicadores icon" />
-      <span class="body-small">{{ yearSummaryDisplay }}</span>
+      <span class="body-small map-label-value">{{ yearSummaryDisplay }}</span>
     </div>
   }
 </div>
@@ -42,6 +42,12 @@
 <div *ngIf="tooltipVisible && !departmentSelectionMode" class="tooltip" [style.left.px]="tooltipPosition.x" [style.top.px]="tooltipPosition.y">
   <div class="tooltip-content">
     <h4>{{ tooltipContent.name }}</h4>
-    <p>{{ activeMetricLabel }}: {{ formattedTooltipValue }}</p>
+    @if (tooltipContent.isRate) {
+      <p><span class="tooltip-label">Tasa:</span> <span class="tooltip-value"> {{ formattedTooltipValue }}</span></p>
+      <p><span class="tooltip-label">Tasa Nacional:</span> <span class="tooltip-value"> {{ formattedNationalTooltipValue }}</span></p>
+    } @else {
+      <p><span class="tooltip-label">Casos:</span> <span class="tooltip-value"> {{ formattedTooltipValue }}</span></p>
+      <p><span class="tooltip-label">Promedio:</span> <span class="tooltip-value"> {{ formattedNationalTooltipValue }}</span></p>
+    }
   </div>
 </div>

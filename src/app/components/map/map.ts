@@ -90,6 +90,10 @@ export class MapComponent implements OnInit, OnDestroy {
         const dataMin = validValues.length ? Math.min(...validValues) : 0;
         const dataMax = validValues.length ? Math.max(...validValues) : 0;
         this.legendState.updateLegendState(this.classifier.getIntervals(), this.classifier.getColors(), dataMin, dataMax);
+        const metric = filter['metric'];
+        const isRate = metric === 'perThousand' || metric === 'perHundredThousand';
+        const nationalValue = this.dataState.getAverageForTopicFilter(topic, filter);
+        this.mouseHandler.setContext(nationalValue, isRate);
         this.processGeoData(geoData, view);
 
         if (this.departmentSelectionMode) {
@@ -360,13 +364,17 @@ export class MapComponent implements OnInit, OnDestroy {
   }
 
   get formattedTooltipValue(): string {
-    const val = this.mouseHandler.tooltipContent.incidences;
-    const topic = this.mapState.mapState$().activeTopicKey;
-    const filters = TOPICS[topic].filters as Record<string, any>;
-    const isPerThousand = filters['metric'] && this.mapState.getActiveFilter()['metric'] === 'perHundredThousand';
-    return isPerThousand
-      ? val.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })
-      : Math.round(val).toLocaleString('en-US');
+    const { value, isRate } = this.mouseHandler.tooltipContent;
+    return isRate
+      ? value.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })
+      : Math.round(value).toLocaleString('en-US');
+  }
+
+  get formattedNationalTooltipValue(): string {
+    const { nationalValue, isRate } = this.mouseHandler.tooltipContent;
+    return isRate
+      ? nationalValue.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })
+      : Math.round(nationalValue).toLocaleString('en-US');
   }
 
   get activeMetricLabel(): string {

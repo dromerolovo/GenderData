@@ -12,8 +12,16 @@ export class MouseHandlerService {
   private previousMousePosition = { x: 0, y: 0 };
 
   tooltipVisible = false;
-  tooltipContent = { name: '', incidences: 0 };
+  tooltipContent = { name: '', value: 0, nationalValue: 0, isRate: false };
   tooltipPosition = { x: 0, y: 0 };
+
+  private _nationalValue = 0;
+  private _isRate = false;
+
+  setContext(nationalValue: number, isRate: boolean): void {
+    this._nationalValue = nationalValue;
+    this._isRate = isRate;
+  }
 
   handleMouseDown(event: MouseEvent): void {
     if(event.button === 0) {
@@ -63,7 +71,9 @@ export class MouseHandlerService {
       
       this.tooltipContent = {
         name: mesh.userData['name'] || 'Unknown',
-        incidences: Math.round(mesh.userData['incidences'] * 10000) / 10000 || 0
+        value: Math.round(mesh.userData['incidences'] * 10000) / 10000 || 0,
+        nationalValue: this._nationalValue,
+        isRate: this._isRate
       };
       this.tooltipPosition = { x: event.clientX + 15, y: event.clientY + 15 };
 

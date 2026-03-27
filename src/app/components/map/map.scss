@@ -60,8 +60,8 @@
 
 .tooltip {
   position: fixed;
-  background: rgba(0, 0, 0, 0.9);
-  color: white;
+  background: rgba(255, 255, 255, 1);
+  color: #000 !important;
   padding: 12px 16px;
   border-radius: 6px;
   font-size: 14px;
@@ -72,15 +72,26 @@
   
   .tooltip-content {
     h4 {
+      font-family: $font-family-base;
+      color: $color-purple-600;
       margin: 0 0 8px 0;
       font-size: 16px;
-      font-weight: 600;
+      font-weight: $font-weight-medium;
     }
     
     p {
+      font-family: $font-family-base;
       margin: 0;
       font-size: 14px;
-      color: rgba(255, 255, 255, 0.8);
+      color: $text-headings;
+    }
+
+    .tooltip-label {
+      font-weight: 300;
+    }
+
+    .tooltip-value {
+      font-weight: $font-weight-bold;
     }
   }
 }
@@ -93,12 +104,21 @@
   border-radius: 12px;
   display: flex;
   flex-direction: column;
+  gap: 8px;
+
+  p {
+    margin: 0;
+  }
 
   &__population {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 3px;
     color: $color-purple-600;
+
+    .logo-icon {
+      margin-left: -4px;
+    }
   }
 }
 
@@ -152,4 +172,10 @@ app-map-density-scale {
       background: $color-purple-50;
     }
   }
+}
+
+
+.map-label-value {
+  color: $text-headings !important;
+  font-size: $font-label-small !important;
 }
