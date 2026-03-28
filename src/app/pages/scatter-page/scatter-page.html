@@ -16,7 +16,10 @@
     </div>
     <div class="chart-area">
       <div class="chart-label">
-        <p class="heading-small">Perú</p>
+        <div class="chart-label__title-row">
+          <p class="heading-small chart-label__country">Perú</p>
+          <span class="heading-small chart-label__year-pill">{{ currentScatterYear }}</span>
+        </div>
         <div class="chart-label__population">
           <img class="population-icon" src="svg/population.svg" alt="Population icon" />
           <span class="population-text body-small">{{ totalPopulation !== null ? (totalPopulation | number) + ' hab.' : '' }}</span>
