@@ -28,8 +28,36 @@
   gap: 16px;
 }
 
-.filter-area {
+.filter-column {
   grid-area: filter;
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  &::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  &::-webkit-scrollbar-button {
+    display: none;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: $color-purple-50;
+    border-radius: 999px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: $color-purple-300;
+    border-radius: 999px;
+    border: 2px solid $color-purple-50;
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    background: $color-purple-600;
+  }
+}
+
+.filter-area {
   background: #ffffff;
   box-shadow: 0 4px 24px rgba(139, 10, 245, 0.08), 0 1px 4px rgba(139, 10, 245, 0.04);
   border-radius: 12px;
@@ -40,9 +68,6 @@
     display: grid;
     gap: 16px;
     align-content: start;
-    height: 100%;
-    overflow-y: auto;
-    overflow-x: hidden;
     padding-bottom: 24px;
   }
 }

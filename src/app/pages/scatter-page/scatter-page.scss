@@ -40,12 +40,42 @@
   overflow-y: auto;
   overflow-x: hidden;
   scrollbar-gutter: stable both-edges;
-  scrollbar-width: thin;
-  scrollbar-color: $color-purple-300 $color-purple-50;
 }
 
 .left-column::-webkit-scrollbar {
-  width: 10px;
+  width: 6px;
+}
+
+.left-column::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.left-column::-webkit-scrollbar-button:single-button,
+.left-column::-webkit-scrollbar-button:vertical:decrement,
+.left-column::-webkit-scrollbar-button:vertical:increment,
+.left-column::-webkit-scrollbar-button:vertical:start:decrement,
+.left-column::-webkit-scrollbar-button:vertical:start:increment,
+.left-column::-webkit-scrollbar-button:vertical:end:decrement,
+.left-column::-webkit-scrollbar-button:vertical:end:increment,
+.left-column::-webkit-scrollbar-button:horizontal:decrement,
+.left-column::-webkit-scrollbar-button:horizontal:increment,
+.left-column::-webkit-scrollbar-button:horizontal:start:decrement,
+.left-column::-webkit-scrollbar-button:horizontal:start:increment,
+.left-column::-webkit-scrollbar-button:horizontal:end:decrement,
+.left-column::-webkit-scrollbar-button:horizontal:end:increment,
+.left-column::-webkit-scrollbar-button:start:decrement,
+.left-column::-webkit-scrollbar-button:start:increment,
+.left-column::-webkit-scrollbar-button:end:decrement,
+.left-column::-webkit-scrollbar-button:end:increment {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+  width: 0;
+  height: 0;
+  background: transparent;
+  background-image: none;
 }
 
 .left-column::-webkit-scrollbar-track {
