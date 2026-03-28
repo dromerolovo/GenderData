@@ -18,12 +18,22 @@ export class DepartmentsFilter {
   selectionChange = output<DepartmentSelection[]>();
   collapsed = signal(false);
 
+  constructor() {
+    if (this.scatterState.departmentsSelected().length === 0) {
+      this.scatterState.setDepartmentsSelected([...this.departmentNames]);
+    }
+  }
+
   departmentNames = [
-    'Lima', 'Cusco', 'Arequipa', 'La Libertad', 'Piura', 'Junín',
-    'Lambayeque', 'Puno', 'Cajamarca', 'Loreto', 'Áncash', 'Huánuco',
-    'San Martín', 'Ica', 'Ayacucho', 'Ucayali', 'Apurímac', 'Amazonas',
-    'Tacna', 'Huancavelica', 'Pasco', 'Tumbes', 'Moquegua', 'Madre de Dios', 'Callao'
+    'Amazonas', 'Áncash', 'Apurímac', 'Arequipa', 'Ayacucho', 'Cajamarca',
+    'Callao', 'Cusco', 'Huancavelica', 'Huánuco', 'Ica', 'Junín',
+    'La Libertad', 'Lambayeque', 'Lima', 'Loreto', 'Madre de Dios', 'Moquegua',
+    'Pasco', 'Piura', 'Puno', 'San Martín', 'Tacna', 'Tumbes', 'Ucayali'
   ];
+
+  allSelected = computed(() =>
+    this.scatterState.departmentsSelected().length === this.departmentNames.length
+  );
 
   departments = computed<DepartmentSelection[]>(() => {
     const selectedSet = new Set(this.scatterState.departmentsSelected());
@@ -60,8 +70,11 @@ export class DepartmentsFilter {
       this.selectionChange.emit(this.departments());
   }
 
-  private emitSelection() {
-    this.selectionChange.emit(this.departments());
+  selectAll(): void {
+    this.scatterState.setDepartmentsSelected([...this.departmentNames]);
   }
 
+  deselectAll(): void {
+    this.scatterState.setDepartmentsSelected([]);
+  }
 }

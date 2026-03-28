@@ -17,11 +17,8 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
   private static readonly Y_AXIS_RESERVED_WIDTH = 88;
   private static readonly BUBBLE_BORDER_COLOR = '#EB476F';
   private static readonly BUBBLE_FILL_ACTIVE = 'rgba(245, 163, 183, 0.32)';
-  private static readonly BUBBLE_FILL_INACTIVE = 'rgba(245, 163, 183, 0.14)';
   private static readonly HOVER_BORDER_COLOR = '#F6833C';
   private static readonly HOVER_FILL_ACTIVE = '#F6833C';
-  private static readonly SELECTED_BORDER_COLOR = '#F6833C';
-  private static readonly SELECTED_FILL_ACTIVE = '#F6833C';
   private static readonly GRID_LINE_COLOR = 'rgba(191, 181, 163, 0.28)';
   @ViewChild('scatterCanvas', { static: false }) scatterCanvas!: ElementRef<HTMLCanvasElement>;
   private chart?: Chart;
@@ -113,8 +110,9 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
         },
         onHover: (event, elements) => {
           const dataset = this.chart!.data.datasets[0].data as DepartmentScatterPoint[];
-          const selectedDepts = this.scatterState.departmentsSelected();
-          const selectedSet = new Set(selectedDepts);
+          const selectedSet = new Set(this.scatterState.departmentsSelected());
+          const baseRadii = this.computePopulationRadii(dataset);
+          const visibleRadii = dataset.map((p, i) => selectedSet.has(p.department) ? baseRadii[i] : 0);
 
           this.chart!.setActiveElements([]);
 
@@ -122,51 +120,26 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
             const pointIndex = elements[0].index;
             const point = dataset[pointIndex];
 
-            const baseRadii = this.computePopulationRadii(dataset);
             const bgColors = dataset.map((p, i) =>
-              i === pointIndex
-                ? ScatterChart.HOVER_FILL_ACTIVE
-                : selectedSet.has(p.department)
-                  ? ScatterChart.SELECTED_FILL_ACTIVE
-                  : ScatterChart.BUBBLE_FILL_INACTIVE
+              i === pointIndex ? ScatterChart.HOVER_FILL_ACTIVE : ScatterChart.BUBBLE_FILL_ACTIVE
             );
             const borderColors = dataset.map((p, i) =>
-              i === pointIndex
-                ? ScatterChart.HOVER_BORDER_COLOR
-                : selectedSet.has(p.department)
-                  ? ScatterChart.SELECTED_BORDER_COLOR
-                  : ScatterChart.BUBBLE_BORDER_COLOR
+              i === pointIndex ? ScatterChart.HOVER_BORDER_COLOR : ScatterChart.BUBBLE_BORDER_COLOR
             );
 
             (this.chart!.data.datasets[0] as any).backgroundColor = bgColors;
             (this.chart!.data.datasets[0] as any).pointBorderColor = borderColors;
-            (this.chart!.data.datasets[0] as any).pointRadius = baseRadii;
-            (this.chart!.data.datasets[0] as any).pointHoverRadius = baseRadii;
+            (this.chart!.data.datasets[0] as any).pointRadius = visibleRadii;
+            (this.chart!.data.datasets[0] as any).pointHoverRadius = visibleRadii;
             (this.chart!.options as any).crosshairPoint = point;
             (this.chart!.options as any).hoveredPointOnChart = point;
 
             this.chart!.update();
           } else if (!this.scatterState.hoveredDepartment()) {
-            const baseRadii = this.computePopulationRadii(dataset);
-            if (selectedSet.size > 0) {
-              const bgColors = dataset.map((p) =>
-                selectedSet.has(p.department)
-                  ? ScatterChart.SELECTED_FILL_ACTIVE
-                  : ScatterChart.BUBBLE_FILL_INACTIVE
-              );
-              const borderColors = dataset.map((p) =>
-                selectedSet.has(p.department)
-                  ? ScatterChart.SELECTED_BORDER_COLOR
-                  : ScatterChart.BUBBLE_BORDER_COLOR
-              );
-              (this.chart!.data.datasets[0] as any).backgroundColor = bgColors;
-              (this.chart!.data.datasets[0] as any).pointBorderColor = borderColors;
-            } else {
-              (this.chart!.data.datasets[0] as any).backgroundColor = ScatterChart.BUBBLE_FILL_ACTIVE;
-              (this.chart!.data.datasets[0] as any).pointBorderColor = ScatterChart.BUBBLE_BORDER_COLOR;
-            }
-            (this.chart!.data.datasets[0] as any).pointRadius = baseRadii;
-            (this.chart!.data.datasets[0] as any).pointHoverRadius = baseRadii;
+            (this.chart!.data.datasets[0] as any).backgroundColor = ScatterChart.BUBBLE_FILL_ACTIVE;
+            (this.chart!.data.datasets[0] as any).pointBorderColor = ScatterChart.BUBBLE_BORDER_COLOR;
+            (this.chart!.data.datasets[0] as any).pointRadius = visibleRadii;
+            (this.chart!.data.datasets[0] as any).pointHoverRadius = visibleRadii;
             (this.chart!.options as any).crosshairPoint = null;
             (this.chart!.options as any).hoveredPointOnChart = null;
 
@@ -330,64 +303,39 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
   private updateHighlight(hoveredDepartment: string | null, selectedDepartments: string[]) {
     if (!this.chart) return;
     const dataset = this.chart.data.datasets[0].data as DepartmentScatterPoint[];
-
-    const highlightedSet = new Set(selectedDepartments);
-    if (hoveredDepartment) {
-      highlightedSet.add(hoveredDepartment);
-    }
-
+    const selectedSet = new Set(selectedDepartments);
     const baseRadii = this.computePopulationRadii(dataset);
+    const visibleRadii = dataset.map((point, i) => selectedSet.has(point.department) ? baseRadii[i] : 0);
 
-    if (highlightedSet.size === 0) {
-      this.chart.setActiveElements([]);
-      (this.chart.data.datasets[0] as any).backgroundColor = ScatterChart.BUBBLE_FILL_ACTIVE;
-      (this.chart.data.datasets[0] as any).pointBorderColor = ScatterChart.BUBBLE_BORDER_COLOR;
-      (this.chart.data.datasets[0] as any).pointRadius = baseRadii;
-      (this.chart.data.datasets[0] as any).pointHoverRadius = baseRadii;
+    if (hoveredDepartment && selectedSet.has(hoveredDepartment)) {
+      const hoveredIndex = dataset.findIndex(p => p.department === hoveredDepartment);
+      if (hoveredIndex !== -1) {
+        (this.chart.options as any).crosshairPoint = dataset[hoveredIndex];
+        (this.chart.options as any).hoveredFromList = dataset[hoveredIndex];
+        this.chart.setActiveElements([{ datasetIndex: 0, index: hoveredIndex }]);
+      }
+    } else {
       (this.chart.options as any).crosshairPoint = null;
       (this.chart.options as any).hoveredFromList = null;
-    } else {
-      const highlightedIndices = dataset
-        .map((point, i) => highlightedSet.has(point.department) ? i : -1)
-        .filter(i => i !== -1);
-
-      this.chart.setActiveElements(
-        highlightedIndices.map(index => ({ datasetIndex: 0, index }))
-      );
-
-      if (hoveredDepartment) {
-        const hoveredIndex = dataset.findIndex(p => p.department === hoveredDepartment);
-        if (hoveredIndex !== -1) {
-          const point = dataset[hoveredIndex];
-          (this.chart.options as any).crosshairPoint = point;
-          (this.chart.options as any).hoveredFromList = point;
-        }
-      } else {
-        (this.chart.options as any).crosshairPoint = null;
-        (this.chart.options as any).hoveredFromList = null;
-      }
-
-      const bgColors = dataset.map((point) =>
-        hoveredDepartment && point.department === hoveredDepartment
-          ? ScatterChart.HOVER_FILL_ACTIVE
-          : highlightedSet.has(point.department)
-            ? ScatterChart.SELECTED_FILL_ACTIVE
-            : ScatterChart.BUBBLE_FILL_INACTIVE
-      );
-
-      const borderColors = dataset.map((point) =>
-        hoveredDepartment && point.department === hoveredDepartment
-          ? ScatterChart.HOVER_BORDER_COLOR
-          : highlightedSet.has(point.department)
-            ? ScatterChart.SELECTED_BORDER_COLOR
-            : ScatterChart.BUBBLE_BORDER_COLOR
-      );
-
-      (this.chart.data.datasets[0] as any).backgroundColor = bgColors;
-      (this.chart.data.datasets[0] as any).pointBorderColor = borderColors;
-      (this.chart.data.datasets[0] as any).pointRadius = baseRadii;
-      (this.chart.data.datasets[0] as any).pointHoverRadius = baseRadii;
+      this.chart.setActiveElements([]);
     }
+
+    const bgColors = dataset.map((point) =>
+      hoveredDepartment && point.department === hoveredDepartment
+        ? ScatterChart.HOVER_FILL_ACTIVE
+        : ScatterChart.BUBBLE_FILL_ACTIVE
+    );
+
+    const borderColors = dataset.map((point) =>
+      hoveredDepartment && point.department === hoveredDepartment
+        ? ScatterChart.HOVER_BORDER_COLOR
+        : ScatterChart.BUBBLE_BORDER_COLOR
+    );
+
+    (this.chart.data.datasets[0] as any).backgroundColor = bgColors;
+    (this.chart.data.datasets[0] as any).pointBorderColor = borderColors;
+    (this.chart.data.datasets[0] as any).pointRadius = visibleRadii;
+    (this.chart.data.datasets[0] as any).pointHoverRadius = visibleRadii;
 
     this.chart.update();
   }
@@ -491,16 +439,14 @@ private crosshairPlugin = {
       const dataset = chart.data.datasets[0].data as DepartmentScatterPoint[];
       const adjustment = this.scatterState.departmentData().replacementForLogAdjustment;
 
-      const selectedDepts = this.scatterState.departmentsSelected();
-      const tooltipDepartments = new Set<string>(selectedDepts);
-
       const hoveredOnChart = (chart.options as any).hoveredPointOnChart as DepartmentScatterPoint | null;
       const hoveredFromList = (chart.options as any).hoveredFromList as DepartmentScatterPoint | null;
 
-      if (hoveredOnChart && !tooltipDepartments.has(hoveredOnChart.department)) {
+      const tooltipDepartments = new Set<string>();
+      if (hoveredOnChart) {
         tooltipDepartments.add(hoveredOnChart.department);
       }
-      if (hoveredFromList && !hoveredOnChart && !tooltipDepartments.has(hoveredFromList.department)) {
+      if (hoveredFromList && !hoveredOnChart) {
         tooltipDepartments.add(hoveredFromList.department);
       }
 
