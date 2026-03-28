@@ -114,7 +114,8 @@
 }
 
 .label {
-	font-size: 12px;
+	font-family: $font-family-base;
+	font-size: 14px;
 	color: $color-purple-800;
 	white-space: nowrap;
 	overflow: hidden;

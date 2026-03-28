@@ -13,7 +13,10 @@
 
   <div *ngIf="filtersVisible">
     <div class="filter-section">
-      <p class="heading-small heading-card">Filtros de visualización</p>
+      <div class="filter-section__title-row">
+        <p class="heading-small heading-card">Filtros de visualización</p>
+        <app-information-tooltip tooltipType="indicators" [width]="800"/>
+      </div>
       <hr class="filter-divider">
       
       <label class="filter-label filter-label--heading">Seleccione el indicador</label>

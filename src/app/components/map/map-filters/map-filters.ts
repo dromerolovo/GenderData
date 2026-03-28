@@ -9,10 +9,11 @@ import { MapState } from '../../../services/state/map-state/map-state';
 import { TOPICS, getEffectiveOptions, getTopicLabel, TopicKey } from '../../../core/ssot/topics';
 import { FilterDescriptor, Option } from '../../../types/FilterTypes';
 import { GenderSwitcher } from '../../common/gender-switcher/gender-switcher';
+import { InformationTooltip } from '../../common/information-tooltip/information-tooltip';
 
 @Component({
   selector: 'app-map-filters',
-  imports: [CommonModule, NzCardModule, NzButtonModule, NzIconModule, NzRadioModule, FormsModule, GenderSwitcher],
+  imports: [CommonModule, NzCardModule, NzButtonModule, NzIconModule, NzRadioModule, FormsModule, GenderSwitcher, InformationTooltip],
   templateUrl: './map-filters.html',
   styleUrl: './map-filters.scss',
 })

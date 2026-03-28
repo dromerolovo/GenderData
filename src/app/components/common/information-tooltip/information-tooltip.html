@@ -1,0 +1,19 @@
+<img
+  #icon
+  class="info-tooltip__icon"
+  src="svg/info.svg"
+  alt="Información"
+  (mouseenter)="onMouseEnter()"
+  (mouseleave)="onMouseLeave()"
+/>
+
+@if (panelVisible) {
+  <div class="info-tooltip__panel" [ngStyle]="panelStyle">
+    @for (entry of entries; track entry.label) {
+      <div class="info-tooltip__entry">
+        <span class="info-tooltip__label">{{ entry.label }}</span>
+        <span class="info-tooltip__content">{{ entry.content }}</span>
+      </div>
+    }
+  </div>
+}

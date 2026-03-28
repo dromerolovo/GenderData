@@ -1,0 +1,17 @@
+{
+  "scatter": [
+    { "label": "Eje X", "content": "Indica el valor de la variable representada en el eje horizontal." },
+    { "label": "Eje Y", "content": "Indica el valor de la variable representada en el eje vertical." },
+    { "label": "Tamaño del punto", "content": "Representa la magnitud relativa del indicador seleccionado." }
+  ],
+  "map": [
+    { "label": "Tasa", "content": "Número de casos por cada 100.000 habitantes en el período seleccionado." },
+    { "label": "Tasa Nacional", "content": "Promedio nacional del indicador seleccionado para el año." }
+  ],
+  "indicators": [
+    {"label": "Trata de personas", "content": "Denuncias por trata de personas registradas en sistemas administrativos del Estado. Fuente: Ministerio del Interior y Ministerio de Justicia. Elaboración: INEI." },
+    {"label": "Embarazo adolescente", "content": "Nacimientos de madres adolescentes registrados por departamento.Fuente: Ministerio de Salud y Ministerio del Interior. Elaboración: INEI."},
+    {"label": "Violación Sexual", "content": "Casos de violación sexual atendidos en los Centros de Emergencia Mujer (CEM).Fuente: Programa Nacional AURORA – MIMP."},
+    {"label": "Feminicidio", "content": "Casos de feminicidio registrados a nivel departamental.Fuente: MIMP, PNP y Ministerio Público. Elaboración: INEI."}
+  ]
+}
