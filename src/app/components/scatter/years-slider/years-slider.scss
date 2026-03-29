@@ -133,12 +133,12 @@
 
 .play-button--playing .play-icon::before {
 	content: '';
-	width: 18px;
-	height: 22px;
+	width: 10px;
+	height: 14px;
 	transform: translate(-50%, -50%);
 	border: none;
 	background:
-		linear-gradient(to right, $color-purple-800 0 6px, transparent 6px 12px, $color-purple-800 12px 18px);
+		linear-gradient(to right, $color-purple-800 0 4px, transparent 4px 6px, $color-purple-800 6px 10px);
 }
 
 @media (max-width: 1200px) {
@@ -192,6 +192,13 @@
 		border-top-width: 9px;
 		border-bottom-width: 9px;
 		border-left-width: 14px;
+	}
+
+	.play-button--playing .play-icon::before {
+		width: 8px;
+		height: 10px;
+		background:
+			linear-gradient(to right, $color-purple-800 0 3px, transparent 3px 5px, $color-purple-800 5px 8px);
 	}
 }
 

@@ -71,13 +71,66 @@ export class ScatterState {
   public comparison = signal<ComparisonConfig>(ScatterState.defaultComparison);
   public hoveredDepartment = signal<string | null>(null);
   public departmentsSelected = signal<string[]>([]);
+  public yearTransition = signal<{ fromYear: number; toYear: number; progress: number } | null>(null);
 
 
   departmentData = computed(() => {
     const comp = this.comparison();
+    const transition = this.yearTransition();
 
     if (!comp) {
       console.error('Comparison configuration is not set.');
+    }
+
+    if (transition) {
+      const fromComp: ComparisonConfig = {
+        varA: { ...comp.varA, filters: { ...comp.varA.filters, year: transition.fromYear } },
+        varB: { ...comp.varB, filters: { ...comp.varB.filters, year: transition.fromYear } },
+      };
+      const toComp: ComparisonConfig = {
+        varA: { ...comp.varA, filters: { ...comp.varA.filters, year: transition.toYear } },
+        varB: { ...comp.varB, filters: { ...comp.varB.filters, year: transition.toYear } },
+      };
+
+      const fromData = this.computeScatterData(fromComp.varA, fromComp.varB);
+      const toData = this.computeScatterData(toComp.varA, toComp.varB);
+      const t = Math.min(1, Math.max(0, transition.progress));
+
+      const toByDepartment = new Map(toData.points.map(point => [point.department, point]));
+      const points = fromData.points.map(fromPoint => {
+        const toPoint = toByDepartment.get(fromPoint.department) ?? fromPoint;
+        return {
+          department: fromPoint.department,
+          x: fromPoint.x + (toPoint.x - fromPoint.x) * t,
+          y: fromPoint.y + (toPoint.y - fromPoint.y) * t,
+          population: fromPoint.population + (toPoint.population - fromPoint.population) * t,
+        };
+      });
+
+      const xValues = points.map(point => point.x).filter(value => Number.isFinite(value));
+      const yValues = points.map(point => point.y).filter(value => Number.isFinite(value));
+      const xReplacement = fromData.replacementForLogAdjustment.xReplacement;
+      const secondLowestXValue = [...new Set(xValues)]
+        .filter(value => value > xReplacement)
+        .sort((a, b) => a - b)[0] ?? xReplacement;
+
+      return {
+        points,
+        replacementForLogAdjustment: {
+          ...fromData.replacementForLogAdjustment,
+          reference: secondLowestXValue,
+        },
+        xRange: {
+          min: Math.min(fromData.xRange.min, toData.xRange.min),
+          max: Math.max(fromData.xRange.max, toData.xRange.max),
+        },
+        yRange: {
+          min: Math.min(fromData.yRange.min, toData.yRange.min),
+          max: Math.max(fromData.yRange.max, toData.yRange.max),
+        },
+        xHasZero: fromData.xHasZero || toData.xHasZero,
+        yHasZero: fromData.yHasZero || toData.yHasZero,
+      };
     }
 
     return this.computeScatterData(comp.varA, comp.varB);
@@ -180,5 +233,13 @@ export class ScatterState {
 
   public setDepartmentsSelected(departments: string[]) {
     this.departmentsSelected.set(departments);
+  }
+
+  setYearTransition(fromYear: number, toYear: number, progress: number): void {
+    this.yearTransition.set({ fromYear, toYear, progress });
+  }
+
+  clearYearTransition(): void {
+    this.yearTransition.set(null);
   }
 }

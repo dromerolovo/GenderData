@@ -26,7 +26,12 @@
         </div>
       </div>
       <div class="chart-year-slider">
-        <app-years-slider [currentYear]="currentScatterYear" (yearChange)="onYearChange($event)"></app-years-slider>
+        <app-years-slider
+          [currentYear]="currentScatterYear"
+          [playing]="isPlaying"
+          (yearChange)="onYearChange($event)"
+          (playChange)="onPlayChange($event)">
+        </app-years-slider>
       </div>
       <app-scatter-chart></app-scatter-chart>
       <app-scatter-axis-labels></app-scatter-axis-labels>

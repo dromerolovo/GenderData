@@ -9,21 +9,26 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
 export class YearsSlider {
   @Input() minYear = 2020;
   @Input() maxYear = 2024;
-  @Input() currentYear = 2024;
+  @Input() set currentYear(value: number) {
+    this.displayYear = value;
+  }
+  @Input() set playing(value: boolean) {
+    this.isPlaying = value;
+  }
 
   @Output() yearChange = new EventEmitter<number>();
   @Output() playChange = new EventEmitter<boolean>();
 
   isPlaying = false;
+  displayYear = 2024;
 
   onYearInput(event: Event): void {
     const value = Number((event.target as HTMLInputElement).value);
-    this.currentYear = value;
+    this.displayYear = value;
     this.yearChange.emit(value);
   }
 
   togglePlay(): void {
-    this.isPlaying = !this.isPlaying;
-    this.playChange.emit(this.isPlaying);
+    this.playChange.emit(!this.isPlaying);
   }
 }
