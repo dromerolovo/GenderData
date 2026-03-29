@@ -1,13 +1,165 @@
 @use '../../../../styles/tokens/colors' as *;
+@use '../../../../styles/tokens/typography' as *;
 
 .chart-container {
 	width: 100%;
 	height: 100%;
 	min-height: 440px;
 	box-sizing: border-box;
+	position: relative;
 }
 
 canvas {
 	width: 100% !important;
 	height: 100% !important;
+}
+
+.scatter-tooltip {
+	position: fixed;
+	width: 260px;
+	max-width: calc(100% - 24px);
+	max-height: calc(100vh - 24px);
+	overflow-y: auto;
+	background: #ffffff;
+	border-radius: 6px;
+	padding: 18px;
+	box-sizing: border-box;
+	z-index: 1200;
+	box-shadow: 0 8px 20px rgba(35, 6, 54, 0.14);
+	font-family: $font-family-base;
+	line-height: 20px;
+
+	&__title {
+		color: $color-purple-500;
+		margin: 0;
+		font-size: $font-heading-xsmall;
+		font-weight: 600;
+	}
+
+	&__label {
+		font-size: $font-heading-xsmall;
+		color: $text-headings;
+		font-weight: 400;
+
+	}
+
+	&__strong {
+		font-size: $font-heading-xsmall;
+		color: $text-headings;
+		font-weight: 700;
+	}
+
+	&__metric-title {
+		margin: 0;
+		font-size: $font-heading-xsmall;
+		font-weight: 700;
+		line-height: 1.2;
+		color: $text-headings;
+	}
+}
+
+.scatter-tooltip__header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 16px;
+}
+
+.scatter-tooltip__close {
+	border: 0;
+	background: transparent;
+	color: #3d046c;
+	font-size: 24px;
+	line-height: 1;
+	cursor: pointer;
+	padding: 0;
+	margin: 0;
+}
+
+.scatter-tooltip__row {
+	margin: 0;
+	font-size: 12px;
+	line-height: 1.35;
+	color: #2a0f44;
+}
+
+.scatter-tooltip__header + .scatter-tooltip__row {
+	margin-bottom: 14px;
+}
+
+.scatter-tooltip__metric-title-row + .scatter-tooltip__row {
+	margin-top: 4px;
+	margin-bottom: 8px;
+}
+
+.scatter-tooltip__row + .scatter-tooltip__row {
+	margin-top: 6px;
+}
+
+.scatter-tooltip__label {
+	font-weight: 400;
+}
+
+.scatter-tooltip__strong {
+	font-weight: 700;
+}
+
+.scatter-tooltip__metric-title-row {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin-top: 18px;
+	margin-bottom: 18px;
+}
+
+.scatter-tooltip__metric-title-row--second {
+	margin-top: 22px;
+}
+
+.scatter-tooltip__metric-icon {
+	width: 12px;
+	height: 12px;
+	background: linear-gradient(to top, #8b0af5 0 72%, transparent 72%),
+		linear-gradient(to top, #8b0af5 0 100%, transparent 100%),
+		linear-gradient(to top, #8b0af5 0 42%, transparent 42%);
+	background-size: 3px 100%, 3px 100%, 3px 100%;
+	background-repeat: no-repeat;
+	background-position: 0 0, 4.5px 0, 9px 0;
+	border-radius: 2px;
+	flex-shrink: 0;
+}
+
+.scatter-tooltip__value {
+	margin: 0 0 1px;
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1.25;
+	color: #2a0f44;
+}
+
+@media (max-width: 1024px) {
+	.scatter-tooltip {
+		width: 220px;
+		padding: 14px;
+	}
+
+	.scatter-tooltip__title {
+		font-size: 14px;
+	}
+
+	.scatter-tooltip__close {
+		font-size: 22px;
+	}
+
+	.scatter-tooltip__row {
+		font-size: 11px;
+	}
+
+	.scatter-tooltip__value {
+		font-size: 12px;
+	}
+
+	.scatter-tooltip__metric-title {
+		font-size: 11px;
+	}
 }
