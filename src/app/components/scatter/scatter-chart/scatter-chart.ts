@@ -193,6 +193,7 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
           const selectedDepts = this.scatterState.departmentsSelected();
           const selectedSet = new Set(selectedDepts);
           const clickedDepartment = this.clickedTooltip?.department ?? null;
+          this.scatterCanvas.nativeElement.style.cursor = elements.length > 0 ? 'pointer' : 'default';
 
           this.chart!.setActiveElements([]);
 

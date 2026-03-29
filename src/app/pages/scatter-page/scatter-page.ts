@@ -143,7 +143,6 @@ export class ScatterPage {
       !commitNearestYear &&
       this.transitionToYear != null
     ) {
-      // Ensure slider and state land on the exact segment target when autoplay stops.
       this.commitYear(this.transitionToYear);
     } else {
       this.scatterState.clearYearTransition();

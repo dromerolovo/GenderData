@@ -3,6 +3,11 @@ import * as THREE from 'three';
 
 @Injectable()
 export class MouseHandlerService {
+  private static readonly TOOLTIP_WIDTH = 240;
+  private static readonly TOOLTIP_HEIGHT = 110;
+  private static readonly TOOLTIP_OFFSET = 15;
+  private static readonly TOOLTIP_MARGIN = 12;
+
   private raycaster = new THREE.Raycaster();
   private mouse = new THREE.Vector2();
   private hoveredMesh: THREE.Mesh | null = null;
@@ -75,7 +80,7 @@ export class MouseHandlerService {
         nationalValue: this._nationalValue,
         isRate: this._isRate
       };
-      this.tooltipPosition = { x: event.clientX + 15, y: event.clientY + 15 };
+      this.tooltipPosition = this.computeTooltipPosition(event.clientX, event.clientY);
 
       if (mesh.material instanceof THREE.MeshStandardMaterial) {
         mesh.material.emissive = new THREE.Color(0x333333);
@@ -112,5 +117,31 @@ export class MouseHandlerService {
 
   isPanningNow(): boolean {
     return this.isPanning;
+  }
+
+  private computeTooltipPosition(cursorX: number, cursorY: number): { x: number; y: number } {
+    if (typeof window === 'undefined') {
+      return {
+        x: cursorX + MouseHandlerService.TOOLTIP_OFFSET,
+        y: cursorY + MouseHandlerService.TOOLTIP_OFFSET,
+      };
+    }
+
+    const offset = MouseHandlerService.TOOLTIP_OFFSET;
+    const margin = MouseHandlerService.TOOLTIP_MARGIN;
+    const tooltipWidth = MouseHandlerService.TOOLTIP_WIDTH;
+    const tooltipHeight = MouseHandlerService.TOOLTIP_HEIGHT;
+
+    // Keep tooltip near the pointer and only clamp when approaching viewport bounds.
+    let x = cursorX + offset;
+    let y = cursorY + offset;
+
+    const maxX = Math.max(margin, window.innerWidth - tooltipWidth - margin);
+    const maxY = Math.max(margin, window.innerHeight - tooltipHeight - margin);
+
+    return {
+      x: Math.min(Math.max(x, margin), maxX),
+      y: Math.min(Math.max(y, margin), maxY),
+    };
   }
 }

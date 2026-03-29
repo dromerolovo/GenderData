@@ -159,6 +159,8 @@ export class MapComponent implements OnInit, OnDestroy {
         this.cdr
       );
 
+      canvas.style.cursor = this.mouseHandler.tooltipVisible ? 'pointer' : 'default';
+
       if(result.isPanning && result.deltaX !== undefined && result.deltaY !== undefined) {
         this.cameraController.handlePan(result.deltaX, result.deltaY);
       } 
@@ -173,7 +175,7 @@ export class MapComponent implements OnInit, OnDestroy {
       this.mouseHandler.handleMouseUp();
     });
 
-    canvas.addEventListener('dblclick', (e: MouseEvent) => {
+    canvas.addEventListener('click', (e: MouseEvent) => {
       const rect = canvas.getBoundingClientRect();
       const mouse = new THREE.Vector2(
         ((e.clientX - rect.left) / rect.width) * 2 - 1,
