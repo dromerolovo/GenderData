@@ -36,8 +36,10 @@
 
 .axis-label--y {
   position: absolute;
-  left: -75px;
+  left: -105px;
   top: 55%;
+  width: 320px;
+  justify-content: center;
   transform: translateY(-50%) rotate(-90deg);
   transform-origin: center;
 }
