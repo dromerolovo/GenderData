@@ -96,6 +96,23 @@
 	padding: 12px 0;
 }
 
+.filter-group--gender {
+	flex-direction: row;
+	align-items: center;
+	gap: 12px;
+}
+
+.filter-label--gender-inline {
+	margin-bottom: 0;
+	display: inline-flex;
+	align-items: center;
+}
+
+.filter-gender-switcher {
+	margin-left: auto;
+	flex-shrink: 0;
+}
+
 .filter-label--sub {
 	font-size: $font-body-regular;
 	font-family: $font-family-base;

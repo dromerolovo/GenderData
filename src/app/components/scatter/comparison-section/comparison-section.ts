@@ -6,10 +6,11 @@ import { ScatterState } from '../../../services/state/scatter-state/scatter-stat
 import { FilterDescriptor } from '../../../types/FilterTypes';
 import { TOPICS, getAllYears, topicHasYear, getTopicLabel, getEffectiveOptions, TopicKey } from '../../../core/ssot/topics';
 import { Option } from '../../../types/FilterTypes';
+import { GenderSwitcher } from '../../common/gender-switcher/gender-switcher';
 
 @Component({
   selector: 'app-comparison-section',
-  imports: [CommonModule, FormsModule, NzIconModule],
+  imports: [CommonModule, FormsModule, NzIconModule, GenderSwitcher],
   templateUrl: './comparison-section.html',
   styleUrl: './comparison-section.scss',
 })
@@ -154,6 +155,23 @@ export class ComparisonSection implements OnInit {
     );
   }
 
+
+  isGenderFilter(filterKey: string): boolean {
+    return filterKey === 'gender';
+  }
+
+  isOnlyWomanMode(variable: 'A' | 'B', filterKey: string): boolean {
+    const options = this.getEffectiveOptionsFor(variable, filterKey);
+    return options.some(o => o.value === 'female') && !options.some(o => o.value === 'male');
+  }
+
+  toSwitcherGender(genderValue: unknown): 'hombre' | 'mujer' {
+    return genderValue === 'male' ? 'hombre' : 'mujer';
+  }
+
+  onGenderChange(variable: 'A' | 'B', filterKey: string, switcherGender: string): void {
+    this.onFilterChange(variable, filterKey, switcherGender === 'hombre' ? 'male' : 'female');
+  }
 
   onYearChange(number: number) {
     this.selectedYear.set(number);
