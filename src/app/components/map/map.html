@@ -28,7 +28,7 @@
 
 <div class="year-filter-map">
   <label class="filter-label">Año</label>
-  <nz-select [ngModel]="currentFilter['year']" (ngModelChange)="setYearFilterValue(+$event)">
+  <nz-select [nzOptionHeightPx]="40" [ngModel]="currentFilter['year']" (ngModelChange)="setYearFilterValue(+$event)">
     @for (opt of yearOptions; track opt.value) {
       <nz-option [nzValue]="opt.value" [nzLabel]="opt.label"></nz-option>
     }

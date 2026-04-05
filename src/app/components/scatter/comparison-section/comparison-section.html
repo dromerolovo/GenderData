@@ -39,6 +39,7 @@
 				<div class="card-body" *ngIf="!cardACollapsed">
 					<div class="form-group">
 						<nz-select
+							[nzOptionHeightPx]="40"
 							[nzOpen]="topicAOpen"
 							(nzOpenChange)="topicAOpen = $event"
 							[ngModel]="selectedTopicA()"
@@ -67,6 +68,7 @@
 								<nz-select
 									class="select-mode-2"
 									nzDropdownClassName="select-mode-2-dropdown"
+									[nzOptionHeightPx]="40"
 									[nzOpen]="isFilterOpen('A', filter.key)"
 									(nzOpenChange)="onFilterOpenChange('A', filter.key, $event)"
 									[ngModel]="filtersA[filter.key]"
@@ -88,6 +90,7 @@
 				<div class="card-body" *ngIf="!cardBCollapsed">
 					<div class="form-group">
 						<nz-select
+							[nzOptionHeightPx]="40"
 							[nzOpen]="topicBOpen"
 							(nzOpenChange)="topicBOpen = $event"
 							[ngModel]="selectedTopicB()"
@@ -116,6 +119,7 @@
 								<nz-select
 									class="select-mode-2"
 									nzDropdownClassName="select-mode-2-dropdown"
+									[nzOptionHeightPx]="40"
 									[nzOpen]="isFilterOpen('B', filter.key)"
 									(nzOpenChange)="onFilterOpenChange('B', filter.key, $event)"
 									[ngModel]="filtersB[filter.key]"

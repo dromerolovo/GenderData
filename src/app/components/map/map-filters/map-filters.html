@@ -22,6 +22,7 @@
       <label class="filter-label filter-label--heading">Seleccione el indicador</label>
       <div class="dropdown">
         <nz-select
+          [nzOptionHeightPx]="40"
           [ngModel]="mapState.mapState$().activeTopicKey ?? ''"
           (ngModelChange)="onTopicChange($event)"
           nzPlaceHolder="Selecciona un indicador">
