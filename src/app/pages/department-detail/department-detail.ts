@@ -18,6 +18,11 @@ export class DepartmentDetail implements OnInit {
 
   selectedDepartment = '';
   selectedMetric: 'cases' | 'rate' = 'cases';
+  isTransitioning = false;
+
+  get hasSelectedDepartment(): boolean {
+    return this.selectedDepartment !== '';
+  }
 
   readonly departments = [
     'Amazonas',
@@ -49,15 +54,21 @@ export class DepartmentDetail implements OnInit {
 
   ngOnInit(): void {
     const existing = this.mapState.getSelectedDepartment();
-    this.selectedDepartment = existing ?? 'Lima';
-    this.mapState.setSelectedDepartment(this.selectedDepartment);
-    this.applyDefaultYearToRegionalTopics();
-    this.applyMetricToRegionalTopics(this.selectedMetric);
+    this.selectedDepartment = existing ?? '';
+    if (existing) {
+      this.applyDefaultYearToRegionalTopics();
+      this.applyMetricToRegionalTopics(this.selectedMetric);
+    } else {
+      this.mapState.setSelectedDepartment(null);
+    }
   }
 
   onDepartmentChange(department: string): void {
+    this.isTransitioning = true;
     this.selectedDepartment = department;
     this.mapState.setSelectedDepartment(department);
+    this.applyDefaultYearToRegionalTopics();
+    this.applyMetricToRegionalTopics(this.selectedMetric);
   }
 
   onMetricChange(metric: 'cases' | 'rate'): void {

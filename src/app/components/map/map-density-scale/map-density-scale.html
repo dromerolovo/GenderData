@@ -1,4 +1,4 @@
-@if (!mapState.mapState$().activeTopicKey) {
+@if (!mapState.mapState$().activeTopicKey || forceEmptyState) {
   <div class="density-scale">
     <div class="density-header">
       <h3 class="heading-small">Escala</h3>

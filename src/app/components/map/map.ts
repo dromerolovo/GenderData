@@ -55,6 +55,7 @@ export class MapComponent implements OnInit, OnDestroy {
   private animationId?: number;
   private previousTopicKey?: TopicKey | null;
   private sceneReady = signal(false);
+  private resizeObserver?: ResizeObserver;
 
   autoRotate = true;
 
@@ -137,6 +138,7 @@ export class MapComponent implements OnInit, OnDestroy {
     if (this.animationId) {
       cancelAnimationFrame(this.animationId);
     }
+    this.resizeObserver?.disconnect();
     this.sceneManager.dispose();
     if (this.departmentSelectionMode) {
       this.mapState.setActiveTopicKey(this.previousTopicKey ?? null);
@@ -206,13 +208,17 @@ export class MapComponent implements OnInit, OnDestroy {
     // });
 
     window.addEventListener('resize', () => this.onWindowResize());
+
+    this.resizeObserver = new ResizeObserver(() => this.onWindowResize());
+    this.resizeObserver.observe(this.canvasContainer.nativeElement);
   }
 
   private processGeoData(data: any, mode: '2d' | '3d' = '3d'): void {
     const topic = this.mapState.mapState$().activeTopicKey;
 
-    if (!topic) {
-      const flatHeight = this.classifier.getExtrusionVals()[0] * 5;
+    const flatHeight = this.classifier.getExtrusionVals()[0] * 5;
+
+    if (!topic || (this.departmentSelectionMode && !this.mapState.getSelectedDepartment())) {
       data.features.forEach((feature: any) => {
         const { meshes, borders } = this.geometryBuilder.createExtrudedRegion(
           feature, 0xFAF5FF, flatHeight, 0, mode, 0xE8CEFD

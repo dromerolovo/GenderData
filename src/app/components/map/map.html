@@ -4,8 +4,10 @@
 <div class="map-label"> 
   @if(!departmentSelectionMode) {
     <p class="heading-small">{{ activeTopicLabel }} {{ activeGenderLabel }}</p>
+  } @else if (departmentSelected) {
+    <p class="heading-small">{{ departmentSelected }} / {{ activeYear }}</p>
   } @else {
-    <p class="heading-small">{{ departmentSelected }} / {{ activeYear }} </p> 
+    <p class="heading-small">Perú</p>
   }
   
   @if (departmentSelectionMode) {
@@ -22,9 +24,7 @@
 </div>
 
 <div #canvasContainer class="canvas-container"></div>
-@if(!departmentSelectionMode) {
-  <app-map-density-scale></app-map-density-scale>
-}
+<app-map-density-scale [forceEmptyState]="departmentSelectionMode && !departmentSelected"></app-map-density-scale>
 
 <div class="year-filter-map">
   <label class="filter-label">Año</label>

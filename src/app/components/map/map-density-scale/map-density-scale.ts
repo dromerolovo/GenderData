@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { NzRadioModule } from 'ng-zorro-antd/radio';
 import { FormsModule } from '@angular/forms';
@@ -14,6 +14,8 @@ import { FilterDescriptor } from '../../../types/FilterTypes';
   styleUrl: './map-density-scale.scss',
 })
 export class MapDensityScale {
+  @Input() forceEmptyState = false;
+
   public legendState = inject(LegendState);
   public mapState = inject(MapState);
 

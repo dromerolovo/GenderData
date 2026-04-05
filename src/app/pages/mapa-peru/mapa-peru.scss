@@ -52,6 +52,8 @@
   gap: 16px;
   overflow-y: auto;
   padding-right: 4px;
+  align-self: stretch;
+  height: calc(100vh - 215px);
 
   &::-webkit-scrollbar {
     width: 10px;

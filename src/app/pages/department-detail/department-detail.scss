@@ -21,17 +21,25 @@
 .content-area {
   display: grid;
   grid-template-columns: 1.4fr 1fr;
-  grid-template-rows: 400px 180px;
-  grid-template-areas:
-    "filter  map"
-    "filter map";
+  height: calc(100vh - 215px);
+  grid-template-areas: "filter map";
   gap: 16px;
+  align-items: start;
+  &--empty {
+    grid-template-columns: 1fr 2fr;
+  }
+
+  &--transitioning {
+    transition: grid-template-columns 0.3s ease;
+  }
 }
 
 .filter-column {
   grid-area: filter;
   overflow-y: auto;
   overflow-x: hidden;
+  align-self: stretch;
+  height: calc(100vh - 215px);
 
   &::-webkit-scrollbar {
     width: 10px;
@@ -62,6 +70,7 @@
   box-shadow: 0 4px 24px rgba(139, 10, 245, 0.08), 0 1px 4px rgba(139, 10, 245, 0.04);
   border-radius: 12px;
   overflow: hidden;
+  transition: height 0.3s ease;
 
   &__scroll {
     padding: 16px;
@@ -70,10 +79,15 @@
     align-content: start;
     padding-bottom: 24px;
   }
+
+  &--compressed {
+    height: fit-content;
+  }
 }
 
 .map-area {
   grid-area: map;
+  align-self: stretch;
   background: #ffffff;
   box-shadow: 0 4px 24px rgba(139, 10, 245, 0.08), 0 1px 4px rgba(139, 10, 245, 0.04);
   border-radius: 12px;
