@@ -65,6 +65,8 @@
 								</app-gender-switcher>
 							} @else {
 								<nz-select
+									class="select-mode-2"
+									nzDropdownClassName="select-mode-2-dropdown"
 									[nzOpen]="isFilterOpen('A', filter.key)"
 									(nzOpenChange)="onFilterOpenChange('A', filter.key, $event)"
 									[ngModel]="filtersA[filter.key]"
@@ -112,6 +114,8 @@
 								</app-gender-switcher>
 							} @else {
 								<nz-select
+									class="select-mode-2"
+									nzDropdownClassName="select-mode-2-dropdown"
 									[nzOpen]="isFilterOpen('B', filter.key)"
 									(nzOpenChange)="onFilterOpenChange('B', filter.key, $event)"
 									[ngModel]="filtersB[filter.key]"

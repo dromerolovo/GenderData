@@ -120,12 +120,12 @@ h1 {
 }
 
 .ant-select-selector {
-  background: #ffffff !important;
-  border: 1px solid $color-purple-100 !important;
+  background: $color-purple-50 !important;
+  border: none !important;
   border-radius: 8px !important;
   font-family: $font-family-base !important;
   color: $color-purple-800 !important;
-  transition: border-color 0.15s ease !important;
+  transition: background-color 0.15s ease !important;
   padding: 4px 12px !important;
   height: auto !important;
   min-height: 38px !important;
@@ -133,7 +133,6 @@ h1 {
 
 .ant-select-focused .ant-select-selector,
 .ant-select-open .ant-select-selector {
-  border-color: $color-purple-100 !important;
   box-shadow: none !important;
 }
 
@@ -145,19 +144,45 @@ h1 {
 }
 
 .ant-select-dropdown {
+  background: $color-purple-50 !important;
   border: none !important;
   border-radius: 8px !important;
   box-shadow: 0 4px 24px rgba(139, 10, 245, 0.12) !important;
-  padding: 4px !important;
+  padding: 8px 4px !important;
 }
 
 .ant-select-item {
+  background: $color-purple-50 !important;
   font-family: $font-family-base !important;
   color: $color-purple-800 !important;
   border-radius: 6px !important;
+  box-sizing: border-box !important;
+  height: 32px !important;
   min-height: 32px !important;
-  line-height: 32px !important;
-  padding: 0 12px !important;
+  display: flex !important;
+  align-items: center !important;
+  line-height: 1.2 !important;
+  padding: 4px 12px !important;
+  background-clip: padding-box !important;
+}
+
+.ant-select.select-mode-2 .ant-select-selector {
+  background: #ffffff !important;
+  border: 1px solid $color-purple-100 !important;
+}
+
+.ant-select.select-mode-2.ant-select-focused .ant-select-selector,
+.ant-select.select-mode-2.ant-select-open .ant-select-selector {
+  border-color: $color-purple-100 !important;
+}
+
+.ant-select-dropdown.select-mode-2-dropdown {
+  background: #ffffff !important;
+  border: none !important;
+}
+
+.ant-select-dropdown.select-mode-2-dropdown .ant-select-item {
+  background: #ffffff !important;
 }
 
 .rc-virtual-list-scrollbar {
