@@ -132,7 +132,6 @@ export class MouseHandlerService {
     const tooltipWidth = MouseHandlerService.TOOLTIP_WIDTH;
     const tooltipHeight = MouseHandlerService.TOOLTIP_HEIGHT;
 
-    // Keep tooltip near the pointer and only clamp when approaching viewport bounds.
     let x = cursorX + offset;
     let y = cursorY + offset;
 

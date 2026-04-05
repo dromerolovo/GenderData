@@ -185,6 +185,16 @@ h1 {
   background: #ffffff !important;
 }
 
+.ant-select-dropdown.select-mode-2-dropdown *::-webkit-scrollbar-track {
+  background: #ffffff !important;
+}
+
+.ant-select-dropdown.select-mode-2-dropdown .ant-select-item-option-active:not(.ant-select-item-option-disabled),
+.ant-select-dropdown.select-mode-2-dropdown .ant-select-item-option-selected:not(.ant-select-item-option-disabled) {
+  background: #ffffff !important;
+  box-shadow: inset 0 0 0 1px $color-purple-100;
+}
+
 .rc-virtual-list-scrollbar {
   background: transparent !important;
   border-radius: 999px !important;
