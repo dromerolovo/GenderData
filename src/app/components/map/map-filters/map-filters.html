@@ -23,7 +23,7 @@
       <div class="dropdown">
         <nz-select
           [nzOptionHeightPx]="40"
-          [ngModel]="mapState.mapState$().activeTopicKey ?? ''"
+          [ngModel]="mapState.mapState$().activeTopicKey"
           (ngModelChange)="onTopicChange($event)"
           nzPlaceHolder="Selecciona un indicador">
           @for (topic of availableTopics(); track topic.value) {
