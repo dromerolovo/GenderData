@@ -1,6 +1,7 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, HostListener, OnInit, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { NzRadioModule } from 'ng-zorro-antd/radio';
+import { NzSelectModule } from 'ng-zorro-antd/select';
 import { MapComponent } from '../../components/map/map';
 import { MapState } from '../../services/state/map-state/map-state';
 import { ContextDataRegionalArea } from '../../components/context-data-regional/context-data-regional-area/context-data-regional-area';
@@ -9,7 +10,7 @@ import { FilterDescriptor } from '../../types/FilterTypes';
 
 @Component({
   selector: 'app-department-detail',
-  imports: [MapComponent, FormsModule, NzRadioModule, ContextDataRegionalArea],
+  imports: [MapComponent, FormsModule, NzRadioModule, NzSelectModule, ContextDataRegionalArea],
   templateUrl: './department-detail.html',
   styleUrls: ['./department-detail.scss'],
 })
@@ -17,8 +18,38 @@ export class DepartmentDetail implements OnInit {
   private mapState = inject(MapState);
 
   selectedDepartment = '';
+  departmentSelectOpen = false;
   selectedMetric: 'cases' | 'rate' = 'cases';
   isTransitioning = false;
+
+  @HostListener('window:scroll')
+  onWindowScroll(): void {
+    this.closeDepartmentDropdown();
+  }
+
+  @HostListener('document:wheel', ['$event'])
+  onDocumentWheel(event: Event): void {
+    if (this.isEventInsideDropdown(event)) {
+      return;
+    }
+    this.closeDepartmentDropdown();
+  }
+
+  @HostListener('document:touchmove', ['$event'])
+  onDocumentTouchMove(event: Event): void {
+    if (this.isEventInsideDropdown(event)) {
+      return;
+    }
+    this.closeDepartmentDropdown();
+  }
+
+  private isEventInsideDropdown(event: Event): boolean {
+    const target = event.target;
+    if (!(target instanceof Element)) {
+      return false;
+    }
+    return !!target.closest('.ant-select-dropdown');
+  }
 
   get hasSelectedDepartment(): boolean {
     return this.selectedDepartment !== '';
@@ -66,9 +97,14 @@ export class DepartmentDetail implements OnInit {
   onDepartmentChange(department: string): void {
     this.isTransitioning = true;
     this.selectedDepartment = department;
+    this.closeDepartmentDropdown();
     this.mapState.setSelectedDepartment(department);
     this.applyDefaultYearToRegionalTopics();
     this.applyMetricToRegionalTopics(this.selectedMetric);
+  }
+
+  closeDepartmentDropdown(): void {
+    this.departmentSelectOpen = false;
   }
 
   onMetricChange(metric: 'cases' | 'rate'): void {

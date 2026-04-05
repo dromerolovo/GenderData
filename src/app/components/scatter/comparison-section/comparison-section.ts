@@ -2,6 +2,7 @@ import { Component, HostListener, inject, OnInit, output, signal, computed } fro
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { NzIconModule } from 'ng-zorro-antd/icon';
+import { NzSelectModule } from 'ng-zorro-antd/select';
 import { ScatterState } from '../../../services/state/scatter-state/scatter-state';
 import { FilterDescriptor } from '../../../types/FilterTypes';
 import { TOPICS, getAllYears, topicHasYear, getTopicLabel, getEffectiveOptions, TopicKey } from '../../../core/ssot/topics';
@@ -10,7 +11,7 @@ import { GenderSwitcher } from '../../common/gender-switcher/gender-switcher';
 
 @Component({
   selector: 'app-comparison-section',
-  imports: [CommonModule, FormsModule, NzIconModule, GenderSwitcher],
+  imports: [CommonModule, FormsModule, NzIconModule, NzSelectModule, GenderSwitcher],
   templateUrl: './comparison-section.html',
   styleUrl: './comparison-section.scss',
 })
@@ -20,6 +21,10 @@ export class ComparisonSection implements OnInit {
   sectionVisibleChange = output<boolean>();
   cardACollapsed = false;
   cardBCollapsed = false;
+  topicAOpen = false;
+  topicBOpen = false;
+  filterSelectOpenA: Record<string, boolean> = {};
+  filterSelectOpenB: Record<string, boolean> = {};
   private scatterState = inject(ScatterState);
   private selectedYear = signal<number>(2024);
   selectedTopicA = signal<TopicKey | "">("");
@@ -36,6 +41,35 @@ export class ComparisonSection implements OnInit {
   onResize(): void {
     this.sectionVisible = window.innerWidth >= ComparisonSection.COLLAPSE_BREAKPOINT;
     this.sectionVisibleChange.emit(this.sectionVisible);
+  }
+
+  @HostListener('window:scroll')
+  onWindowScroll(): void {
+    this.closeAllDropdowns();
+  }
+
+  @HostListener('document:wheel', ['$event'])
+  onDocumentWheel(event: Event): void {
+    if (this.isEventInsideDropdown(event)) {
+      return;
+    }
+    this.closeAllDropdowns();
+  }
+
+  @HostListener('document:touchmove', ['$event'])
+  onDocumentTouchMove(event: Event): void {
+    if (this.isEventInsideDropdown(event)) {
+      return;
+    }
+    this.closeAllDropdowns();
+  }
+
+  private isEventInsideDropdown(event: Event): boolean {
+    const target = event.target;
+    if (!(target instanceof Element)) {
+      return false;
+    }
+    return !!target.closest('.ant-select-dropdown');
   }
 
   toggleSection(): void {
@@ -99,13 +133,43 @@ export class ComparisonSection implements OnInit {
   onTopicAChange(dataTopic: TopicKey | '') {
     this.selectedTopicA.set(dataTopic);
     this.filtersA = this.initFilters(dataTopic);
+    this.topicAOpen = false;
+    this.filterSelectOpenA = {};
     this.syncScatterState();
   }
 
   onTopicBChange(dataTopic: TopicKey | '') {
     this.selectedTopicB.set(dataTopic);
     this.filtersB = this.initFilters(dataTopic);
+    this.topicBOpen = false;
+    this.filterSelectOpenB = {};
     this.syncScatterState();
+  }
+
+  isFilterOpen(variable: 'A' | 'B', filterKey: string): boolean {
+    const map = variable === 'A' ? this.filterSelectOpenA : this.filterSelectOpenB;
+    return !!map[filterKey];
+  }
+
+  onFilterOpenChange(variable: 'A' | 'B', filterKey: string, isOpen: boolean): void {
+    if (variable === 'A') {
+      this.filterSelectOpenA[filterKey] = isOpen;
+      return;
+    }
+    this.filterSelectOpenB[filterKey] = isOpen;
+  }
+
+  closeAllDropdowns(): void {
+    this.topicAOpen = false;
+    this.topicBOpen = false;
+
+    for (const key of Object.keys(this.filterSelectOpenA)) {
+      this.filterSelectOpenA[key] = false;
+    }
+
+    for (const key of Object.keys(this.filterSelectOpenB)) {
+      this.filterSelectOpenB[key] = false;
+    }
   }
 
   getEffectiveOptionsFor(variable: 'A' | 'B', filterKey: string): readonly Option<string | number>[] {
@@ -118,6 +182,7 @@ export class ComparisonSection implements OnInit {
   onFilterChange(variable: 'A' | 'B', key: string, value: any) {
     const filters = variable === 'A' ? this.filtersA : this.filtersB;
     filters[key] = value;
+    this.onFilterOpenChange(variable, key, false);
 
     if (key === 'metric') {
       const topic = variable === 'A' ? this.selectedTopicA() : this.selectedTopicB();
@@ -179,6 +244,7 @@ export class ComparisonSection implements OnInit {
     this.filtersB = {};
     this.selectedTopicA.set('');
     this.selectedTopicB.set('');
+    this.closeAllDropdowns();
   }
 
 }

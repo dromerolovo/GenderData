@@ -4,6 +4,7 @@ import { NzCardModule } from 'ng-zorro-antd/card';
 import { NzButtonModule } from 'ng-zorro-antd/button';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { NzRadioModule } from 'ng-zorro-antd/radio';
+import { NzSelectModule } from 'ng-zorro-antd/select';
 import { FormsModule } from '@angular/forms';
 import { MapState } from '../../../services/state/map-state/map-state';
 import { TOPICS, getEffectiveOptions, getTopicLabel, TopicKey } from '../../../core/ssot/topics';
@@ -13,7 +14,7 @@ import { InformationTooltip } from '../../common/information-tooltip/information
 
 @Component({
   selector: 'app-map-filters',
-  imports: [CommonModule, NzCardModule, NzButtonModule, NzIconModule, NzRadioModule, FormsModule, GenderSwitcher, InformationTooltip],
+  imports: [CommonModule, NzCardModule, NzButtonModule, NzIconModule, NzRadioModule, NzSelectModule, FormsModule, GenderSwitcher, InformationTooltip],
   templateUrl: './map-filters.html',
   styleUrl: './map-filters.scss',
 })

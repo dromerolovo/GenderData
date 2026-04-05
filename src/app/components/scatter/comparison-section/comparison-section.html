@@ -14,7 +14,7 @@
 			<!-- <button (click)="processFilters()" class="btn-primary">Comparar</button> -->
 		</div>
 
-		<div class="comparison-scroll">
+		<div class="comparison-scroll" (scroll)="closeAllDropdowns()">
 			<!-- <div class="comparison-card">
 				<div class="card-body">
 					<app-years-filter
@@ -38,20 +38,14 @@
 				</div>
 				<div class="card-body" *ngIf="!cardACollapsed">
 					<div class="form-group">
-						<select
+						<nz-select
+							[nzOpen]="topicAOpen"
+							(nzOpenChange)="topicAOpen = $event"
 							[ngModel]="selectedTopicA()"
 							(ngModelChange)="onTopicAChange($event)"
-							name="topicA"
-							class="dropdown-select">
-							@if(availableTopics().length === 0){
-								<option disabled value="">No hay temas disponibles</option>
-							} @else {
-								<option value="">Selecciona temática</option>
-							}
-							<option *ngFor="let topic of availableTopics()" [value]="topic.value">
-								{{ topic.label }}
-							</option>
-						</select>
+							nzPlaceHolder="Selecciona temática">
+							<nz-option *ngFor="let topic of availableTopics()" [nzValue]="topic.value" [nzLabel]="topic.label"></nz-option>
+						</nz-select>
 					</div>
 
 					<div class="filter-sub-card" *ngIf="selectedTopicA() && topicFilters[selectedTopicA()!].length">
@@ -70,14 +64,13 @@
 									(genderChange)="onGenderChange('A', filter.key, $event)">
 								</app-gender-switcher>
 							} @else {
-								<select
+								<nz-select
+									[nzOpen]="isFilterOpen('A', filter.key)"
+									(nzOpenChange)="onFilterOpenChange('A', filter.key, $event)"
 									[ngModel]="filtersA[filter.key]"
-									(ngModelChange)="onFilterChange('A', filter.key, $event)"
-									class="filter-select-white">
-									<option *ngFor="let opt of getEffectiveOptionsFor('A', filter.key)" [value]="opt.value">
-										{{ opt.label }}
-									</option>
-								</select>
+									(ngModelChange)="onFilterChange('A', filter.key, $event)">
+									<nz-option *ngFor="let opt of getEffectiveOptionsFor('A', filter.key)" [nzValue]="opt.value" [nzLabel]="opt.label"></nz-option>
+								</nz-select>
 							}
 							<div *ngIf="!last" class="filter-group-divider"></div>
 						</div>
@@ -92,18 +85,14 @@
 				</div>
 				<div class="card-body" *ngIf="!cardBCollapsed">
 					<div class="form-group">
-						<select
+						<nz-select
+							[nzOpen]="topicBOpen"
+							(nzOpenChange)="topicBOpen = $event"
 							[ngModel]="selectedTopicB()"
 							(ngModelChange)="onTopicBChange($event)"
-							name="topicB"
-							class="dropdown-select">
-							@if(availableTopics().length === 0){
-								<option disabled value="">No hay temas disponibles</option>
-							} @else {
-								<option value="">Selecciona temática</option>
-							}
-							<option *ngFor="let topic of availableTopics()" [value]="topic.value">{{ topic.label }}</option>
-						</select>
+							nzPlaceHolder="Selecciona temática">
+							<nz-option *ngFor="let topic of availableTopics()" [nzValue]="topic.value" [nzLabel]="topic.label"></nz-option>
+						</nz-select>
 					</div>
 
 					<div class="filter-sub-card" *ngIf="selectedTopicB() && topicFilters[selectedTopicB()!].length">
@@ -122,14 +111,13 @@
 									(genderChange)="onGenderChange('B', filter.key, $event)">
 								</app-gender-switcher>
 							} @else {
-								<select
+								<nz-select
+									[nzOpen]="isFilterOpen('B', filter.key)"
+									(nzOpenChange)="onFilterOpenChange('B', filter.key, $event)"
 									[ngModel]="filtersB[filter.key]"
-									(ngModelChange)="onFilterChange('B', filter.key, $event)"
-									class="filter-select-white">
-									<option *ngFor="let opt of getEffectiveOptionsFor('B', filter.key)" [value]="opt.value">
-										{{ opt.label }}
-									</option>
-								</select>
+									(ngModelChange)="onFilterChange('B', filter.key, $event)">
+									<nz-option *ngFor="let opt of getEffectiveOptionsFor('B', filter.key)" [nzValue]="opt.value" [nzLabel]="opt.label"></nz-option>
+								</nz-select>
 							}
 							<div *ngIf="!last" class="filter-group-divider"></div>
 						</div>

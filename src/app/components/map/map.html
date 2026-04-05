@@ -28,11 +28,11 @@
 
 <div class="year-filter-map">
   <label class="filter-label">Año</label>
-  <select class="dropdown-select" [ngModel]="currentFilter['year']" (ngModelChange)="setYearFilterValue(+ $event)">
+  <nz-select [ngModel]="currentFilter['year']" (ngModelChange)="setYearFilterValue(+$event)">
     @for (opt of yearOptions; track opt.value) {
-    <option [value]="opt.value">{{ opt.label }}</option>
+      <nz-option [nzValue]="opt.value" [nzLabel]="opt.label"></nz-option>
     }
-  </select>
+  </nz-select>
 </div>
 
 

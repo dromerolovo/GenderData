@@ -21,14 +21,14 @@
 
       <label class="filter-label filter-label--heading">Seleccione el indicador</label>
       <div class="dropdown">
-        <select class="dropdown-select"
+        <nz-select
           [ngModel]="mapState.mapState$().activeTopicKey ?? ''"
-          (ngModelChange)="onTopicChange($event)">
-          <option disabled value="">Selecciona un indicador</option>
+          (ngModelChange)="onTopicChange($event)"
+          nzPlaceHolder="Selecciona un indicador">
           @for (topic of availableTopics(); track topic.value) {
-            <option [ngValue]="topic.value">{{ topic.label }}</option>
+            <nz-option [nzValue]="topic.value" [nzLabel]="topic.label"></nz-option>
           }
-        </select>
+        </nz-select>
       </div>
       <div *ngIf="activeTopicFilters.length" class="filter-sub-card">
         <ng-container *ngFor="let filter of activeTopicFilters; let last = last">

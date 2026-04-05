@@ -77,7 +77,7 @@
     display: grid;
     gap: 16px;
     align-content: start;
-    padding-bottom: 24px;
+    padding-bottom: 0px !important;
   }
 
   &--compressed {
@@ -110,22 +110,6 @@
 
 .dropdown-select {
   width: 100%;
-  padding: 8px 12px;
-  background: $color-purple-50;
-  border: none;
-  border-radius: 8px;
-  font-size: 16px;
-  font-weight: 400;
-  font-family: $font-family-base;
-  color: $color-purple-800;
-  cursor: pointer;
-  appearance: auto;
-
-  option {
-    font-size: $font-label-regular;
-    font-weight: $font-weight-regular;
-    background: $color-purple-50;
-  }
 }
 
 .dropdown {
