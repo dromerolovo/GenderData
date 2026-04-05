@@ -2,7 +2,7 @@ import { Injectable, signal } from '@angular/core';
 import { TOPICS, buildDefaultFilter, TopicKey } from '../../../core/ssot/topics';
 
 export interface MapStateModel {
-  activeTopicKey: TopicKey;
+  activeTopicKey: TopicKey | null;
   filters: Record<TopicKey, Record<string, any>>;
 }
 
@@ -14,7 +14,7 @@ export type DisplayView = '3d' | '2d';
 export class MapState {
 
   private mapStateSignal = signal<MapStateModel>({
-    activeTopicKey: "human-trafficking",
+    activeTopicKey: null,
     filters: Object.fromEntries(
       (Object.keys(TOPICS) as TopicKey[]).map(key => [key, buildDefaultFilter(key)])
     ) as Record<TopicKey, Record<string, any>>,
@@ -41,7 +41,7 @@ export class MapState {
     this.displayViewSignal.set(view);
   }
 
-  setActiveTopicKey(topic: TopicKey) {
+  setActiveTopicKey(topic: TopicKey | null) {
     this.mapStateSignal.update((state) => ({
       ...state,
       activeTopicKey: topic,
@@ -73,6 +73,7 @@ export class MapState {
 
   getActiveFilter(): Record<string, any> {
     const state = this.mapStateSignal();
+    if (!state.activeTopicKey) return {};
     return state.filters[state.activeTopicKey];
   }
 

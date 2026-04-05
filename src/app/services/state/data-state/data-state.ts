@@ -49,9 +49,9 @@ export class DataState {
     ];
   }
 
-  getTotalPopulation(year: number): number | null {
+  getTotalPopulation(year: number | undefined): number | null {
     const geoData = this.geoDataSignal();
-    if (!geoData) return null;
+    if (!geoData || year == null) return null;
     return geoData.features.reduce((sum: number, f: any) => {
       return sum + (this.getFilteredData(f, 'population', { year, gender: 'all' }) ?? 0);
     }, 0);

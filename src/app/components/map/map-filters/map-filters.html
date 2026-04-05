@@ -18,11 +18,11 @@
         <app-information-tooltip tooltipType="indicators" [width]="800"/>
       </div>
       <hr class="filter-divider">
-      
+
       <label class="filter-label filter-label--heading">Seleccione el indicador</label>
       <div class="dropdown">
         <select class="dropdown-select"
-          [ngModel]="mapState.mapState$().activeTopicKey"
+          [ngModel]="mapState.mapState$().activeTopicKey ?? ''"
           (ngModelChange)="onTopicChange($event)">
           <option disabled value="">Selecciona un indicador</option>
           @for (topic of availableTopics(); track topic.value) {

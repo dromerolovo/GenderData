@@ -33,7 +33,7 @@ export class ScatterPage {
   private zone = inject(NgZone);
 
   get totalPopulation(): number | null {
-    const year = this.mapState.getActiveFilter()['year'];
+    const year = this.mapState.getActiveFilter()['year'] ?? 2024;
     return this.dataState.getTotalPopulation(year);
   }
 

@@ -33,8 +33,6 @@ export class MapFilters implements OnInit {
     if (isPlatformBrowser(this.platformId)) {
       this.filtersVisible = window.innerWidth >= MapFilters.COLLAPSE_BREAKPOINT;
     }
-
-    this.ensureFemaleDefaultForActiveTopic();
   }
 
   @HostListener('window:resize')
@@ -46,6 +44,7 @@ export class MapFilters implements OnInit {
 
   get activeTopicFilters(): FilterDescriptor<string | number>[] {
     const topic = this.mapState.mapState$().activeTopicKey;
+    if (!topic) return [];
     const filters = TOPICS[topic].filters as Record<string, FilterDescriptor<string | number>>;
     const all = Object.values(filters).filter(f => f.key !== 'year');
 
@@ -66,11 +65,13 @@ export class MapFilters implements OnInit {
 
   getEffectiveOptions(filterKey: string): readonly Option<string | number>[] {
     const topic = this.mapState.mapState$().activeTopicKey;
+    if (!topic) return [];
     return getEffectiveOptions(topic, filterKey, this.currentFilter);
   }
 
   setFilterValue(key: string, value: any): void {
     const topic = this.mapState.mapState$().activeTopicKey;
+    if (!topic) return;
     this.mapState.updateFilterValue(topic, key, value);
 
     if (key === 'metric') {
@@ -114,6 +115,7 @@ export class MapFilters implements OnInit {
 
   private ensureFemaleDefaultForActiveTopic(): void {
     const topic = this.mapState.mapState$().activeTopicKey;
+    if (!topic) return;
     const filters = TOPICS[topic].filters as Record<string, FilterDescriptor<string | number>>;
     if (!filters['gender']) {
       return;

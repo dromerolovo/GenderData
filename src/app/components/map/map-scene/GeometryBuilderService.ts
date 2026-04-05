@@ -10,7 +10,8 @@ export class GeometryBuilderService {
     color: number,
     height: number,
     incidences: number,
-    mode: '2d' | '3d' = '3d'
+    mode: '2d' | '3d' = '3d',
+    borderColor?: number
   ): { meshes: THREE.Mesh[], borders: THREE.Line[] } {
     const projection = d3.geoMercator()
       .center([-75, -9.5])
@@ -72,8 +73,9 @@ export class GeometryBuilderService {
       });
 
       const borderGeometry = new THREE.BufferGeometry().setFromPoints(borderPoints);
-      const borderMaterial = new THREE.LineBasicMaterial({ 
-        color: mode === '3d' ? 0x8c8f8d : 0xffffff,
+      const resolvedBorderColor = borderColor ?? (mode === '3d' ? 0x8c8f8d : 0xffffff);
+      const borderMaterial = new THREE.LineBasicMaterial({
+        color: resolvedBorderColor,
         linewidth: mode === '3d' ? 1 : 2,
         opacity: mode === '3d' ? 0.2 : 1,
         transparent: mode === '3d' ? true : false

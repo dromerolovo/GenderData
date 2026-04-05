@@ -26,6 +26,7 @@
   grid-template-columns: 1fr 2fr;
   height: calc(100vh - 215px);
   gap: 16px;
+  align-items: start;
 }
 
 .filter-area {
@@ -33,9 +34,15 @@
   border-radius: 12px;
   overflow: hidden;
   box-shadow: 0 4px 24px rgba(139, 10, 245, 0.08), 0 1px 4px rgba(139, 10, 245, 0.04);
+  height: calc(100vh - 215px);
+  transition: height 0.3s ease;
 
   &__scroll {
     padding: 16px;
+  }
+
+  &--compressed {
+    height: fit-content;
   }
 }
 

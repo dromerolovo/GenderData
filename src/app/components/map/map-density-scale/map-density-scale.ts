@@ -17,6 +17,8 @@ export class MapDensityScale {
   public legendState = inject(LegendState);
   public mapState = inject(MapState);
 
+  readonly emptyStateColors = ['#FAF5FF', '#E8CEFD', '#D09DFB', '#B96CF9', '#A23BF7', '#8B0AF5', '#520693', '#1C0231'];
+
   private readonly isPerThousand = computed(() => {
     const metric = this.mapState.getActiveFilter()['metric'];
     return metric === 'perHundredThousand' || metric === 'perThousand';
@@ -39,6 +41,7 @@ export class MapDensityScale {
 
   readonly metricOptions = computed(() => {
     const topic = this.mapState.mapState$().activeTopicKey;
+    if (!topic) return null;
     const filters = TOPICS[topic].filters as Record<string, FilterDescriptor<string | number>>;
     return filters['metric']?.options ?? null;
   });
@@ -54,6 +57,7 @@ export class MapDensityScale {
 
   setMetric(value: string): void {
     const topic = this.mapState.mapState$().activeTopicKey;
+    if (!topic) return;
     this.mapState.updateFilterValue(topic, 'metric', value);
 
     const updatedFilter = this.mapState.getActiveFilter();
@@ -72,7 +76,7 @@ export class MapDensityScale {
     const options = this.metricOptions();
     const current = this.currentMetric();
     const activeTopic = this.mapState.mapState$().activeTopicKey;
-    if(activeTopic === 'population') {
+    if (!activeTopic || activeTopic === 'population') {
       return "Población";
     }
     return options?.find(opt => opt.value === current)?.label ?? 'Casos';

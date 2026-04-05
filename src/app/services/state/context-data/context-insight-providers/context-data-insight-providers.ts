@@ -13,7 +13,7 @@ export class FiveYearInsightProvider implements IContextInsightProvider {
         const topic = this.mapState.mapState$().activeTopicKey;
         const geoData = this.dataState.geoData$();
 
-        if (!geoData) {
+        if (!geoData || !topic) {
             return { dataHighlight: "0", description: '', values: [0, 0, 0, 0, 0], years: [0, 0, 0, 0, 0] };
         }
 
@@ -46,7 +46,7 @@ export class CasesPerDayInsightProvider implements IContextInsightProvider {
         const topic = this.mapState.mapState$().activeTopicKey;
         const geoData = this.dataState.geoData$();
 
-        if (!geoData) {
+        if (!geoData || !topic) {
             return { dataHighlight: "0", description: '', values: [0, 0, 0, 0, 0], years: [0, 0, 0, 0, 0] };
         }
 
