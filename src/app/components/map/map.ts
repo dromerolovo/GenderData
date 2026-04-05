@@ -175,7 +175,7 @@ export class MapComponent implements OnInit, OnDestroy {
       this.mouseHandler.handleMouseUp();
     });
 
-    canvas.addEventListener('click', (e: MouseEvent) => {
+    canvas.addEventListener('dblclick', (e: MouseEvent) => {
       const rect = canvas.getBoundingClientRect();
       const mouse = new THREE.Vector2(
         ((e.clientX - rect.left) / rect.width) * 2 - 1,
