@@ -91,7 +91,7 @@ export class ComparisonSection implements OnInit {
     const year = this.selectedYear();
 
     return (Object.keys(TOPICS) as TopicKey[])
-      .filter(key => topicHasYear(key, year))
+      .filter(key => key !== "population" && topicHasYear(key, year))
       .map(key => ({ label: getTopicLabel(key), value: key }));
   })  
 
