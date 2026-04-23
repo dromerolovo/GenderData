@@ -9,7 +9,7 @@
   />
 
   @if (panelVisible) {
-    <div class="info-tooltip__panel" [ngStyle]="panelStyle">
+    <div class="info-tooltip__panel" [class.info-tooltip__panel--left]="direction === 'left'" [ngStyle]="panelStyle">
       @for (entry of entries; track entry.label) {
         <div class="info-tooltip__entry">
           @if (entry.label) {

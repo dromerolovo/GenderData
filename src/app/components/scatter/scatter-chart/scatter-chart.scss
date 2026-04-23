@@ -1,6 +1,31 @@
 @use '../../../../styles/tokens/colors' as *;
 @use '../../../../styles/tokens/typography' as *;
 
+.chart-legend {
+	position: absolute;
+	top: 12px;
+	right: 52px;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	z-index: 1;
+
+	&__dot {
+		width: 18px;
+		height: 18px;
+		border-radius: 50%;
+		background: rgba(245, 163, 183, 0.32);
+		border: 1px solid #EB476F;
+		flex-shrink: 0;
+	}
+
+	&__label {
+		font-family: "Plus Jakarta Sans", sans-serif;
+		font-size: 14px;
+		color: #3D046C;
+	}
+}
+
 .chart-container {
 	width: 100%;
 	height: 100%;

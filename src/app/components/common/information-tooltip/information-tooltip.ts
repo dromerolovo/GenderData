@@ -16,6 +16,7 @@ export class InformationTooltip {
   @Input({ required: true }) tooltipType!: InformationTooltipType;
   @Input() filterLabel?: string;
   @Input() width?: number;
+  @Input() direction: 'right' | 'left' = 'right';
   @ViewChild('icon') iconRef!: ElementRef<HTMLImageElement>;
 
   panelVisible = false;
@@ -34,12 +35,21 @@ export class InformationTooltip {
 
   onMouseEnter(): void {
     const rect = this.iconRef.nativeElement.getBoundingClientRect();
-    this.panelStyle = {
-      top: `${rect.top + rect.height / 2}px`,
-      left: `${rect.right + 8}px`,
-      transform: 'translateY(-50%)',
-      ...(this.width ? { width: `${this.width}px`, maxWidth: `${this.width}px` } : {}),
-    };
+    const w = this.width ?? 280;
+    this.panelStyle = this.direction === 'left'
+      ? {
+          top: `${rect.top + rect.height / 2}px`,
+          left: `${rect.left - w - 8}px`,
+          transform: 'translateY(-50%)',
+          width: `${w}px`,
+          maxWidth: `${w}px`,
+        }
+      : {
+          top: `${rect.top + rect.height / 2}px`,
+          left: `${rect.right + 8}px`,
+          transform: 'translateY(-50%)',
+          ...(this.width ? { width: `${this.width}px`, maxWidth: `${this.width}px` } : {}),
+        };
     this.panelVisible = true;
   }
 

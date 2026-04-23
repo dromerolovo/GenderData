@@ -49,6 +49,22 @@
     border-bottom: 8px solid transparent;
     border-right: 8px solid $color-purple-900;
   }
+
+  &--left {
+    &::before {
+      left: auto;
+      right: -9px;
+      border-right: none;
+      border-left: 9px solid $color-purple-100;
+    }
+
+    &::after {
+      left: auto;
+      right: -8px;
+      border-right: none;
+      border-left: 8px solid $color-purple-900;
+    }
+  }
 }
 
 .info-tooltip__entry {

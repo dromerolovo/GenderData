@@ -8,6 +8,9 @@
     { "label": "Tasa", "content": "Número de casos por cada 100.000 habitantes en el período seleccionado." },
     { "label": "Tasa Nacional", "content": "Promedio nacional del indicador seleccionado para el año." }
   ],
+  "scatter-legend": [
+    { "label": "", "content": "Cada burbuja representa un departamento. La posición muestra la relación entre los indicadores, revelando patrones y posibles relaciones. El tamaño de la burbuja representa su población." }
+  ],
   "scatter-comparison": [
     { "label": "", "content": "Elige dos indicadores para explorar si existe una relación entre ellos. Cada burbuja representa un departamento." }
   ],

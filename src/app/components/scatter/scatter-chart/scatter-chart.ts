@@ -2,6 +2,7 @@ import { Component, OnDestroy, ElementRef, ViewChild, AfterViewInit, inject, eff
 import { Chart, registerables, Scale, LinearScale, CartesianScaleOptions, ChartEvent } from 'chart.js';
 import { ScatterState, DepartmentScatterPoint, ReferenceLogAdjustment, AxisRange } from '../../../services/state/scatter-state/scatter-state';
 import { TOPICS, TopicKey } from '../../../core/ssot/topics';
+import { InformationTooltip } from '../../common/information-tooltip/information-tooltip';
 
 Chart.register(...registerables);
 
@@ -20,7 +21,7 @@ interface ScatterPointTooltipData {
 
 @Component({
   selector: 'app-scatter-chart',
-  imports: [],
+  imports: [InformationTooltip],
   templateUrl: './scatter-chart.html',
   styleUrl: './scatter-chart.scss',
 })
@@ -100,7 +101,6 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
     Chart.register(this.crosshairPlugin);
     Chart.register(this.multiTooltipPlugin);
     Chart.register(this.chartAreaBorderPlugin);
-    Chart.register(this.legendSpacingPlugin);
 
     const data = {
       datasets: [
@@ -153,7 +153,7 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
         },
         layout: {
           padding: {
-            top: 40,
+            top: 60,
             right: 52,
             bottom: 42,
             left: 50,
@@ -404,26 +404,7 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
         },
         plugins: {
           legend: {
-            align: 'end',
-            labels: {
-              color: '#3D046C',
-              usePointStyle: true,
-              pointStyle: 'circle',
-              padding: 18,
-              font: {
-                family: ScatterChart.FONT_FAMILY_BASE,
-                size: 14
-              },
-              generateLabels: (chart) => {
-                const labels = Chart.defaults.plugins.legend.labels.generateLabels(chart);
-                return labels.map((label) => ({
-                  ...label,
-                  fillStyle: ScatterChart.BUBBLE_FILL_ACTIVE,
-                  strokeStyle: ScatterChart.BUBBLE_BORDER_COLOR,
-                  lineWidth: 1,
-                }));
-              },
-            }
+            display: false,
           },
           tooltip: {
             enabled: false
@@ -841,20 +822,4 @@ private crosshairPlugin = {
     }
   };
 
-  private legendSpacingPlugin = {
-    id: 'legendSpacingPlugin',
-    beforeInit: (chart: Chart) => {
-      const chartWithLegend = chart as Chart & { legend?: { fit: () => void; height: number; __extraSpacingApplied?: boolean } };
-      const legend = chartWithLegend.legend;
-      if (!legend || legend.__extraSpacingApplied) return;
-
-      const originalFit = legend.fit;
-      legend.fit = function fitWithExtraSpacing(this: { fit: () => void; height: number }) {
-        originalFit.bind(this)();
-        this.height += 22;
-      };
-
-      legend.__extraSpacingApplied = true;
-    }
-  };
 }

@@ -1,4 +1,9 @@
 <div class="chart-container">
+	<div class="chart-legend">
+		<span class="chart-legend__dot"></span>
+		<span class="chart-legend__label">Departamentos del Perú</span>
+		<app-information-tooltip tooltipType="scatter-legend" [width]="500" direction="left"/>
+	</div>
 	<canvas #scatterCanvas></canvas>
 
 	@if (clickedTooltip) {
