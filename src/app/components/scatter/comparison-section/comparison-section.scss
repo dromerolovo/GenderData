@@ -57,6 +57,12 @@
 	border-bottom: 1px solid $color-purple-100;
 	white-space: nowrap;
 	flex-shrink: 0;
+
+	&__title-row {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+	}
 }
 
 .heading-card {

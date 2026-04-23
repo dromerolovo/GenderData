@@ -12,7 +12,9 @@
     <div class="info-tooltip__panel" [ngStyle]="panelStyle">
       @for (entry of entries; track entry.label) {
         <div class="info-tooltip__entry">
-          <span class="info-tooltip__label">{{ entry.label }}</span>
+          @if (entry.label) {
+            <span class="info-tooltip__label">{{ entry.label }}</span>
+          }
           <span class="info-tooltip__content">{{ entry.content }}</span>
         </div>
       }

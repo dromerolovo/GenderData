@@ -8,10 +8,11 @@ import { FilterDescriptor } from '../../../types/FilterTypes';
 import { TOPICS, getAllYears, topicHasYear, getTopicLabel, getEffectiveOptions, TopicKey } from '../../../core/ssot/topics';
 import { Option } from '../../../types/FilterTypes';
 import { GenderSwitcher } from '../../common/gender-switcher/gender-switcher';
+import { InformationTooltip } from '../../common/information-tooltip/information-tooltip';
 
 @Component({
   selector: 'app-comparison-section',
-  imports: [CommonModule, FormsModule, NzIconModule, NzSelectModule, GenderSwitcher],
+  imports: [CommonModule, FormsModule, NzIconModule, NzSelectModule, GenderSwitcher, InformationTooltip],
   templateUrl: './comparison-section.html',
   styleUrl: './comparison-section.scss',
 })
