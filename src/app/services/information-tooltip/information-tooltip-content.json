@@ -8,6 +8,10 @@
     { "label": "Tasa", "content": "Número de casos por cada 100.000 habitantes en el período seleccionado." },
     { "label": "Tasa Nacional", "content": "Promedio nacional del indicador seleccionado para el año." }
   ],
+  "metric": [
+    { "label": "Casos", "content": "Número total de incidencias registradas." },
+    { "label": "Por cada 100,000/1,000 hab.", "content": "Ajusta los casos al tamaño de la población, como si todos los departamentos tuvieran el mismo número de habitantes, lo que permite comparar la incidencia de forma más justa." }
+  ],
   "indicators": [
     {"label": "Trata de personas", "content": "Denuncias por trata de personas registradas en sistemas administrativos del Estado. Fuente: Ministerio del Interior y Ministerio de Justicia. Elaboración: INEI." },
     {"label": "Embarazo adolescente", "content": "Nacimientos de madres adolescentes registrados por departamento.Fuente: Ministerio de Salud y Ministerio del Interior. Elaboración: INEI."},

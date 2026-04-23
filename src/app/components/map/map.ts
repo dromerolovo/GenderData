@@ -16,6 +16,7 @@ import { GeometryBuilderService } from './map-scene/GeometryBuilderService';
 // import { TooltipConnectorService } from './map-scene/TooltipConnectorService';
 import { MapFilters } from "./map-filters/map-filters";
 import { MapDisplayControls } from './map-display-controls/map-display-controls';
+import { InformationTooltip } from '../common/information-tooltip/information-tooltip';
 import { MapDensityScale } from './map-density-scale/map-density-scale';
 import { FormsModule } from '@angular/forms';
 import { NzSelectModule } from 'ng-zorro-antd/select';
@@ -24,7 +25,7 @@ import { getFilterOptions, TOPICS, TopicKey } from '../../core/ssot/topics';
 @Component({
   selector: 'app-map',
   standalone: true,
-  imports: [CommonModule, NzIconModule, MapDisplayControls, MapDensityScale, FormsModule, NzSelectModule],
+  imports: [CommonModule, NzIconModule, MapDisplayControls, MapDensityScale, FormsModule, NzSelectModule, InformationTooltip],
   providers: [
     SceneManagerService,
     CameraControllerService,

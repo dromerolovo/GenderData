@@ -3,7 +3,10 @@
 
 <div class="map-label"> 
   @if(!departmentSelectionMode) {
-    <p class="heading-small">{{ activeTopicLabel }} {{ activeGenderLabel }}</p>
+    <div class="map-label__topic-row">
+      <p class="heading-small">{{ activeTopicLabel }} {{ activeGenderLabel }}</p>
+      <app-information-tooltip tooltipType="indicators" [filterLabel]="activeTopicLabel" [width]="500"/>
+    </div>
   } @else if (departmentSelected) {
     <p class="heading-small">{{ departmentSelected }} / {{ activeYear }}</p>
   } @else {

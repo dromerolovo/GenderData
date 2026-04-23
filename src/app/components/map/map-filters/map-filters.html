@@ -15,7 +15,6 @@
     <div class="filter-section">
       <div class="filter-section__title-row">
         <p class="heading-small heading-card">Filtros de visualización</p>
-        <app-information-tooltip tooltipType="indicators" [width]="800"/>
       </div>
       <hr class="filter-divider">
 
@@ -36,11 +35,16 @@
           <div
             class="filter-group"
             [class.filter-group--gender]="isGenderFilter(filter.key)">
-            <label
-              class="filter-label filter-label--sub"
-              [class.filter-label--gender-inline]="isGenderFilter(filter.key)">
-              {{ filter.label }}
-            </label>
+            <div class="filter-label-row">
+              <label
+                class="filter-label filter-label--sub"
+                [class.filter-label--gender-inline]="isGenderFilter(filter.key)">
+                {{ filter.label }}
+              </label>
+              @if (filter.key === 'metric') {
+                <app-information-tooltip tooltipType="metric" [width]="500"/>
+              }
+            </div>
 
             @if (isGenderFilter(filter.key)) {
               <app-gender-switcher

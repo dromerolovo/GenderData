@@ -14,6 +14,7 @@ import {
 })
 export class InformationTooltip {
   @Input({ required: true }) tooltipType!: InformationTooltipType;
+  @Input() filterLabel?: string;
   @Input() width?: number;
   @ViewChild('icon') iconRef!: ElementRef<HTMLImageElement>;
 
@@ -21,7 +22,14 @@ export class InformationTooltip {
   panelStyle: Record<string, string> = {};
 
   get entries(): TooltipEntry[] {
-    return InformationTooltipContentBuilder.getContent(this.tooltipType);
+    const all = InformationTooltipContentBuilder.getContent(this.tooltipType);
+    if (!this.filterLabel) return all;
+    const lower = this.filterLabel.toLowerCase();
+    return all.filter(e => e.label.toLowerCase() === lower);
+  }
+
+  get hasEntries(): boolean {
+    return this.entries.length > 0;
   }
 
   onMouseEnter(): void {
