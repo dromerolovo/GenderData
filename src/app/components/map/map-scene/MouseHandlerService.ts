@@ -4,7 +4,7 @@ import * as THREE from 'three';
 @Injectable()
 export class MouseHandlerService {
   private static readonly TOOLTIP_WIDTH = 240;
-  private static readonly TOOLTIP_HEIGHT = 110;
+  private static readonly TOOLTIP_HEIGHT = 180;
   private static readonly TOOLTIP_OFFSET = 15;
   private static readonly TOOLTIP_MARGIN = 12;
 

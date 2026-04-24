@@ -93,6 +93,17 @@
     .tooltip-value {
       font-weight: $font-weight-bold;
     }
+
+    .tooltip-hint {
+      margin-top: 8px;
+      font-family: $font-family-base;
+      font-size: $font-body-small;
+      font-weight: $font-weight-light;
+      color: #64748B;
+      font-style: italic;
+      max-width: 178px;
+      display: inline-block;
+    }
   }
 }
 
