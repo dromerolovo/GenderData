@@ -8,25 +8,25 @@
     <div class="sidebar-nav">
       <ul nz-menu nzTheme="light" nzMode="inline" [nzInlineCollapsed]="isCollapsed">
         <li nz-menu-item (click)="navigateToMap()">
-          <img class="menu-icon" src="svg/sidebar/Home_Default.svg" alt="Home" />
+          <img class="menu-icon ant-menu-item-icon" src="svg/sidebar/Home_Default.svg" alt="Home" />
           <span>Home</span>
         </li>
         <li nz-menu-item (click)="navigateToMap()" routerLinkActive="ant-menu-item-selected" [routerLinkActiveOptions]="{exact:true}" routerLink="/mapa-peru" #indicadoresActive="routerLinkActive">
-          <img class="menu-icon" [src]="indicadoresActive.isActive ? 'svg/sidebar/Indicadores_Selected.svg' : 'svg/sidebar/Indicadores_Default.svg'" alt="Indicadores" />
+          <img class="menu-icon ant-menu-item-icon" [src]="indicadoresActive.isActive ? 'svg/sidebar/Indicadores_Selected.svg' : 'svg/sidebar/Indicadores_Default.svg'" alt="Indicadores" />
           <span>Indicadores</span>
         </li>
         <li nz-menu-item routerLink="/perfil-regional" routerLinkActive="ant-menu-item-selected" [routerLinkActiveOptions]="{exact:true}" #perfilActive="routerLinkActive">
-          <img class="menu-icon" [src]="perfilActive.isActive ? 'svg/sidebar/PerfilRegional_Selected.svg' : 'svg/sidebar/PerfilRegional_Default.svg'" alt="Perfil regional" />
+          <img class="menu-icon ant-menu-item-icon" [src]="perfilActive.isActive ? 'svg/sidebar/PerfilRegional_Selected.svg' : 'svg/sidebar/PerfilRegional_Default.svg'" alt="Perfil regional" />
           <span>Perfil regional</span>
         </li>
         <li nz-menu-item routerLink="/comparacion" routerLinkActive="ant-menu-item-selected" [routerLinkActiveOptions]="{exact:true}" #comparacionActive="routerLinkActive">
-          <img class="menu-icon" [src]="comparacionActive.isActive ? 'svg/sidebar/Comparacion_Selected.svg' : 'svg/sidebar/Comparacion_Default.svg'" alt="Comparación" />
+          <img class="menu-icon ant-menu-item-icon" [src]="comparacionActive.isActive ? 'svg/sidebar/Comparacion_Selected.svg' : 'svg/sidebar/Comparacion_Default.svg'" alt="Comparación" />
           <span>Comparación</span>
         </li>
 
         <!-- <div class="menu-spacer"></div> -->
         <li nz-menu-item class="bottom-item" routerLink="/metodologia" routerLinkActive="ant-menu-item-selected" [routerLinkActiveOptions]="{exact:true}" #metodologiaActive="routerLinkActive">
-          <img class="menu-icon" [src]="metodologiaActive.isActive ? 'svg/sidebar/Metodologia_Selected.svg' : 'svg/sidebar/Metodologia_Default.svg'" alt="Metodología" />
+          <img class="menu-icon ant-menu-item-icon" [src]="metodologiaActive.isActive ? 'svg/sidebar/Metodologia_Selected.svg' : 'svg/sidebar/Metodologia_Default.svg'" alt="Metodología" />
           <span>Metodología</span>
         </li>
       </ul>
