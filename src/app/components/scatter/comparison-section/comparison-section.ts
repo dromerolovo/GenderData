@@ -82,7 +82,7 @@ export class ComparisonSection implements OnInit {
     const defaults = this.scatterState.comparison();
     this.selectedTopicA.set(defaults.varA.topic);
     this.selectedTopicB.set(defaults.varB.topic);
-    this.selectedYear.set(defaults.varA.filters['year']);
+    this.selectedYear.set(defaults.varA.filters['year'] ?? 2024);
     this.filtersA = this.initFilters(defaults.varA.topic);
     this.filtersB = this.initFilters(defaults.varB.topic);
     this.syncScatterState();

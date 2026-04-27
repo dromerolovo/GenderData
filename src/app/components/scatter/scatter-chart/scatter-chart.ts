@@ -49,6 +49,7 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
   private yGlobalRange: AxisRange | null = null;
   private xHasZero = false;
   private yHasZero = false;
+  private isPlaceholder: boolean | null = null;
   clickedTooltip: ScatterPointTooltipData | null = null;
 
   constructor() {
@@ -57,7 +58,31 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
       const selected = this.scatterState.departmentsSelected();
       const data = this.scatterState.departmentData();
 
-      if (this.chart) {
+      if (!this.chart) return;
+
+      const nowPlaceholder = data.points.length === 0;
+
+      if (nowPlaceholder !== this.isPlaceholder) {
+        this.chart.destroy();
+        this.isPlaceholder = nowPlaceholder;
+        this.clickedTooltip = null;
+        if (!nowPlaceholder) {
+          this.xGlobalRange = data.xRange;
+          this.yGlobalRange = data.yRange;
+          this.xHasZero = data.xHasZero;
+          this.yHasZero = data.yHasZero;
+        }
+        this.createChart();
+        if (!nowPlaceholder) {
+          (this.chart!.options as any).xHasZero = data.xHasZero;
+          (this.chart!.options as any).yHasZero = data.yHasZero;
+          this.updateChartData(data.points);
+          this.updateHighlight(hovered, selected);
+        }
+        return;
+      }
+
+      if (!nowPlaceholder) {
         this.xGlobalRange = data.xRange;
         this.yGlobalRange = data.yRange;
         this.xHasZero = data.xHasZero;
@@ -77,15 +102,20 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
 
   ngAfterViewInit() {
     const data = this.scatterState.departmentData();
-    this.xGlobalRange = data.xRange;
-    this.yGlobalRange = data.yRange;
-    this.xHasZero = data.xHasZero;
-    this.yHasZero = data.yHasZero;
+    this.isPlaceholder = data.points.length === 0;
+    if (!this.isPlaceholder) {
+      this.xGlobalRange = data.xRange;
+      this.yGlobalRange = data.yRange;
+      this.xHasZero = data.xHasZero;
+      this.yHasZero = data.yHasZero;
+    }
     this.createChart();
-    (this.chart!.options as any).xHasZero = data.xHasZero;
-    (this.chart!.options as any).yHasZero = data.yHasZero;
-    this.updateChartData(data.points);
-    this.updateHighlight(this.scatterState.hoveredDepartment(), this.scatterState.departmentsSelected());
+    if (!this.isPlaceholder) {
+      (this.chart!.options as any).xHasZero = data.xHasZero;
+      (this.chart!.options as any).yHasZero = data.yHasZero;
+      this.updateChartData(data.points);
+      this.updateHighlight(this.scatterState.hoveredDepartment(), this.scatterState.departmentsSelected());
+    }
   }
 
   ngOnDestroy() {
@@ -101,6 +131,53 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
     Chart.register(this.crosshairPlugin);
     Chart.register(this.multiTooltipPlugin);
     Chart.register(this.chartAreaBorderPlugin);
+
+    if (this.isPlaceholder) {
+      this.chart = new Chart(ctx, {
+        type: 'scatter',
+        data: { datasets: [{ label: '', data: [] }] },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          animation: false,
+          layout: { padding: { top: 60, right: 52, bottom: 42, left: 50 } },
+          plugins: { legend: { display: false }, tooltip: { enabled: false } },
+          scales: {
+            x: {
+              type: 'linear',
+              min: 0,
+              max: 100,
+              border: { display: false },
+              afterFit: (scale: any) => { scale.height = ScatterChart.X_AXIS_RESERVED_HEIGHT; },
+              grid: { color: ScatterChart.GRID_LINE_COLOR, drawTicks: false },
+              ticks: {
+                color: '#64748B',
+                font: { family: ScatterChart.FONT_FAMILY_BASE },
+                padding: 18,
+                stepSize: 12.5,
+                callback: (value: any) => value === 0 ? '0' : Number(value).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
+              },
+            },
+            y: {
+              type: 'linear',
+              min: 0,
+              max: 1.25,
+              border: { display: false },
+              afterFit: (scale: any) => { scale.width = ScatterChart.Y_AXIS_RESERVED_WIDTH; },
+              grid: { color: ScatterChart.GRID_LINE_COLOR, drawTicks: false },
+              ticks: {
+                color: '#64748B',
+                font: { family: ScatterChart.FONT_FAMILY_BASE },
+                padding: 28,
+                stepSize: 0.25,
+                callback: (value: any) => value === 0 ? '0' : Number(value).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
+              },
+            },
+          },
+        },
+      });
+      return;
+    }
 
     const data = {
       datasets: [

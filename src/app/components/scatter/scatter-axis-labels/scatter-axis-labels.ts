@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { TOPICS } from '../../../core/ssot/topics';
+import { TOPICS, TopicKey } from '../../../core/ssot/topics';
 import { ScatterState, VariableConfig } from '../../../services/state/scatter-state/scatter-state';
 
 @Component({
@@ -23,11 +23,11 @@ export class ScatterAxisLabels {
   }
 
   private buildAxisLabelParts(variable: VariableConfig, fallbackPrimary: string): { primary: string; secondary: string } {
-    const topicConfig = TOPICS[variable.topic];
+    const topicConfig = variable.topic ? (TOPICS as Record<string, typeof TOPICS[TopicKey]>)[variable.topic] : undefined;
     const topicLabel = topicConfig?.label ?? fallbackPrimary;
     const metricValue = variable.filters?.['metric'];
 
-    if (metricValue === undefined || metricValue === null) {
+    if (metricValue === undefined || metricValue === null || !topicConfig) {
       return {
         primary: topicLabel,
         secondary: '',
