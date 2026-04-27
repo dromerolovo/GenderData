@@ -7,27 +7,26 @@
     </div>
     <div class="sidebar-nav">
       <ul nz-menu nzTheme="light" nzMode="inline" [nzInlineCollapsed]="isCollapsed">
-        <div class="menu-spacer"></div>
         <li nz-menu-item (click)="navigateToMap()">
-          <nz-icon nzType="home" nzTheme="outline"></nz-icon>
+          <img class="menu-icon" src="svg/sidebar/Home_Default.svg" alt="Home" />
           <span>Home</span>
         </li>
-        <li nz-menu-item (click)="navigateToMap()" routerLinkActive="ant-menu-item-selected" [routerLinkActiveOptions]="{exact:true}" routerLink="/mapa-peru">
-          <nz-icon nzType="compass" nzTheme="outline"></nz-icon>
+        <li nz-menu-item (click)="navigateToMap()" routerLinkActive="ant-menu-item-selected" [routerLinkActiveOptions]="{exact:true}" routerLink="/mapa-peru" #indicadoresActive="routerLinkActive">
+          <img class="menu-icon" [src]="indicadoresActive.isActive ? 'svg/sidebar/Indicadores_Selected.svg' : 'svg/sidebar/Indicadores_Default.svg'" alt="Indicadores" />
           <span>Indicadores</span>
         </li>
-        <li nz-menu-item routerLink="/perfil-regional" routerLinkActive="ant-menu-item-selected" [routerLinkActiveOptions]="{exact:true}">
-          <nz-icon nzType="fund" nzTheme="outline"></nz-icon>
+        <li nz-menu-item routerLink="/perfil-regional" routerLinkActive="ant-menu-item-selected" [routerLinkActiveOptions]="{exact:true}" #perfilActive="routerLinkActive">
+          <img class="menu-icon" [src]="perfilActive.isActive ? 'svg/sidebar/PerfilRegional_Selected.svg' : 'svg/sidebar/PerfilRegional_Default.svg'" alt="Perfil regional" />
           <span>Perfil regional</span>
         </li>
-        <li nz-menu-item routerLink="/comparacion" routerLinkActive="ant-menu-item-selected" [routerLinkActiveOptions]="{exact:true}">
-          <nz-icon nzType="line-chart" nzTheme="outline"></nz-icon>
+        <li nz-menu-item routerLink="/comparacion" routerLinkActive="ant-menu-item-selected" [routerLinkActiveOptions]="{exact:true}" #comparacionActive="routerLinkActive">
+          <img class="menu-icon" [src]="comparacionActive.isActive ? 'svg/sidebar/Comparacion_Selected.svg' : 'svg/sidebar/Comparacion_Default.svg'" alt="Comparación" />
           <span>Comparación</span>
         </li>
 
-        <div class="menu-spacer"></div>
-        <li nz-menu-item class="bottom-item">
-          <nz-icon nzType="info-circle" nzTheme="outline"></nz-icon>
+        <!-- <div class="menu-spacer"></div> -->
+        <li nz-menu-item class="bottom-item" routerLink="/metodologia" routerLinkActive="ant-menu-item-selected" [routerLinkActiveOptions]="{exact:true}" #metodologiaActive="routerLinkActive">
+          <img class="menu-icon" [src]="metodologiaActive.isActive ? 'svg/sidebar/Metodologia_Selected.svg' : 'svg/sidebar/Metodologia_Default.svg'" alt="Metodología" />
           <span>Metodología</span>
         </li>
       </ul>
@@ -41,9 +40,11 @@
           <nz-icon class="trigger" [nzType]="isCollapsed ? 'menu-unfold' : 'menu-fold'" />
         </span>
         <div class="header-right">
-          <nz-icon nzType="bell" nzTheme="outline" class="header-icon"></nz-icon>
+          <span class="header-nav-link">Quienes Somos</span>
+          <span class="header-nav-link">Desigualdad de Género</span>
+          <!-- <nz-icon nzType="bell" nzTheme="outline" class="header-icon"></nz-icon>
           <nz-icon nzType="question-circle" nzTheme="outline" class="header-icon"></nz-icon>
-          <div class="user-avatar"></div>
+          <div class="user-avatar"></div> -->
         </div>
       </div>
     </nz-header>

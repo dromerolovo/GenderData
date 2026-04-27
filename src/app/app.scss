@@ -93,6 +93,19 @@ nz-header {
   padding-right: 24px;
 }
 
+.header-nav-link {
+  font-family: $font-family-base;
+  font-size: 14px;
+  font-weight: $font-weight-light;
+  color: $text-color;
+  cursor: pointer;
+  transition: color 0.3s;
+
+  &:hover {
+    color: $color-primary;
+  }
+}
+
 .header-icon {
   font-size: 18px;
   color: rgba(36, 36, 39, 0.65);
@@ -181,6 +194,11 @@ nz-content {
   .ant-menu-light .ant-menu-item a {
     color: inherit;
   }
+
+  .ant-menu-title-content {
+    display: flex;
+    align-items: center;
+  }
 }
 
 .sidebar-nav {
@@ -198,6 +216,15 @@ nz-content {
   display: flex;
   flex-direction: column;
   height: 100%;
+  padding-top: 240px !important;
+}
+
+.menu-icon {
+  width: 14px;
+  height: 14px;
+  min-width: 14px;
+  flex-shrink: 0;
+  margin-right: 10px;
 }
 
 .bottom-item {
