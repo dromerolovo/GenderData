@@ -3,13 +3,13 @@
     class="control-btn"
     [class.control-btn--active]="mapState.displayView$()=== '3d'"
     (click)="setView('3d')">
-    <nz-icon nzType="scan" nzTheme="outline"></nz-icon>
+    <img [src]="mapState.displayView$() === '3d' ? 'svg/maps/mapa_3D_Selected.svg' : 'svg/maps/mapa_3D_Default.svg'" alt="3D" />
   </button>
 
   <button
     class="control-btn"
     [class.control-btn--active]="mapState.displayView$() === '2d'"
     (click)="setView('2d')">
-    <nz-icon nzType="global" nzTheme="outline"></nz-icon>
+    <img [src]="mapState.displayView$() === '2d' ? 'svg/maps/mapa_flat_Selected.svg' : 'svg/maps/mapa_flat_Default.svg'" alt="2D" />
   </button>
 </div>

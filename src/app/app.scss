@@ -91,6 +91,10 @@ nz-header {
   align-items: center;
   gap: 24px;
   padding-right: 24px;
+
+  app-primary-button {
+    align-self: center;
+  }
 }
 
 .header-nav-link {
