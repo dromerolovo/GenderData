@@ -58,7 +58,7 @@ export class ChoroplethClassifier {
         this.intervals = this.computeIntervals(incidences, new JenksClassifier());
         return;
       }
-      this.intervals = this.computeIntervals(incidences, new Log10Classifer(), true);
+      this.intervals = this.computeIntervals(incidences, new JenksClassifier(), true);
     }
 
     if (topic == 'feminicide') {
