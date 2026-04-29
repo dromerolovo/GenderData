@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, inject, computed, input, signal } from '@angular/core';
+import { Component, Input, OnChanges, inject, computed, input, signal, HostBinding } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 import { MapState } from '../../../services/state/map-state/map-state';
 import { RegionalTopicKey } from '../../../services/state/context-data-regional/context-regional-insight-providers/context-data-regional-insight';
@@ -16,6 +16,7 @@ export class ContextDataRegionalInsight implements OnChanges {
   private mapState = inject(MapState);
 
   topic = input.required<RegionalTopicKey>();
+  @Input() theme: 'purple' | 'pink' | 'yellow' | 'orange' = 'purple';
   @Input() label!: string;
   @Input() values!: [number, number, number, number, number];
   @Input() years!: [number, number, number, number, number];
@@ -47,6 +48,9 @@ export class ContextDataRegionalInsight implements OnChanges {
     const metric = this.mapState.mapState$().filters[this.topic()]?.['metric'];
     return metric === 'perHundredThousand' || metric === 'perThousand';
   });
+
+  @HostBinding('attr.data-theme')
+  get themeAttr() { return this.theme; }
 
   get barClass(): string {
     return 'bar';

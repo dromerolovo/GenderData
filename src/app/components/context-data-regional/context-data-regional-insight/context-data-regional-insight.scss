@@ -3,10 +3,40 @@
 
 :host {
 	display: block;
+
+	--insight-bg: #{$color-purple-50};
+	--insight-icon-color: #{$color-purple-500};
+	--insight-bar-default: linear-gradient(to bottom, #{rgba($color-purple-300, 0.9)} 0%, #{rgba($color-purple-200, 0.55)} 52%, #{rgba($color-purple-50, 0)} 100%);
+	--insight-bar-active: linear-gradient(to bottom, #{$color-purple-500} 0%, #{$color-purple-200} 52%, #{$color-purple-50} 100%);
+	--insight-year-active: #{$color-purple-500};
+}
+
+:host([data-theme="pink"]) {
+	--insight-bg: #{$color-pink-secondary-50};
+	--insight-icon-color: #{$color-pink-secondary-500};
+	--insight-bar-default: linear-gradient(to bottom, #{rgba($color-pink-secondary-200, 0.9)} 0%, #{rgba($color-pink-secondary-200, 0.55)} 52%, #{rgba($color-pink-secondary-50, 0)} 100%);
+	--insight-bar-active: linear-gradient(to bottom, #{$color-pink-secondary-500} 0%, #{$color-pink-secondary-200} 52%, #{$color-pink-secondary-50} 100%);
+	--insight-year-active: #{$color-pink-secondary-600};
+}
+
+:host([data-theme="yellow"]) {
+	--insight-bg: #{$color-yellow-secondary-50};
+	--insight-icon-color: #{$color-yellow-secondary-600};
+	--insight-bar-default: linear-gradient(to bottom, #{rgba($color-yellow-secondary-200, 0.9)} 0%, #{rgba($color-yellow-secondary-200, 0.55)} 52%, #{rgba($color-yellow-secondary-50, 0)} 100%);
+	--insight-bar-active: linear-gradient(to bottom, #{$color-yellow-secondary-500} 0%, #{$color-yellow-secondary-200} 52%, #{$color-yellow-secondary-50} 100%);
+	--insight-year-active: #{$color-yellow-secondary-700};
+}
+
+:host([data-theme="orange"]) {
+	--insight-bg: #{$color-orange-secondary-50};
+	--insight-icon-color: #{$color-orange-secondary-500};
+	--insight-bar-default: linear-gradient(to bottom, #{rgba($color-orange-secondary-300, 0.9)} 0%, #{rgba($color-orange-secondary-300, 0.55)} 52%, #{rgba($color-orange-secondary-50, 0)} 100%);
+	--insight-bar-active: linear-gradient(to bottom, #{$color-orange-secondary-500} 0%, #{$color-orange-secondary-200} 52%, #{$color-orange-secondary-50} 100%);
+	--insight-year-active: #{$color-orange-secondary-700};
 }
 
 .regional-insight-card {
-	background: $color-purple-50;
+	background: var(--insight-bg);
 	border-radius: 16px;
 	padding: 14px;
 	display: flex;
@@ -30,10 +60,14 @@
 }
 
 .regional-insight-card__label-icon {
+	display: inline-block;
 	width: 20px;
 	height: 20px;
 	flex-shrink: 0;
 	align-self: center;
+	background-color: var(--insight-icon-color);
+	-webkit-mask: url('/svg/Indicadores.svg') no-repeat center / contain;
+	mask: url('/svg/Indicadores.svg') no-repeat center / contain;
 }
 
 .regional-insight-card__label {
@@ -71,10 +105,10 @@
 	width: 100%;
 	min-height: 6px;
 	border-radius: 0;
-	background: linear-gradient(to bottom, rgba($color-purple-300, 0.9) 0%, rgba($color-purple-200, 0.55) 52%, rgba($color-purple-50, 0) 100%);
+	background: var(--insight-bar-default);
 
 	&--active {
-		background: linear-gradient(to bottom, $color-purple-500 0%, $color-purple-200 52%, $color-purple-50 100%);
+		background: var(--insight-bar-active);
 	}
 }
 
@@ -92,11 +126,10 @@
 	color: $color-purple-900;
 
 	&--active {
-		color: $color-purple-500;
+		color: var(--insight-year-active);
         font-weight: $font-weight-medium;
 	}
 }
-
 
 .cases-line {
     display: flex;
@@ -128,9 +161,13 @@
 }
 
 .comparison-line__arrow {
+	display: inline-block;
 	width: 12px;
 	height: 12px;
 	flex-shrink: 0;
+	background-color: var(--insight-icon-color);
+	-webkit-mask: url('/svg/arrow.svg') no-repeat center / contain;
+	mask: url('/svg/arrow.svg') no-repeat center / contain;
 }
 
 .comparison-line__text-group {

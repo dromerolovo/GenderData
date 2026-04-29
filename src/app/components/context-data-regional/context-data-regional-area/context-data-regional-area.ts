@@ -24,6 +24,7 @@ export class ContextDataRegionalArea {
   private dataState = inject(DataState);
 
   insights = signal<RegionalInsightEntry[] | null>(null);
+  readonly themes = ['purple', 'pink', 'yellow', 'orange'] as const;
 
   constructor() {
     effect(() => {

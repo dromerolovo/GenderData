@@ -1,7 +1,8 @@
 @if (insights()) {
 	<div class="regional-insights-grid">
-		@for (entry of insights()!; track entry.data.topic) {
+		@for (entry of insights()!; track entry.data.topic; let i = $index) {
 			<app-context-data-regional-insight
+				[theme]="themes[i % 4]"
 				[topic]="entry.data.topic"
 				[label]="entry.data.label"
 				[departmentRank]="entry.data.departmentRank"
