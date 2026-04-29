@@ -67,7 +67,12 @@ export class MapFilters implements OnInit {
   getEffectiveOptions(filterKey: string): readonly Option<string | number>[] {
     const topic = this.mapState.mapState$().activeTopicKey;
     if (!topic) return [];
-    return getEffectiveOptions(topic, filterKey, this.currentFilter);
+    const options = getEffectiveOptions(topic, filterKey, this.currentFilter);
+    if (filterKey === 'metric') {
+      const hasPerThousand = options.some(o => o.value === 'perThousand');
+      if (hasPerThousand) return options.filter(o => o.value !== 'perHundredThousand');
+    }
+    return options;
   }
 
   setFilterValue(key: string, value: any): void {

@@ -121,7 +121,9 @@ export class ComparisonSection implements OnInit {
     if (!topic) return filters;
     const topicDef = TOPICS[topic as TopicKey].filters as Record<string, any>;
     if ('metric' in topicDef) {
-      filters['metric'] = 'perHundredThousand';
+      const metricOptions = topicDef['metric'].options as ReadonlyArray<{ value: string }>;
+      const hasPerThousand = metricOptions.some(o => o.value === 'perThousand');
+      filters['metric'] = hasPerThousand ? 'perThousand' : 'perHundredThousand';
     }
     for (const [key] of Object.entries(topicDef)) {
       if (key === 'year' || key === 'metric') continue;

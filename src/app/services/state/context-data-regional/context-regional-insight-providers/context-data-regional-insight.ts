@@ -10,5 +10,6 @@ export type ContextDataRegionalInsight = {
   selectedGender: 'hombre' | 'mujer';
   modeOnlyWoman: boolean;
   diffPercentage?: number;
+  percentageOfTotal?: number;
   departmentRank?: number;
 };

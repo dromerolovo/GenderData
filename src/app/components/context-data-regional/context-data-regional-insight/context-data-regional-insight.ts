@@ -20,6 +20,7 @@ export class ContextDataRegionalInsight implements OnChanges {
   @Input() values!: [number, number, number, number, number];
   @Input() years!: [number, number, number, number, number];
   @Input() diffPercentage?: number;
+  @Input() percentageOfTotal?: number;
   @Input() departmentRank?: number;
 
   selectedYear = computed(() => {

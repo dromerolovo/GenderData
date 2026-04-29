@@ -39,6 +39,7 @@ export class DepartmentTopicInsightProvider implements IContextRegionalInsightPr
 
     const diff = avg - (departmentValue ?? 0);
     const diffPercentage = avg ? (diff / avg) * -100 : 0;
+    const percentageOfTotal = totalYearAndGenderValue ? ((departmentValue ?? 0) / totalYearAndGenderValue) * 100 : 0;
 
     const ranking = department
       ? this.rankingCache.getDepartmentRanking(this.topic, currentFilter, geoData, department, this.dataState)
@@ -54,6 +55,7 @@ export class DepartmentTopicInsightProvider implements IContextRegionalInsightPr
       selectedGender,
       modeOnlyWoman: !hasGender,
       diffPercentage,
+      percentageOfTotal,
       departmentRank: ranking?.rank,
     };
   }
