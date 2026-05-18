@@ -2,13 +2,14 @@ import { Component, Input, OnChanges, inject, computed, input, signal, HostBindi
 import { DecimalPipe } from '@angular/common';
 import { MapState } from '../../../services/state/map-state/map-state';
 import { RegionalTopicKey } from '../../../services/state/context-data-regional/context-regional-insight-providers/context-data-regional-insight';
+import { InformationTooltip } from '../../common/information-tooltip/information-tooltip';
 
 const MIN_BAR_HEIGHT = 12;
 const MAX_BAR_HEIGHT = 72;
 
 @Component({
   selector: 'app-context-data-regional-insight',
-  imports: [DecimalPipe],
+  imports: [DecimalPipe, InformationTooltip],
   templateUrl: './context-data-regional-insight.html',
   styleUrl: './context-data-regional-insight.scss',
 })

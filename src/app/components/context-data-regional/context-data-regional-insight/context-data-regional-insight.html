@@ -3,6 +3,7 @@
 		<div class="regional-insight-card__label-group">
 			<span class="regional-insight-card__label-icon" aria-hidden="true"></span>
 			<span class="regional-insight-card__label">{{ label }}</span>
+			<app-information-tooltip tooltipType="indicators" [filterLabel]="label" [width]="500"/>
 		</div>
 		<ng-content select="app-gender-switcher"></ng-content>
 	</div>
