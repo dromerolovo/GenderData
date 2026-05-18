@@ -14,7 +14,7 @@
 			<span class="checkbox" [class.checked]="dept.selected">
 				<span class="checkmark" *ngIf="dept.selected"></span>
 			</span>
-			<span class="label">{{ dept.name }}</span>
+			<span class="label">{{ getDisplayLabel(dept.name) }}</span>
 		</label>
 	</div>
 </div>

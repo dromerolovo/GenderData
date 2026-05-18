@@ -55,14 +55,13 @@ export class DepartmentDetail implements OnInit {
     return this.selectedDepartment !== '';
   }
 
-  readonly departments = [
+  readonly departments: { label: string; value: string }[] = [
     'Amazonas',
     'Áncash',
     'Apurímac',
     'Arequipa',
     'Ayacucho',
     'Cajamarca',
-    'Callao',
     'Cusco',
     'Huancavelica',
     'Huánuco',
@@ -81,7 +80,8 @@ export class DepartmentDetail implements OnInit {
     'Tacna',
     'Tumbes',
     'Ucayali',
-  ];
+  ].map(name => ({ label: name, value: name })).concat([{ label: 'Callao', value: 'Prov. Const. del Callao' }])
+   .sort((a, b) => a.label.localeCompare(b.label, 'es'));
 
   ngOnInit(): void {
     const existing = this.mapState.getSelectedDepartment();

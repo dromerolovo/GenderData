@@ -12,8 +12,8 @@
                     <nz-select [nzOptionHeightPx]="40" [nzOpen]="departmentSelectOpen" (nzOpenChange)="departmentSelectOpen = $event"
                         [ngModel]="selectedDepartment" (ngModelChange)="onDepartmentChange($event)"
                         nzPlaceHolder="Selecciona un departamento">
-                        @for (department of departments; track department) {
-                            <nz-option [nzValue]="department" [nzLabel]="department"></nz-option>
+                        @for (dept of departments; track dept.value) {
+                            <nz-option [nzValue]="dept.value" [nzLabel]="dept.label"></nz-option>
                         }
                     </nz-select>
                 </div>
