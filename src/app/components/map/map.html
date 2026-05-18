@@ -27,7 +27,9 @@
 </div>
 
 <div #canvasContainer class="canvas-container"></div>
-<app-map-density-scale [forceEmptyState]="departmentSelectionMode && !departmentSelected"></app-map-density-scale>
+@if (!departmentSelectionMode) {
+  <app-map-density-scale [forceEmptyState]="false"></app-map-density-scale>
+}
 
 <div class="year-filter-map">
   <label class="filter-label">Año</label>
