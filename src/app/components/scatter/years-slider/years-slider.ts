@@ -29,6 +29,11 @@ export class YearsSlider {
   }
 
   togglePlay(): void {
-    this.playChange.emit(!this.isPlaying);
+    const aboutToPlay = !this.isPlaying;
+    if (aboutToPlay && this.displayYear === this.maxYear) {
+      this.displayYear = this.minYear;
+      this.yearChange.emit(this.minYear);
+    }
+    this.playChange.emit(aboutToPlay);
   }
 }
