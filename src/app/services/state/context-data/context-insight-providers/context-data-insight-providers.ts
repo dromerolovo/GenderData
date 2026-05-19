@@ -31,7 +31,7 @@ export class FiveYearInsightProvider implements IContextInsightProvider {
 
         return {
             dataHighlight: `${Math.abs(Math.round(growth))}%`,
-            description: `En los ultimos 5 años, los casos de ${TOPICS[topic].label.toLocaleLowerCase()} ${growthDescription} en ${Math.abs(Math.round(growth))}%`,
+            description: `En los ultimos 5 años, los casos de ${TOPICS[topic].label.toLocaleLowerCase()} ${growthDescription} ${Math.abs(Math.round(growth))}%`,
             values,
             years: lastFiveYears,
         };
