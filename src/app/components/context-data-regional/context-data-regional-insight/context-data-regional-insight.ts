@@ -3,6 +3,7 @@ import { DecimalPipe } from '@angular/common';
 import { MapState } from '../../../services/state/map-state/map-state';
 import { RegionalTopicKey } from '../../../services/state/context-data-regional/context-regional-insight-providers/context-data-regional-insight';
 import { InformationTooltip } from '../../common/information-tooltip/information-tooltip';
+import { InformationTooltipType } from '../../../services/information-tooltip/information-tooltip-content-builder';
 
 const MIN_BAR_HEIGHT = 12;
 const MAX_BAR_HEIGHT = 72;
@@ -50,6 +51,22 @@ export class ContextDataRegionalInsight implements OnChanges {
     return metric === 'perHundredThousand' || metric === 'perThousand';
   });
 
+  tooltipTypeForMetric = computed((): InformationTooltipType =>
+    this.isRateMetric() ? 'indicators-regional-rates' : 'indicators-regional-cases'
+  );
+
+  casesLineTipLabel = computed(() =>
+    this.isRateMetric() ? 'Por cada 100,000/1,000 hab' : 'Casos'
+  );
+
+  comparisonLineTipLabel = computed(() =>
+    this.isRateMetric() ? 'Versus Perú' : '% del total nacional'
+  );
+
+  rankingLineTipLabel = computed(() =>
+    this.isRateMetric() ? 'Ranking nacional' : 'Ranking nacional:'
+  );
+
   @HostBinding('attr.data-theme')
   get themeAttr() { return this.theme; }
 
@@ -86,7 +103,10 @@ export class ContextDataRegionalInsight implements OnChanges {
   }
 
   get metricLabel() {
-    return this.isRateMetric() ? 'Tasa por 100 mil hab' : 'Casos';
+    const metric = this.mapState.mapState$().filters[this.topic()]?.['metric'];
+    if (metric === 'perThousand') return 'Tasa por 1,000 hab';
+    if (metric === 'perHundredThousand') return 'Tasa por 100 mil hab';
+    return 'Casos';
   }
 
   get hasDiffPercentage(): boolean {

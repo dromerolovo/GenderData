@@ -30,7 +30,7 @@
     {"label": "Ranking nacional:", "content": "Posición entre los 25 departamentos según número de casos (1 = más casos)."}
   ],
   "indicators-regional-rates": [
-    {"label": "Por cada 100,000 hab./1,000", "content": "ajusta los casos al tamaño de la población, como si todos los departamentos tuvieran el mismo número de habitantes, lo que permite comparar la incidencia de forma más justa."},
+    {"label": "Por cada 100,000/1,000 hab", "content": "ajusta los casos al tamaño de la población, como si todos los departamentos tuvieran el mismo número de habitantes, lo que permite comparar la incidencia de forma más justa."},
     {"label": "Versus Perú", "content": "muestra si la tasa del departamento está por encima o por debajo de la tasa nacional del mismo año, para identificar dónde el problema es más grave."},
     {"label": "Ranking nacional", "content": "Posición entre los 25 departamentos según la tasa (1 = mayor tasa)"}
   ]

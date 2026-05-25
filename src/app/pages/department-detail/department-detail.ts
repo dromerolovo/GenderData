@@ -86,6 +86,7 @@ export class DepartmentDetail implements OnInit {
   ngOnInit(): void {
     const existing = this.mapState.getSelectedDepartment();
     this.selectedDepartment = existing ?? '';
+    this.applyDefaultAgeGroupToRegionalTopics();
     if (existing) {
       this.applyDefaultYearToRegionalTopics();
       this.applyMetricToRegionalTopics(this.selectedMetric);
@@ -100,6 +101,7 @@ export class DepartmentDetail implements OnInit {
     this.closeDepartmentDropdown();
     this.mapState.setSelectedDepartment(department);
     this.applyDefaultYearToRegionalTopics();
+    this.applyDefaultAgeGroupToRegionalTopics();
     this.applyMetricToRegionalTopics(this.selectedMetric);
   }
 
@@ -113,7 +115,6 @@ export class DepartmentDetail implements OnInit {
   }
 
   private applyMetricToRegionalTopics(metric: 'cases' | 'rate'): void {
-    const metricValue = metric === 'cases' ? 'incidences' : 'perHundredThousand';
     const regionalTopics = (Object.keys(TOPICS) as TopicKey[]).filter(topic => topic !== 'population');
 
     for (const topic of regionalTopics) {
@@ -122,6 +123,14 @@ export class DepartmentDetail implements OnInit {
 
       if (!metricFilter) {
         continue;
+      }
+
+      let metricValue: string;
+      if (metric === 'cases') {
+        metricValue = 'incidences';
+      } else {
+        const hasPerThousand = metricFilter.options.some(option => option.value === 'perThousand');
+        metricValue = hasPerThousand ? 'perThousand' : 'perHundredThousand';
       }
 
       const hasOption = metricFilter.options.some(option => option.value === metricValue);
@@ -147,6 +156,20 @@ export class DepartmentDetail implements OnInit {
       if (!effectiveOptions.some(option => option.value === currentValue)) {
         this.mapState.updateFilterValue(topic, filterKey, effectiveOptions[0].value);
         currentFilter[filterKey] = effectiveOptions[0].value;
+      }
+    }
+  }
+
+  private applyDefaultAgeGroupToRegionalTopics(): void {
+    const regionalTopics = (Object.keys(TOPICS) as TopicKey[]).filter(topic => topic !== 'population');
+
+    for (const topic of regionalTopics) {
+      const filters = TOPICS[topic].filters as Record<string, FilterDescriptor<string | number>>;
+      if (!filters['ageGroup']) continue;
+
+      const hasAllOption = filters['ageGroup'].options.some(opt => opt.value === 'all');
+      if (hasAllOption) {
+        this.mapState.updateFilterValue(topic, 'ageGroup', 'all');
       }
     }
   }
