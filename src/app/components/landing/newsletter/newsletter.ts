@@ -1,0 +1,44 @@
+import { Component, ElementRef, ViewChild, AfterViewInit } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
+
+@Component({
+  selector: 'app-newsletter',
+  imports: [FormsModule],
+  templateUrl: './newsletter.html',
+  styleUrl: './newsletter.scss',
+})
+export class Newsletter implements AfterViewInit {
+  @ViewChild('section') sectionRef!: ElementRef<HTMLElement>;
+
+  email = '';
+  accepted = false;
+  sent = false;
+
+  get valid(): boolean {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.email);
+  }
+
+  get canSubmit(): boolean {
+    return this.valid && this.accepted;
+  }
+
+  ngAfterViewInit(): void {
+    const el = this.sectionRef.nativeElement;
+    const newsletter = el.querySelector('.newsletter');
+    gsap.fromTo(newsletter,
+      { opacity: 0, y: 32 },
+      { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out',
+        scrollTrigger: { trigger: el, start: 'top 82%', once: true } }
+    );
+  }
+
+  submit(event: Event): void {
+    event.preventDefault();
+    if (!this.canSubmit) return;
+    this.sent = true;
+  }
+}

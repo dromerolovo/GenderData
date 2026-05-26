@@ -1,0 +1,16 @@
+<section class="fuentes-wrap">
+  <p class="label">Fuentes oficiales:</p>
+  <div class="marquee">
+    <div class="marquee-track">
+      @for (g of groups; track g) {
+        <div class="marquee-group" [attr.aria-hidden]="g === 1 ? 'true' : null">
+          @for (s of sources; track s.name) {
+            <div class="f-logo" [title]="s.name">
+              <img [src]="s.src" [alt]="s.name" height="48" style="height:48px;width:auto" />
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</section>

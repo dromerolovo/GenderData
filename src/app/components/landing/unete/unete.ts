@@ -1,0 +1,24 @@
+import { Component, ElementRef, ViewChild, AfterViewInit } from '@angular/core';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
+
+@Component({
+  selector: 'app-unete',
+  imports: [],
+  templateUrl: './unete.html',
+  styleUrl: './unete.scss',
+})
+export class Unete implements AfterViewInit {
+  @ViewChild('section') sectionRef!: ElementRef<HTMLElement>;
+
+  ngAfterViewInit(): void {
+    const el = this.sectionRef.nativeElement;
+    gsap.fromTo(el.querySelectorAll('.line-clip-inner'),
+      { y: 72, opacity: 0 },
+      { y: 0, opacity: 1, duration: 1.1, ease: 'expo.out', stagger: 0.12,
+        scrollTrigger: { trigger: el, start: 'top 82%', once: true } }
+    );
+  }
+}

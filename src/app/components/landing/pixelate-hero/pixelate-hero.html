@@ -1,0 +1,7 @@
+<div class="pix-wrap" #wrap aria-hidden="true">
+  <div class="pix-grid" [ngStyle]="gridStyle()">
+    @for (tile of tiles; track $index) {
+      <span class="pix-tile" [ngStyle]="tileStyle(tile)"></span>
+    }
+  </div>
+</div>

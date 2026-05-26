@@ -1,0 +1,22 @@
+<section class="mkt-section vision" #section>
+  <div class="section-head">
+    <span class="tag-pill">Visión</span>
+    <h2>
+      <span class="line-clip"><span class="line-clip-inner">Hacia dónde vamos</span></span>
+    </h2>
+    <p>
+      Nuestro plan de expansión busca facilitar el cruce de incidencias que
+      evidencian la desigualdad con diversas fuentes, con el objetivo de
+      revelar patrones que no son visibles a simple vista.
+    </p>
+  </div>
+  <div class="vision-cards">
+    @for (card of cards; track card.num) {
+      <div class="v-card" [class]="'v-card ' + card.cls">
+        <div class="v-num">{{ card.num }}</div>
+        <h4>{{ card.title }}</h4>
+        <p>{{ card.desc }}</p>
+      </div>
+    }
+  </div>
+</section>
