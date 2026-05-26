@@ -49,7 +49,7 @@
         </div>
       </div>
     </nz-header>
-    <nz-content>
+    <nz-content [style.overflow-y]="isLandingRoute() ? 'auto' : 'hidden'">
       <div class="inner-content" [class.no-padding]="isLandingRoute()">
         <router-outlet></router-outlet>
       </div>

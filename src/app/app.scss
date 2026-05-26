@@ -132,7 +132,7 @@ nz-header {
 nz-content {
   margin: 0;
   background: $color-purple-50;
-  overflow-y: auto;
+  overflow: hidden;
 }
 
 .inner-content {
