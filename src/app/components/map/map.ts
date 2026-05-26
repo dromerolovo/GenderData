@@ -198,7 +198,7 @@ export class MapComponent implements OnInit, OnDestroy {
         const name = intersects[0].object.userData?.['name'];
         if (name) {
           this.mapState.setSelectedDepartment(name);
-          this.router.navigate(['/perfil-regional']);
+          this.router.navigate(['/perfil-departamental']);
         }
       }
     });
