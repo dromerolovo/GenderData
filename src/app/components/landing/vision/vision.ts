@@ -25,13 +25,13 @@ export class Vision implements AfterViewInit {
     gsap.fromTo(el.querySelectorAll('.line-clip-inner'),
       { y: 72, opacity: 0 },
       { y: 0, opacity: 1, duration: 1.1, ease: 'expo.out', stagger: 0.12,
-        scrollTrigger: { trigger: el, start: 'top 82%', once: true } }
+        scrollTrigger: { trigger: el, start: 'top 82%', once: true, scroller: 'nz-content' } }
     );
 
     gsap.fromTo(el.querySelectorAll('.v-card'),
       { opacity: 0, y: 40 },
       { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out', stagger: 0.12,
-        scrollTrigger: { trigger: el.querySelector('.vision-cards'), start: 'top 82%', once: true } }
+        scrollTrigger: { trigger: el.querySelector('.vision-cards'), start: 'top 82%', once: true, scroller: 'nz-content' } }
     );
   }
 }

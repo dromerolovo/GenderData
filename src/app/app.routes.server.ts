@@ -6,6 +6,10 @@ export const serverRoutes: ServerRoute[] = [
     renderMode: RenderMode.Client
   },
   {
+    path: 'home',
+    renderMode: RenderMode.Client
+  },
+  {
     path: 'mapa-peru',
     renderMode: RenderMode.Prerender
   },

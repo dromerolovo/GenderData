@@ -50,7 +50,7 @@
       </div>
     </nz-header>
     <nz-content>
-      <div class="inner-content">
+      <div class="inner-content" [class.no-padding]="isLandingRoute()">
         <router-outlet></router-outlet>
       </div>
     </nz-content>

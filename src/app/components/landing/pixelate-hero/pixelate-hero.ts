@@ -43,23 +43,26 @@ export class PixelateHero implements AfterViewInit, OnDestroy {
 
   ngAfterViewInit(): void {
     const wrap = this.wrapRef.nativeElement;
+    const scroller = document.querySelector('nz-content') as HTMLElement;
     const tick = () => {
       this.raf = 0;
-      const max = window.innerHeight * 0.7;
-      const p = Math.max(0, Math.min(1, window.scrollY / max));
+      const max = scroller.clientHeight * 0.7;
+      const p = Math.max(0, Math.min(1, scroller.scrollTop / max));
       wrap.style.setProperty('--p', p.toFixed(4));
     };
     const onScroll = () => { if (!this.raf) this.raf = requestAnimationFrame(tick); };
     tick();
-    window.addEventListener('scroll', onScroll, { passive: true });
+    scroller.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
     (this as any)._onScroll = onScroll;
+    (this as any)._scroller = scroller;
   }
 
   ngOnDestroy(): void {
     const onScroll = (this as any)._onScroll;
+    const scroller = (this as any)._scroller as HTMLElement;
     if (onScroll) {
-      window.removeEventListener('scroll', onScroll);
+      scroller?.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
     }
     if (this.raf) cancelAnimationFrame(this.raf);

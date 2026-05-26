@@ -18,7 +18,7 @@ export class Unete implements AfterViewInit {
     gsap.fromTo(el.querySelectorAll('.line-clip-inner'),
       { y: 72, opacity: 0 },
       { y: 0, opacity: 1, duration: 1.1, ease: 'expo.out', stagger: 0.12,
-        scrollTrigger: { trigger: el, start: 'top 82%', once: true } }
+        scrollTrigger: { trigger: el, start: 'top 82%', once: true, scroller: 'nz-content' } }
     );
   }
 }

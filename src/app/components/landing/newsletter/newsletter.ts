@@ -32,7 +32,7 @@ export class Newsletter implements AfterViewInit {
     gsap.fromTo(newsletter,
       { opacity: 0, y: 32 },
       { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out',
-        scrollTrigger: { trigger: el, start: 'top 82%', once: true } }
+        scrollTrigger: { trigger: el, start: 'top 82%', once: true, scroller: 'nz-content' } }
     );
   }
 

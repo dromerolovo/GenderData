@@ -20,7 +20,7 @@ export class Methodology implements AfterViewInit {
       gsap.fromTo(feature,
         { opacity: 0, y: 48 },
         { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out',
-          scrollTrigger: { trigger: feature, start: 'top 82%', once: true },
+          scrollTrigger: { trigger: feature, start: 'top 82%', once: true, scroller: 'nz-content' },
           delay: i * 0.1 }
       );
     });
@@ -28,7 +28,7 @@ export class Methodology implements AfterViewInit {
     gsap.fromTo(el.querySelectorAll('.line-clip-inner'),
       { y: 72, opacity: 0 },
       { y: 0, opacity: 1, duration: 1.1, ease: 'expo.out', stagger: 0.12,
-        scrollTrigger: { trigger: el, start: 'top 80%', once: true } }
+        scrollTrigger: { trigger: el, start: 'top 80%', once: true, scroller: 'nz-content' } }
     );
   }
 }

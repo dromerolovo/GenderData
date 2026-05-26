@@ -132,7 +132,7 @@ nz-header {
 nz-content {
   margin: 0;
   background: $color-purple-50;
-  overflow: hidden !important;
+  overflow-y: auto;
 }
 
 .inner-content {
@@ -140,7 +140,11 @@ nz-content {
   background: $color-purple-50;
   min-height: calc(100vh - 64px);
   color: $text-color;
-  overflow: hidden;
+}
+
+.inner-content.no-padding {
+  padding: 0;
+  background: #fff;
 }
 
 ::ng-deep .ant-layout-sider-children {

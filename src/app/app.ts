@@ -1,11 +1,12 @@
-import { Component, HostListener, inject } from '@angular/core';
+import { Component, HostListener, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { NzLayoutModule } from 'ng-zorro-antd/layout';
 import { NzMenuModule } from 'ng-zorro-antd/menu';
 import { MapState } from './services/state/map-state/map-state';
 import { PrimaryButton } from './components/common/primary-button/primary-button';
+import { filter } from 'rxjs/operators';
 
 @Component({
   selector: 'app-root',
@@ -15,9 +16,16 @@ import { PrimaryButton } from './components/common/primary-button/primary-button
 })
 export class App {
   isCollapsed = false;
+  isLandingRoute = signal(false);
 
   private mapState = inject(MapState);
   private router = inject(Router);
+
+  constructor() {
+    this.router.events.pipe(filter(e => e instanceof NavigationEnd)).subscribe((e: NavigationEnd) => {
+      this.isLandingRoute.set(e.urlAfterRedirects === '/home');
+    });
+  }
 
   @HostListener('window:scroll')
   onWindowScroll(): void {

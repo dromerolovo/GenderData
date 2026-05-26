@@ -21,12 +21,12 @@ export class Statement implements AfterViewInit {
     gsap.fromTo(inners,
       { y: 72, opacity: 0 },
       { y: 0, opacity: 1, duration: 1.1, stagger: 0.12, ease: 'expo.out',
-        scrollTrigger: { trigger: el, start: 'top 82%', once: true } }
+        scrollTrigger: { trigger: el, start: 'top 82%', once: true, scroller: 'nz-content' } }
     );
     gsap.fromTo(right,
       { y: 32, opacity: 0 },
       { y: 0, opacity: 1, duration: 1, ease: 'power3.out', delay: 0.3,
-        scrollTrigger: { trigger: el, start: 'top 78%', once: true } }
+        scrollTrigger: { trigger: el, start: 'top 78%', once: true, scroller: 'nz-content' } }
     );
   }
 }
