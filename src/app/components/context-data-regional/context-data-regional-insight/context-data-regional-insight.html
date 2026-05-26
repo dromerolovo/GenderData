@@ -11,7 +11,7 @@
 	<div class="insight-metrics">
 		<div class="cases-line">
 			<span>{{ metricLabel }}:</span><span class="cases-value">{{ selectedYearCases() | number:(isRateMetric() ? '1.1-2' : '1.0-0') }}</span>
-			<app-information-tooltip [tooltipType]="tooltipTypeForMetric()" [filterLabel]="casesLineTipLabel()" direction="left"/>
+			<app-information-tooltip [tooltipType]="tooltipTypeForMetric()" [filterLabel]="casesLineTipLabel()" direction="right"/>
 		</div>
 
 		@if (!isRateMetric() && percentageOfTotal != null) {
@@ -20,7 +20,7 @@
 					<span class="comparison-line__value">{{ percentageOfTotal | number:'1.0-1' }}%</span>
 					<span>del total nacional</span>
 				</span>
-				<app-information-tooltip [tooltipType]="tooltipTypeForMetric()" [filterLabel]="comparisonLineTipLabel()" direction="left"/>
+				<app-information-tooltip [tooltipType]="tooltipTypeForMetric()" [filterLabel]="comparisonLineTipLabel()" direction="right"/>
 			</div>
 		} @else if (isRateMetric() && hasDiffPercentage) {
 			<div class="comparison-line">
@@ -33,7 +33,7 @@
 					<span class="comparison-line__value">{{ absDiffPercentage | number:'1.0-0' }}%</span>
 					<span>vs Perú</span>
 				</span>
-				<app-information-tooltip [tooltipType]="tooltipTypeForMetric()" [filterLabel]="comparisonLineTipLabel()" direction="left"/>
+				<app-information-tooltip [tooltipType]="tooltipTypeForMetric()" [filterLabel]="comparisonLineTipLabel()" direction="right"/>
 			</div>
 		}
 
@@ -41,7 +41,7 @@
 			<div class="ranking-line">
 				<span>Ranking Nacional:</span>
 				<span class="cases-value">{{ departmentRank }}º</span>
-				<app-information-tooltip [tooltipType]="tooltipTypeForMetric()" [filterLabel]="rankingLineTipLabel()" direction="left"/>
+				<app-information-tooltip [tooltipType]="tooltipTypeForMetric()" [filterLabel]="rankingLineTipLabel()" direction="right"/>
 			</div>
 		}
 	</div>
