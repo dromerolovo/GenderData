@@ -6,14 +6,12 @@ export const serverRoutes: ServerRoute[] = [
     renderMode: RenderMode.Client
   },
   {
-    path: 'mapa-peru/:topic',
-    renderMode: RenderMode.Prerender,
-    async getPrerenderParams() {
-      return [
-        { topic: 'trafico-personas' },
-        { topic: 'embarazo-adolescente' }
-      ];
-    }
+    path: 'home',
+    renderMode: RenderMode.Client
+  },
+  {
+    path: 'mapa-peru',
+    renderMode: RenderMode.Prerender
   },
   {
     path: '**',

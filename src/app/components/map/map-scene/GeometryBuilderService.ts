@@ -9,7 +9,9 @@ export class GeometryBuilderService {
     feature: any,
     color: number,
     height: number,
-    incidences: number
+    incidences: number,
+    mode: '2d' | '3d' = '3d',
+    borderColor?: number
   ): { meshes: THREE.Mesh[], borders: THREE.Line[] } {
     const projection = d3.geoMercator()
       .center([-75, -9.5])
@@ -43,18 +45,13 @@ export class GeometryBuilderService {
         }
       });
 
-      const extrudeSettings = {
-        depth: height,
-        bevelEnabled: false
-      };
+      const geometry = mode === '2d'
+        ? new THREE.ShapeGeometry(shape)
+        : new THREE.ExtrudeGeometry(shape, { depth: height, bevelEnabled: false });
 
-      const geometry = new THREE.ExtrudeGeometry(shape, extrudeSettings);
-      const material = new THREE.MeshStandardMaterial({
-        color: color,
-        metalness: 0.1,
-        roughness: 0.7,
-        flatShading: false
-      });
+      const material = mode === '2d'
+        ? new THREE.MeshBasicMaterial({ color })
+        : new THREE.MeshStandardMaterial({ color, metalness: 0.1, roughness: 0.7, flatShading: false });
 
       const mesh = new THREE.Mesh(geometry, material);
       mesh.castShadow = true;
@@ -71,16 +68,17 @@ export class GeometryBuilderService {
       outerRing.forEach((coord: number[]) => {
         const point = projection(coord as [number, number]);
         if (point) {
-          borderPoints.push(new THREE.Vector3(point[0], -point[1], height));
+          borderPoints.push(new THREE.Vector3(point[0], -point[1], mode === '2d' ? 0.1 : height));
         }
       });
 
       const borderGeometry = new THREE.BufferGeometry().setFromPoints(borderPoints);
-      const borderMaterial = new THREE.LineBasicMaterial({ 
-        color: 0x8c8f8d,
-        linewidth: 1,
-        opacity: 0.2,
-        transparent: true
+      const resolvedBorderColor = borderColor ?? (mode === '3d' ? 0x8c8f8d : 0xffffff);
+      const borderMaterial = new THREE.LineBasicMaterial({
+        color: resolvedBorderColor,
+        linewidth: mode === '3d' ? 1 : 2,
+        opacity: mode === '3d' ? 0.2 : 1,
+        transparent: mode === '3d' ? true : false
       });
 
       const borderLine = new THREE.Line(borderGeometry, borderMaterial);

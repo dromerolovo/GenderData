@@ -1,3 +1,5 @@
+@use '../../../../styles/tokens/colors' as *;
+
 .form-group {
 	display: flex;
 	flex-direction: column;
@@ -7,16 +9,16 @@
 
 .form-group label {
 	font-size: 12px;
-	color: rgba(255, 255, 255, 0.7);
+	color: #64748B;
 }
 
 .custom-select {
 	width: 100%;
 	padding: 8px 12px;
-	background: rgba(0, 0, 0, 0.3);
-	border: 1px solid rgba(255, 255, 255, 0.15);
+	background: $color-purple-50;
+	border: 1px solid $color-purple-100;
 	border-radius: 6px;
-	color: rgba(255, 255, 255, 0.92);
+	color: $color-purple-800;
 	font-size: 14px;
 	outline: none;
 	cursor: pointer;
@@ -24,21 +26,17 @@
 }
 
 .custom-select:hover {
-	border-color: rgba(255, 255, 255, 0.25);
-	background: rgba(0, 0, 0, 0.4);
+	border-color: $color-purple-300;
+	background: #ffffff;
 }
 
 .custom-select:focus {
-	border-color: #ED4192;
-	box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.1);
+	border-color: $color-purple-600;
+	box-shadow: 0 0 0 2px rgba(111, 8, 196, 0.1);
 }
 
 .custom-select option {
-	background: #1a1a1a;
-	color: rgba(255, 255, 255, 0.92);
+	background: $color-purple-50;
+	color: $color-purple-800;
 	padding: 8px;
-}
-
-.custom-select option:hover {
-	background: rgba(24, 144, 255, 0.2);
 }

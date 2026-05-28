@@ -1,12 +1,6 @@
 <div class="form-group">
 	<label>{{ label }}</label>
-	<select 
-		[ngModel]="value" 
-		(ngModelChange)="onValueChange($event)" 
-		class="custom-select">
-		<option value="">Seleccionar</option>
-		<option *ngFor="let opt of options" [value]="opt.value">
-			{{ opt.label }}
-		</option>
-	</select>
+	<nz-select [nzOptionHeightPx]="40" [ngModel]="value" (ngModelChange)="onValueChange($event)" nzPlaceHolder="Seleccionar">
+		<nz-option *ngFor="let opt of options" [nzValue]="opt.value" [nzLabel]="opt.label"></nz-option>
+	</nz-select>
 </div>

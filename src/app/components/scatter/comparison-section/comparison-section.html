@@ -1,107 +1,139 @@
 <div class="comparison-section" [class.section-collapsed]="!sectionVisible">
-	<div class="toggle-bar">
+	<!-- <div class="toggle-bar">
 		<nz-icon
 		  class="section-toggle"
 		  [nzType]="sectionVisible ? 'menu-fold' : 'menu-unfold'"
 		  nzTheme="outline"
 		  (click)="toggleSection()">
 		</nz-icon>
-	</div>
+	</div> -->
 
 	<div class="section-body">
 		<div class="section-header">
-			<div>
-				<div class="section-title">Comparación</div>
-				<div class="section-subtitle">Selecciona dos variables y compara sus filtros</div>
+			<div class="section-header__title-row">
+				<p class="heading-small heading-card">Seleccione dos indicadores</p>
+				<app-information-tooltip tooltipType="scatter-comparison" [width]="500"/>
 			</div>
-			<button (click)="processFilters()" class="btn-primary">Comparar</button>
+			<!-- <button (click)="processFilters()" class="btn-primary">Comparar</button> -->
 		</div>
 
-		<div class="comparison-scroll">
-		<div class="comparison-card">
-			<div class="card-body">
-				<app-years-filter
-					[availableYears]="availableYearsList"
-					(selectionChange)="onYearChange($event)">
-				</app-years-filter>
-			</div>
-		</div>
-			<div class="comparison-card">
+		<div class="comparison-scroll" (scroll)="closeAllDropdowns()">
+			<!-- <div class="comparison-card">
+				<div class="card-body">
+					<app-years-filter
+						[availableYears]="availableYearsList"
+						(selectionChange)="onYearChange($event)">
+					</app-years-filter>
+				</div>
+			</div> -->
+			<!-- <div class="comparison-card">
 				<div class="card-body">
 					<app-departments-filter
 						(departmentsChange)="0">
 					</app-departments-filter>
 				</div>
-			</div>
-		<div class="comparison-card card-spacing" [class.collapsed]="cardACollapsed">
-			<div class="card-header" (click)="cardACollapsed = !cardACollapsed">
-				<span class="card-title">Temática 1</span>
-				<span class="collapse-icon" [class.rotated]="!cardACollapsed">&#9662;</span>
-			</div>
-			<div class="card-body" *ngIf="!cardACollapsed">
-				<div class="form-group">
-					<label>Temática</label>
-					<select
-						[ngModel]="selectedTopicA()"
-						(ngModelChange)="onTopicAChange($event)"
-						name="topicA"
-						class="custom-select">
-						@if(availableTopics().length === 0){
-							<option disabled value="">No hay temas disponibles</option>
-						} @else {
-							<option value="">Selecciona temática</option>
-						}
-						<option *ngFor="let topic of availableTopics()" [value]="topic.value">
-							{{ topic.label }}
-						</option>
-					</select>
+			</div> -->
+
+			<div class="comparison-card card-spacing" [class.collapsed]="cardACollapsed">
+				<div class="card-header" (click)="cardACollapsed = !cardACollapsed">
+					<span class="card-title">Indicador 1</span>
+					<span class="collapse-icon" [class.rotated]="!cardACollapsed">&#9662;</span>
 				</div>
+				<div class="card-body" *ngIf="!cardACollapsed">
+					<div class="form-group">
+						<nz-select
+							[nzOptionHeightPx]="40"
+							[nzOpen]="topicAOpen"
+							(nzOpenChange)="topicAOpen = $event"
+							[ngModel]="selectedTopicA()"
+							(ngModelChange)="onTopicAChange($event)"
+							nzPlaceHolder="Selecciona temática">
+							<nz-option *ngFor="let topic of availableTopics()" [nzValue]="topic.value" [nzLabel]="topic.label"></nz-option>
+						</nz-select>
+					</div>
 
-				<ng-container *ngIf="selectedTopicA()">
-					<app-comparison-dropdown
-						*ngFor="let filter of topicFilters[selectedTopicA()!]"
-						[label]="filter.label"
-						[options]="getEffectiveOptionsFor('A', filter.key)"
-						[value]="filtersA[filter.key] || ''"
-						(valueChange)="onFilterChange('A', filter.key, $event)">
-					</app-comparison-dropdown>
-				</ng-container>
-			</div>
-		</div>
-
-		<div class="comparison-card card-spacing" [class.collapsed]="cardBCollapsed">
-			<div class="card-header" (click)="cardBCollapsed = !cardBCollapsed">
-				<span class="card-title">Temática 2</span>
-				<span class="collapse-icon" [class.rotated]="!cardBCollapsed">&#9662;</span>
-			</div>
-			<div class="card-body" *ngIf="!cardBCollapsed">
-				<div class="form-group">
-					<label>Temática</label>
-					<select
-						[ngModel]="selectedTopicB()"
-						(ngModelChange)="onTopicBChange($event)"
-						name="topicB"
-						class="custom-select">
-						@if(availableTopics().length === 0){
-							<option disabled value="">No hay temas disponibles</option>
-						} @else {
-							<option value="">Selecciona temática</option>
-						}
-						<option *ngFor="let topic of availableTopics()" [value]="topic.value">{{ topic.label }}</option>
-					</select>
+					<div class="filter-sub-card" *ngIf="selectedTopicA() && topicFilters[selectedTopicA()!].length">
+						<div
+							*ngFor="let filter of topicFilters[selectedTopicA()!]; let last = last"
+							class="filter-group"
+							[class.filter-group--gender]="isGenderFilter(filter.key)">
+							<label class="filter-label--sub" [class.filter-label--gender-inline]="isGenderFilter(filter.key)">
+								{{ filter.label }}
+							</label>
+							@if (isGenderFilter(filter.key)) {
+								<app-gender-switcher
+									class="filter-gender-switcher"
+									[modeOnlyWoman]="isOnlyWomanMode('A', filter.key)"
+									[selectedGender]="toSwitcherGender(filtersA[filter.key])"
+									(genderChange)="onGenderChange('A', filter.key, $event)">
+								</app-gender-switcher>
+							} @else {
+								<nz-select
+									class="select-mode-2"
+									nzDropdownClassName="select-mode-2-dropdown"
+									[nzOptionHeightPx]="40"
+									[nzOpen]="isFilterOpen('A', filter.key)"
+									(nzOpenChange)="onFilterOpenChange('A', filter.key, $event)"
+									[ngModel]="filtersA[filter.key]"
+									(ngModelChange)="onFilterChange('A', filter.key, $event)">
+									<nz-option *ngFor="let opt of getEffectiveOptionsFor('A', filter.key)" [nzValue]="opt.value" [nzLabel]="opt.label"></nz-option>
+								</nz-select>
+							}
+							<div *ngIf="!last" class="filter-group-divider"></div>
+						</div>
+					</div>
 				</div>
+			</div>
 
-				<ng-container *ngIf="selectedTopicB()">
-					<app-comparison-dropdown
-						*ngFor="let filter of topicFilters[selectedTopicB()!]"
-						[label]="filter.label"
-						[options]="getEffectiveOptionsFor('B', filter.key)"
-						[value]="filtersB[filter.key] || ''"
-						(valueChange)="onFilterChange('B', filter.key, $event)">
-					</app-comparison-dropdown>
-				</ng-container>
+			<div class="comparison-card card-spacing" [class.collapsed]="cardBCollapsed">
+				<div class="card-header" (click)="cardBCollapsed = !cardBCollapsed">
+					<span class="card-title">Indicador 2</span>
+					<span class="collapse-icon" [class.rotated]="!cardBCollapsed">&#9662;</span>
+				</div>
+				<div class="card-body" *ngIf="!cardBCollapsed">
+					<div class="form-group">
+						<nz-select
+							[nzOptionHeightPx]="40"
+							[nzOpen]="topicBOpen"
+							(nzOpenChange)="topicBOpen = $event"
+							[ngModel]="selectedTopicB()"
+							(ngModelChange)="onTopicBChange($event)"
+							nzPlaceHolder="Selecciona temática">
+							<nz-option *ngFor="let topic of availableTopics()" [nzValue]="topic.value" [nzLabel]="topic.label"></nz-option>
+						</nz-select>
+					</div>
+
+					<div class="filter-sub-card" *ngIf="selectedTopicB() && topicFilters[selectedTopicB()!].length">
+						<div
+							*ngFor="let filter of topicFilters[selectedTopicB()!]; let last = last"
+							class="filter-group"
+							[class.filter-group--gender]="isGenderFilter(filter.key)">
+							<label class="filter-label--sub" [class.filter-label--gender-inline]="isGenderFilter(filter.key)">
+								{{ filter.label }}
+							</label>
+							@if (isGenderFilter(filter.key)) {
+								<app-gender-switcher
+									class="filter-gender-switcher"
+									[modeOnlyWoman]="isOnlyWomanMode('B', filter.key)"
+									[selectedGender]="toSwitcherGender(filtersB[filter.key])"
+									(genderChange)="onGenderChange('B', filter.key, $event)">
+								</app-gender-switcher>
+							} @else {
+								<nz-select
+									class="select-mode-2"
+									nzDropdownClassName="select-mode-2-dropdown"
+									[nzOptionHeightPx]="40"
+									[nzOpen]="isFilterOpen('B', filter.key)"
+									(nzOpenChange)="onFilterOpenChange('B', filter.key, $event)"
+									[ngModel]="filtersB[filter.key]"
+									(ngModelChange)="onFilterChange('B', filter.key, $event)">
+									<nz-option *ngFor="let opt of getEffectiveOptionsFor('B', filter.key)" [nzValue]="opt.value" [nzLabel]="opt.label"></nz-option>
+								</nz-select>
+							}
+							<div *ngIf="!last" class="filter-group-divider"></div>
+						</div>
+					</div>
+				</div>
 			</div>
 		</div>
 	</div>
-	</div>
-</div>

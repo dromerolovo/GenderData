@@ -1,0 +1,88 @@
+@use '../../../../styles/tokens/colors.scss' as *;
+@use '../../../../styles/tokens/typography.scss' as *;
+
+:host {
+  display: inline-flex;
+}
+
+.info-tooltip__icon {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  display: block;
+}
+
+.info-tooltip__panel {
+  position: fixed;
+  white-space: normal;
+  background-color: $color-purple-900;
+  border: 1px solid $color-purple-100;
+  border-radius: 8px;
+  padding: 12px;
+  min-width: 220px;
+  width: fit-content;
+  max-width: 280px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: -9px;
+    transform: translateY(-50%);
+    border-top: 9px solid transparent;
+    border-bottom: 9px solid transparent;
+    border-right: 9px solid $color-purple-100;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: -8px;
+    transform: translateY(-50%);
+    border-top: 8px solid transparent;
+    border-bottom: 8px solid transparent;
+    border-right: 8px solid $color-purple-900;
+  }
+
+  &--left {
+    &::before {
+      left: auto;
+      right: -9px;
+      border-right: none;
+      border-left: 9px solid $color-purple-100;
+    }
+
+    &::after {
+      left: auto;
+      right: -8px;
+      border-right: none;
+      border-left: 8px solid $color-purple-900;
+    }
+  }
+}
+
+.info-tooltip__entry {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.info-tooltip__label {
+  font-family: $font-family-base;
+  font-size: $font-label-small;
+  font-weight: $font-weight-bold;
+  color: $color-purple-50;
+}
+
+.info-tooltip__content {
+  font-family: $font-family-base;
+  font-size: $font-body-small;
+  font-weight: $font-weight-light;
+  color: rgba(255, 255, 255, 0.55);
+}

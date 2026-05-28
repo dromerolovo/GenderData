@@ -1,0 +1,17 @@
+<section class="hero" #container>
+  <div class="blobs"></div>
+
+  <h1>
+    @for (line of lines; track $index) {
+      <span class="line-clip"><span class="line-clip-inner">{{ line }}</span></span>
+    }
+  </h1>
+
+  <p class="sub">
+    Convertimos datos oficiales en visualizaciones y mapas interactivos para
+    entender la desigualdad de género y fortalecer la acción de quienes impulsan
+    cambios desde una agenda feminista.
+  </p>
+
+  <app-pixelate-hero />
+</section>

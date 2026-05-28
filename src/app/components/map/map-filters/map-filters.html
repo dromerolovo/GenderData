@@ -1,8 +1,3 @@
-<nz-card
-  class="filters-card"
-  [class.filters-collapsed]="!filtersVisible"
-  [nzTitle]="filtersTitleTpl"
-  [nzSize]="'small'">
 
 <ng-template #filtersTitleTpl>
   <div class="filters-header">
@@ -18,30 +13,62 @@
 
   <div *ngIf="filtersVisible">
     <div class="filter-section">
-      <div *ngFor="let filter of activeTopicFilters" class="filter-group">
-        <label class="filter-label">{{ filter.label }}</label>
+      <div class="filter-section__title-row">
+        <p class="heading-small heading-card">Filtros de visualización</p>
+      </div>
+      <hr class="filter-divider">
 
-        <div *ngIf="filter.key === 'year'" class="year-buttons">
-          <button *ngFor="let opt of filter.options"
-            nz-button
-            [nzType]="currentFilter[filter.key] === opt.value ? 'primary' : 'default'"
-            [nzSize]="'small'"
-            (click)="setFilterValue(filter.key, opt.value)">
-            {{ opt.label }}
-          </button>
-        </div>
+      <label class="filter-label filter-label--heading">Seleccione el indicador</label>
+      <div class="dropdown">
+        <nz-select
+          [nzOptionHeightPx]="40"
+          [ngModel]="mapState.mapState$().activeTopicKey"
+          (ngModelChange)="onTopicChange($event)"
+          nzPlaceHolder="Selecciona un indicador">
+          @for (topic of availableTopics(); track topic.value) {
+            <nz-option [nzValue]="topic.value" [nzLabel]="topic.label"></nz-option>
+          }
+        </nz-select>
+      </div>
+      <div *ngIf="activeTopicFilters.length" class="filter-sub-card">
+        <ng-container *ngFor="let filter of activeTopicFilters; let last = last">
+          <div
+            class="filter-group"
+            [class.filter-group--gender]="isGenderFilter(filter.key)">
+            <div class="filter-label-row">
+              <label
+                class="filter-label filter-label--sub"
+                [class.filter-label--gender-inline]="isGenderFilter(filter.key)">
+                {{ filter.label }}
+              </label>
+              @if (filter.key === 'metric') {
+                <app-information-tooltip tooltipType="metric" [width]="500"/>
+              }
+            </div>
 
-        <nz-radio-group *ngIf="filter.key !== 'year'"
-          [ngModel]="currentFilter[filter.key]"
-          (ngModelChange)="setFilterValue(filter.key, $event)"
-          class="filter-radio-group">
-          <label *ngFor="let opt of getEffectiveOptions(filter.key)"
-            nz-radio [nzValue]="opt.value">
-            {{ opt.label }}
-          </label>
-        </nz-radio-group>
+            @if (isGenderFilter(filter.key)) {
+              <app-gender-switcher
+                class="filter-gender-switcher"
+                [modeOnlyWoman]="isOnlyWomanMode(filter.key)"
+                [selectedGender]="toSwitcherGender(currentFilter[filter.key])"
+                (genderChange)="onGenderChange(filter.key, $event)">
+              </app-gender-switcher>
+            } @else {
+              <nz-radio-group
+                [ngModel]="currentFilter[filter.key]"
+                (ngModelChange)="setFilterValue(filter.key, $event)"
+                class="filter-radio-group">
+                <label *ngFor="let opt of getEffectiveOptions(filter.key)"
+                  nz-radio [nzValue]="opt.value">
+                  {{ opt.label }}
+                </label>
+              </nz-radio-group>
+            }
+          </div>
+
+          <div *ngIf="!last" class="filter-group-divider"></div>
+        </ng-container>
       </div>
     </div>
   </div>
 
-</nz-card>

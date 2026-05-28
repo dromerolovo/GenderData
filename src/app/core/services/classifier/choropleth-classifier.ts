@@ -10,7 +10,7 @@ import { DownwardsHalfClassifier } from './providers/DownwardsHalfClassifier';
   providedIn: 'root',
 })  
 export class ChoroplethClassifier {
-  private colors = [0xffffcc, 0xffeda0, 0xfed976, 0xfeb24c, 0xfd8d3c, 0xfc4e2a, 0xe31a1c, 0xb10026];
+  private colors = [0xFEF1F4, 0xFAD1DB, 0xF5A3B7, 0xF07593, 0xEB476F, 0xE6194B, 0xB8143C, 0x8A0F2D];
   private extrusionVals = [0.05, 0.15, 0.25, 0.4, 0.55, 0.7, 0.85, 1.0];
 
   private intervals: number[] = [];
@@ -58,7 +58,7 @@ export class ChoroplethClassifier {
         this.intervals = this.computeIntervals(incidences, new JenksClassifier());
         return;
       }
-      this.intervals = this.computeIntervals(incidences, new Log10Classifer(), true);
+      this.intervals = this.computeIntervals(incidences, new JenksClassifier(), true);
     }
 
     if (topic == 'feminicide') {
@@ -68,6 +68,11 @@ export class ChoroplethClassifier {
       }
       this.intervals = this.computeIntervals(incidences, new JenksClassifier(), true);
     }
+
+    if (topic == 'population') {
+      this.intervals = this.computeIntervals(incidences, new Log10Classifer(), true);
+      return;
+    }
   }
 
   getValuesFromExtrusion(value : number) : any {
@@ -75,7 +80,7 @@ export class ChoroplethClassifier {
   }
 
   private computeIntervals(incidences: number[], strategy: IClassifierProvider, asIntegers: boolean = false) : number[] {
-    const intervals = strategy.getIntervals(incidences, this.colors.length - 1);
+    const intervals = strategy.getIntervals(incidences, this.colors.length);
 
     if(asIntegers) {
       const fixedIntervals = intervals.map((val) => Math.floor(val));

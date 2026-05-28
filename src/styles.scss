@@ -1,4 +1,7 @@
 
+@use 'styles/tokens/colors' as *;
+@use 'styles/tokens/typography' as *;
+
 app-root {
   opacity: 1 !important;
   transition: opacity 0.15s ease-in;
@@ -28,6 +31,33 @@ body {
   height: 8px;
 }
 
+::-webkit-scrollbar-button,
+::-webkit-scrollbar-button:single-button,
+::-webkit-scrollbar-button:vertical:decrement,
+::-webkit-scrollbar-button:vertical:increment,
+::-webkit-scrollbar-button:vertical:start:decrement,
+::-webkit-scrollbar-button:vertical:start:increment,
+::-webkit-scrollbar-button:vertical:end:decrement,
+::-webkit-scrollbar-button:vertical:end:increment,
+::-webkit-scrollbar-button:horizontal:decrement,
+::-webkit-scrollbar-button:horizontal:increment,
+::-webkit-scrollbar-button:horizontal:start:decrement,
+::-webkit-scrollbar-button:horizontal:start:increment,
+::-webkit-scrollbar-button:horizontal:end:decrement,
+::-webkit-scrollbar-button:horizontal:end:increment,
+::-webkit-scrollbar-button:start:decrement,
+::-webkit-scrollbar-button:start:increment,
+::-webkit-scrollbar-button:end:decrement,
+::-webkit-scrollbar-button:end:increment {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+  width: 0;
+  height: 0;
+  background: transparent;
+  background-image: none;
+}
+
 ::-webkit-scrollbar-track {
   background: #1f1f1f;
 }
@@ -39,4 +69,169 @@ body {
 
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(255, 255, 255, 0.3);
+}
+
+h1 {
+  color: $color-purple-700 !important;
+  font-family: $font-family-base;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.body-small {
+  font-size: 14px;
+  color: #64748B;
+  font-family: $font-family-base;
+  font-weight: 400;
+}
+
+.body-xsmall {
+  font-family: $font-family-base;
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748B;
+}
+
+.body-regular {
+  font-size: 16px;
+  color: #64748B;
+  font-family: $font-family-base;
+  font-weight: 400;
+}
+
+.label-regular {
+  font-size: 16px;
+  color: $color-purple-800;
+  font-family: $font-family-base;
+  font-weight: 400;
+}
+
+.heading-small {
+  font-family: $font-family-base;
+  font-weight: 600;
+  font-size: 16px;
+  color: $color-purple-800;
+}
+
+// nz-select global overrides
+.ant-select {
+  width: 100%;
+  font-family: $font-family-base !important;
+}
+
+.ant-select-selector {
+  background: $color-purple-50 !important;
+  border: none !important;
+  border-radius: 8px !important;
+  font-family: $font-family-base !important;
+  color: $color-purple-800 !important;
+  transition: background-color 0.15s ease !important;
+  padding: 4px 12px !important;
+  height: auto !important;
+  min-height: 38px !important;
+}
+
+.ant-select-focused .ant-select-selector,
+.ant-select-open .ant-select-selector {
+  box-shadow: none !important;
+}
+
+.ant-select-selection-item,
+.ant-select-selection-placeholder {
+  font-family: $font-family-base !important;
+  font-size: 16px !important;
+  color: $color-purple-800 !important;
+}
+
+.ant-select-dropdown {
+  background: $color-purple-50 !important;
+  border: none !important;
+  border-radius: 8px !important;
+  box-shadow: 0 4px 24px rgba(139, 10, 245, 0.12) !important;
+  padding: 8px 4px !important;
+}
+
+.ant-select-item {
+  background: $color-purple-50 !important;
+  font-family: $font-family-base !important;
+  color: $color-purple-800 !important;
+  border-radius: 6px !important;
+  box-sizing: border-box !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  display: flex !important;
+  align-items: center !important;
+  line-height: 1.2 !important;
+  padding: 6px 12px !important;
+  background-clip: padding-box !important;
+}
+
+.ant-select.select-mode-2 .ant-select-selector {
+  background: #ffffff !important;
+  border: 1px solid $color-purple-100 !important;
+}
+
+.ant-select.select-mode-2.ant-select-focused .ant-select-selector,
+.ant-select.select-mode-2.ant-select-open .ant-select-selector {
+  border-color: $color-purple-100 !important;
+}
+
+.ant-select-dropdown.select-mode-2-dropdown {
+  background: #ffffff !important;
+  border: none !important;
+}
+
+.ant-select-dropdown.select-mode-2-dropdown .ant-select-item {
+  background: #ffffff !important;
+}
+
+.ant-select-dropdown.select-mode-2-dropdown *::-webkit-scrollbar-track {
+  background: #ffffff !important;
+}
+
+.ant-select-dropdown.select-mode-2-dropdown .ant-select-item-option-active:not(.ant-select-item-option-disabled),
+.ant-select-dropdown.select-mode-2-dropdown .ant-select-item-option-selected:not(.ant-select-item-option-disabled) {
+  background: #ffffff !important;
+  box-shadow: inset 0 0 0 1px $color-purple-100;
+}
+
+.rc-virtual-list-scrollbar {
+  background: transparent !important;
+  border-radius: 999px !important;
+}
+
+.rc-virtual-list-scrollbar-thumb {
+  background: $color-purple-300 !important;
+  border-radius: 999px !important;
+
+  &:hover {
+    background: $color-purple-600 !important;
+  }
+}
+
+.ant-select-dropdown *::-webkit-scrollbar {
+  width: 6px;
+}
+
+.ant-select-dropdown *::-webkit-scrollbar-track {
+  background: $color-purple-50 !important;
+  border-radius: 999px;
+}
+
+.ant-select-dropdown *::-webkit-scrollbar-thumb {
+  background: $color-purple-300 !important;
+  border-radius: 999px;
+}
+
+.ant-select-dropdown *::-webkit-scrollbar-thumb:hover {
+  background: $color-purple-600 !important;
+}
+
+.ant-select-item-option-active:not(.ant-select-item-option-disabled) {
+  background: $color-purple-100 !important;
+}
+
+.ant-select-item-option-selected:not(.ant-select-item-option-disabled) {
+  background: $color-purple-100 !important;
+  font-weight: 500 !important;
 }

@@ -7,8 +7,8 @@ export class JenksClassifier implements IClassifierProvider {
 
         data.sort((a, b) => a - b);
 
-        let variance : number[][] = Array.from({ length: n + 1 }, () => Array(k + 1).fill(0));
-        let limits : number[][] = Array.from({ length: n + 1 }, () => Array(k + 1).fill(0));
+        let variance : number[][] = Array.from({ length: k + 1 }, () => Array(n + 1).fill(0));
+        let limits : number[][] = Array.from({ length: k + 1 }, () => Array(n + 1).fill(0));
 
         for (let i = 1; i <= n; i++)
         {

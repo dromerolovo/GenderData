@@ -1,3 +1,39 @@
 <div class="chart-container">
+	<div class="chart-legend">
+		<span class="chart-legend__dot"></span>
+		<span class="chart-legend__label">Departamentos del Perú</span>
+		<app-information-tooltip tooltipType="scatter-legend" [width]="500" direction="left"/>
+	</div>
 	<canvas #scatterCanvas></canvas>
+
+	@if (clickedTooltip) {
+		<div class="scatter-tooltip" [style.left.px]="clickedTooltip.x" [style.top.px]="clickedTooltip.y">
+			<div class="scatter-tooltip__header">
+				<h4 class="scatter-tooltip__title">{{ clickedTooltip.department }}</h4>
+				<button type="button" class="scatter-tooltip__close" (click)="closeTooltip()" aria-label="Cerrar">×</button>
+			</div>
+
+			<p class="scatter-tooltip__row"><span class="scatter-tooltip__label">Año: </span> <span class="scatter-tooltip__strong">{{ clickedTooltip.year }}</span></p>
+
+			<div class="scatter-tooltip__metric-title-row">
+				<span class="scatter-tooltip__metric-icon"></span>
+				<p class="scatter-tooltip__metric-title">{{ clickedTooltip.indicatorALabel }}:</p>
+			</div>
+			<p class="scatter-tooltip__row">
+				<span class="scatter-tooltip__strong">{{ getMetricStrongPart(clickedTooltip.indicatorAValue) }}</span>
+				<span class="scatter-tooltip__label">{{ getMetricLabelPart(clickedTooltip.indicatorAValue) }}</span>
+			</p>
+			<p class="scatter-tooltip__row"><span class="scatter-tooltip__label">Promedio Perú: </span> <span class="scatter-tooltip__strong">{{ clickedTooltip.indicatorAPeruAverage }}</span></p>
+
+			<div class="scatter-tooltip__metric-title-row scatter-tooltip__metric-title-row--second">
+				<span class="scatter-tooltip__metric-icon"></span>
+				<p class="scatter-tooltip__metric-title">{{ clickedTooltip.indicatorBLabel }}:</p>
+			</div>
+			<p class="scatter-tooltip__row">
+				<span class="scatter-tooltip__strong">{{ getMetricStrongPart(clickedTooltip.indicatorBValue) }}</span>
+				<span class="scatter-tooltip__label">{{ getMetricLabelPart(clickedTooltip.indicatorBValue) }}</span>
+			</p>
+			<p class="scatter-tooltip__row"><span class="scatter-tooltip__label">Promedio Perú: </span> <span class="scatter-tooltip__strong">{{ clickedTooltip.indicatorBPeruAverage }}</span></p>
+		</div>
+	}
 </div>

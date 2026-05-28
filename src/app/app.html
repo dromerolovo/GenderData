@@ -1,39 +1,37 @@
 <nz-layout class="app-layout">
-  <nz-sider class="menu-sidebar"
-    nzCollapsible
-    nzWidth="250px"
-    nzBreakpoint="md"
-    [(nzCollapsed)]="isCollapsed"
-    [nzTrigger]="null"
-  >
+  <nz-sider class="menu-sidebar" nzCollapsible nzWidth="250px" nzBreakpoint="md" [(nzCollapsed)]="isCollapsed"
+    [nzTrigger]="null">
     <div class="sidebar-logo">
-      <svg class="logo-icon" viewBox="0 0 24 24" focusable="false" width="32" height="32">
-        <path fill="#ED4192" d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/>
-      </svg>
-      <h1 *ngIf="!isCollapsed">Gen Data</h1>
+      <img class="logo-icon" src="svg/gender-data-logo.svg" alt="GenderData logo" />
+      <h1 class="logo" *ngIf="!isCollapsed">GenderData</h1>
     </div>
-    <ul nz-menu nzTheme="dark" nzMode="inline" [nzInlineCollapsed]="isCollapsed">
-      <li nz-submenu nzOpen nzTitle="Mapa Peru" nzIcon="bar-chart">
-        <ul>
-          <li nz-menu-item (click)="setTraficoFilter({ year: 2024, gender: 'female', metric: 'incidences', ageGroup: 'all' })">
-            Trafico de Personas
-          </li>
-          <li nz-menu-item (click)="setEmbarazoFilter({year: 2023, ageGroup: 'until14'})">
-            Embarazo Adolescente
-          </li>
-          <li nz-menu-item (click)="setViolacionFilter({year: 2024, gender: 'female', metric: 'incidences', ageGroup: 'lessThan17'})">
-            Violación
-          </li>
-          <li nz-menu-item (click)="setFeminicidioFilter({year: 2024, metric: 'incidences'})">
-            Feminicidio
-          </li>
-        </ul>
-      </li>
-      <li nz-menu-item (click)="navigateToScatter()">
-        <nz-icon nzType="line-chart" nzTheme="outline"></nz-icon>
-        <span>Comparacion</span>
-      </li>
-    </ul>
+    <div class="sidebar-nav">
+      <ul nz-menu nzTheme="light" nzMode="inline" [nzInlineCollapsed]="isCollapsed">
+        <li nz-menu-item routerLink="/home" routerLinkActive="ant-menu-item-selected" [routerLinkActiveOptions]="{exact:true}" #homeActive="routerLinkActive">
+          <img class="menu-icon ant-menu-item-icon" [src]="homeActive.isActive ? 'svg/sidebar/Home_Selected.svg' : 'svg/sidebar/Home_Default.svg'" alt="Home" />
+          <span>Home</span>
+        </li>
+        <li nz-menu-item (click)="navigateToMap()" routerLinkActive="ant-menu-item-selected" [routerLinkActiveOptions]="{exact:true}" routerLink="/mapa-peru" #indicadoresActive="routerLinkActive">
+          <img class="menu-icon ant-menu-item-icon" [src]="indicadoresActive.isActive ? 'svg/sidebar/Indicadores_Selected.svg' : 'svg/sidebar/Indicadores_Default.svg'" alt="Indicadores" />
+          <span>Indicadores</span>
+        </li>
+        <li nz-menu-item routerLink="/perfil-departamental" routerLinkActive="ant-menu-item-selected" [routerLinkActiveOptions]="{exact:true}" #perfilActive="routerLinkActive">
+          <img class="menu-icon ant-menu-item-icon" [src]="perfilActive.isActive ? 'svg/sidebar/PerfilRegional_Selected.svg' : 'svg/sidebar/PerfilRegional_Default.svg'" alt="Perfil regional" />
+          <span>Perfil departamental</span>
+        </li>
+        <li nz-menu-item routerLink="/comparacion" routerLinkActive="ant-menu-item-selected" [routerLinkActiveOptions]="{exact:true}" #comparacionActive="routerLinkActive">
+          <img class="menu-icon ant-menu-item-icon" [src]="comparacionActive.isActive ? 'svg/sidebar/Comparacion_Selected.svg' : 'svg/sidebar/Comparacion_Default.svg'" alt="Comparación" />
+          <span>Comparación</span>
+        </li>
+
+        <!-- <div class="menu-spacer"></div> -->
+        <li nz-menu-item class="bottom-item" routerLink="/metodologia" routerLinkActive="ant-menu-item-selected" [routerLinkActiveOptions]="{exact:true}" #metodologiaActive="routerLinkActive">
+          <img class="menu-icon ant-menu-item-icon" [src]="metodologiaActive.isActive ? 'svg/sidebar/Metodologia_Selected.svg' : 'svg/sidebar/Metodologia_Default.svg'" alt="Metodología" />
+          <span>Metodología</span>
+        </li>
+      </ul>
+    </div>
+
   </nz-sider>
   <nz-layout>
     <nz-header>
@@ -42,14 +40,17 @@
           <nz-icon class="trigger" [nzType]="isCollapsed ? 'menu-unfold' : 'menu-fold'" />
         </span>
         <div class="header-right">
-          <nz-icon nzType="bell" nzTheme="outline" class="header-icon"></nz-icon>
+          <span class="header-nav-link">Quienes Somos</span>
+          <span class="header-nav-link">Desigualdad de Género</span>
+          <app-primary-button label="Únete" (clicked)="onUnete()" />
+          <!-- <nz-icon nzType="bell" nzTheme="outline" class="header-icon"></nz-icon>
           <nz-icon nzType="question-circle" nzTheme="outline" class="header-icon"></nz-icon>
-          <div class="user-avatar"></div>
+          <div class="user-avatar"></div> -->
         </div>
       </div>
     </nz-header>
-    <nz-content>
-      <div class="inner-content">
+    <nz-content [style.overflow-y]="isLandingRoute() ? 'auto' : 'hidden'">
+      <div class="inner-content" [class.no-padding]="isLandingRoute()">
         <router-outlet></router-outlet>
       </div>
     </nz-content>

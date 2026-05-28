@@ -1,14 +1,40 @@
 <div class="page-container">
-  <div class="breadcrumb">Comparacion</div>
-  <h1 class="page-title">Comparacion de variables</h1>
-  <div class="content-area">
-    <div class="scatter-content">
-      <div class="sidebar" [class.sidebar-collapsed]="!sidebarOpen">
-        <app-comparison-section (sectionVisibleChange)="sidebarOpen = $event"></app-comparison-section>
+  <h1 class="page-title">Cruce de indicadores</h1>
+  <p class="page-description body-small">Explora y compara indicadores por departamento</p>
+  <div class="content-area" [class.content-area--collapsed]="!sidebarOpen">
+    <div class="left-column">
+      <div class="filter-area">
+        <div class="filter-area__scroll">
+          <app-comparison-section (sectionVisibleChange)="sidebarOpen = $event"></app-comparison-section>
+        </div>
       </div>
-      <div class="chart-area">
-        <app-scatter-chart></app-scatter-chart>
+      <div class="departments-area">
+        <div class="departments-area__scroll">
+          <app-departments-filter></app-departments-filter>
+        </div>
       </div>
+    </div>
+    <div class="chart-area">
+      <div class="chart-label">
+        <div class="chart-label__title-row">
+          <p class="heading-small chart-label__country">Perú</p>
+          <span class="heading-small chart-label__year-pill">{{ currentScatterYear }}</span>
+        </div>
+        <div class="chart-label__population">
+          <img class="population-icon" src="svg/population.svg" alt="Population icon" />
+          <span class="population-text body-small">{{ totalPopulation !== null ? (totalPopulation | number) + ' hab.' : '' }}</span>
+        </div>
+      </div>
+      <div class="chart-year-slider">
+        <app-years-slider
+          [currentYear]="currentScatterYear"
+          [playing]="isPlaying"
+          (yearChange)="onYearChange($event)"
+          (playChange)="onPlayChange($event)">
+        </app-years-slider>
+      </div>
+      <app-scatter-chart></app-scatter-chart>
+      <app-scatter-axis-labels></app-scatter-axis-labels>
     </div>
   </div>
 </div>

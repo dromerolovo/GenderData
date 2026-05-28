@@ -2,17 +2,17 @@ import { Component, HostListener, inject, OnInit, output, signal, computed } fro
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { NzIconModule } from 'ng-zorro-antd/icon';
-import { ComparisonDropdown } from '../comparison-dropdown/comparison-dropdown';
+import { NzSelectModule } from 'ng-zorro-antd/select';
 import { ScatterState } from '../../../services/state/scatter-state/scatter-state';
 import { FilterDescriptor } from '../../../types/FilterTypes';
 import { TOPICS, getAllYears, topicHasYear, getTopicLabel, getEffectiveOptions, TopicKey } from '../../../core/ssot/topics';
 import { Option } from '../../../types/FilterTypes';
-import { YearsFilter } from '../years-filter/years-filter';
-import { DepartmentsFilter } from "../departments-filter/departments-filter";
+import { GenderSwitcher } from '../../common/gender-switcher/gender-switcher';
+import { InformationTooltip } from '../../common/information-tooltip/information-tooltip';
 
 @Component({
   selector: 'app-comparison-section',
-  imports: [CommonModule, FormsModule, NzIconModule, ComparisonDropdown, YearsFilter, DepartmentsFilter, DepartmentsFilter],
+  imports: [CommonModule, FormsModule, NzIconModule, NzSelectModule, GenderSwitcher, InformationTooltip],
   templateUrl: './comparison-section.html',
   styleUrl: './comparison-section.scss',
 })
@@ -22,8 +22,12 @@ export class ComparisonSection implements OnInit {
   sectionVisibleChange = output<boolean>();
   cardACollapsed = false;
   cardBCollapsed = false;
+  topicAOpen = false;
+  topicBOpen = false;
+  filterSelectOpenA: Record<string, boolean> = {};
+  filterSelectOpenB: Record<string, boolean> = {};
   private scatterState = inject(ScatterState);
-  private selectedYear = signal<number>(2023);
+  private selectedYear = signal<number>(2024);
   selectedTopicA = signal<TopicKey | "">("");
   selectedTopicB = signal<TopicKey | "">("");
 
@@ -40,6 +44,35 @@ export class ComparisonSection implements OnInit {
     this.sectionVisibleChange.emit(this.sectionVisible);
   }
 
+  @HostListener('window:scroll')
+  onWindowScroll(): void {
+    this.closeAllDropdowns();
+  }
+
+  @HostListener('document:wheel', ['$event'])
+  onDocumentWheel(event: Event): void {
+    if (this.isEventInsideDropdown(event)) {
+      return;
+    }
+    this.closeAllDropdowns();
+  }
+
+  @HostListener('document:touchmove', ['$event'])
+  onDocumentTouchMove(event: Event): void {
+    if (this.isEventInsideDropdown(event)) {
+      return;
+    }
+    this.closeAllDropdowns();
+  }
+
+  private isEventInsideDropdown(event: Event): boolean {
+    const target = event.target;
+    if (!(target instanceof Element)) {
+      return false;
+    }
+    return !!target.closest('.ant-select-dropdown');
+  }
+
   toggleSection(): void {
     this.sectionVisible = !this.sectionVisible;
     this.sectionVisibleChange.emit(this.sectionVisible);
@@ -49,16 +82,17 @@ export class ComparisonSection implements OnInit {
     const defaults = this.scatterState.comparison();
     this.selectedTopicA.set(defaults.varA.topic);
     this.selectedTopicB.set(defaults.varB.topic);
-    this.filtersA = { ...defaults.varA.filters };
-    this.filtersB = { ...defaults.varB.filters };
-    this.selectedYear.set(defaults.varA.filters['year']);
+    this.selectedYear.set(defaults.varA.filters['year'] ?? 2024);
+    this.filtersA = this.initFilters(defaults.varA.topic);
+    this.filtersB = this.initFilters(defaults.varB.topic);
+    this.syncScatterState();
   }
 
   availableTopics = computed(() => {
     const year = this.selectedYear();
 
     return (Object.keys(TOPICS) as TopicKey[])
-      .filter(key => topicHasYear(key, year))
+      .filter(key => key !== "population" && topicHasYear(key, year))
       .map(key => ({ label: getTopicLabel(key), value: key }));
   })  
 
@@ -73,7 +107,7 @@ export class ComparisonSection implements OnInit {
     ...(Object.keys(TOPICS) as TopicKey[]).map(key => [
       key,
       (Object.values(TOPICS[key].filters) as FilterDescriptor<string | number>[])
-        .filter(f => f.key !== 'year'),
+        .filter(f => f.key !== 'year' && f.key !== 'metric'),
     ]),
   ]) as Record<TopicKey | '', FilterDescriptor<string | number>[]>;
 
@@ -82,14 +116,63 @@ export class ComparisonSection implements OnInit {
   filtersA: Record<string, any> = {};
   filtersB: Record<string, any> = {};
 
+  private initFilters(topic: TopicKey | ''): Record<string, any> {
+    const filters: Record<string, any> = {};
+    if (!topic) return filters;
+    const topicDef = TOPICS[topic as TopicKey].filters as Record<string, any>;
+    if ('metric' in topicDef) {
+      const metricOptions = topicDef['metric'].options as ReadonlyArray<{ value: string }>;
+      const hasPerThousand = metricOptions.some(o => o.value === 'perThousand');
+      filters['metric'] = hasPerThousand ? 'perThousand' : 'perHundredThousand';
+    }
+    for (const [key] of Object.entries(topicDef)) {
+      if (key === 'year' || key === 'metric') continue;
+      const effective = getEffectiveOptions(topic as TopicKey, key, filters);
+      filters[key] = effective[0]?.value;
+    }
+    return filters;
+  }
+
   onTopicAChange(dataTopic: TopicKey | '') {
     this.selectedTopicA.set(dataTopic);
-    this.filtersA = {};
+    this.filtersA = this.initFilters(dataTopic);
+    this.topicAOpen = false;
+    this.filterSelectOpenA = {};
+    this.syncScatterState();
   }
 
   onTopicBChange(dataTopic: TopicKey | '') {
     this.selectedTopicB.set(dataTopic);
-    this.filtersB = {};
+    this.filtersB = this.initFilters(dataTopic);
+    this.topicBOpen = false;
+    this.filterSelectOpenB = {};
+    this.syncScatterState();
+  }
+
+  isFilterOpen(variable: 'A' | 'B', filterKey: string): boolean {
+    const map = variable === 'A' ? this.filterSelectOpenA : this.filterSelectOpenB;
+    return !!map[filterKey];
+  }
+
+  onFilterOpenChange(variable: 'A' | 'B', filterKey: string, isOpen: boolean): void {
+    if (variable === 'A') {
+      this.filterSelectOpenA[filterKey] = isOpen;
+      return;
+    }
+    this.filterSelectOpenB[filterKey] = isOpen;
+  }
+
+  closeAllDropdowns(): void {
+    this.topicAOpen = false;
+    this.topicBOpen = false;
+
+    for (const key of Object.keys(this.filterSelectOpenA)) {
+      this.filterSelectOpenA[key] = false;
+    }
+
+    for (const key of Object.keys(this.filterSelectOpenB)) {
+      this.filterSelectOpenB[key] = false;
+    }
   }
 
   getEffectiveOptionsFor(variable: 'A' | 'B', filterKey: string): readonly Option<string | number>[] {
@@ -102,6 +185,7 @@ export class ComparisonSection implements OnInit {
   onFilterChange(variable: 'A' | 'B', key: string, value: any) {
     const filters = variable === 'A' ? this.filtersA : this.filtersB;
     filters[key] = value;
+    this.onFilterOpenChange(variable, key, false);
 
     if (key === 'metric') {
       const topic = variable === 'A' ? this.selectedTopicA() : this.selectedTopicB();
@@ -115,6 +199,19 @@ export class ComparisonSection implements OnInit {
         }
       }
     }
+
+    this.syncScatterState();
+  }
+
+  private syncScatterState(): void {
+    const topicA = this.selectedTopicA();
+    const topicB = this.selectedTopicB();
+    if (!topicA || !topicB) return;
+    const currentYear = this.scatterState.comparison().varA.filters['year'];
+    this.scatterState.comparison.set({
+      varA: { topic: topicA, filters: { ...this.filtersA, year: currentYear } },
+      varB: { topic: topicB, filters: { ...this.filtersB, year: currentYear } },
+    });
   }
 
   processFilters() {
@@ -127,12 +224,30 @@ export class ComparisonSection implements OnInit {
   }
 
 
+  isGenderFilter(filterKey: string): boolean {
+    return filterKey === 'gender';
+  }
+
+  isOnlyWomanMode(variable: 'A' | 'B', filterKey: string): boolean {
+    const options = this.getEffectiveOptionsFor(variable, filterKey);
+    return options.some(o => o.value === 'female') && !options.some(o => o.value === 'male');
+  }
+
+  toSwitcherGender(genderValue: unknown): 'hombre' | 'mujer' {
+    return genderValue === 'male' ? 'hombre' : 'mujer';
+  }
+
+  onGenderChange(variable: 'A' | 'B', filterKey: string, switcherGender: string): void {
+    this.onFilterChange(variable, filterKey, switcherGender === 'hombre' ? 'male' : 'female');
+  }
+
   onYearChange(number: number) {
     this.selectedYear.set(number);
     this.filtersA = {};
     this.filtersB = {};
     this.selectedTopicA.set('');
     this.selectedTopicB.set('');
+    this.closeAllDropdowns();
   }
 
 }

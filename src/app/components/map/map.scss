@@ -1,3 +1,6 @@
+@use '../../../styles/tokens/colors' as *;
+@use '../../../styles/tokens/typography' as *;
+
 :host {
   display: block;
   width: 100%;
@@ -57,8 +60,8 @@
 
 .tooltip {
   position: fixed;
-  background: rgba(0, 0, 0, 0.9);
-  color: white;
+  background: rgba(255, 255, 255, 1);
+  color: #000 !important;
   padding: 12px 16px;
   border-radius: 6px;
   font-size: 14px;
@@ -69,15 +72,112 @@
   
   .tooltip-content {
     h4 {
+      font-family: $font-family-base;
+      color: $color-purple-600;
       margin: 0 0 8px 0;
       font-size: 16px;
-      font-weight: 600;
+      font-weight: $font-weight-medium;
     }
     
     p {
+      font-family: $font-family-base;
       margin: 0;
       font-size: 14px;
-      color: rgba(255, 255, 255, 0.8);
+      color: $text-headings;
+    }
+
+    .tooltip-label {
+      font-weight: 300;
+    }
+
+    .tooltip-value {
+      font-weight: $font-weight-bold;
+    }
+
+    .tooltip-hint {
+      margin-top: 8px;
+      font-family: $font-family-base;
+      font-size: $font-body-small;
+      font-weight: $font-weight-light;
+      color: #64748B;
+      font-style: italic;
+      max-width: 178px;
+      display: inline-block;
     }
   }
+}
+
+.map-label {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 1001;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  p {
+    margin: 0;
+  }
+
+  &__topic-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  &__population {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    color: $color-purple-600;
+
+    .logo-icon {
+      margin-left: -4px;
+    }
+  }
+}
+
+app-map-display-controls {
+  position: absolute;
+  bottom: 30px;
+  right: 20px;
+  z-index: 1000;
+}
+
+app-map-density-scale {
+  position: absolute;
+  bottom: 30px;
+  left: 20px;
+  z-index: 1000;
+  min-width: 300px;
+}
+
+.year-filter-map {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  .filter-label {
+    font-size: $font-body-regular;
+    font-family: $font-family-base;
+    color: $color-purple-800;
+    font-weight: $font-weight-light;
+    white-space: nowrap;
+  }
+
+  .dropdown-select {
+    width: 100%;
+  }
+}
+
+
+.map-label-value {
+  color: $text-headings !important;
+  font-size: $font-label-small !important;
 }

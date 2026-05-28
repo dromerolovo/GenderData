@@ -1,10 +1,10 @@
+@use '../../../../styles/tokens/colors' as *;
+@use '../../../../styles/tokens/typography' as *;
+
 .comparison-section {
 	display: flex;
 	flex-direction: column;
-	height: 100%;
-	max-height: 100%;
 	min-height: 0;
-	overflow: hidden;
 }
 
 .toggle-bar {
@@ -22,21 +22,19 @@
 .section-toggle {
 	cursor: pointer;
 	font-size: 20px;
-	color: rgba(255, 255, 255, 0.7);
+	color: $color-purple-300;
 	transition: color 0.2s;
 	padding: 4px;
 
 	&:hover {
-		color: #fff;
+		color: $color-purple-600;
 	}
 }
 
 .section-body {
-	flex: 1;
-	min-height: 0;
 	display: flex;
 	flex-direction: column;
-	padding-right: 8px;
+	padding-right: 0;
 	opacity: 1;
 	transition: opacity 0.3s ease;
 
@@ -56,30 +54,27 @@
     align-items: center;
 	padding-bottom: 12px;
 	margin-bottom: 8px;
-	border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+	border-bottom: 1px solid $color-purple-100;
 	white-space: nowrap;
 	flex-shrink: 0;
 }
 
-.section-title {
-	font-size: 18px;
-	font-weight: 700;
-	color: rgba(255, 255, 255, 0.92);
-	margin-bottom: 4px;
+.heading-card {
+	margin-bottom: 0;
 }
 
-.section-subtitle {
-	font-size: 12px;
-	color: rgba(255, 255, 255, 0.55);
+.section-header__title-row {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	white-space: nowrap;
 }
 
 .comparison-scroll {
-	flex: 1;
-	min-height: 0;
-	overflow-y: auto;
-	overflow-x: hidden;
-	padding-right: 6px;
-	padding-bottom: 80px;
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	padding-bottom: 24px;
 }
 
 .form-group {
@@ -91,13 +86,78 @@
 
 .form-group label {
 	font-size: 12px;
-	color: rgba(255, 255, 255, 0.7);
+	color: #64748B;
+}
+
+.filter-sub-card {
+	background: $color-purple-50;
+	border-radius: 8px;
+	padding: 0 12px;
+	margin-bottom: 12px;
+}
+
+.filter-group {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding: 12px 0;
+}
+
+.filter-group--gender {
+	flex-direction: row;
+	align-items: center;
+	gap: 12px;
+}
+
+.filter-label--gender-inline {
+	margin-bottom: 0;
+	display: inline-flex;
+	align-items: center;
+}
+
+.filter-gender-switcher {
+	margin-left: auto;
+	flex-shrink: 0;
+}
+
+.filter-label--sub {
+	font-size: $font-body-regular;
+	font-family: $font-family-base;
+	font-weight: $font-weight-light;
+	color: $text-color;
+	letter-spacing: normal;
+}
+
+.filter-group-divider {
+	height: 1px;
+	background: $color-purple-100;
+	margin: 0 -12px;
+}
+
+.filter-select-white {
+	width: 100%;
+	padding: 8px 12px;
+	background: #ffffff;
+	border: none;
+	border-radius: 6px;
+	font-size: $font-body-regular;
+	font-weight: $font-weight-light;
+	font-family: $font-family-base;
+	color: $color-purple-800;
+	cursor: pointer;
+	appearance: auto;
+
+	option {
+		background: #ffffff;
+	}
 }
 
 .comparison-card {
-	border-radius: 8px;
-	background: rgba(255, 255, 255, 0.04);
-	border: 1px solid rgba(255, 255, 255, 0.08);
+	width: 100%;
+	box-sizing: border-box;
+	border-radius: 12px;
+	background: #ffffff;
+	border: 1px solid $color-purple-100;
 	padding: 16px;
 	margin-bottom: 16px;
 	transition: padding 0.2s ease;
@@ -114,11 +174,11 @@
 	cursor: pointer;
 	padding-bottom: 12px;
 	margin-bottom: 16px;
-	border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+	border-bottom: 1px solid $color-purple-100;
 	transition: margin-bottom 0.2s ease;
 
 	&:hover .collapse-icon {
-		color: #ED4192;
+		color: $color-purple-600;
 	}
 }
 
@@ -129,13 +189,15 @@
 }
 
 .card-title {
-	font-size: 14px;
-	font-weight: 600;
-	color: rgba(255, 255, 255, 0.85);
+	font-size: $font-body-regular;
+	font-family: $font-family-base;
+	font-weight: $font-weight-light;
+	color: $text-color;
+	letter-spacing: 0.3px;
 }
 
 .collapse-icon {
-	color: rgba(255, 255, 255, 0.5);
+	color: $color-purple-300;
 	transition: transform 0.2s ease, color 0.2s ease;
 	display: inline-block;
 	font-size: 14px;
@@ -151,60 +213,63 @@
 	flex-direction: column;
 }
 
-.custom-select {
+.dropdown-select {
 	width: 100%;
 	padding: 8px 12px;
-	background: rgba(0, 0, 0, 0.3);
-	border: 1px solid rgba(255, 255, 255, 0.15);
-	border-radius: 6px;
-	color: rgba(255, 255, 255, 0.92);
-	font-size: 14px;
-	outline: none;
+	background: $color-purple-50;
+	border: none;
+	border-radius: 8px;
+	font-size: 16px;
+	font-weight: 400;
+	font-family: $font-family-base;
+	color: $color-purple-800;
 	cursor: pointer;
-	transition: all 0.2s ease;
-}
+	appearance: auto;
 
-.custom-select:hover {
-	border-color: rgba(255, 255, 255, 0.25);
-	background: rgba(0, 0, 0, 0.4);
-}
-
-.custom-select:focus {
-	border-color: #ED4192;
-	box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.1);
-}
-
-.custom-select option {
-	background: #1a1a1a;
-	color: rgba(255, 255, 255, 0.92);
-	padding: 8px;
-}
-
-.custom-select option:hover {
-	background: rgba(24, 144, 255, 0.2);
+	option {
+		font-size: $font-label-regular;
+		font-weight: $font-weight-regular;
+		background: $color-purple-50;
+	}
 }
 
 .card-spacing {
 	margin-top: 16px;
 }
 
-// Fix scrollbar styling
 .comparison-scroll::-webkit-scrollbar {
-	width: 6px;
+	width: 10px;
+}
+
+.comparison-scroll::-webkit-scrollbar-button {
+	display: none;
+	height: 0;
+	width: 0;
+}
+
+.comparison-scroll::-webkit-scrollbar-button:single-button,
+.comparison-scroll::-webkit-scrollbar-button:vertical:decrement,
+.comparison-scroll::-webkit-scrollbar-button:vertical:increment,
+.comparison-scroll::-webkit-scrollbar-button:horizontal:decrement,
+.comparison-scroll::-webkit-scrollbar-button:horizontal:increment {
+	display: none;
+	height: 0;
+	width: 0;
 }
 
 .comparison-scroll::-webkit-scrollbar-track {
-	background: rgba(255, 255, 255, 0.05);
-	border-radius: 3px;
+	background: $color-purple-50;
+	border-radius: 999px;
 }
 
 .comparison-scroll::-webkit-scrollbar-thumb {
-	background: rgba(255, 255, 255, 0.15);
-	border-radius: 3px;
+	background: $color-purple-300;
+	border-radius: 999px;
+	border: 2px solid $color-purple-50;
 }
 
 .comparison-scroll::-webkit-scrollbar-thumb:hover {
-	background: rgba(255, 255, 255, 0.25);
+	background: $color-purple-600;
 }
 
 .btn-primary {

@@ -1,0 +1,43 @@
+<div class="page-container">
+    <h1 class="page-title">Perfil Departamental</h1>
+    <p class="body-small">Visualiza los principales indicadores en simultáneo.</p>
+    <div class="content-area" [class.content-area--empty]="!hasSelectedDepartment" [class.content-area--transitioning]="isTransitioning">
+        <div class="filter-column" (scroll)="closeDepartmentDropdown()">
+        <div class="filter-area" [class.filter-area--compressed]="!hasSelectedDepartment" (scroll)="closeDepartmentDropdown()">
+            <div class="filter-area__scroll" (scroll)="closeDepartmentDropdown()">
+                <p class="heading-small heading-card">Seleccione un departamento</p>
+                <hr class="filter-divider">
+                <label class="filter-label filter-label--heading" for="department">Departamento</label>
+                <div class="dropdown">
+                    <nz-select [nzOptionHeightPx]="40" [nzOpen]="departmentSelectOpen" (nzOpenChange)="departmentSelectOpen = $event"
+                        [ngModel]="selectedDepartment" (ngModelChange)="onDepartmentChange($event)"
+                        nzPlaceHolder="Selecciona un departamento">
+                        @for (dept of departments; track dept.value) {
+                            <nz-option [nzValue]="dept.value" [nzLabel]="dept.label"></nz-option>
+                        }
+                    </nz-select>
+                </div>
+
+                @if (hasSelectedDepartment) {
+                  <div class="metric-row">
+                      <p class="heading-small heading-card">{{ selectedDepartment }} / Indicadores</p>
+                      <nz-radio-group
+                          [ngModel]="selectedMetric"
+                          (ngModelChange)="onMetricChange($event)"
+                          class="filter-radio-group metric-radio-group">
+                          <label nz-radio nzValue="cases">Casos</label>
+                          <label nz-radio nzValue="rate">Tasa</label>
+                      </nz-radio-group>
+                  </div>
+
+                  <app-context-data-regional-area></app-context-data-regional-area>
+                }
+            </div>
+        </div>
+        </div>
+
+        <div class="map-area">
+            <app-map [departmentSelectionMode]="true"></app-map>
+        </div>
+    </div>
+</div>

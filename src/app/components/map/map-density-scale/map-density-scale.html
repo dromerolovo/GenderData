@@ -1,0 +1,41 @@
+@if (!mapState.mapState$().activeTopicKey || forceEmptyState) {
+  <div class="density-scale">
+    <div class="density-header">
+      <h3 class="heading-small">Escala</h3>
+    </div>
+    <div class="scale-wrapper">
+      <div class="scale-bar" style="opacity: 0.3">
+        <div *ngFor="let color of emptyStateColors" class="scale-segment" [style.background-color]="color">
+        </div>
+      </div>
+      <div class="scale-labels">
+        <span class="body-xsmall">0</span>
+        <span class="body-xsmall">50</span>
+        <span class="body-xsmall">100</span>
+      </div>
+    </div>
+  </div>
+} @else if (legendState.legendState$().intervals.length > 0) {
+  <div class="density-scale">
+
+    <div class="density-header">
+      <h3 class="heading-small">Escala</h3>
+      <span class="density-label">{{ metricLabel }}</span>
+    </div>
+
+    <div class="scale-wrapper">
+      <div class="scale-bar">
+        <div *ngFor="let interval of legendState.legendState$().intervals" class="scale-segment"
+          [style.background-color]="getColorHex(interval.color)">
+        </div>
+      </div>
+
+      <div class="scale-labels">
+        <span class="body-xsmall">{{ scaleMin() }}</span>
+        <span class="body-xsmall">{{ scaleMid() }}</span>
+        <span class="body-xsmall">{{ scaleMax() }}</span>
+      </div>
+    </div>
+
+  </div>
+}

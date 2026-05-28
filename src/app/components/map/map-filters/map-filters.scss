@@ -1,8 +1,7 @@
+@use '../../../../styles/tokens/colors' as *;
+@use '../../../../styles/tokens/typography' as *;
+
 .filters-card {
-  position: absolute;
-  top: 20px;
-  left: 20px;
-  z-index: 100;
   min-width: 280px;
   max-width: 320px;
   background: rgba(30, 30, 30, 0.95);
@@ -57,6 +56,20 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
+  padding: 12px 0;
+}
+
+.filter-group--gender {
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+}
+
+.filter-label-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .filter-label {
@@ -65,30 +78,106 @@
   color: #f0f0f0;
   letter-spacing: 0.3px;
   margin-bottom: 4px;
+
+  &--sub {
+    font-size: $font-body-regular;
+    font-family: $font-family-base;
+    font-weight: $font-weight-light;
+    color: $text-color;
+    margin-bottom: 0;
+    letter-spacing: normal;
+  }
+}
+
+.filter-label--gender-inline {
+  margin-bottom: 0;
+  display: inline-flex;
+  align-items: center;
+}
+
+.filter-gender-switcher {
+  margin-left: 180px;
+  flex-shrink: 0;
+}
+
+.filter-sub-card {
+  background: $color-purple-50;
+  border-radius: 8px;
+  padding: 0 12px;
+}
+
+.filter-group-divider {
+  height: 2px;
+  background: #fff;
+  margin: 0 -12px;
 }
 
 .filter-radio-group {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);  
+  grid-template-columns: repeat(2, 1fr);
+  width: 100%;
+  font-family: $font-family-base;
 
-  label {
-    color: #e0e0e0;
-    padding: 6px 0;
+  ::ng-deep label.ant-radio-wrapper {
+    color: $color-purple-800;
+    padding: 10px 0;
+    margin-right: 0;
     transition: color 0.2s;
 
     &:hover {
-      color: #fff;
+      color: $color-purple-600;
     }
+  }
+
+  ::ng-deep .ant-radio-checked .ant-radio-inner {
+    border-color: $color-purple-600;
+    background-color: $color-purple-600;
+  }
+
+  ::ng-deep .ant-radio-inner::after {
+    background-color: $color-purple-50;
+  }
+
+  ::ng-deep .ant-radio:hover .ant-radio-inner,
+  ::ng-deep .ant-radio-input:focus + .ant-radio-inner {
+    border-color: $color-purple-600;
+  }
+
+  ::ng-deep .ant-radio-inner {
+    border-color: $color-purple-300;
+    background-color: $color-purple-50;
   }
 }
 
-.year-buttons {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
+.filter-divider {
+  border: none;
+  border-top: 1px solid $color-purple-100;
+  margin: 0;
+}
 
-  button {
-    min-width: 50px;
-    max-width: 70px;
-  }
+.filter-label--heading {
+  font-size: $font-body-regular;
+  font-family: $font-family-base;
+  color: $text-color;
+  font-weight: $font-weight-light;
+  margin-bottom: -8px;
+}
+
+.dropdown {
+  display: flex;
+  flex-direction: column;
+}
+
+.dropdown-select {
+  width: 100%;
+}
+
+.heading-card {
+  margin-bottom: 0px;
+}
+
+.filter-section__title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }

@@ -14,11 +14,13 @@ export type FilterDescriptor<T extends string | number> = {
   label: string;
   options: readonly Option<T>[];
   optionFilter?: OptionFilter;
-};
+};  
 
 export type TopicShape = {
   label: string;
   routeSlug: string;
   jsonKey: string;
+  slogan1: string;
   filters: Record<string, FilterDescriptor<string | number>>;
 };
+

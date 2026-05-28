@@ -1,6 +1,9 @@
+@use '../../../styles/tokens/colors' as *;
+
 .page-container {
   max-width: 1400px;
   margin: 0 auto;
+  padding-bottom: 24px;
 }
 
 .breadcrumb {
@@ -19,7 +22,85 @@
 }
 
 .content-area {
-  padding: 0;
-  height: calc(100vh - 140px);
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  height: calc(100vh - 215px);
+  gap: 16px;
+  align-items: start;
+}
+
+.filter-area {
+  background: #ffffff;
+  border-radius: 12px;
   overflow: hidden;
+  box-shadow: 0 4px 24px rgba(139, 10, 245, 0.08), 0 1px 4px rgba(139, 10, 245, 0.04);
+  height: calc(100vh - 215px);
+  transition: height 0.3s ease;
+
+  &__scroll {
+    padding: 16px;
+  }
+
+  &--compressed {
+    height: fit-content;
+  }
+}
+
+.right-column {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow-y: auto;
+  padding-right: 4px;
+  align-self: stretch;
+  height: calc(100vh - 215px);
+
+  &::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  &::-webkit-scrollbar-button {
+    display: none;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: $color-purple-50;
+    border-radius: 999px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: $color-purple-300;
+    border-radius: 999px;
+    border: 2px solid $color-purple-50;
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    background: $color-purple-600;
+  }
+}
+
+.map-area {
+  background: #ffffff;
+  box-shadow: 0 4px 24px rgba(139, 10, 245, 0.08), 0 1px 4px rgba(139, 10, 245, 0.04);
+  border-radius: 12px;
+  overflow: hidden;
+  height: calc(100vh - 215px);
+  flex-shrink: 0;
+}
+
+.extra-area {
+  height: 360px;
+  flex-shrink: 0;
+}
+
+.density-area {
+  grid-area: density;
+  background: #ffffff;
+  border: 1px solid $color-purple-100;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.body-small {
+  margin-bottom: 20px !important;
 }

@@ -1,37 +1,19 @@
-import { Component, OnInit, inject, OnDestroy } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { Component, inject } from '@angular/core';
 import { MapComponent } from '../../components/map/map';
+import { MapFilters } from '../../components/map/map-filters/map-filters';
+import { ContextDataArea } from '../../components/context-data/context-data-area/context-data-area';
 import { MapState } from '../../services/state/map-state/map-state';
-import { Subscription } from 'rxjs';
-import { getTopicBySlug, getTopicLabel } from '../../core/ssot/topics';
 
 @Component({
   selector: 'app-mapa-peru',
-  imports: [MapComponent],
+  imports: [MapComponent, MapFilters, ContextDataArea],
   templateUrl: './mapa-peru.html',
   styleUrl: './mapa-peru.scss',
 })
-export class MapaPeru implements OnInit, OnDestroy {
-  private route = inject(ActivatedRoute);
+export class MapaPeru {
   private mapState = inject(MapState);
-  private routeSubscription?: Subscription;
 
-  breadcrumb = '';
-  pageTitle = '';
-
-  ngOnInit(): void {
-    this.routeSubscription = this.route.params.subscribe(params => {
-      const topic = params['topic'];
-      const topicKey = getTopicBySlug(topic);
-      if (topicKey) {
-        this.breadcrumb = `Mapa Peru / ${getTopicLabel(topicKey)}`;
-        this.pageTitle = getTopicLabel(topicKey);
-        this.mapState.setActiveTopicKey(topicKey);
-      }
-    });
-  }
-
-  ngOnDestroy(): void {
-    this.routeSubscription?.unsubscribe();
+  get hasActiveTopic(): boolean {
+    return this.mapState.mapState$().activeTopicKey !== null;
   }
 }
