@@ -45,20 +45,24 @@
 			</div>
 		}
 	</div>
-    
+
 
 	<div class="insight-chart">
 		<div class="bars-area">
 			@for (height of barHeights; track $index) {
-				<div class="bar-column">
-					<div class="bar" [class.bar--active]="years[$index] === selectedYear()" [style.height.%]="height"></div>
+				<div class="bar-column" (mouseenter)="hoveredIndex.set($index)" (mouseleave)="hoveredIndex.set(null)">
+					<div class="bar" [class.bar--active]="years[$index] === selectedYear() || hoveredIndex() === $index" [style.height.%]="height">
+						@if (hoveredIndex() === $index) {
+							<div class="bar-tooltip">{{ values[$index] | number:(isRateMetric() ? '1.1-2' : '1.0-0') }}</div>
+						}
+					</div>
 				</div>
 			}
 		</div>
 
 		<div class="bars-labels">
 			@for (year of years; track $index) {
-				<span class="bar-label" [class.bar-label--active]="year === selectedYear()">{{ year }}</span>
+				<span class="bar-label" [class.bar-label--active]="year === selectedYear() || hoveredIndex() === $index">{{ year }}</span>
 			}
 		</div>
 	</div>
