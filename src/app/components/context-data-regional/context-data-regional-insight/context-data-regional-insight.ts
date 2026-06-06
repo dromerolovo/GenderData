@@ -32,6 +32,7 @@ export class ContextDataRegionalInsight implements OnChanges {
   });
 
   private valuesSignal = signal<[number, number, number, number, number] | null>(null);
+  hoveredIndex = signal<number | null>(null);
 
   selectedYearCases = computed(() => {
     const year = this.selectedYear();
