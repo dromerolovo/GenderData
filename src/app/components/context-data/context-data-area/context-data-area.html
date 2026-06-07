@@ -1,10 +1,7 @@
 @if (insights()) {
   @for (entry of insights()!; track $index) {
     <app-context-data-insight
-      [dataHighlight]="entry.data.dataHighlight"
-      [description]="entry.data.description"
-      [values]="entry.data.values"
-      [years]="entry.data.years"
+      [insight]="entry.data"
       [variant]="entry.variant">
     </app-context-data-insight>
   }
