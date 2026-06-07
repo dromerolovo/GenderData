@@ -1,18 +1,8 @@
-<div [class]="cardClass">
-  <span [class]="labelClass">{{ highlightMain }}@if (highlightSuffix) {<span class="insight-label-suffix">{{ highlightSuffix }}</span>}</span>
-  <p class="insight-description">{{ description }}</p>
-  <div class="insight-chart">
-    <div class="bars-area">
-      @for (height of barHeights; track $index) {
-        <div class="bar-column">
-          <div [class]="barClass" [style.height.%]="height"></div>
-        </div>
-      }
-    </div>
-    <div class="bars-labels">
-      @for (year of years; track $index) {
-        <span class="bar-label">{{ year }}</span>
-      }
-    </div>
-  </div>
-</div>
+@switch (insight.type) {
+  @case ('five-year-growth') {
+    <app-five-year-insight [insight]="insight" [variant]="variant" />
+  }
+  @case ('cases-per-hour') {
+    <app-cases-per-hour-insight [insight]="insight" [variant]="variant" />
+  }
+}

@@ -2,19 +2,19 @@ import { DataState } from "../../data-state/data-state";
 import { MapState } from "../../map-state/map-state";
 import { IContextInsightProvider } from "./i-context-insight-provider";
 import { TOPICS } from "../../../../core/ssot/topics";
-import { ContextDataInsight } from "./context-data-insight";
+import { FiveYearGrowthInsight, CasesPerHourInsight } from "./context-data-insight";
 
 
 
 export class FiveYearInsightProvider implements IContextInsightProvider {
     constructor(private mapState: MapState, private dataState: DataState) {}
 
-    getInsight(): ContextDataInsight {
+    getInsight(): FiveYearGrowthInsight {
         const topic = this.mapState.mapState$().activeTopicKey;
         const geoData = this.dataState.geoData$();
 
         if (!geoData || !topic) {
-            return { dataHighlight: "0", description: '', values: [0, 0, 0, 0, 0], years: [0, 0, 0, 0, 0] };
+            return { type: 'five-year-growth', dataHighlight: "0", description: '', values: [0, 0, 0, 0, 0], years: [0, 0, 0, 0, 0] };
         }
 
         const allYears = TOPICS[topic].filters.year.options.map(o => o.value as number).sort((a, b) => a - b);
@@ -30,6 +30,7 @@ export class FiveYearInsightProvider implements IContextInsightProvider {
         const growthDescription = growth >= 0 ? 'crecieron' : 'disminuyeron';
 
         return {
+            type: 'five-year-growth',
             dataHighlight: `${Math.abs(Math.round(growth))}%`,
             description: `En los ultimos 5 años, los casos de ${TOPICS[topic].label.toLocaleLowerCase()} ${growthDescription} ${Math.abs(Math.round(growth))}%`,
             values,
@@ -41,15 +42,13 @@ export class FiveYearInsightProvider implements IContextInsightProvider {
 export class CasesPerDayInsightProvider implements IContextInsightProvider {
     constructor(private mapState: MapState, private dataState: DataState) {}
 
-    getInsight(): ContextDataInsight {
-
+    getInsight(): CasesPerHourInsight {
         const topic = this.mapState.mapState$().activeTopicKey;
         const geoData = this.dataState.geoData$();
 
         if (!geoData || !topic) {
-            return { dataHighlight: "0", description: '', values: [0, 0, 0, 0, 0], years: [0, 0, 0, 0, 0] };
+            return { type: 'cases-per-hour', dataHighlight: "0", description: '', values: [0, 0, 0, 0, 0], years: [0, 0, 0, 0, 0] };
         }
-
 
         const allYears = TOPICS[topic].filters.year.options.map(o => o.value as number).sort((a, b) => a - b);
         const lastFiveYears = allYears.slice(-5) as [number, number, number, number, number];
@@ -61,8 +60,8 @@ export class CasesPerDayInsightProvider implements IContextInsightProvider {
         const lastYearValue = values[values.length - 1];
         const casesPerDay = lastYearValue / 365;
 
-
         return {
+            type: 'cases-per-hour',
             dataHighlight: `${Math.ceil(casesPerDay)}/día`,
             description: `En Perú, cada 24 horas ${Math.ceil(casesPerDay)} ${TOPICS[topic].slogan1}`,
             values: values,
