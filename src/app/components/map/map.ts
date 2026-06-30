@@ -407,14 +407,14 @@ export class MapComponent implements OnInit, OnDestroy {
   get formattedTooltipValue(): string {
     const { value, isRate } = this.mouseHandler.tooltipContent;
     return isRate
-      ? value.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })
+      ? value.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
       : Math.round(value).toLocaleString('en-US');
   }
 
   get formattedNationalTooltipValue(): string {
     const { nationalValue, isRate } = this.mouseHandler.tooltipContent;
     return isRate
-      ? nationalValue.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })
+      ? nationalValue.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
       : Math.round(nationalValue).toLocaleString('en-US');
   }
 
