@@ -30,4 +30,10 @@ export const RATE_DENOMINATOR_STRATEGIES: Partial<Record<TopicKey, RateDenominat
       return sum + (value ?? 0);
     }, 0);
   },
+
+  'feminicide': (features, year, _filter, dataState) => {
+    return features.reduce((sum: number, f: any) => {
+      return sum + (dataState.getFilteredData(f, 'population', { year, gender: 'female' }) ?? 0);
+    }, 0);
+  },
 };
