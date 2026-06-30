@@ -2,6 +2,7 @@ import { Injectable, signal, inject, PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import * as d3 from 'd3';
 import { TOPICS, TopicKey } from '../../../core/ssot/topics';
+import { RATE_DENOMINATOR_STRATEGIES, defaultRateDenominator } from './rate-denominator.strategies';
 
 @Injectable({
   providedIn: 'root',
@@ -110,11 +111,9 @@ export class DataState {
       return sum + (this.getFilteredData(f, topic, casesFilter) ?? 0);
     }, 0);
 
-    const gender = filter['gender'] ?? 'all';
     const year = filter['year'];
-    const totalPopulation = geoData.features.reduce((sum: number, f: any) => {
-      return sum + (this.getFilteredData(f, 'population', { year, gender }) ?? 0);
-    }, 0);
+    const strategy = RATE_DENOMINATOR_STRATEGIES[topic] ?? defaultRateDenominator;
+    const totalPopulation = strategy(geoData.features, year, filter, this);
 
     if (!totalPopulation) return 0;
     return (totalCases / totalPopulation) * multiplier;
