@@ -456,7 +456,7 @@ export class MapComponent implements OnInit, OnDestroy {
       ? this.dataState.getAverageForTopicFilter(topic, filter)
       : this.dataState.getTotalForTopicYearAndGender(topic, filter);
     const formatted = isRate
-      ? val.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })
+      ? val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
       : Math.round(val).toLocaleString('en-US');
     return isRate ? `Tasa Nacional: ${formatted}` : `${formatted} Casos`;
   }
