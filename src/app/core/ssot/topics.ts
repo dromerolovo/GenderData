@@ -42,11 +42,11 @@ export const TOPICS = {
         key: 'ageGroup',
         label: 'Grupo de Edad',
         options: [
-          { label: 'Todas las edades', value: 'all' },
           { label: 'De 0 a 17 años', value: 'until17' },
           { label: '18-29 años', value: 'from18to29' },
           { label: '30-59 años', value: 'from30to59' },
           { label: '60 + años', value: 'from60plus' },
+          { label: 'Todas las edades', value: 'all' },
         ],
         optionFilter: {
           dependsOnKey: 'metric',
