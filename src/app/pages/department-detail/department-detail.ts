@@ -88,7 +88,6 @@ export class DepartmentDetail implements OnInit {
     this.selectedDepartment = existing ?? '';
     this.applyDefaultAgeGroupToRegionalTopics();
     if (existing) {
-      this.applyDefaultYearToRegionalTopics();
       this.applyMetricToRegionalTopics(this.selectedMetric);
     } else {
       this.mapState.setSelectedDepartment(null);

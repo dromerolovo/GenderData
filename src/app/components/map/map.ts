@@ -125,8 +125,16 @@ export class MapComponent implements OnInit, OnDestroy {
     if (isPlatformBrowser(this.platformId)) {
       if (this.departmentSelectionMode) {
         this.previousTopicKey = this.mapState.mapState$().activeTopicKey;
+        const previousYear = this.mapState.getActiveFilter()['year'];
         this.mapState.setActiveTopicKey('human-trafficking');
         this.mapState.setFilter('human-trafficking', { year: 2024, gender: 'female', metric: 'incidences', ageGroup: 'all' });
+
+        if (previousYear !== undefined) {
+          const normalizedYear = Math.min(2024, Math.max(2020, previousYear));
+          const regionalTopics = (Object.keys(TOPICS) as TopicKey[]).filter(t => t !== 'population');
+          regionalTopics.forEach(t => this.mapState.updateFilterValue(t, 'year', normalizedYear));
+          this.mapState.updateFilterValue('population', 'year', normalizedYear);
+        }
       }
       this.sceneManager.initScene(this.canvasContainer.nativeElement);
       this.cameraController.setCamera(this.sceneManager.getCamera());
