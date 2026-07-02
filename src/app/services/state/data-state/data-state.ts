@@ -89,28 +89,22 @@ export class DataState {
     }, 0);
   }
 
-  // getAverageForTopicFilter(topic: TopicKey, filter: Record<string, any>): number {
-  //   const geoData = this.geoDataSignal();
-  //   if (!geoData) return 0;
-  //   const values = this.getFilteredDataSet(geoData.features, topic, filter)
-  //     .filter((v): v is number => v != null);
-  //   if (!values.length) return 0;
-  //   return values.reduce((sum: number, v: number) => sum + v, 0) / values.length;
-  // }
-
-
   getAverageForTopicFilter(topic: TopicKey, filter: Record<string, any>): number {
     const geoData = this.geoDataSignal();
     if (!geoData) return 0;
-
-    const metric = filter['metric'] as string;
-    const multiplier = metric === 'perThousand' ? 1_000 : 100_000;
 
     const casesFilter = { ...filter, metric: 'incidences' };
     const totalCases = geoData.features.reduce((sum: number, f: any) => {
       return sum + (this.getFilteredData(f, topic, casesFilter) ?? 0);
     }, 0);
 
+    const metric = filter['metric'] as string;
+    const isRate = metric === 'perThousand' || metric === 'perHundredThousand';
+    if (!isRate) {
+      return geoData.features.length ? totalCases / geoData.features.length : 0;
+    }
+
+    const multiplier = metric === 'perThousand' ? 1_000 : 100_000;
     const year = filter['year'];
     const strategy = RATE_DENOMINATOR_STRATEGIES[topic] ?? defaultRateDenominator;
     const totalPopulation = strategy(geoData.features, year, filter, this);
