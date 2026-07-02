@@ -19,7 +19,7 @@ import { InformationTooltip } from '../../common/information-tooltip/information
   styleUrl: './map-filters.scss',
 })
 export class MapFilters implements OnInit {
-  private static readonly COLLAPSE_BREAKPOINT = 1400;
+  private static readonly COLLAPSE_BREAKPOINT = 1250;
   public mapState = inject(MapState);
   private platformId = inject(PLATFORM_ID);
   filtersVisible = true;

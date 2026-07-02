@@ -4,6 +4,7 @@
   max-width: 1400px;
   margin: 0 auto;
   padding-bottom: 24px;
+  position: relative;
 }
 
 .breadcrumb {
@@ -91,6 +92,33 @@
 .extra-area {
   height: 360px;
   flex-shrink: 0;
+}
+
+@media (max-width: 1250px) {
+  .content-area {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-area {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: auto;
+    z-index: 1100;
+    width: fit-content;
+    height: fit-content;
+    max-height: calc(100vh - 231px);
+    transition: none;
+
+    &__scroll {
+      max-height: calc(100vh - 263px);
+      overflow-y: auto;
+    }
+
+    &--open {
+      width: min(320px, calc(100vw - 32px));
+    }
+  }
 }
 
 .density-area {

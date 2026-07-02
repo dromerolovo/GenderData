@@ -1,15 +1,12 @@
 
-<ng-template #filtersTitleTpl>
-  <div class="filters-header">
-    <span *ngIf="filtersVisible" class="filters-title">Filtros</span>
-    <nz-icon
-      class="filter-toggle"
-      nzType="filter"
-      nzTheme="outline"
-      (click)="toggleFilters()">
-    </nz-icon>
-  </div>
-</ng-template>
+<div class="filters-header">
+  <nz-icon
+    class="filter-toggle"
+    nzType="filter"
+    nzTheme="outline"
+    (click)="toggleFilters()">
+  </nz-icon>
+</div>
 
   <div *ngIf="filtersVisible">
     <div class="filter-section">

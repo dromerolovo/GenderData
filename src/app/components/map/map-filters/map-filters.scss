@@ -26,23 +26,25 @@
 }
 
 .filters-header {
-  display: flex;
+  display: none;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
 }
 
-.filters-title {
-  font-weight: 500;
+@media (max-width: 1250px) {
+  .filters-header {
+    display: flex;
+  }
 }
 
 .filter-toggle {
   cursor: pointer;
   font-size: 16px;
-  color: rgba(255, 255, 255, 0.85);
+  color: $color-purple-600;
   transition: color 0.2s;
 
   &:hover {
-    color: #fff;
+    color: $color-purple-800;
   }
 }
 
@@ -62,7 +64,7 @@
 .filter-group--gender {
   flex-direction: row;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: space-between;
   gap: 12px;
 }
 
@@ -96,7 +98,6 @@
 }
 
 .filter-gender-switcher {
-  margin-left: 180px;
   flex-shrink: 0;
 }
 
