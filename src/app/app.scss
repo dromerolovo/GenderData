@@ -246,3 +246,67 @@ h1.logo {
   color: $color-purple-900 !important;
 
 }
+
+.global-scroll-cue {
+  position: fixed;
+  transform: translate(-50%, -50%);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.global-scroll-cue__button {
+  width: 56px;
+  height: 56px;
+  position: relative;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+  box-shadow: 0 3px 10px rgba($color-purple-800, 0.08);
+  pointer-events: auto;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 7px;
+    border-radius: 999px;
+    background: #ece9f1;
+    z-index: 1;
+  }
+
+  &:hover {
+    transform: translateY(1px);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-purple-500;
+    outline-offset: 2px;
+  }
+}
+
+.global-scroll-cue__button-inner {
+  width: 30px;
+  height: 30px;
+  position: relative;
+  z-index: 2;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+
+  img {
+    width: 16px;
+    height: 16px;
+    display: block;
+  }
+}

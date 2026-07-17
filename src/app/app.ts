@@ -6,6 +6,7 @@ import { NzLayoutModule } from 'ng-zorro-antd/layout';
 import { NzMenuModule } from 'ng-zorro-antd/menu';
 import { MapState } from './services/state/map-state/map-state';
 import { PrimaryButton } from './components/common/primary-button/primary-button';
+import { ScrollCue } from './services/ui/scroll-cue/scroll-cue';
 import { filter } from 'rxjs/operators';
 
 @Component({
@@ -17,6 +18,8 @@ import { filter } from 'rxjs/operators';
 export class App {
   isCollapsed = false;
   isLandingRoute = signal(false);
+
+  protected scrollCue = inject(ScrollCue);
 
   private mapState = inject(MapState);
   private router = inject(Router);
