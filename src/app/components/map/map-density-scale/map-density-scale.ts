@@ -81,6 +81,7 @@ export class MapDensityScale {
     if (!activeTopic || activeTopic === 'population') {
       return "Población";
     }
-    return options?.find(opt => opt.value === current)?.label ?? 'Casos';
+    if (current === 'incidences') return 'Casos por departamento';
+    return options?.find(opt => opt.value === current)?.label ?? 'Casos por departamento';
   }
 }
