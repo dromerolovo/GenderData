@@ -56,3 +56,14 @@
     </nz-content>
   </nz-layout>
 </nz-layout>
+<div
+  class="global-scroll-cue"
+  *ngIf="scrollCue.visible() && scrollCue.top() !== null && scrollCue.left() !== null"
+  [style.top.px]="scrollCue.top()"
+  [style.left.px]="scrollCue.left()">
+  <button type="button" class="global-scroll-cue__button" (click)="scrollCue.trigger()" aria-label="Ir a insights">
+    <span class="global-scroll-cue__button-inner" aria-hidden="true">
+      <img src="svg/maps/Dropdown_Arrow_Down.svg" alt="" />
+    </span>
+  </button>
+</div>

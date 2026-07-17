@@ -48,13 +48,17 @@
 }
 
 .right-column {
+  align-self: stretch;
+  height: calc(100vh - 215px);
+}
+
+.right-column__scroll {
   display: flex;
   flex-direction: column;
   gap: 16px;
   overflow-y: auto;
   padding-right: 4px;
-  align-self: stretch;
-  height: calc(100vh - 215px);
+  height: 100%;
 
   &::-webkit-scrollbar {
     width: 10px;

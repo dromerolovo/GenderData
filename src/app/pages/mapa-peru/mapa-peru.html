@@ -8,10 +8,12 @@
       </div>
     </div>
     <div class="right-column">
-      <div class="map-area">
-        <app-map></app-map>
+      <div class="right-column__scroll" #scrollContainer>
+        <div class="map-area" #mapArea>
+          <app-map></app-map>
+        </div>
+        <app-context-data-area #insightsSection class="extra-area"></app-context-data-area>
       </div>
-      <app-context-data-area class="extra-area"></app-context-data-area>
     </div>
   </div>
 </div>
