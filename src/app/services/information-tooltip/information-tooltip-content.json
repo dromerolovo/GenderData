@@ -19,10 +19,10 @@
     { "label": "Por cada 100,000/1,000 hab.", "content": "Ajusta los casos al tamaño de la población, como si todos los departamentos tuvieran el mismo número de habitantes, lo que permite comparar la incidencia de forma más justa." }
   ],
   "indicators": [
-    {"label": "Trata de personas", "content": "Denuncias por trata de personas registradas en sistemas administrativos del Estado. Fuente: Ministerio del Interior y Ministerio de Justicia. Elaboración: INEI." },
-    {"label": "Embarazo adolescente", "content": "Nacimientos de madres adolescentes registrados por departamento.Fuente: Ministerio de Salud y Ministerio del Interior. Elaboración: INEI."},
-    {"label": "Violación Sexual", "content": "Casos de violación sexual atendidos en los Centros de Emergencia Mujer (CEM).Fuente: Programa Nacional AURORA – MIMP."},
-    {"label": "Feminicidio", "content": "Casos de feminicidio registrados a nivel departamental.Fuente: MIMP, PNP y Ministerio Público. Elaboración: INEI."}
+    {"label": "Trata de personas", "content": "Denuncias por trata de personas registradas en sistemas administrativos del Estado.\nFuente: Ministerio del Interior y Ministerio de Justicia.\nElaboración: INEI." },
+    {"label": "Embarazo adolescente", "content": "Nacimientos de madres adolescentes registrados por departamento.\nFuente: Ministerio de Salud y Ministerio del Interior.\nElaboración: INEI."},
+    {"label": "Violación Sexual", "content": "Casos de violación sexual atendidos en los Centros de Emergencia Mujer (CEM).\nFuente: Programa Nacional Warmi Ñan – MIMP"},
+    {"label": "Feminicidio", "content": "Casos de feminicidio registrados a nivel departamental.\nFuente: MIMP, PNP y Ministerio Público.\nElaboración: INEI."}
   ],
   "indicators-regional-cases": [
     {"label": "Casos", "content": "% Casos del total nacional"},
