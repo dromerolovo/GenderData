@@ -258,8 +258,8 @@ h1.logo {
 }
 
 .global-scroll-cue__button {
-  width: 56px;
-  height: 56px;
+  width: 70px;
+  height: 70px;
   position: relative;
   padding: 0;
   border: 0;
@@ -271,13 +271,12 @@ h1.logo {
   cursor: pointer;
   flex-shrink: 0;
   transition: transform 0.2s ease;
-  box-shadow: 0 3px 10px rgba($color-purple-800, 0.08);
   pointer-events: auto;
 
   &::before {
     content: '';
     position: absolute;
-    inset: 7px;
+    inset: 16px;
     border-radius: 999px;
     background: #ece9f1;
     z-index: 1;
