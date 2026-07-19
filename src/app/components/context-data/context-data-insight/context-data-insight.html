@@ -1,8 +1,8 @@
-@switch (insight.type) {
-  @case ('five-year-growth') {
-    <app-five-year-insight [insight]="insight" [variant]="variant" />
-  }
-  @case ('cases-per-hour') {
-    <app-cases-per-hour-insight [insight]="insight" [variant]="variant" />
-  }
-}
+<div [class]="cardClass">
+  <span [class]="metricClass">{{ insight.primaryMetric }}</span>
+  <div class="insight-card__body">
+    <p class="insight-description">{{ insight.description }}</p>
+    <p class="insight-source">Fuente: {{ insight.source }}</p>
+  </div>
+  <div [class]="dividerClass"></div>
+</div>

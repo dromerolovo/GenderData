@@ -1,0 +1,23 @@
+[
+  {
+    "primaryMetric": "89%",
+    "description": "En el Perú, el 89% de las víctimas en denuncias por trata son mujeres. El 42% de ellas son menores de edad.",
+    "source": "PNP – INEI 2024",
+    "topic": "human-trafficking",
+    "variant": 1
+  },
+  {
+    "primaryMetric": "2/día",
+    "description": "Cada día se denuncian, en promedio, 2 casos de trata de personas en el Perú.",
+    "source": "PNP – INEI 2024",
+    "topic": "human-trafficking",
+    "variant": 3
+  },
+  {
+    "primaryMetric": "669",
+    "description": "En 2024 se registró la cifra más alta de denuncias por trata de personas desde 2019: 669 casos.",
+    "source": "PNP – INEI, 2019 – 2024",
+    "topic": "human-trafficking",
+    "variant": 2
+  }
+]

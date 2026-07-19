@@ -13,9 +13,8 @@
   padding-top: 4px;
 }
 
-.context-data-area__row {
+.context-data-area__list {
   display: flex;
-  flex-direction: row;
+  flex-direction: column;
   gap: 16px;
-  overflow: hidden;
 }
