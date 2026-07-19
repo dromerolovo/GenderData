@@ -1,8 +1,12 @@
+<p class="heading-small">Contexto / {{ activeTopicLabel() }}</p>
+
 @if (insights()) {
-  @for (entry of insights()!; track $index) {
-    <app-context-data-insight
-      [insight]="entry.data"
-      [variant]="entry.variant">
-    </app-context-data-insight>
-  }
+  <div class="context-data-area__row">
+    @for (entry of insights()!; track $index) {
+      <app-context-data-insight
+        [insight]="entry.data"
+        [variant]="entry.variant">
+      </app-context-data-insight>
+    }
+  </div>
 }

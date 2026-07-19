@@ -4,6 +4,7 @@ import { MapState } from '../../../services/state/map-state/map-state';
 import { DataState } from '../../../services/state/data-state/data-state';
 import { ContextDataInsight as ContextDataInsightType } from '../../../services/state/context-data/context-insight-providers/context-data-insight';
 import { ContextDataInsight } from '../context-data-insight/context-data-insight';
+import { TOPICS } from '../../../core/ssot/topics';
 
 type InsightEntry = { data: ContextDataInsightType; variant: 1 | 2 | 3 };
 
@@ -19,6 +20,11 @@ export class ContextDataArea {
   private dataState = inject(DataState);
 
   private activeTopic = computed(() => this.mapState.mapState$().activeTopicKey);
+
+  activeTopicLabel = computed(() => {
+    const topic = this.activeTopic();
+    return topic ? TOPICS[topic].label : 'Perú';
+  });
 
   insights = signal<InsightEntry[] | null>(null);
 
