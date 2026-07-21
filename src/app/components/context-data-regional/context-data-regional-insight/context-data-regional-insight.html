@@ -10,14 +10,14 @@
 
 	<div class="insight-metrics">
 		<div class="cases-line">
-			<span>{{ metricLabel }}:</span><span class="cases-value">{{ selectedYearCases() | number:(isRateMetric() ? '1.1-2' : '1.0-0') }}</span>
+			<span>{{ metricLabel }}:</span><span class="cases-value">{{ selectedYearCases() | number:(isRateMetric() ? '1.2-2' : '1.0-0') }}</span>
 			<app-information-tooltip [tooltipType]="tooltipTypeForMetric()" [filterLabel]="casesLineTipLabel()" direction="right"/>
 		</div>
 
 		@if (!isRateMetric() && percentageOfTotal != null) {
 			<div class="comparison-line">
 				<span class="comparison-line__text-group">
-					<span class="comparison-line__value">{{ percentageOfTotal | number:'1.0-1' }}%</span>
+					<span class="comparison-line__value">{{ percentageOfTotal | number:'1.2-2' }}%</span>
 					<span>del total nacional</span>
 				</span>
 				<app-information-tooltip [tooltipType]="tooltipTypeForMetric()" [filterLabel]="comparisonLineTipLabel()" direction="right"/>

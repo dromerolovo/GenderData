@@ -662,10 +662,10 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
 
   private formatMetricValue(value: number, metric: string | undefined): string {
     if (metric === 'perHundredThousand') {
-      return `${value.toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 2 })} / Cada 100mil hab.`;
+      return `${value.toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 2 })} / Cada 100mil hab`;
     }
     if (metric === 'perThousand') {
-      return `${value.toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 2 })} / Cada 1mil hab.`;
+      return `${value.toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 2 })} / Cada 1mil hab`;
     }
     return `${Math.round(value).toLocaleString()} casos`;
   }

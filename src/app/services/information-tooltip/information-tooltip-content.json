@@ -16,22 +16,22 @@
   ],
   "metric": [
     { "label": "Casos", "content": "Número total de incidencias registradas." },
-    { "label": "Por cada 100,000/1,000 hab.", "content": "Ajusta los casos al tamaño de la población, como si todos los departamentos tuvieran el mismo número de habitantes, lo que permite comparar la incidencia de forma más justa." }
+    { "label": "Por cada 100,000/1,000 hab", "content": "Ajusta los casos al tamaño de la población, como si todos los departamentos tuvieran el mismo número de habitantes, lo que permite comparar la incidencia de forma más justa." }
   ],
   "indicators": [
-    {"label": "Trata de personas", "content": "Denuncias por trata de personas registradas en sistemas administrativos del Estado.\nFuente: Ministerio del Interior y Ministerio de Justicia.\nElaboración: INEI." },
-    {"label": "Embarazo adolescente", "content": "Nacimientos de madres adolescentes registrados por departamento.\nFuente: Ministerio de Salud y Ministerio del Interior.\nElaboración: INEI."},
+    {"label": "Trata de Personas", "content": "Denuncias por trata de personas registradas en sistemas administrativos del Estado.\nFuente: Ministerio del Interior y Ministerio de Justicia.\nElaboración: INEI." },
+    {"label": "Embarazo Adolescente", "content": "Nacimientos de madres adolescentes registrados por departamento.\nFuente: Ministerio de Salud y Ministerio del Interior.\nElaboración: INEI."},
     {"label": "Violación Sexual", "content": "Casos de violación sexual atendidos en los Centros de Emergencia Mujer (CEM).\nFuente: Programa Nacional Warmi Ñan – MIMP"},
     {"label": "Feminicidio", "content": "Casos de feminicidio registrados a nivel departamental.\nFuente: MIMP, PNP y Ministerio Público.\nElaboración: INEI."}
   ],
   "indicators-regional-cases": [
-    {"label": "Casos", "content": "% Casos del total nacional"},
-    {"label": "% del total nacional", "content": "muestra qué proporción de los casos del país se concentra en este departamento. Permite ver dónde se acumula el problema."},
+    {"label": "Casos", "content": "Número de casos registrados en el departamento para el año seleccionado"},
+    {"label": "% del total nacional", "content": "Muestra qué proporción de los casos del país se concentra en este departamento. Permite ver dónde se acumula el problema."},
     {"label": "Ranking nacional:", "content": "Posición entre los 25 departamentos según número de casos (1 = más casos)."}
   ],
   "indicators-regional-rates": [
-    {"label": "Por cada 100,000/1,000 hab", "content": "ajusta los casos al tamaño de la población, como si todos los departamentos tuvieran el mismo número de habitantes, lo que permite comparar la incidencia de forma más justa."},
-    {"label": "Versus Perú", "content": "muestra si la tasa del departamento está por encima o por debajo de la tasa nacional del mismo año, para identificar dónde el problema es más grave."},
+    {"label": "Por cada 100,000/1,000 hab", "content": "Ajusta los casos al tamaño de la población, como si todos los departamentos tuvieran el mismo número de habitantes, lo que permite comparar la incidencia de forma más justa."},
+    {"label": "Versus Perú", "content": "Muestra si la tasa del departamento está por encima o por debajo de la tasa nacional del mismo año, para identificar dónde el problema es más grave."},
     {"label": "Ranking nacional", "content": "Posición entre los 25 departamentos según la tasa (1 = mayor tasa)"}
   ]
 }

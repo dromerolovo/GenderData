@@ -1,8 +1,8 @@
 <nz-layout class="app-layout">
   <nz-sider class="menu-sidebar" nzCollapsible nzWidth="250px" nzBreakpoint="md" [(nzCollapsed)]="isCollapsed"
     [nzTrigger]="null">
-    <div class="sidebar-logo">
-      <img class="logo-icon" src="svg/gender-data-logo.svg" alt="GenderData logo" />
+    <div class="sidebar-logo" routerLink="/home" style="cursor: pointer;">
+1      <img class="logo-icon" src="svg/gender-data-logo.svg" alt="GenderData logo" />
       <h1 class="logo" *ngIf="!isCollapsed">GenderData</h1>
     </div>
     <div class="sidebar-nav">

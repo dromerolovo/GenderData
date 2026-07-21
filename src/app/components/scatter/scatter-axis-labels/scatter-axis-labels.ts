@@ -14,12 +14,12 @@ export class ScatterAxisLabels {
 
   get xLabel(): { primary: string; secondary: string } {
     const comparison = this.scatterState.comparison();
-    return this.buildAxisLabelParts(comparison.varA, 'Variable A');
+    return this.buildAxisLabelParts(comparison.varA, 'Indicador 1');
   }
 
   get yLabel(): { primary: string; secondary: string } {
     const comparison = this.scatterState.comparison();
-    return this.buildAxisLabelParts(comparison.varB, 'Variable B');
+    return this.buildAxisLabelParts(comparison.varB, 'Indicador 2');
   }
 
   private buildAxisLabelParts(variable: VariableConfig, fallbackPrimary: string): { primary: string; secondary: string } {
@@ -66,6 +66,6 @@ export class ScatterAxisLabels {
       ? String(thousands)
       : thousands.toLocaleString('es-PE', { maximumFractionDigits: 1 });
 
-    return `${abbreviated}mil hab.`;
+    return `${abbreviated}mil hab`;
   }
 }

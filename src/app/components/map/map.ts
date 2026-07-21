@@ -454,7 +454,7 @@ export class MapComponent implements OnInit, OnDestroy {
     if (!topic) {
       const year = this.mapState.mapState$().filters['population']['year'] ?? 2024;
       const pop = this.dataState.getTotalPopulation(year);
-      return pop ? `${Math.round(pop).toLocaleString('en-US')} hab.` : '';
+      return pop ? `${Math.round(pop).toLocaleString('en-US')} hab` : '';
     }
     if (topic === 'population') return '';
     const filter = this.mapState.getActiveFilter();
