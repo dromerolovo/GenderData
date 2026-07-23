@@ -1,12 +1,13 @@
 import { Component, ElementRef, ViewChild, AfterViewInit } from '@angular/core';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { TranslocoPipe } from '@jsverse/transloco';
 
 gsap.registerPlugin(ScrollTrigger);
 
 @Component({
   selector: 'app-statement',
-  imports: [],
+  imports: [TranslocoPipe],
   templateUrl: './statement.html',
   styleUrl: './statement.scss',
 })

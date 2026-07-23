@@ -35,18 +35,18 @@ export const TOPICS = {
         label: 'Métrica',
         options: [
           { label: 'Casos', value: 'incidences' },
-          { label: 'Por cada 100,000 hab.', value: 'perHundredThousand' },
+          { label: 'Por cada 100,000 hab', value: 'perHundredThousand' },
         ],
       },
       ageGroup: {
         key: 'ageGroup',
         label: 'Grupo de Edad',
         options: [
-          { label: 'Todas las edades', value: 'all' },
-          { label: 'De 0 a 17 años', value: 'until17' },
+          { label: '0-17 años', value: 'until17' },
           { label: '18-29 años', value: 'from18to29' },
           { label: '30-59 años', value: 'from30to59' },
           { label: '60 + años', value: 'from60plus' },
+          { label: 'Todas las edades', value: 'all' },
         ],
         optionFilter: {
           dependsOnKey: 'metric',
@@ -86,7 +86,7 @@ export const TOPICS = {
         key: 'ageGroup',
         label: 'Grupo de Edad',
         options: [
-          { label: 'De 0 a 14 años', value: 'until14' },
+          { label: '10-14 años', value: 'until14' },
           { label: '15-19 años', value: 'from15to19' },
           { label: 'Todas las edades', value: 'all' }
         ],
@@ -132,8 +132,8 @@ export const TOPICS = {
         key: 'ageGroup',
         label: 'Grupo de Edad',
         options: [
-          {label: 'De 0 a 17 años', value: 'lessThan17'},
-          { label: 'De 18 a 59 años', value: 'from18to59' },
+          {label: '0-17 años', value: 'lessThan17'},
+          { label: '18-59 años', value: 'from18to59' },
           { label: '60 + años', value: 'moreThan60'},
           {label: 'Todas las edades', value: 'all'},
         ],
@@ -261,6 +261,18 @@ export function buildDefaultFilter(topic: TopicKey): Record<string, any> {
 
 export function getTopicBySlug(slug: string): TopicKey | undefined {
   return (Object.keys(TOPICS) as TopicKey[]).find(key => TOPICS[key].routeSlug === slug);
+}
+
+export function getTopicLabelKey(topic: TopicKey): string {
+  return `topics.${topic}.label`;
+}
+
+export function getFilterLabelKey(filterKey: string): string {
+  return `filters.${filterKey}.label`;
+}
+
+export function getOptionLabelKey(filterKey: string, value: string | number): string {
+  return `filters.${filterKey}.options.${value}`;
 }
 
 export function getEffectiveOptions(

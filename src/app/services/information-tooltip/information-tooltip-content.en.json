@@ -1,0 +1,37 @@
+{
+  "scatter": [
+    { "key": "xAxis", "label": "X axis", "content": "Indicates the value of the variable represented on the horizontal axis." },
+    { "key": "yAxis", "label": "Y axis", "content": "Indicates the value of the variable represented on the vertical axis." },
+    { "key": "pointSize", "label": "Point size", "content": "Represents the relative magnitude of the selected indicator." }
+  ],
+  "map": [
+    { "key": "rate", "label": "Rate", "content": "Number of cases per 100,000 inhabitants in the selected period." },
+    { "key": "nationalRate", "label": "National Rate", "content": "National average of the selected indicator for the year." }
+  ],
+  "scatter-legend": [
+    { "key": "", "label": "", "content": "Each bubble represents a department. Its position shows the relationship between the indicators, revealing patterns and possible correlations. The bubble size represents its population." }
+  ],
+  "scatter-comparison": [
+    { "key": "", "label": "", "content": "Choose two indicators to explore whether a relationship exists between them. Each bubble represents a department." }
+  ],
+  "metric": [
+    { "key": "cases", "label": "Cases", "content": "Total number of incidents recorded." },
+    { "key": "rate", "label": "Per 100,000/1,000 inhabitants", "content": "Adjusts cases to population size, as if every department had the same number of inhabitants, allowing a fairer comparison of incidence." }
+  ],
+  "indicators": [
+    { "key": "human-trafficking", "label": "Human Trafficking", "content": "Human trafficking reports recorded in the State's administrative systems.\nSource: Ministry of the Interior and Ministry of Justice.\nCompiled by: INEI." },
+    { "key": "teenage-pregnancy", "label": "Teenage Pregnancy", "content": "Births to adolescent mothers recorded by department.\nSource: Ministry of Health and Ministry of the Interior.\nCompiled by: INEI." },
+    { "key": "rape", "label": "Rape", "content": "Rape cases attended at Women's Emergency Centers (CEM).\nSource: Warmi Ñan National Program – MIMP" },
+    { "key": "feminicide", "label": "Femicide", "content": "Femicide cases recorded at the department level.\nSource: MIMP, PNP, and Public Prosecutor's Office.\nCompiled by: INEI." }
+  ],
+  "indicators-regional-cases": [
+    { "key": "cases", "label": "Cases", "content": "Number of cases recorded in the department for the selected year" },
+    { "key": "percentOfNational", "label": "% of national total", "content": "Shows what proportion of the country's cases are concentrated in this department, revealing where the problem is concentrated." },
+    { "key": "nationalRanking", "label": "National ranking:", "content": "Position among the 25 departments by number of cases (1 = most cases)." }
+  ],
+  "indicators-regional-rates": [
+    { "key": "rate", "label": "Per 100,000/1,000 inhabitants", "content": "Adjusts cases to population size, as if every department had the same number of inhabitants, allowing a fairer comparison of incidence." },
+    { "key": "vsPeru", "label": "Versus Peru", "content": "Shows whether the department's rate is above or below the national rate for the same year, to identify where the problem is more severe." },
+    { "key": "nationalRanking", "label": "National ranking", "content": "Position among the 25 departments by rate (1 = highest rate)" }
+  ]
+}

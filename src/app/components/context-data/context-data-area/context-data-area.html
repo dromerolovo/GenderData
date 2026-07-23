@@ -1,11 +1,9 @@
-@if (insights()) {
-  @for (entry of insights()!; track $index) {
-    <app-context-data-insight
-      [dataHighlight]="entry.data.dataHighlight"
-      [description]="entry.data.description"
-      [values]="entry.data.values"
-      [years]="entry.data.years"
-      [variant]="entry.variant">
-    </app-context-data-insight>
-  }
+<p class="heading-small context-data-area__title">{{ 'contextData.contextPrefix' | transloco }} / {{ activeTopicLabel }}</p>
+
+@if (insights.length) {
+  <div class="context-data-area__list">
+    @for (insight of insights; track $index) {
+      <app-context-data-insight [insight]="insight"></app-context-data-insight>
+    }
+  </div>
 }

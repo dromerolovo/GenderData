@@ -1,4 +1,4 @@
-import { Component, Input, ViewChild, ElementRef } from '@angular/core';
+import { Component, Input, ViewChild, ElementRef, inject } from '@angular/core';
 import { NgStyle } from '@angular/common';
 import {
   InformationTooltipContentBuilder,
@@ -13,8 +13,10 @@ import {
   styleUrl: './information-tooltip.scss',
 })
 export class InformationTooltip {
+  private contentBuilder = inject(InformationTooltipContentBuilder);
+
   @Input({ required: true }) tooltipType!: InformationTooltipType;
-  @Input() filterLabel?: string;
+  @Input() filterKey?: string | null;
   @Input() width?: number;
   @Input() direction: 'right' | 'left' = 'right';
   @ViewChild('icon') iconRef!: ElementRef<HTMLImageElement>;
@@ -23,10 +25,9 @@ export class InformationTooltip {
   panelStyle: Record<string, string> = {};
 
   get entries(): TooltipEntry[] {
-    const all = InformationTooltipContentBuilder.getContent(this.tooltipType);
-    if (!this.filterLabel) return all;
-    const lower = this.filterLabel.toLowerCase();
-    return all.filter(e => e.label.toLowerCase() === lower);
+    const all = this.contentBuilder.getContent(this.tooltipType);
+    if (!this.filterKey) return all;
+    return all.filter(e => e.key === this.filterKey);
   }
 
   get hasEntries(): boolean {

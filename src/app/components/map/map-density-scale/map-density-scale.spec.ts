@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { MapDensityScale } from './map-density-scale';
+import { provideTranslocoTesting } from '../../../testing/provide-transloco-testing';
 
 describe('MapDensityScale', () => {
   let component: MapDensityScale;
@@ -8,7 +9,8 @@ describe('MapDensityScale', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [MapDensityScale]
+      imports: [MapDensityScale],
+      providers: [provideTranslocoTesting()]
     })
     .compileComponents();
 

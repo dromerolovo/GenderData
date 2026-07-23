@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { DepartmentsFilter } from './departments-filter';
+import { provideTranslocoTesting } from '../../../testing/provide-transloco-testing';
 
 describe('DepartmentsFilter', () => {
   let component: DepartmentsFilter;
@@ -8,7 +9,8 @@ describe('DepartmentsFilter', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [DepartmentsFilter]
+      imports: [DepartmentsFilter],
+      providers: [provideTranslocoTesting()]
     })
     .compileComponents();
 

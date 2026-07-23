@@ -5,18 +5,22 @@ import { NzIconModule } from 'ng-zorro-antd/icon';
 import { NzSelectModule } from 'ng-zorro-antd/select';
 import { ScatterState } from '../../../services/state/scatter-state/scatter-state';
 import { FilterDescriptor } from '../../../types/FilterTypes';
-import { TOPICS, getAllYears, topicHasYear, getTopicLabel, getEffectiveOptions, TopicKey } from '../../../core/ssot/topics';
+import { TOPICS, getAllYears, topicHasYear, getTopicLabel, getEffectiveOptions, getTopicLabelKey, getFilterLabelKey, getOptionLabelKey, TopicKey } from '../../../core/ssot/topics';
 import { Option } from '../../../types/FilterTypes';
 import { GenderSwitcher } from '../../common/gender-switcher/gender-switcher';
 import { InformationTooltip } from '../../common/information-tooltip/information-tooltip';
+import { TranslocoPipe } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-comparison-section',
-  imports: [CommonModule, FormsModule, NzIconModule, NzSelectModule, GenderSwitcher, InformationTooltip],
+  imports: [CommonModule, FormsModule, NzIconModule, NzSelectModule, GenderSwitcher, InformationTooltip, TranslocoPipe],
   templateUrl: './comparison-section.html',
   styleUrl: './comparison-section.scss',
 })
 export class ComparisonSection implements OnInit {
+  protected readonly getTopicLabelKey = getTopicLabelKey;
+  protected readonly getFilterLabelKey = getFilterLabelKey;
+  protected readonly getOptionLabelKey = getOptionLabelKey;
   private static readonly COLLAPSE_BREAKPOINT = 1400;
   sectionVisible = true;
   sectionVisibleChange = output<boolean>();

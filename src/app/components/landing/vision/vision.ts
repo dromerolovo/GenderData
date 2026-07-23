@@ -1,23 +1,27 @@
-import { Component, ElementRef, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, ElementRef, ViewChild, AfterViewInit, inject } from '@angular/core';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 
 gsap.registerPlugin(ScrollTrigger);
 
 @Component({
   selector: 'app-vision',
-  imports: [],
+  imports: [TranslocoPipe],
   templateUrl: './vision.html',
   styleUrl: './vision.scss',
 })
 export class Vision implements AfterViewInit {
   @ViewChild('section') sectionRef!: ElementRef<HTMLElement>;
+  private transloco = inject(TranslocoService);
 
-  cards = [
-    { num: '01', title: 'Agregar nuevos indicadores', desc: 'Incorporaremos más datos de contexto para entender cómo se intensifican las desigualdades en poblaciones históricamente subrepresentadas.', cls: 'c1' },
-    { num: '02', title: 'Ampliación territorial', desc: 'Ampliaremos el análisis de data y el alcance de la plataforma a América Latina, revelando patrones continentales que antes no se veían.', cls: 'c2' },
-    { num: '03', title: 'Difusión', desc: 'Pondremos al servicio de organizaciones, activistas, periodistas y tomadoras de decisión que impulsan cambios hacia la igualdad de género.', cls: 'c3' },
-  ];
+  get cards() {
+    return [
+      { num: '01', title: this.transloco.translate('home.vision.card1.title'), desc: this.transloco.translate('home.vision.card1.desc'), cls: 'c1' },
+      { num: '02', title: this.transloco.translate('home.vision.card2.title'), desc: this.transloco.translate('home.vision.card2.desc'), cls: 'c2' },
+      { num: '03', title: this.transloco.translate('home.vision.card3.title'), desc: this.transloco.translate('home.vision.card3.desc'), cls: 'c3' },
+    ];
+  }
 
   ngAfterViewInit(): void {
     const el = this.sectionRef.nativeElement;

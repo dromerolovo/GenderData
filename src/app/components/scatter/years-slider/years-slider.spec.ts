@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { YearsSlider } from './years-slider';
+import { provideTranslocoTesting } from '../../../testing/provide-transloco-testing';
 
 describe('YearsSlider', () => {
   let component: YearsSlider;
@@ -8,7 +9,8 @@ describe('YearsSlider', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [YearsSlider]
+      imports: [YearsSlider],
+      providers: [provideTranslocoTesting()]
     })
     .compileComponents();
 

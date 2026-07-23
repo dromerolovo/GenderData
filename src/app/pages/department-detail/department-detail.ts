@@ -7,10 +7,11 @@ import { MapState } from '../../services/state/map-state/map-state';
 import { ContextDataRegionalArea } from '../../components/context-data-regional/context-data-regional-area/context-data-regional-area';
 import { TOPICS, TopicKey, getEffectiveOptions } from '../../core/ssot/topics';
 import { FilterDescriptor } from '../../types/FilterTypes';
+import { TranslocoPipe } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-department-detail',
-  imports: [MapComponent, FormsModule, NzRadioModule, NzSelectModule, ContextDataRegionalArea],
+  imports: [MapComponent, FormsModule, NzRadioModule, NzSelectModule, ContextDataRegionalArea, TranslocoPipe],
   templateUrl: './department-detail.html',
   styleUrls: ['./department-detail.scss'],
 })
@@ -88,7 +89,6 @@ export class DepartmentDetail implements OnInit {
     this.selectedDepartment = existing ?? '';
     this.applyDefaultAgeGroupToRegionalTopics();
     if (existing) {
-      this.applyDefaultYearToRegionalTopics();
       this.applyMetricToRegionalTopics(this.selectedMetric);
     } else {
       this.mapState.setSelectedDepartment(null);

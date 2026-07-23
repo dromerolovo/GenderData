@@ -1,18 +1,8 @@
 <div [class]="cardClass">
-  <span [class]="labelClass">{{ highlightMain }}@if (highlightSuffix) {<span class="insight-label-suffix">{{ highlightSuffix }}</span>}</span>
-  <p class="insight-description">{{ description }}</p>
-  <div class="insight-chart">
-    <div class="bars-area">
-      @for (height of barHeights; track $index) {
-        <div class="bar-column">
-          <div [class]="barClass" [style.height.%]="height"></div>
-        </div>
-      }
-    </div>
-    <div class="bars-labels">
-      @for (year of years; track $index) {
-        <span class="bar-label">{{ year }}</span>
-      }
-    </div>
+  <span [class]="metricClass">{{ insight.primaryMetric }}</span>
+  <div class="insight-card__body">
+    <p class="insight-description">{{ insight.description }}</p>
+    <p class="insight-source">{{ 'contextData.source' | transloco }}: {{ insight.source }}</p>
   </div>
+  <div [class]="dividerClass"></div>
 </div>

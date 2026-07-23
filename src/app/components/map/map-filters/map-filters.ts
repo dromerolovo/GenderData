@@ -7,22 +7,27 @@ import { NzRadioModule } from 'ng-zorro-antd/radio';
 import { NzSelectModule } from 'ng-zorro-antd/select';
 import { FormsModule } from '@angular/forms';
 import { MapState } from '../../../services/state/map-state/map-state';
-import { TOPICS, getEffectiveOptions, getTopicLabel, TopicKey } from '../../../core/ssot/topics';
+import { TOPICS, getEffectiveOptions, getTopicLabel, getTopicLabelKey, getFilterLabelKey, getOptionLabelKey, TopicKey } from '../../../core/ssot/topics';
 import { FilterDescriptor, Option } from '../../../types/FilterTypes';
 import { GenderSwitcher } from '../../common/gender-switcher/gender-switcher';
 import { InformationTooltip } from '../../common/information-tooltip/information-tooltip';
+import { TranslocoPipe } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-map-filters',
-  imports: [CommonModule, NzCardModule, NzButtonModule, NzIconModule, NzRadioModule, NzSelectModule, FormsModule, GenderSwitcher, InformationTooltip],
+  imports: [CommonModule, NzCardModule, NzButtonModule, NzIconModule, NzRadioModule, NzSelectModule, FormsModule, GenderSwitcher, InformationTooltip, TranslocoPipe],
   templateUrl: './map-filters.html',
   styleUrl: './map-filters.scss',
 })
 export class MapFilters implements OnInit {
-  private static readonly COLLAPSE_BREAKPOINT = 1400;
+  private static readonly COLLAPSE_BREAKPOINT = 1250;
   public mapState = inject(MapState);
   private platformId = inject(PLATFORM_ID);
   filtersVisible = true;
+
+  protected readonly getTopicLabelKey = getTopicLabelKey;
+  protected readonly getFilterLabelKey = getFilterLabelKey;
+  protected readonly getOptionLabelKey = getOptionLabelKey;
 
   availableTopics = computed(() =>
     (Object.keys(TOPICS) as TopicKey[])

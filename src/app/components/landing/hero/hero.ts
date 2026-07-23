@@ -1,20 +1,24 @@
-import { Component, ElementRef, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, ElementRef, ViewChild, AfterViewInit, inject } from '@angular/core';
 import { gsap } from 'gsap';
 import { PixelateHero } from '../pixelate-hero/pixelate-hero';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-hero',
-  imports: [PixelateHero],
+  imports: [PixelateHero, TranslocoPipe],
   templateUrl: './hero.html',
   styleUrl: './hero.scss',
 })
 export class Hero implements AfterViewInit {
   @ViewChild('container') containerRef!: ElementRef<HTMLElement>;
+  private transloco = inject(TranslocoService);
 
-  lines = [
-    'Visibilizamos la desigualdad de género',
-    'con datos para transformarla.',
-  ];
+  get lines(): string[] {
+    return [
+      this.transloco.translate('home.hero.line1'),
+      this.transloco.translate('home.hero.line2'),
+    ];
+  }
 
   ngAfterViewInit(): void {
     const el = this.containerRef.nativeElement;

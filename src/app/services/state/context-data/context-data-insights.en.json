@@ -1,0 +1,23 @@
+[
+  {
+    "primaryMetric": "89%",
+    "description": "In Peru, 89% of victims in human trafficking reports are women. 42% of them are minors.",
+    "source": "PNP – INEI 2024",
+    "topic": "human-trafficking",
+    "variant": 1
+  },
+  {
+    "primaryMetric": "2/day",
+    "description": "On average, 2 cases of human trafficking are reported every day in Peru.",
+    "source": "PNP – INEI 2024",
+    "topic": "human-trafficking",
+    "variant": 3
+  },
+  {
+    "primaryMetric": "669",
+    "description": "In 2024, the highest number of human trafficking reports since 2019 was recorded: 669 cases.",
+    "source": "PNP – INEI, 2019 – 2024",
+    "topic": "human-trafficking",
+    "variant": 2
+  }
+]

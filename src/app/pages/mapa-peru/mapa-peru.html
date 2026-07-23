@@ -1,17 +1,19 @@
 <div class="page-container">
-  <h1 class="page-title">Explora un indicador</h1>
-  <p class="body-small">Visualiza su comportamiento en detalle por departamento.</p>
+  <h1 class="page-title">{{ 'mapaPeru.title' | transloco }}</h1>
+  <p class="body-small">{{ 'mapaPeru.subtitle' | transloco }}</p>
   <div class="content-area">
-    <div class="filter-area" [class.filter-area--compressed]="!hasActiveTopic">
+    <div class="filter-area" [class.filter-area--compressed]="!hasActiveTopic" [class.filter-area--open]="filtersRef.filtersVisible">
       <div class="filter-area__scroll">
-        <app-map-filters></app-map-filters>
+        <app-map-filters #filtersRef></app-map-filters>
       </div>
     </div>
     <div class="right-column">
-      <div class="map-area">
-        <app-map></app-map>
+      <div class="right-column__scroll" #scrollContainer>
+        <div class="map-area" #mapArea>
+          <app-map></app-map>
+        </div>
+        <app-context-data-area #insightsSection class="extra-area"></app-context-data-area>
       </div>
-      <app-context-data-area class="extra-area"></app-context-data-area>
     </div>
   </div>
 </div>

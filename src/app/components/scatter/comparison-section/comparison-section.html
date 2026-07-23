@@ -11,7 +11,7 @@
 	<div class="section-body">
 		<div class="section-header">
 			<div class="section-header__title-row">
-				<p class="heading-small heading-card">Seleccione dos indicadores</p>
+				<p class="heading-small heading-card">{{ 'comparison.selectTwoIndicators' | transloco }}</p>
 				<app-information-tooltip tooltipType="scatter-comparison" [width]="500"/>
 			</div>
 			<!-- <button (click)="processFilters()" class="btn-primary">Comparar</button> -->
@@ -36,7 +36,7 @@
 
 			<div class="comparison-card card-spacing" [class.collapsed]="cardACollapsed">
 				<div class="card-header" (click)="cardACollapsed = !cardACollapsed">
-					<span class="card-title">Indicador 1</span>
+					<span class="card-title">{{ 'comparison.indicator1' | transloco }}</span>
 					<span class="collapse-icon" [class.rotated]="!cardACollapsed">&#9662;</span>
 				</div>
 				<div class="card-body" *ngIf="!cardACollapsed">
@@ -47,8 +47,8 @@
 							(nzOpenChange)="topicAOpen = $event"
 							[ngModel]="selectedTopicA()"
 							(ngModelChange)="onTopicAChange($event)"
-							nzPlaceHolder="Selecciona temática">
-							<nz-option *ngFor="let topic of availableTopics()" [nzValue]="topic.value" [nzLabel]="topic.label"></nz-option>
+							[nzPlaceHolder]="'comparison.selectTopicPlaceholder' | transloco">
+							<nz-option *ngFor="let topic of availableTopics()" [nzValue]="topic.value" [nzLabel]="getTopicLabelKey(topic.value) | transloco"></nz-option>
 						</nz-select>
 					</div>
 
@@ -58,7 +58,7 @@
 							class="filter-group"
 							[class.filter-group--gender]="isGenderFilter(filter.key)">
 							<label class="filter-label--sub" [class.filter-label--gender-inline]="isGenderFilter(filter.key)">
-								{{ filter.label }}
+								{{ getFilterLabelKey(filter.key) | transloco }}
 							</label>
 							@if (isGenderFilter(filter.key)) {
 								<app-gender-switcher
@@ -76,7 +76,7 @@
 									(nzOpenChange)="onFilterOpenChange('A', filter.key, $event)"
 									[ngModel]="filtersA[filter.key]"
 									(ngModelChange)="onFilterChange('A', filter.key, $event)">
-									<nz-option *ngFor="let opt of getEffectiveOptionsFor('A', filter.key)" [nzValue]="opt.value" [nzLabel]="opt.label"></nz-option>
+									<nz-option *ngFor="let opt of getEffectiveOptionsFor('A', filter.key)" [nzValue]="opt.value" [nzLabel]="getOptionLabelKey(filter.key, opt.value) | transloco"></nz-option>
 								</nz-select>
 							}
 							<div *ngIf="!last" class="filter-group-divider"></div>
@@ -87,7 +87,7 @@
 
 			<div class="comparison-card card-spacing" [class.collapsed]="cardBCollapsed">
 				<div class="card-header" (click)="cardBCollapsed = !cardBCollapsed">
-					<span class="card-title">Indicador 2</span>
+					<span class="card-title">{{ 'comparison.indicator2' | transloco }}</span>
 					<span class="collapse-icon" [class.rotated]="!cardBCollapsed">&#9662;</span>
 				</div>
 				<div class="card-body" *ngIf="!cardBCollapsed">
@@ -98,8 +98,8 @@
 							(nzOpenChange)="topicBOpen = $event"
 							[ngModel]="selectedTopicB()"
 							(ngModelChange)="onTopicBChange($event)"
-							nzPlaceHolder="Selecciona temática">
-							<nz-option *ngFor="let topic of availableTopics()" [nzValue]="topic.value" [nzLabel]="topic.label"></nz-option>
+							[nzPlaceHolder]="'comparison.selectTopicPlaceholder' | transloco">
+							<nz-option *ngFor="let topic of availableTopics()" [nzValue]="topic.value" [nzLabel]="getTopicLabelKey(topic.value) | transloco"></nz-option>
 						</nz-select>
 					</div>
 
@@ -109,7 +109,7 @@
 							class="filter-group"
 							[class.filter-group--gender]="isGenderFilter(filter.key)">
 							<label class="filter-label--sub" [class.filter-label--gender-inline]="isGenderFilter(filter.key)">
-								{{ filter.label }}
+								{{ getFilterLabelKey(filter.key) | transloco }}
 							</label>
 							@if (isGenderFilter(filter.key)) {
 								<app-gender-switcher
@@ -127,7 +127,7 @@
 									(nzOpenChange)="onFilterOpenChange('B', filter.key, $event)"
 									[ngModel]="filtersB[filter.key]"
 									(ngModelChange)="onFilterChange('B', filter.key, $event)">
-									<nz-option *ngFor="let opt of getEffectiveOptionsFor('B', filter.key)" [nzValue]="opt.value" [nzLabel]="opt.label"></nz-option>
+									<nz-option *ngFor="let opt of getEffectiveOptionsFor('B', filter.key)" [nzValue]="opt.value" [nzLabel]="getOptionLabelKey(filter.key, opt.value) | transloco"></nz-option>
 								</nz-select>
 							}
 							<div *ngIf="!last" class="filter-group-divider"></div>

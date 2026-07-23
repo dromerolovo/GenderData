@@ -49,6 +49,7 @@
   overflow: hidden;
   background: $color-light-background;
   transition: all .3s;
+  cursor: pointer;
 }
 
 .logo-icon {
@@ -107,6 +108,39 @@ nz-header {
 
   &:hover {
     color: $color-primary;
+  }
+}
+
+.lang-switcher {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  button {
+    border: none;
+    background: transparent;
+    padding: 4px 6px;
+    font-family: $font-family-base;
+    font-size: 12px;
+    font-weight: $font-weight-light;
+    color: $text-color;
+    cursor: pointer;
+    transition: color 0.2s;
+    outline: none;
+
+    &:hover {
+      color: $color-primary;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $color-primary;
+      outline-offset: 2px;
+    }
+
+    &.active {
+      color: $color-primary;
+      font-weight: 600;
+    }
   }
 }
 
@@ -245,4 +279,67 @@ h1.logo {
   font-weight: 450 !important;
   color: $color-purple-900 !important;
 
+}
+
+.global-scroll-cue {
+  position: fixed;
+  transform: translate(-50%, -50%);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.global-scroll-cue__button {
+  width: 70px;
+  height: 70px;
+  position: relative;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+  pointer-events: auto;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 16px;
+    border-radius: 999px;
+    background: #ece9f1;
+    z-index: 1;
+  }
+
+  &:hover {
+    transform: translateY(1px);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-purple-500;
+    outline-offset: 2px;
+  }
+}
+
+.global-scroll-cue__button-inner {
+  width: 30px;
+  height: 30px;
+  position: relative;
+  z-index: 2;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+
+  img {
+    width: 16px;
+    height: 16px;
+    display: block;
+  }
 }

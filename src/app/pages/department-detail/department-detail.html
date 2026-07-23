@@ -1,17 +1,17 @@
 <div class="page-container">
-    <h1 class="page-title">Perfil Departamental</h1>
-    <p class="body-small">Visualiza los principales indicadores en simultáneo.</p>
+    <h1 class="page-title">{{ 'departmentDetail.title' | transloco }}</h1>
+    <p class="body-small">{{ 'departmentDetail.subtitle' | transloco }}</p>
     <div class="content-area" [class.content-area--empty]="!hasSelectedDepartment" [class.content-area--transitioning]="isTransitioning">
         <div class="filter-column" (scroll)="closeDepartmentDropdown()">
         <div class="filter-area" [class.filter-area--compressed]="!hasSelectedDepartment" (scroll)="closeDepartmentDropdown()">
             <div class="filter-area__scroll" (scroll)="closeDepartmentDropdown()">
-                <p class="heading-small heading-card">Seleccione un departamento</p>
+                <p class="heading-small heading-card">{{ 'departmentDetail.selectDepartment' | transloco }}</p>
                 <hr class="filter-divider">
-                <label class="filter-label filter-label--heading" for="department">Departamento</label>
+                <label class="filter-label filter-label--heading" for="department">{{ 'departmentDetail.departmentLabel' | transloco }}</label>
                 <div class="dropdown">
                     <nz-select [nzOptionHeightPx]="40" [nzOpen]="departmentSelectOpen" (nzOpenChange)="departmentSelectOpen = $event"
                         [ngModel]="selectedDepartment" (ngModelChange)="onDepartmentChange($event)"
-                        nzPlaceHolder="Selecciona un departamento">
+                        [nzPlaceHolder]="'departmentDetail.selectDepartmentPlaceholder' | transloco">
                         @for (dept of departments; track dept.value) {
                             <nz-option [nzValue]="dept.value" [nzLabel]="dept.label"></nz-option>
                         }
@@ -20,13 +20,13 @@
 
                 @if (hasSelectedDepartment) {
                   <div class="metric-row">
-                      <p class="heading-small heading-card">{{ selectedDepartment }} / Indicadores</p>
+                      <p class="heading-small heading-card">{{ selectedDepartment }} / {{ 'departmentDetail.indicatorsSuffix' | transloco }}</p>
                       <nz-radio-group
                           [ngModel]="selectedMetric"
                           (ngModelChange)="onMetricChange($event)"
                           class="filter-radio-group metric-radio-group">
-                          <label nz-radio nzValue="cases">Casos</label>
-                          <label nz-radio nzValue="rate">Tasa</label>
+                          <label nz-radio nzValue="cases">{{ 'map.tooltip.cases' | transloco }}</label>
+                          <label nz-radio nzValue="rate">{{ 'map.tooltip.rate' | transloco }}</label>
                       </nz-radio-group>
                   </div>
 

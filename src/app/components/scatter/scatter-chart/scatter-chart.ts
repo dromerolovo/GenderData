@@ -1,8 +1,9 @@
 import { Component, OnDestroy, ElementRef, ViewChild, AfterViewInit, inject, effect, ChangeDetectorRef } from '@angular/core';
 import { Chart, registerables, Scale, LinearScale, CartesianScaleOptions, ChartEvent } from 'chart.js';
 import { ScatterState, DepartmentScatterPoint, ReferenceLogAdjustment, AxisRange } from '../../../services/state/scatter-state/scatter-state';
-import { TOPICS, TopicKey } from '../../../core/ssot/topics';
+import { TOPICS, TopicKey, getTopicLabelKey } from '../../../core/ssot/topics';
 import { InformationTooltip } from '../../common/information-tooltip/information-tooltip';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 
 Chart.register(...registerables);
 
@@ -21,11 +22,12 @@ interface ScatterPointTooltipData {
 
 @Component({
   selector: 'app-scatter-chart',
-  imports: [InformationTooltip],
+  imports: [InformationTooltip, TranslocoPipe],
   templateUrl: './scatter-chart.html',
   styleUrl: './scatter-chart.scss',
 })
 export class ScatterChart implements AfterViewInit, OnDestroy {
+  private transloco = inject(TranslocoService);
   private static readonly AXIS_PADDING_FRACTION = 0.12;
   private static readonly FONT_FAMILY_BASE = '"Plus Jakarta Sans", sans-serif';
   private static readonly X_AXIS_RESERVED_HEIGHT = 72;
@@ -634,8 +636,8 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
     return {
       department: point.department,
       year,
-      indicatorALabel: TOPICS[indicatorATopic].label,
-      indicatorBLabel: TOPICS[indicatorBTopic].label,
+      indicatorALabel: this.transloco.translate(getTopicLabelKey(indicatorATopic)),
+      indicatorBLabel: this.transloco.translate(getTopicLabelKey(indicatorBTopic)),
       indicatorAValue: this.formatMetricValue(xRaw, metricA),
       indicatorBValue: this.formatMetricValue(yRaw, metricB),
       indicatorAPeruAverage: this.formatAverageValue(xAverage, metricA),
@@ -661,13 +663,14 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
   }
 
   private formatMetricValue(value: number, metric: string | undefined): string {
+    const inhabitants = this.transloco.translate('common.inhabitants');
     if (metric === 'perHundredThousand') {
-      return `${value.toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 2 })} / Cada 100mil hab.`;
+      return `${value.toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 2 })} / 100k ${inhabitants}`;
     }
     if (metric === 'perThousand') {
-      return `${value.toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 2 })} / Cada 1mil hab.`;
+      return `${value.toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 2 })} / 1k ${inhabitants}`;
     }
-    return `${Math.round(value).toLocaleString()} casos`;
+    return `${Math.round(value).toLocaleString()} ${this.transloco.translate('comparison.casesUnit')}`;
   }
 
   private formatAverageValue(value: number, metric: string | undefined): string {

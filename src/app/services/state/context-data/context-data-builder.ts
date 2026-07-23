@@ -1,33 +1,22 @@
-import { Injectable, signal, inject, PLATFORM_ID } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
+import { TranslocoService } from '@jsverse/transloco';
 import { MapState } from '../map-state/map-state';
-import { DataState } from '../data-state/data-state';
-import { ContextDataInsight, ContextDataInsightType } from './context-insight-providers/context-data-insight';
-import { CasesPerDayInsightProvider, FiveYearInsightProvider } from './context-insight-providers/context-data-insight-providers';
-
+import { ContextDataInsight } from './context-data-insight';
+import insightsDataEs from './context-data-insights.es.json';
+import insightsDataEn from './context-data-insights.en.json';
 
 @Injectable({
   providedIn: 'root',
 })
 export class ContextDataBuilder {
-    private mapState = inject(MapState);
-    private dataState = inject(DataState);
+  private mapState = inject(MapState);
+  private transloco = inject(TranslocoService);
 
-    buildContextDataInsight(type: ContextDataInsightType): ContextDataInsight {
-        switch (type) {
-            case 'five-year-growth':
-                {
-                    const provider = new FiveYearInsightProvider(this.mapState, this.dataState);
-                    return provider.getInsight();
-                }
+  getInsights(): ContextDataInsight[] {
+    const topic = this.mapState.mapState$().activeTopicKey;
+    if (!topic) return [];
 
-            case 'cases-per-hour':
-                {
-                    const provider = new CasesPerDayInsightProvider(this.mapState, this.dataState);
-                    return provider.getInsight();
-                }
-
-            default:
-                throw new Error(`Unsupported context data insight type: ${type}`);
-        }
-    }
+    const insightsData = this.transloco.getActiveLang() === 'en' ? insightsDataEn : insightsDataEs;
+    return (insightsData as ContextDataInsight[]).filter(insight => insight.topic === topic);
+  }
 }

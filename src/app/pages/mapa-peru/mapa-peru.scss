@@ -4,6 +4,7 @@
   max-width: 1400px;
   margin: 0 auto;
   padding-bottom: 24px;
+  position: relative;
 }
 
 .breadcrumb {
@@ -16,9 +17,7 @@
   font-size: 32px;
   font-weight: 600;
   color: rgba(255, 255, 255, 0.85);
-  margin: 0 0 24px 0;
-  padding-bottom: 16px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  margin: 0;
 }
 
 .content-area {
@@ -47,13 +46,17 @@
 }
 
 .right-column {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  overflow-y: auto;
-  padding-right: 4px;
   align-self: stretch;
   height: calc(100vh - 215px);
+}
+
+.right-column__scroll {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  padding-right: 4px;
+  height: 100%;
 
   &::-webkit-scrollbar {
     width: 10px;
@@ -84,13 +87,39 @@
   box-shadow: 0 4px 24px rgba(139, 10, 245, 0.08), 0 1px 4px rgba(139, 10, 245, 0.04);
   border-radius: 12px;
   overflow: hidden;
-  height: calc(100vh - 215px);
+  height: calc(100vh - 250px);
   flex-shrink: 0;
 }
 
 .extra-area {
-  height: 360px;
   flex-shrink: 0;
+}
+
+@media (max-width: 1250px) {
+  .content-area {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-area {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: auto;
+    z-index: 1100;
+    width: fit-content;
+    height: fit-content;
+    max-height: calc(100vh - 231px);
+    transition: none;
+
+    &__scroll {
+      max-height: calc(100vh - 263px);
+      overflow-y: auto;
+    }
+
+    &--open {
+      width: min(320px, calc(100vw - 32px));
+    }
+  }
 }
 
 .density-area {
@@ -102,5 +131,5 @@
 }
 
 .body-small {
-  margin-bottom: 20px !important;
+  margin-bottom: 20.5px !important;
 }

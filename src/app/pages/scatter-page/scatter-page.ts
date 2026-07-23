@@ -6,12 +6,12 @@ import { YearsSlider } from '../../components/scatter/years-slider/years-slider'
 import { DepartmentsFilter } from '../../components/scatter/departments-filter/departments-filter';
 import { ScatterAxisLabels } from '../../components/scatter/scatter-axis-labels/scatter-axis-labels';
 import { DataState } from '../../services/state/data-state/data-state';
-import { MapState } from '../../services/state/map-state/map-state';
 import { ScatterState } from '../../services/state/scatter-state/scatter-state';
+import { TranslocoPipe } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-scatter-page',
-  imports: [CommonModule, ComparisonSection, ScatterChart, YearsSlider, DepartmentsFilter, ScatterAxisLabels],
+  imports: [CommonModule, ComparisonSection, ScatterChart, YearsSlider, DepartmentsFilter, ScatterAxisLabels, TranslocoPipe],
   templateUrl: './scatter-page.html',
   styleUrl: './scatter-page.scss',
 })
@@ -28,13 +28,11 @@ export class ScatterPage {
   private transitionProgress = 0;
 
   private dataState = inject(DataState);
-  private mapState = inject(MapState);
   private scatterState = inject(ScatterState);
   private zone = inject(NgZone);
 
   get totalPopulation(): number | null {
-    const year = this.mapState.getActiveFilter()['year'] ?? 2024;
-    return this.dataState.getTotalPopulation(year);
+    return this.dataState.getTotalPopulation(this.currentScatterYear);
   }
 
   get currentScatterYear(): number {

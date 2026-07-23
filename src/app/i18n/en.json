@@ -1,0 +1,227 @@
+{
+  "nav": {
+    "logo": "GenderData",
+    "home": "Home",
+    "indicators": "Indicators",
+    "regionalProfile": "Regional Profile",
+    "comparison": "Comparison",
+    "methodology": "Methodology"
+  },
+  "header": {
+    "aboutUs": "About Us",
+    "genderInequality": "Gender Inequality",
+    "joinUs": "Join Us"
+  },
+  "common": {
+    "peru": "Peru",
+    "inhabitants": "inhabitants"
+  },
+  "map": {
+    "tooltip": {
+      "rate": "Rate",
+      "nationalRate": "National Rate",
+      "cases": "Cases",
+      "average": "Average",
+      "hint": "Double-click to drill down into the department"
+    },
+    "scale": {
+      "title": "Scale",
+      "casesByDepartment": "Cases by department"
+    }
+  },
+  "mapFilters": {
+    "title": "Display Filters",
+    "selectIndicator": "Select an indicator",
+    "selectIndicatorPlaceholder": "Select an indicator"
+  },
+  "mapaPeru": {
+    "title": "Explore an indicator",
+    "subtitle": "View its detailed behavior by department."
+  },
+  "topics": {
+    "human-trafficking": {
+      "label": "Human Trafficking"
+    },
+    "teenage-pregnancy": {
+      "label": "Teenage Pregnancy"
+    },
+    "rape": {
+      "label": "Rape"
+    },
+    "feminicide": {
+      "label": "Femicide"
+    },
+    "population": {
+      "label": "Population"
+    }
+  },
+  "filters": {
+    "year": {
+      "label": "Year"
+    },
+    "gender": {
+      "label": "Gender",
+      "options": {
+        "female": "Woman",
+        "male": "Man",
+        "all": "All"
+      }
+    },
+    "metric": {
+      "label": "Metric",
+      "options": {
+        "incidences": "Cases",
+        "perHundredThousand": "Per 100,000 inhabitants",
+        "perThousand": "Per 1,000 inhabitants"
+      }
+    },
+    "ageGroup": {
+      "label": "Age Group",
+      "options": {
+        "until17": "0-17 years",
+        "from18to29": "18-29 years",
+        "from30to59": "30-59 years",
+        "from60plus": "60+ years",
+        "all": "All ages",
+        "until14": "10-14 years",
+        "from15to19": "15-19 years",
+        "lessThan17": "0-17 years",
+        "from18to59": "18-59 years",
+        "moreThan60": "60+ years"
+      }
+    }
+  },
+  "home": {
+    "hero": {
+      "line1": "Making gender inequality visible",
+      "line2": "with data, to transform it.",
+      "subtitle": "We turn official data into visualizations and interactive maps to help understand gender inequality and strengthen the work of those driving change from a feminist agenda."
+    },
+    "statement": {
+      "titleLine1": "Gender inequality",
+      "titleLine2Html": "is <em>structural.</em>",
+      "ledeLine1": "Without data, there is no evidence.",
+      "ledeLine2": "Without evidence, there is no change.",
+      "body1": "According to UN Women's Gender Data Outlook 2024 report, only a small group of countries produce gender data that is sufficiently standardized and accessible to be measured on an international scale.",
+      "body2": "In Latin America, only four countries meet the minimum threshold. Peru is not among them — not because the data doesn't exist, but because it remains fragmented and unavailable under consistent standards. GenderData was created to help close that gap."
+    },
+    "fuentes": {
+      "label": "Official sources:"
+    },
+    "methodology": {
+      "tag": "Methodology",
+      "headingLine1": "How do we use data",
+      "headingLine2": "to reveal inequalities?",
+      "body": "Data alone isn't enough. By cross-referencing it across multiple dimensions, such as territory, time, and population, we reveal patterns of inequality that would otherwise remain invisible.",
+      "readMore": "Read more",
+      "feature1": {
+        "title": "Gender inequality indicators",
+        "description": "Explore an indicator in detail and see how inequalities are distributed by department.",
+        "cta": "Explore indicators"
+      },
+      "feature2": {
+        "title": "Department profile",
+        "description": "See a department's key indicators together to understand the scale of its inequalities.",
+        "cta": "Explore the territory"
+      },
+      "feature3": {
+        "title": "Comparative visualizations",
+        "description": "Compare indicators and their evolution over time to identify relationships and patterns that aren't visible on their own.",
+        "cta": "Compare indicators"
+      }
+    },
+    "vision": {
+      "tag": "Vision",
+      "heading": "Where we're headed",
+      "body": "Our expansion plan aims to make it easier to cross-reference incidents that reveal inequality with diverse sources, in order to surface patterns that aren't visible at first glance.",
+      "card1": {
+        "title": "Add new indicators",
+        "desc": "We will incorporate more contextual data to understand how inequalities intensify in historically underrepresented populations."
+      },
+      "card2": {
+        "title": "Territorial expansion",
+        "desc": "We will expand our data analysis and the platform's reach to Latin America, revealing continental patterns that weren't visible before."
+      },
+      "card3": {
+        "title": "Outreach",
+        "desc": "We will put this at the service of organizations, activists, journalists, and decision-makers driving change toward gender equality."
+      }
+    },
+    "unete": {
+      "tag": "Join Us",
+      "heading": "Support us with a donation",
+      "body": "Your support makes it possible for more people to access this information and act on gender inequalities. This work requires ongoing development, updates, data expansion, and continuous analysis.",
+      "kicker": "Let information move us. Let there be more action than fear."
+    },
+    "newsletter": {
+      "heading": "Subscribe to our newsletter",
+      "body": "By subscribing, you'll receive notifications about platform updates, foundation news, and exclusive access to events.",
+      "successTitle": "Thanks for subscribing!",
+      "successBody": "We sent a confirmation email to {{email}}.",
+      "formLabel": "I want to stay informed",
+      "emailPlaceholder": "Enter your e-mail",
+      "submit": "Subscribe",
+      "legalPrefix": "By subscribing, you agree to our",
+      "privacyPolicy": "Privacy Policy"
+    },
+    "footer": {
+      "blurb": "We make gender inequality visible with data to transform it.",
+      "exploreHeading": "Explore",
+      "exploreIndicators": "Indicators",
+      "exploreRegionalProfile": "Regional Profile",
+      "exploreComparison": "Comparison",
+      "learnMoreHeading": "Learn more",
+      "aboutUs": "About Us",
+      "methodology": "Methodology",
+      "genderInequality": "Gender Inequality",
+      "terms": "Terms and Conditions",
+      "privacy": "Privacy Policy",
+      "contactHeading": "Contact Us",
+      "emailLabel": "Email",
+      "followUs": "Follow us:",
+      "copyright": "©2026 Gender Data Foundation. All rights reserved"
+    }
+  },
+  "departmentDetail": {
+    "title": "Regional Profile",
+    "subtitle": "View key indicators side by side.",
+    "selectDepartment": "Select a department",
+    "departmentLabel": "Department",
+    "selectDepartmentPlaceholder": "Select a department",
+    "indicatorsSuffix": "Indicators"
+  },
+  "contextData": {
+    "contextPrefix": "Context",
+    "source": "Source"
+  },
+  "regionalInsight": {
+    "ratePerThousand": "Rate per 1,000 inhabitants",
+    "ratePerHundredThousand": "Rate per 100,000 inhabitants",
+    "ratePer100kOr1k": "Per 100,000/1,000 inhabitants",
+    "vsPeru": "Versus Peru",
+    "percentOfNational": "% of national total",
+    "nationalRanking": "National ranking",
+    "nationalRankingColon": "National ranking:",
+    "percentOfNationalInline": "of national total",
+    "vsPeruInline": "vs Peru",
+    "nationalRankingLine": "National Ranking:"
+  },
+  "comparison": {
+    "pageTitle": "Indicator Comparison",
+    "pageDescription": "Explore the relationship between two indicators by department",
+    "selectTwoIndicators": "Select two indicators",
+    "indicator1": "Indicator 1",
+    "indicator2": "Indicator 2",
+    "selectTopicPlaceholder": "Select a topic",
+    "departmentsTitle": "Departments",
+    "yearLabel": "Year",
+    "selectYearAria": "Select year",
+    "pauseAria": "Pause playback",
+    "playAria": "Play years",
+    "peruDepartments": "Departments of Peru",
+    "closeAria": "Close",
+    "yearRowLabel": "Year:",
+    "nationalRateLabel": "National rate:",
+    "casesUnit": "cases"
+  }
+}

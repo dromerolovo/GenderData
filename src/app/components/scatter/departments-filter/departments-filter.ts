@@ -1,6 +1,7 @@
 import { Component, output, signal, inject, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ScatterState } from '../../../services/state/scatter-state/scatter-state';
+import { TranslocoPipe } from '@jsverse/transloco';
 
 export interface DepartmentSelection {
   name: string;
@@ -9,7 +10,7 @@ export interface DepartmentSelection {
 
 @Component({
   selector: 'app-departments-filter',
-  imports: [CommonModule],
+  imports: [CommonModule, TranslocoPipe],
   templateUrl: './departments-filter.html',
   styleUrl: './departments-filter.scss',
 })

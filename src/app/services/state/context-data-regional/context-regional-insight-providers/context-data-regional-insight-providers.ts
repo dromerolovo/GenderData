@@ -35,7 +35,7 @@ export class DepartmentTopicInsightProvider implements IContextRegionalInsightPr
     const departmentValue = this.dataState.getDepartmentValue(department!, this.topic, currentFilter);
 
     const totalYearAndGenderValue = this.dataState.getTotalForTopicYearAndGender(this.topic, currentFilter);
-    const avg = totalYearAndGenderValue / geoData!.features.length;
+    const avg = this.dataState.getAverageForTopicFilter(this.topic, currentFilter);
 
     const diff = avg - (departmentValue ?? 0);
     const diffPercentage = avg ? (diff / avg) * -100 : 0;

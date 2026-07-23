@@ -1,7 +1,7 @@
 @if (!mapState.mapState$().activeTopicKey || forceEmptyState) {
-  <div class="density-scale">
+  <div class="density-scale notranslate" translate="no">
     <div class="density-header">
-      <h3 class="heading-small">Escala</h3>
+      <h3 class="heading-small">{{ 'map.scale.title' | transloco }}</h3>
     </div>
     <div class="scale-wrapper">
       <div class="scale-bar" style="opacity: 0.3">
@@ -16,10 +16,10 @@
     </div>
   </div>
 } @else if (legendState.legendState$().intervals.length > 0) {
-  <div class="density-scale">
+  <div class="density-scale notranslate" translate="no">
 
     <div class="density-header">
-      <h3 class="heading-small">Escala</h3>
+      <h3 class="heading-small">{{ 'map.scale.title' | transloco }}</h3>
       <span class="density-label">{{ metricLabel }}</span>
     </div>
 

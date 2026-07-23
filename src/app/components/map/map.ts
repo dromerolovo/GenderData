@@ -20,12 +20,13 @@ import { InformationTooltip } from '../common/information-tooltip/information-to
 import { MapDensityScale } from './map-density-scale/map-density-scale';
 import { FormsModule } from '@angular/forms';
 import { NzSelectModule } from 'ng-zorro-antd/select';
-import { getFilterOptions, TOPICS, TopicKey } from '../../core/ssot/topics';
+import { getFilterOptions, getOptionLabelKey, getTopicLabelKey, TOPICS, TopicKey } from '../../core/ssot/topics';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-map',
   standalone: true,
-  imports: [CommonModule, NzIconModule, MapDisplayControls, MapDensityScale, FormsModule, NzSelectModule, InformationTooltip],
+  imports: [CommonModule, NzIconModule, MapDisplayControls, MapDensityScale, FormsModule, NzSelectModule, InformationTooltip, TranslocoPipe],
   providers: [
     SceneManagerService,
     CameraControllerService,
@@ -54,6 +55,7 @@ export class MapComponent implements OnInit, OnDestroy {
 
   private dataState = inject(DataState);
   private router = inject(Router);
+  private transloco = inject(TranslocoService);
   private animationId?: number;
   private previousTopicKey?: TopicKey | null;
   private sceneReady = signal(false);
@@ -125,8 +127,16 @@ export class MapComponent implements OnInit, OnDestroy {
     if (isPlatformBrowser(this.platformId)) {
       if (this.departmentSelectionMode) {
         this.previousTopicKey = this.mapState.mapState$().activeTopicKey;
+        const previousYear = this.mapState.getActiveFilter()['year'];
         this.mapState.setActiveTopicKey('human-trafficking');
         this.mapState.setFilter('human-trafficking', { year: 2024, gender: 'female', metric: 'incidences', ageGroup: 'all' });
+
+        if (previousYear !== undefined) {
+          const normalizedYear = Math.min(2024, Math.max(2020, previousYear));
+          const regionalTopics = (Object.keys(TOPICS) as TopicKey[]).filter(t => t !== 'population');
+          regionalTopics.forEach(t => this.mapState.updateFilterValue(t, 'year', normalizedYear));
+          this.mapState.updateFilterValue('population', 'year', normalizedYear);
+        }
       }
       this.sceneManager.initScene(this.canvasContainer.nativeElement);
       this.cameraController.setCamera(this.sceneManager.getCamera());
@@ -398,23 +408,27 @@ export class MapComponent implements OnInit, OnDestroy {
     });
   }
 
+  get activeTopicKey(): TopicKey | null {
+    return this.mapState.mapState$().activeTopicKey;
+  }
+
   get activeTopicLabel(): string {
-    const topic = this.mapState.mapState$().activeTopicKey;
-    if (!topic) return 'Perú';
-    return TOPICS[topic].label;
+    const topic = this.activeTopicKey;
+    if (!topic) return this.transloco.translate('common.peru');
+    return this.transloco.translate(getTopicLabelKey(topic));
   }
 
   get formattedTooltipValue(): string {
     const { value, isRate } = this.mouseHandler.tooltipContent;
     return isRate
-      ? value.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })
+      ? value.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
       : Math.round(value).toLocaleString('en-US');
   }
 
   get formattedNationalTooltipValue(): string {
     const { nationalValue, isRate } = this.mouseHandler.tooltipContent;
     return isRate
-      ? nationalValue.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })
+      ? nationalValue.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
       : Math.round(nationalValue).toLocaleString('en-US');
   }
 
@@ -433,7 +447,8 @@ export class MapComponent implements OnInit, OnDestroy {
     const filters = TOPICS[topic].filters as Record<string, any>;
     if (!filters['gender']) return '';
     const filter = this.mapState.getActiveFilter();
-    const label = getFilterOptions(topic, 'gender').find(opt => opt.value === filter['gender'])?.label ?? 'Mujer';
+    const genderValue = getFilterOptions(topic, 'gender').find(opt => opt.value === filter['gender'])?.value ?? 'female';
+    const label = this.transloco.translate(getOptionLabelKey('gender', genderValue));
     return `/ ${label}`;
   }
 
@@ -446,7 +461,8 @@ export class MapComponent implements OnInit, OnDestroy {
     if (!topic) {
       const year = this.mapState.mapState$().filters['population']['year'] ?? 2024;
       const pop = this.dataState.getTotalPopulation(year);
-      return pop ? `${Math.round(pop).toLocaleString('en-US')} hab.` : '';
+      const inhabitants = this.transloco.translate('common.inhabitants');
+      return pop ? `${Math.round(pop).toLocaleString('en-US')} ${inhabitants}` : '';
     }
     if (topic === 'population') return '';
     const filter = this.mapState.getActiveFilter();
@@ -456,9 +472,14 @@ export class MapComponent implements OnInit, OnDestroy {
       ? this.dataState.getAverageForTopicFilter(topic, filter)
       : this.dataState.getTotalForTopicYearAndGender(topic, filter);
     const formatted = isRate
-      ? val.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })
+      ? val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
       : Math.round(val).toLocaleString('en-US');
-    return isRate ? `Tasa Nacional: ${formatted}` : `${formatted} Casos`;
+    if (isRate) {
+      const nationalRate = this.transloco.translate('map.tooltip.nationalRate');
+      return `${nationalRate}: ${formatted}`;
+    }
+    const cases = this.transloco.translate('map.tooltip.cases');
+    return `${formatted} ${cases}`;
   }
 
   get departmentValue(): number | null {

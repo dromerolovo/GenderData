@@ -1,108 +1,86 @@
 @use '../../../../styles/tokens/colors.scss' as *;
 @use '../../../../styles/tokens/typography.scss' as *;
 
-.insight-label-var1 {
-    font-size: 48px;
-    font-weight: 500;
-    font-family: $font-family-base;
-    color: $color-purple-800;
-}
-
-.insight-label-var2 {
-    font-size: 48px;
-    font-weight: 500;
-    font-family: $font-family-base;
-    color: $color-pink-secondary-800;
-}
-
-.insight-label-var3 {
-    font-size: 48px;
-    font-weight: 500;
-    font-family: $font-family-base;
-    color: $color-orange-secondary-800;
-}
-
-.insight-description {
-    font-size: $font-body-small;
-    font-family: $font-family-base;
-    color: #1C0231;
-}
-
-.insight-label-suffix {
-    font-size: 0.5em;
-    font-weight: inherit;
-    line-height: 1;
-    margin-left: 0;
-}
-
 :host {
-    display: flex;
-    flex: 1;
+  display: flex;
+  flex: 1;
 }
 
 .insight-card {
-    border-radius: 16px;
-    padding: 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    flex: 1;
-    overflow: hidden;
-
-    .insight-description {
-        margin: 0;
-        max-width: 200px;
-    }
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  column-gap: 24px;
+  row-gap: 25px;
+  flex: 1;
+  border-radius: 16px;
+  border: 1px solid transparent;
+  padding: 30px 29px 0 30px;
+  overflow: hidden;
 }
 
-.insight-chart {
-    margin-top: auto;
-    padding-top: 10px;
-    overflow: hidden;
+.insight-card__body {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
-.bars-area {
-    position: relative;
-    display: flex;
-    align-items: flex-end;
-    gap: 0;
-    height: clamp(88px, 12vh, 124px);
-    overflow: hidden;
+.insight-metric {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: center;
+  justify-self: center;
+  font-size: 48px;
+  font-weight: 500;
+  font-family: $font-family-base;
+  white-space: nowrap;
 }
 
-.bar-column {
-    flex: 1;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    align-items: stretch;
+.insight-description {
+  margin: 0;
+  font-size: $font-body-small;
+  font-family: $font-family-base;
+  color: #1C0231;
 }
 
-.bar {
-    width: 100%;
-    min-height: 8px;
-    border-radius: 0;
-
-    &--var1 { background: linear-gradient(to bottom, rgba($color-purple-300, 0.9) 0%, rgba($color-purple-200, 0.55) 52%, rgba($color-purple-50, 0) 100%); }
-    &--var2 { background: linear-gradient(to bottom, rgba($color-pink-secondary-200, 0.95) 0%, rgba($color-pink-secondary-100, 0.6) 52%, rgba($color-pink-secondary-50, 0) 100%); }
-    &--var3 { background: linear-gradient(to bottom, rgba($color-orange-secondary-200, 0.85) 0%, rgba($color-pink-secondary-100, 0.6) 52%, rgba($color-orange-secondary-50, 0) 100%); }
+.insight-source {
+  margin: 0;
+  font-size: $font-body-small;
+  font-family: $font-family-base;
+  font-weight: $font-weight-bold;
+  color: #1C0231;
 }
 
-.bars-labels {
-    display: flex;
-    gap: 0;
-    margin-top: 10px;
+.insight-divider {
+  grid-column: 2;
+  grid-row: 2;
+  height: 4px;
+  border-radius: 999px;
+  background-image: repeating-linear-gradient(to right, currentColor 0, currentColor 6px, transparent 6px, transparent 10px);
+  mask-image: linear-gradient(to right, black 55%, transparent 95%);
+  -webkit-mask-image: linear-gradient(to right, black 55%, transparent 95%);
 }
 
-.bar-label {
-    flex: 1;
-    text-align: center;
-    font-size: 11px;
-    font-family: $font-family-base;
-    color: $color-purple-900;
+.insight-card--var1 {
+  background: linear-gradient(135deg, #ffffff 0%, $color-purple-50 100%);
+  border-color: rgba($color-purple-900, 0.08);
 }
 
-.insight-card--var1 { background: $color-purple-50; }
-.insight-card--var2 { background: $color-pink-secondary-50; }
-.insight-card--var3 { background: $color-orange-secondary-50; }
+.insight-card--var2 {
+  background: linear-gradient(135deg, #ffffff 0%, $color-pink-secondary-50 100%);
+  border-color: rgba($color-pink-secondary-800, 0.08);
+}
+
+.insight-card--var3 {
+  background: linear-gradient(135deg, #ffffff 0%, $color-orange-secondary-50 100%);
+  border-color: rgba($color-orange-secondary-800, 0.08);
+}
+
+.insight-metric--var1 { color: $color-purple-900; }
+.insight-metric--var2 { color: $color-pink-secondary-800; }
+.insight-metric--var3 { color: $color-orange-secondary-800; }
+
+.insight-divider--var1 { color: $color-purple-300; }
+.insight-divider--var2 { color: $color-pink-secondary-300; }
+.insight-divider--var3 { color: $color-orange-secondary-300; }

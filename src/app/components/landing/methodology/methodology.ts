@@ -1,12 +1,13 @@
 import { Component, ElementRef, ViewChild, AfterViewInit } from '@angular/core';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { TranslocoPipe } from '@jsverse/transloco';
 
 gsap.registerPlugin(ScrollTrigger);
 
 @Component({
   selector: 'app-methodology',
-  imports: [],
+  imports: [TranslocoPipe],
   templateUrl: './methodology.html',
   styleUrl: './methodology.scss',
 })

@@ -1,6 +1,6 @@
 <div class="filter-container" [class.collapsed]="collapsed()">
 	<div class="filter-header" (click)="toggleCollapse()">
-		<span class="filter-title">Departamentos</span>
+		<span class="filter-title">{{ 'comparison.departmentsTitle' | transloco }}</span>
 		<span class="collapse-icon" [class.rotated]="!collapsed()">&#9662;</span>
 	</div>
 
