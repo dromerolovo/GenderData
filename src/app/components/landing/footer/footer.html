@@ -6,34 +6,34 @@
         <b>GenderData</b>
       </div>
       <p class="foot-blurb">
-        Visibilizamos la desigualdad de género con datos para transformarla.
+        {{ 'home.footer.blurb' | transloco }}
       </p>
     </div>
 
     <div class="foot-col">
-      <h5>Explora</h5>
+      <h5>{{ 'home.footer.exploreHeading' | transloco }}</h5>
       <ul>
-        <li><a href="#">Indicadores</a></li>
-        <li><a href="#">Perfil Regional</a></li>
-        <li><a href="#">Comparativo</a></li>
+        <li><a href="#">{{ 'home.footer.exploreIndicators' | transloco }}</a></li>
+        <li><a href="#">{{ 'home.footer.exploreRegionalProfile' | transloco }}</a></li>
+        <li><a href="#">{{ 'home.footer.exploreComparison' | transloco }}</a></li>
       </ul>
     </div>
 
     <div class="foot-col">
-      <h5>Conoce más</h5>
+      <h5>{{ 'home.footer.learnMoreHeading' | transloco }}</h5>
       <ul>
-        <li><a href="#">Quiénes Somos</a></li>
-        <li><a href="#">Metodología</a></li>
-        <li><a href="#">Desigualdad de Género</a></li>
-        <li><a href="#">Términos y Condiciones</a></li>
-        <li><a href="#">Políticas de Privacidad</a></li>
+        <li><a href="#">{{ 'home.footer.aboutUs' | transloco }}</a></li>
+        <li><a href="#">{{ 'home.footer.methodology' | transloco }}</a></li>
+        <li><a href="#">{{ 'home.footer.genderInequality' | transloco }}</a></li>
+        <li><a href="#">{{ 'home.footer.terms' | transloco }}</a></li>
+        <li><a href="#">{{ 'home.footer.privacy' | transloco }}</a></li>
       </ul>
     </div>
 
     <div class="foot-col">
-      <h5>Contáctanos</h5>
+      <h5>{{ 'home.footer.contactHeading' | transloco }}</h5>
       <div class="contact">
-        <b>Correo electrónico</b>
+        <b>{{ 'home.footer.emailLabel' | transloco }}</b>
         <a href="mailto:contacto@genderdata.org" style="color:var(--accent-hover)">
           contacto&#64;genderdata.org
         </a>
@@ -43,7 +43,7 @@
 
   <div class="foot-bottom">
     <div class="foot-social">
-      <b>Síguenos en:</b>
+      <b>{{ 'home.footer.followUs' | transloco }}</b>
       <a class="ico" href="#" aria-label="Medium">
         <img src="/assets/icons/social-medium.svg" alt="Medium" width="18" height="18" />
       </a>
@@ -51,6 +51,6 @@
         <img src="/assets/icons/social-linkedin.svg" alt="LinkedIn" width="18" height="18" />
       </a>
     </div>
-    <span>©2026 Fundación Gender Data. Todos los derechos reservados</span>
+    <span>{{ 'home.footer.copyright' | transloco }}</span>
   </div>
 </footer>

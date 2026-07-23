@@ -1,8 +1,9 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-years-slider',
-  imports: [],
+  imports: [TranslocoPipe],
   templateUrl: './years-slider.html',
   styleUrl: './years-slider.scss',
 })

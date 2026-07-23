@@ -11,19 +11,19 @@
   <div *ngIf="filtersVisible">
     <div class="filter-section">
       <div class="filter-section__title-row">
-        <p class="heading-small heading-card">Filtros de visualización</p>
+        <p class="heading-small heading-card">{{ 'mapFilters.title' | transloco }}</p>
       </div>
       <hr class="filter-divider">
 
-      <label class="filter-label filter-label--heading">Seleccione el indicador</label>
+      <label class="filter-label filter-label--heading">{{ 'mapFilters.selectIndicator' | transloco }}</label>
       <div class="dropdown">
         <nz-select
           [nzOptionHeightPx]="40"
           [ngModel]="mapState.mapState$().activeTopicKey"
           (ngModelChange)="onTopicChange($event)"
-          nzPlaceHolder="Selecciona un indicador">
+          [nzPlaceHolder]="'mapFilters.selectIndicatorPlaceholder' | transloco">
           @for (topic of availableTopics(); track topic.value) {
-            <nz-option [nzValue]="topic.value" [nzLabel]="topic.label"></nz-option>
+            <nz-option [nzValue]="topic.value" [nzLabel]="getTopicLabelKey(topic.value) | transloco"></nz-option>
           }
         </nz-select>
       </div>
@@ -36,7 +36,7 @@
               <label
                 class="filter-label filter-label--sub"
                 [class.filter-label--gender-inline]="isGenderFilter(filter.key)">
-                {{ filter.label }}
+                {{ getFilterLabelKey(filter.key) | transloco }}
               </label>
               @if (filter.key === 'metric') {
                 <app-information-tooltip tooltipType="metric" [width]="500"/>
@@ -57,7 +57,7 @@
                 class="filter-radio-group">
                 <label *ngFor="let opt of getEffectiveOptions(filter.key)"
                   nz-radio [nzValue]="opt.value">
-                  {{ opt.label }}
+                  {{ getOptionLabelKey(filter.key, opt.value) | transloco }}
                 </label>
               </nz-radio-group>
             }

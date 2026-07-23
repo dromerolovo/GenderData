@@ -1,5 +1,5 @@
 <div class="years-slider">
-	<p class="year-label">Año</p>
+	<p class="year-label">{{ 'comparison.yearLabel' | transloco }}</p>
 
 	<div class="slider-shell">
 		<span class="year-value">{{ minYear }}</span>
@@ -12,7 +12,7 @@
 			[step]="1"
 			[value]="displayYear"
 			(input)="onYearInput($event)"
-			aria-label="Seleccionar año"
+			[attr.aria-label]="'comparison.selectYearAria' | transloco"
 		/>
 
 		<span class="year-value">{{ maxYear }}</span>
@@ -23,7 +23,7 @@
 		class="play-button"
 		[class.play-button--playing]="isPlaying"
 		(click)="togglePlay()"
-		[attr.aria-label]="isPlaying ? 'Pausar reproducción' : 'Reproducir años'"
+		[attr.aria-label]="(isPlaying ? 'comparison.pauseAria' : 'comparison.playAria') | transloco"
 	>
 		<span class="play-icon" aria-hidden="true"></span>
 	</button>

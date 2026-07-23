@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { ContextDataArea } from './context-data-area';
+import { provideTranslocoTesting } from '../../../testing/provide-transloco-testing';
 
 describe('ContextDataArea', () => {
   let component: ContextDataArea;
@@ -8,7 +9,8 @@ describe('ContextDataArea', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ContextDataArea]
+      imports: [ContextDataArea],
+      providers: [provideTranslocoTesting()]
     })
     .compileComponents();
 

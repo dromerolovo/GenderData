@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { ContextDataInsight } from './context-data-insight';
+import { provideTranslocoTesting } from '../../../testing/provide-transloco-testing';
 
 describe('ContextDataInsight', () => {
   let component: ContextDataInsight;
@@ -8,7 +9,8 @@ describe('ContextDataInsight', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ContextDataInsight]
+      imports: [ContextDataInsight],
+      providers: [provideTranslocoTesting()]
     })
     .compileComponents();
 

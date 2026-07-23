@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { ScatterChart } from './scatter-chart';
+import { provideTranslocoTesting } from '../../../testing/provide-transloco-testing';
 
 describe('ScatterChart', () => {
   let component: ScatterChart;
@@ -8,7 +9,8 @@ describe('ScatterChart', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ScatterChart]
+      imports: [ScatterChart],
+      providers: [provideTranslocoTesting()]
     })
     .compileComponents();
 

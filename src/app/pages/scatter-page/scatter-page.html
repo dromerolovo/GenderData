@@ -1,6 +1,6 @@
 <div class="page-container">
-  <h1 class="page-title">Comparación de indicadores</h1>
-  <p class="page-description body-small">Explora la relación entre dos indicadores por departamento</p>
+  <h1 class="page-title">{{ 'comparison.pageTitle' | transloco }}</h1>
+  <p class="page-description body-small">{{ 'comparison.pageDescription' | transloco }}</p>
   <div class="content-area" [class.content-area--collapsed]="!sidebarOpen">
     <div class="left-column">
       <div class="filter-area">
@@ -17,12 +17,12 @@
     <div class="chart-area">
       <div class="chart-label">
         <div class="chart-label__title-row">
-          <p class="heading-small chart-label__country">Perú</p>
+          <p class="heading-small chart-label__country">{{ 'common.peru' | transloco }}</p>
           <span class="heading-small chart-label__year-pill">{{ currentScatterYear }}</span>
         </div>
         <div class="chart-label__population">
           <img class="population-icon" src="svg/population.svg" alt="Population icon" />
-          <span class="population-text body-small">{{ totalPopulation !== null ? (totalPopulation | number) + ' hab' : '' }}</span>
+          <span class="population-text body-small">{{ totalPopulation !== null ? (totalPopulation | number) + ' ' + ('common.inhabitants' | transloco) : '' }}</span>
         </div>
       </div>
       <div class="chart-year-slider">

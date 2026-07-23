@@ -1,8 +1,9 @@
 import { Component } from '@angular/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-fuentes',
-  imports: [],
+  imports: [TranslocoPipe],
   templateUrl: './fuentes.html',
   styleUrl: './fuentes.scss',
 })

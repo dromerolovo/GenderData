@@ -111,6 +111,39 @@ nz-header {
   }
 }
 
+.lang-switcher {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  button {
+    border: none;
+    background: transparent;
+    padding: 4px 6px;
+    font-family: $font-family-base;
+    font-size: 12px;
+    font-weight: $font-weight-light;
+    color: $text-color;
+    cursor: pointer;
+    transition: color 0.2s;
+    outline: none;
+
+    &:hover {
+      color: $color-primary;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $color-primary;
+      outline-offset: 2px;
+    }
+
+    &.active {
+      color: $color-primary;
+      font-weight: 600;
+    }
+  }
+}
+
 .header-icon {
   font-size: 18px;
   color: rgba(36, 36, 39, 0.65);

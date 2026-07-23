@@ -5,10 +5,11 @@ import { MapFilters } from '../../components/map/map-filters/map-filters';
 import { ContextDataArea } from '../../components/context-data/context-data-area/context-data-area';
 import { MapState } from '../../services/state/map-state/map-state';
 import { ScrollCue } from '../../services/ui/scroll-cue/scroll-cue';
+import { TranslocoPipe } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-mapa-peru',
-  imports: [MapComponent, MapFilters, ContextDataArea],
+  imports: [MapComponent, MapFilters, ContextDataArea, TranslocoPipe],
   templateUrl: './mapa-peru.html',
   styleUrl: './mapa-peru.scss',
 })

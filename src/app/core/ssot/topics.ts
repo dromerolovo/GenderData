@@ -263,6 +263,18 @@ export function getTopicBySlug(slug: string): TopicKey | undefined {
   return (Object.keys(TOPICS) as TopicKey[]).find(key => TOPICS[key].routeSlug === slug);
 }
 
+export function getTopicLabelKey(topic: TopicKey): string {
+  return `topics.${topic}.label`;
+}
+
+export function getFilterLabelKey(filterKey: string): string {
+  return `filters.${filterKey}.label`;
+}
+
+export function getOptionLabelKey(filterKey: string, value: string | number): string {
+  return `filters.${filterKey}.options.${value}`;
+}
+
 export function getEffectiveOptions(
   topic: TopicKey,
   filterKey: string,

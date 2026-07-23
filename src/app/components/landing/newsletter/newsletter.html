@@ -1,10 +1,9 @@
 <section class="mkt-section" #section>
   <div class="newsletter">
     <div>
-      <h3>Suscríbete al newsletter</h3>
+      <h3>{{ 'home.newsletter.heading' | transloco }}</h3>
       <p>
-        Al suscribirte, recibirás notificaciones sobre actualizaciones de la
-        plataforma, noticias de la fundación y acceso exclusivo a eventos.
+        {{ 'home.newsletter.body' | transloco }}
       </p>
     </div>
     <div>
@@ -16,15 +15,15 @@
             </svg>
           </span>
           <div>
-            <div style="font-size:16px">¡Gracias por suscribirte!</div>
+            <div style="font-size:16px">{{ 'home.newsletter.successTitle' | transloco }}</div>
             <div style="font-size:13px;font-weight:500;color:var(--fg-muted);margin-top:2px">
-              Te enviamos un correo de confirmación a {{ email }}.
+              {{ successBody }}
             </div>
           </div>
         </div>
       } @else {
         <form (ngSubmit)="submit($event)">
-          <div class="form-label">Quiero seguir informada</div>
+          <div class="form-label">{{ 'home.newsletter.formLabel' | transloco }}</div>
           <div class="form-row">
             <div class="input-wrap">
               <svg viewBox="0 0 20 20" fill="none" style="width:18px;height:18px;flex-shrink:0;opacity:0.5">
@@ -33,12 +32,12 @@
               </svg>
               <input
                 type="email"
-                placeholder="Ingresa tu e-mail"
+                [placeholder]="'home.newsletter.emailPlaceholder' | transloco"
                 [(ngModel)]="email"
                 name="email"
               />
             </div>
-            <button type="submit" [disabled]="!canSubmit">Suscribir</button>
+            <button type="submit" [disabled]="!canSubmit">{{ 'home.newsletter.submit' | transloco }}</button>
           </div>
           <div class="legal">
             <span
@@ -49,7 +48,7 @@
               [attr.aria-checked]="accepted"
             ></span>
             <span>
-              Al suscribirte, aceptas nuestra <a href="#">Política de Privacidad</a>
+              {{ 'home.newsletter.legalPrefix' | transloco }} <a href="#">{{ 'home.newsletter.privacyPolicy' | transloco }}</a>
             </span>
           </div>
         </form>

@@ -2,32 +2,32 @@
   <nz-sider class="menu-sidebar" nzCollapsible nzWidth="250px" nzBreakpoint="md" [(nzCollapsed)]="isCollapsed"
     [nzTrigger]="null">
     <div class="sidebar-logo" routerLink="/home" style="cursor: pointer;">
-1      <img class="logo-icon" src="svg/gender-data-logo.svg" alt="GenderData logo" />
-      <h1 class="logo" *ngIf="!isCollapsed">GenderData</h1>
+    <img class="logo-icon" src="svg/gender-data-logo.svg" alt="GenderData logo" />
+      <h1 class="logo" *ngIf="!isCollapsed">{{ 'nav.logo' | transloco }}</h1>
     </div>
     <div class="sidebar-nav">
       <ul nz-menu nzTheme="light" nzMode="inline" [nzInlineCollapsed]="isCollapsed">
         <li nz-menu-item routerLink="/home" routerLinkActive="ant-menu-item-selected" [routerLinkActiveOptions]="{exact:true}" #homeActive="routerLinkActive">
           <img class="menu-icon ant-menu-item-icon" [src]="homeActive.isActive ? 'svg/sidebar/Home_Selected.svg' : 'svg/sidebar/Home_Default.svg'" alt="Home" />
-          <span>Home</span>
+          <span>{{ 'nav.home' | transloco }}</span>
         </li>
         <li nz-menu-item (click)="navigateToMap()" routerLinkActive="ant-menu-item-selected" [routerLinkActiveOptions]="{exact:true}" routerLink="/mapa-peru" #indicadoresActive="routerLinkActive">
           <img class="menu-icon ant-menu-item-icon" [src]="indicadoresActive.isActive ? 'svg/sidebar/Indicadores_Selected.svg' : 'svg/sidebar/Indicadores_Default.svg'" alt="Indicadores" />
-          <span>Indicadores</span>
+          <span>{{ 'nav.indicators' | transloco }}</span>
         </li>
         <li nz-menu-item routerLink="/perfil-departamental" routerLinkActive="ant-menu-item-selected" [routerLinkActiveOptions]="{exact:true}" #perfilActive="routerLinkActive">
           <img class="menu-icon ant-menu-item-icon" [src]="perfilActive.isActive ? 'svg/sidebar/PerfilRegional_Selected.svg' : 'svg/sidebar/PerfilRegional_Default.svg'" alt="Perfil regional" />
-          <span>Perfil departamental</span>
+          <span>{{ 'nav.regionalProfile' | transloco }}</span>
         </li>
         <li nz-menu-item routerLink="/comparacion" routerLinkActive="ant-menu-item-selected" [routerLinkActiveOptions]="{exact:true}" #comparacionActive="routerLinkActive">
           <img class="menu-icon ant-menu-item-icon" [src]="comparacionActive.isActive ? 'svg/sidebar/Comparacion_Selected.svg' : 'svg/sidebar/Comparacion_Default.svg'" alt="Comparación" />
-          <span>Comparación</span>
+          <span>{{ 'nav.comparison' | transloco }}</span>
         </li>
 
         <!-- <div class="menu-spacer"></div> -->
         <li nz-menu-item class="bottom-item" routerLink="/metodologia" routerLinkActive="ant-menu-item-selected" [routerLinkActiveOptions]="{exact:true}" #metodologiaActive="routerLinkActive">
           <img class="menu-icon ant-menu-item-icon" [src]="metodologiaActive.isActive ? 'svg/sidebar/Metodologia_Selected.svg' : 'svg/sidebar/Metodologia_Default.svg'" alt="Metodología" />
-          <span>Metodología</span>
+          <span>{{ 'nav.methodology' | transloco }}</span>
         </li>
       </ul>
     </div>
@@ -40,9 +40,13 @@
           <nz-icon class="trigger" [nzType]="isCollapsed ? 'menu-unfold' : 'menu-fold'" />
         </span>
         <div class="header-right">
-          <span class="header-nav-link">Quienes Somos</span>
-          <span class="header-nav-link">Desigualdad de Género</span>
-          <app-primary-button label="Únete" (clicked)="onUnete()" />
+          <span class="header-nav-link">{{ 'header.aboutUs' | transloco }}</span>
+          <span class="header-nav-link">{{ 'header.genderInequality' | transloco }}</span>
+          <div class="lang-switcher">
+            <button type="button" [class.active]="transloco.getActiveLang() === 'es'" (click)="setLanguage('es')">ES</button>
+            <button type="button" [class.active]="transloco.getActiveLang() === 'en'" (click)="setLanguage('en')">EN</button>
+          </div>
+          <app-primary-button [label]="'header.joinUs' | transloco" (clicked)="onUnete()" />
           <!-- <nz-icon nzType="bell" nzTheme="outline" class="header-icon"></nz-icon>
           <nz-icon nzType="question-circle" nzTheme="outline" class="header-icon"></nz-icon>
           <div class="user-avatar"></div> -->

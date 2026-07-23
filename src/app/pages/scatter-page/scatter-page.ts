@@ -7,10 +7,11 @@ import { DepartmentsFilter } from '../../components/scatter/departments-filter/d
 import { ScatterAxisLabels } from '../../components/scatter/scatter-axis-labels/scatter-axis-labels';
 import { DataState } from '../../services/state/data-state/data-state';
 import { ScatterState } from '../../services/state/scatter-state/scatter-state';
+import { TranslocoPipe } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-scatter-page',
-  imports: [CommonModule, ComparisonSection, ScatterChart, YearsSlider, DepartmentsFilter, ScatterAxisLabels],
+  imports: [CommonModule, ComparisonSection, ScatterChart, YearsSlider, DepartmentsFilter, ScatterAxisLabels, TranslocoPipe],
   templateUrl: './scatter-page.html',
   styleUrl: './scatter-page.scss',
 })

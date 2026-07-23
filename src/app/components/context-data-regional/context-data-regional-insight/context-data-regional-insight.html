@@ -3,7 +3,7 @@
 		<div class="regional-insight-card__label-group">
 			<span class="regional-insight-card__label-icon" aria-hidden="true"></span>
 			<span class="regional-insight-card__label">{{ label }}</span>
-			<app-information-tooltip tooltipType="indicators" [filterLabel]="label" [width]="500"/>
+			<app-information-tooltip tooltipType="indicators" [filterKey]="topic()" [width]="500"/>
 		</div>
 		<ng-content select="app-gender-switcher"></ng-content>
 	</div>
@@ -11,16 +11,16 @@
 	<div class="insight-metrics">
 		<div class="cases-line">
 			<span>{{ metricLabel }}:</span><span class="cases-value">{{ selectedYearCases() | number:(isRateMetric() ? '1.2-2' : '1.0-0') }}</span>
-			<app-information-tooltip [tooltipType]="tooltipTypeForMetric()" [filterLabel]="casesLineTipLabel()" direction="right"/>
+			<app-information-tooltip [tooltipType]="tooltipTypeForMetric()" [filterKey]="casesLineTipKey" direction="right"/>
 		</div>
 
 		@if (!isRateMetric() && percentageOfTotal != null) {
 			<div class="comparison-line">
 				<span class="comparison-line__text-group">
 					<span class="comparison-line__value">{{ percentageOfTotal | number:'1.2-2' }}%</span>
-					<span>del total nacional</span>
+					<span>{{ 'regionalInsight.percentOfNationalInline' | transloco }}</span>
 				</span>
-				<app-information-tooltip [tooltipType]="tooltipTypeForMetric()" [filterLabel]="comparisonLineTipLabel()" direction="right"/>
+				<app-information-tooltip [tooltipType]="tooltipTypeForMetric()" filterKey="percentOfNational" direction="right"/>
 			</div>
 		} @else if (isRateMetric() && hasDiffPercentage) {
 			<div class="comparison-line">
@@ -31,17 +31,17 @@
 				></span>
 				<span class="comparison-line__text-group">
 					<span class="comparison-line__value">{{ absDiffPercentage | number:'1.0-0' }}%</span>
-					<span>vs Perú</span>
+					<span>{{ 'regionalInsight.vsPeruInline' | transloco }}</span>
 				</span>
-				<app-information-tooltip [tooltipType]="tooltipTypeForMetric()" [filterLabel]="comparisonLineTipLabel()" direction="right"/>
+				<app-information-tooltip [tooltipType]="tooltipTypeForMetric()" filterKey="vsPeru" direction="right"/>
 			</div>
 		}
 
 		@if (hasDepartmentRank) {
 			<div class="ranking-line">
-				<span>Ranking Nacional:</span>
+				<span>{{ 'regionalInsight.nationalRankingLine' | transloco }}</span>
 				<span class="cases-value">{{ departmentRank }}º</span>
-				<app-information-tooltip [tooltipType]="tooltipTypeForMetric()" [filterLabel]="rankingLineTipLabel()" direction="right"/>
+				<app-information-tooltip [tooltipType]="tooltipTypeForMetric()" filterKey="nationalRanking" direction="right"/>
 			</div>
 		}
 	</div>

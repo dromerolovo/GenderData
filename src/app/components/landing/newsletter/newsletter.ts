@@ -1,22 +1,28 @@
-import { Component, ElementRef, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, ElementRef, ViewChild, AfterViewInit, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 
 gsap.registerPlugin(ScrollTrigger);
 
 @Component({
   selector: 'app-newsletter',
-  imports: [FormsModule],
+  imports: [FormsModule, TranslocoPipe],
   templateUrl: './newsletter.html',
   styleUrl: './newsletter.scss',
 })
 export class Newsletter implements AfterViewInit {
   @ViewChild('section') sectionRef!: ElementRef<HTMLElement>;
+  private transloco = inject(TranslocoService);
 
   email = '';
   accepted = false;
   sent = false;
+
+  get successBody(): string {
+    return this.transloco.translate('home.newsletter.successBody', { email: this.email });
+  }
 
   get valid(): boolean {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.email);

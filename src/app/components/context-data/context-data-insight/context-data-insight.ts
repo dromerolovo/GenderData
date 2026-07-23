@@ -1,9 +1,10 @@
 import { Component, Input } from '@angular/core';
 import { ContextDataInsight as InsightData } from '../../../services/state/context-data/context-data-insight';
+import { TranslocoPipe } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-context-data-insight',
-  imports: [],
+  imports: [TranslocoPipe],
   templateUrl: './context-data-insight.html',
   styleUrls: ['./context-data-insight.scss'],
 })

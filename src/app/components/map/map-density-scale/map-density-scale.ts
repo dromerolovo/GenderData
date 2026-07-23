@@ -4,12 +4,13 @@ import { NzRadioModule } from 'ng-zorro-antd/radio';
 import { FormsModule } from '@angular/forms';
 import { LegendState } from '../../../services/state/leyend-state/legend-state';
 import { MapState } from '../../../services/state/map-state/map-state';
-import { TOPICS, getEffectiveOptions } from '../../../core/ssot/topics';
+import { TOPICS, getEffectiveOptions, getTopicLabelKey, getOptionLabelKey } from '../../../core/ssot/topics';
 import { FilterDescriptor } from '../../../types/FilterTypes';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-map-density-scale',
-  imports: [CommonModule, NzRadioModule, FormsModule],
+  imports: [CommonModule, NzRadioModule, FormsModule, TranslocoPipe],
   templateUrl: './map-density-scale.html',
   styleUrl: './map-density-scale.scss',
 })
@@ -18,6 +19,7 @@ export class MapDensityScale {
 
   public legendState = inject(LegendState);
   public mapState = inject(MapState);
+  private transloco = inject(TranslocoService);
 
   readonly emptyStateColors = ['#FAF5FF', '#E8CEFD', '#D09DFB', '#B96CF9', '#A23BF7', '#8B0AF5', '#520693', '#1C0231'];
 
@@ -79,9 +81,12 @@ export class MapDensityScale {
     const current = this.currentMetric();
     const activeTopic = this.mapState.mapState$().activeTopicKey;
     if (!activeTopic || activeTopic === 'population') {
-      return "Población";
+      return this.transloco.translate(getTopicLabelKey('population'));
     }
-    if (current === 'incidences') return 'Casos por departamento';
-    return options?.find(opt => opt.value === current)?.label ?? 'Casos por departamento';
+    if (current === 'incidences') return this.transloco.translate('map.scale.casesByDepartment');
+    const optionValue = options?.find(opt => opt.value === current)?.value;
+    return optionValue !== undefined
+      ? this.transloco.translate(getOptionLabelKey('metric', optionValue))
+      : this.transloco.translate('map.scale.casesByDepartment');
   }
 }

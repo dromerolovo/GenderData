@@ -4,22 +4,24 @@ import { MapState } from '../../../services/state/map-state/map-state';
 import { RegionalTopicKey } from '../../../services/state/context-data-regional/context-regional-insight-providers/context-data-regional-insight';
 import { InformationTooltip } from '../../common/information-tooltip/information-tooltip';
 import { InformationTooltipType } from '../../../services/information-tooltip/information-tooltip-content-builder';
+import { getTopicLabelKey } from '../../../core/ssot/topics';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 
 const MIN_BAR_HEIGHT = 12;
 const MAX_BAR_HEIGHT = 72;
 
 @Component({
   selector: 'app-context-data-regional-insight',
-  imports: [DecimalPipe, InformationTooltip],
+  imports: [DecimalPipe, InformationTooltip, TranslocoPipe],
   templateUrl: './context-data-regional-insight.html',
   styleUrl: './context-data-regional-insight.scss',
 })
 export class ContextDataRegionalInsight implements OnChanges {
   private mapState = inject(MapState);
+  private transloco = inject(TranslocoService);
 
   topic = input.required<RegionalTopicKey>();
   @Input() theme: 'purple' | 'pink' | 'yellow' | 'orange' = 'purple';
-  @Input() label!: string;
   @Input() values!: [number, number, number, number, number];
   @Input() years!: [number, number, number, number, number];
   @Input() diffPercentage?: number;
@@ -56,17 +58,13 @@ export class ContextDataRegionalInsight implements OnChanges {
     this.isRateMetric() ? 'indicators-regional-rates' : 'indicators-regional-cases'
   );
 
-  casesLineTipLabel = computed(() =>
-    this.isRateMetric() ? 'Por cada 100,000/1,000 hab' : 'Casos'
-  );
+  get label(): string {
+    return this.transloco.translate(getTopicLabelKey(this.topic()));
+  }
 
-  comparisonLineTipLabel = computed(() =>
-    this.isRateMetric() ? 'Versus Perú' : '% del total nacional'
-  );
-
-  rankingLineTipLabel = computed(() =>
-    this.isRateMetric() ? 'Ranking nacional' : 'Ranking nacional:'
-  );
+  get casesLineTipKey(): string {
+    return this.isRateMetric() ? 'rate' : 'cases';
+  }
 
   @HostBinding('attr.data-theme')
   get themeAttr() { return this.theme; }
@@ -105,9 +103,9 @@ export class ContextDataRegionalInsight implements OnChanges {
 
   get metricLabel() {
     const metric = this.mapState.mapState$().filters[this.topic()]?.['metric'];
-    if (metric === 'perThousand') return 'Tasa por 1,000 hab';
-    if (metric === 'perHundredThousand') return 'Tasa por 100 mil hab';
-    return 'Casos';
+    if (metric === 'perThousand') return this.transloco.translate('regionalInsight.ratePerThousand');
+    if (metric === 'perHundredThousand') return this.transloco.translate('regionalInsight.ratePerHundredThousand');
+    return this.transloco.translate('map.tooltip.cases');
   }
 
   get hasDiffPercentage(): boolean {

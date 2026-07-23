@@ -1,5 +1,5 @@
 import { Component, HostListener, inject, signal } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { NzLayoutModule } from 'ng-zorro-antd/layout';
@@ -8,10 +8,14 @@ import { MapState } from './services/state/map-state/map-state';
 import { PrimaryButton } from './components/common/primary-button/primary-button';
 import { ScrollCue } from './services/ui/scroll-cue/scroll-cue';
 import { filter } from 'rxjs/operators';
+import { PLATFORM_ID } from '@angular/core';
+import { TranslocoService, TranslocoPipe } from '@jsverse/transloco';
+
+const LANG_STORAGE_KEY = 'app-lang';
 
 @Component({
   selector: 'app-root',
-  imports: [CommonModule, RouterOutlet, RouterLink, RouterLinkActive, NzIconModule, NzLayoutModule, NzMenuModule, PrimaryButton],
+  imports: [CommonModule, RouterOutlet, RouterLink, RouterLinkActive, NzIconModule, NzLayoutModule, NzMenuModule, PrimaryButton, TranslocoPipe],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
@@ -20,14 +24,30 @@ export class App {
   isLandingRoute = signal(false);
 
   protected scrollCue = inject(ScrollCue);
+  protected transloco = inject(TranslocoService);
 
   private mapState = inject(MapState);
   private router = inject(Router);
+  private platformId = inject(PLATFORM_ID);
 
   constructor() {
     this.router.events.pipe(filter(e => e instanceof NavigationEnd)).subscribe((e: NavigationEnd) => {
       this.isLandingRoute.set(e.urlAfterRedirects === '/home');
     });
+
+    if (isPlatformBrowser(this.platformId)) {
+      const savedLang = localStorage.getItem(LANG_STORAGE_KEY);
+      if (savedLang && this.transloco.getAvailableLangs().some((l) => (typeof l === 'string' ? l : l.id) === savedLang)) {
+        this.transloco.setActiveLang(savedLang);
+      }
+    }
+  }
+
+  setLanguage(lang: string): void {
+    this.transloco.setActiveLang(lang);
+    if (isPlatformBrowser(this.platformId)) {
+      localStorage.setItem(LANG_STORAGE_KEY, lang);
+    }
   }
 
   @HostListener('window:scroll')
