@@ -192,7 +192,8 @@
   },
   "contextData": {
     "contextPrefix": "Context",
-    "source": "Source"
+    "source": "Source",
+    "selectIndicator": "To see contexts select an indicator"
   },
   "regionalInsight": {
     "ratePerThousand": "Rate per 1,000 inhabitants",

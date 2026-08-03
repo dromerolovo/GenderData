@@ -192,7 +192,8 @@
   },
   "contextData": {
     "contextPrefix": "Contexto",
-    "source": "Fuente"
+    "source": "Fuente",
+    "selectIndicator": "Para ver contextos selecciona un indicador"
   },
   "regionalInsight": {
     "ratePerThousand": "Tasa por 1,000 hab",
