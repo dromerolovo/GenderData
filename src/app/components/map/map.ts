@@ -242,6 +242,7 @@ export class MapComponent implements OnInit, OnDestroy {
     }
 
     const filter = this.mapState.getFilter();
+    
     const selectedDepartment = this.departmentSelectionMode ? this.mapState.getSelectedDepartment() : null;
     const normalizedSelectedDepartment = selectedDepartment
       ? this.normalizeDepartmentName(selectedDepartment)
