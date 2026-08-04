@@ -22,7 +22,7 @@
     { "key": "human-trafficking", "label": "Human Trafficking", "content": "Human trafficking reports recorded in the State's administrative systems.\nSource: Ministry of the Interior and Ministry of Justice.\nCompiled by: INEI." },
     { "key": "teenage-pregnancy", "label": "Teenage Pregnancy", "content": "Births to adolescent mothers recorded by department.\nSource: Ministry of Health and Ministry of the Interior.\nCompiled by: INEI." },
     { "key": "rape", "label": "Rape", "content": "Rape cases attended at Women's Emergency Centers (CEM).\nSource: Warmi Ñan National Program – MIMP" },
-    { "key": "feminicide", "label": "Femicide", "content": "Femicide cases recorded at the department level.\nSource: MIMP, PNP, and Public Prosecutor's Office.\nCompiled by: INEI." }
+    { "key": "feminicide", "label": "Femicide", "content": "Femicide cases recorded at the department level.\nSource: INEI – Interinstitutional Statistical Committee on Crime (CEIC) \nCompiled by: INEI." }
   ],
   "indicators-regional-cases": [
     { "key": "cases", "label": "Cases", "content": "Number of cases recorded in the department for the selected year" },

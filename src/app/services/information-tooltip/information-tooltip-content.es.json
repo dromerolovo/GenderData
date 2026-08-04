@@ -9,7 +9,7 @@
     { "key": "nationalRate", "label": "Tasa Nacional", "content": "Promedio nacional del indicador seleccionado para el año." }
   ],
   "scatter-legend": [
-    { "key": "", "label": "", "content": "Cada burbuja representa un departamento. La posición muestra la relación entre los indicadores, revelando patrones y posibles relaciones. El tamaño de la burbuja representa su población." }
+    { "key": "", "label": "", "content": "Cada burbuja representa un departamento. Su posición refleja los valores de los dos indicadores seleccionados y el tamaño representa la población del departamento." }
   ],
   "scatter-comparison": [
     { "key": "", "label": "", "content": "Elige dos indicadores para explorar si existe una relación entre ellos. Cada burbuja representa un departamento." }
@@ -22,7 +22,7 @@
     { "key": "human-trafficking", "label": "Trata de Personas", "content": "Denuncias por trata de personas registradas en sistemas administrativos del Estado.\nFuente: Ministerio del Interior y Ministerio de Justicia.\nElaboración: INEI." },
     { "key": "teenage-pregnancy", "label": "Embarazo Adolescente", "content": "Nacidos vivos de madres adolescentes registrados por departamento.\nFuente: Ministerio de Salud y Ministerio del Interior.\nElaboración: INEI." },
     { "key": "rape", "label": "Violación Sexual", "content": "Casos de violación sexual atendidos en los Centros de Emergencia Mujer (CEM).\nFuente: Programa Nacional Warmi Ñan – MIMP" },
-    { "key": "feminicide", "label": "Feminicidio", "content": "Casos de feminicidio registrados a nivel departamental.\nFuente: MIMP, PNP y Ministerio Público.\nElaboración: INEI." }
+    { "key": "feminicide", "label": "Feminicidio", "content": "Casos de feminicidio registrados a nivel departamental.\nFuente: INEI – Comité Estadístico Interinstitucional de la Criminalidad (CEIC) \nElaboración: INEI." }
   ],
   "indicators-regional-cases": [
     { "key": "cases", "label": "Casos", "content": "Número de casos registrados en el departamento para el año seleccionado" },
