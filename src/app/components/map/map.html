@@ -21,7 +21,12 @@
   } @else if (yearSummaryDisplay) {
     <div class="map-label__population">
       <img class="logo-icon" src="svg/Indicadores.svg" alt="Indicadores icon" />
-      <span class="body-small map-label-value">{{ yearSummaryDisplay }}</span>
+      @if(!activeTopicKey) {
+        <span class="body-small map-label-value">{{ yearSummaryDisplay }}</span>
+      } @else {
+        <span class="body-small map-label-value">Perú: {{ yearSummaryDisplay }}</span>
+      }
+      
     </div>
   }
 </div>

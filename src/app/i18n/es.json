@@ -31,7 +31,7 @@
   },
   "mapFilters": {
     "title": "Filtros de visualización",
-    "selectIndicator": "Seleccione el indicador",
+    "selectIndicator": "Indicador:",
     "selectIndicatorPlaceholder": "Selecciona un indicador"
   },
   "mapaPeru": {
@@ -71,8 +71,8 @@
       "label": "Métrica",
       "options": {
         "incidences": "Casos",
-        "perHundredThousand": "Por cada 100,000 hab",
-        "perThousand": "Por cada 1,000 hab"
+        "perHundredThousand": "Tasa, por cada 100,000 hab",
+        "perThousand": "Tasa, Por cada 1,000 hab"
       }
     },
     "ageGroup": {

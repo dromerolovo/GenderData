@@ -52,7 +52,7 @@
                 "all": 1
               },
               "perHundredThousand": {
-                "all": 0.5
+                "all": 0.48
               }
             },
             "male": {
@@ -106,7 +106,7 @@
                 "all": 3
               },
               "perHundredThousand": {
-                "all": 1.4
+                "all": 1.44
               }
             },
             "male": {
@@ -133,7 +133,7 @@
                 "all": 4
               },
               "perHundredThousand": {
-                "all": 1.9
+                "all": 1.92
               }
             },
             "male": {
@@ -450,42 +450,42 @@
           },
           "2017": {
             "incidences": 2,
-            "perHundredThousand": 1,
+            "perHundredThousand": 0.99,
             "total": 2
           },
           "2018": {
             "incidences": 4,
-            "perHundredThousand": 2,
+            "perHundredThousand": 1.96,
             "total": 4
           },
           "2019": {
             "incidences": 2,
-            "perHundredThousand": 1,
+            "perHundredThousand": 0.97,
             "total": 2
           },
           "2020": {
             "incidences": 4,
-            "perHundredThousand": 1.9,
+            "perHundredThousand": 1.93,
             "total": 4
           },
           "2021": {
             "incidences": 4,
-            "perHundredThousand": 1.9,
+            "perHundredThousand": 1.92,
             "total": 4
           },
           "2022": {
             "incidences": 3,
-            "perHundredThousand": 1.4,
+            "perHundredThousand": 1.44,
             "total": 3
           },
           "2023": {
             "incidences": 2,
-            "perHundredThousand": 1,
+            "perHundredThousand": 0.96,
             "total": 2
           },
           "2024": {
             "incidences": 2,
-            "perHundredThousand": 1,
+            "perHundredThousand": 0.96,
             "total": 2
           }
         },
@@ -1091,7 +1091,7 @@
                 "all": 4
               },
               "perHundredThousand": {
-                "all": 0.7
+                "all": 0.68
               }
             },
             "male": {
@@ -1118,7 +1118,7 @@
                 "all": 1
               },
               "perHundredThousand": {
-                "all": 0.2
+                "all": 0.17
               }
             },
             "male": {
@@ -1130,7 +1130,7 @@
                 "all": 1
               },
               "perHundredThousand": {
-                "all": 0.2
+                "all": 0.17
               }
             },
             "total": 2
@@ -1145,7 +1145,7 @@
                 "all": 2
               },
               "perHundredThousand": {
-                "all": 0.3
+                "all": 0.34
               }
             },
             "male": {
@@ -1157,7 +1157,7 @@
                 "all": 1
               },
               "perHundredThousand": {
-                "all": 0.2
+                "all": 0.17
               }
             },
             "total": 3
@@ -1172,7 +1172,7 @@
                 "all": 4
               },
               "perHundredThousand": {
-                "all": 0.7
+                "all": 0.67
               }
             },
             "male": {
@@ -1199,7 +1199,7 @@
                 "all": 2
               },
               "perHundredThousand": {
-                "all": 0.3
+                "all": 0.34
               }
             },
             "male": {
@@ -1506,12 +1506,12 @@
         "feminicideData": {
           "2015": {
             "incidences": 1,
-            "perHundredThousand": 0.2,
+            "perHundredThousand": 0.18,
             "total": 1
           },
           "2016": {
             "incidences": 3,
-            "perHundredThousand": 0.5,
+            "perHundredThousand": 0.53,
             "total": 3
           },
           "2017": {
@@ -1521,37 +1521,37 @@
           },
           "2018": {
             "incidences": 2,
-            "perHundredThousand": 0.4,
+            "perHundredThousand": 0.35,
             "total": 2
           },
           "2019": {
             "incidences": 1,
-            "perHundredThousand": 0.2,
+            "perHundredThousand": 0.17,
             "total": 1
           },
           "2020": {
             "incidences": 4,
-            "perHundredThousand": 0.7,
+            "perHundredThousand": 0.68,
             "total": 4
           },
           "2021": {
             "incidences": 1,
-            "perHundredThousand": 0.2,
+            "perHundredThousand": 0.17,
             "total": 1
           },
           "2022": {
             "incidences": 10,
-            "perHundredThousand": 1.7,
+            "perHundredThousand": 1.69,
             "total": 10
           },
           "2023": {
             "incidences": 2,
-            "perHundredThousand": 0.3,
+            "perHundredThousand": 0.34,
             "total": 2
           },
           "2024": {
             "incidences": 6,
-            "perHundredThousand": 1,
+            "perHundredThousand": 1.01,
             "total": 6
           }
         },
@@ -1617,7 +1617,7 @@
             "total": 1202171
           }
         },
-        "departmentName": "Áncash"
+        "departmentName": "\u00C1ncash"
       },
       "geometry": {
         "type": "Polygon",
@@ -2108,7 +2108,7 @@
                 "all": 1
               },
               "perHundredThousand": {
-                "all": 0.5
+                "all": 0.48
               }
             },
             "male": {
@@ -2120,7 +2120,7 @@
                 "all": 4
               },
               "perHundredThousand": {
-                "all": 1.8
+                "all": 1.81
               }
             },
             "total": 5
@@ -2135,7 +2135,7 @@
                 "all": 1
               },
               "perHundredThousand": {
-                "all": 0.5
+                "all": 0.48
               }
             },
             "male": {
@@ -2147,7 +2147,7 @@
                 "all": 2
               },
               "perHundredThousand": {
-                "all": 0.9
+                "all": 0.91
               }
             },
             "total": 3
@@ -2189,7 +2189,7 @@
                 "all": 9
               },
               "perHundredThousand": {
-                "all": 4.3
+                "all": 4.33
               }
             },
             "male": {
@@ -2501,22 +2501,22 @@
           },
           "2016": {
             "incidences": 4,
-            "perHundredThousand": 1.9,
+            "perHundredThousand": 1.93,
             "total": 4
           },
           "2017": {
             "incidences": 2,
-            "perHundredThousand": 1,
+            "perHundredThousand": 0.96,
             "total": 2
           },
           "2018": {
             "incidences": 2,
-            "perHundredThousand": 1,
+            "perHundredThousand": 0.96,
             "total": 2
           },
           "2019": {
             "incidences": 4,
-            "perHundredThousand": 1.9,
+            "perHundredThousand": 1.91,
             "total": 4
           },
           "2020": {
@@ -2526,22 +2526,22 @@
           },
           "2021": {
             "incidences": 6,
-            "perHundredThousand": 2.9,
+            "perHundredThousand": 2.85,
             "total": 6
           },
           "2022": {
             "incidences": 4,
-            "perHundredThousand": 1.9,
+            "perHundredThousand": 1.91,
             "total": 4
           },
           "2023": {
             "incidences": 2,
-            "perHundredThousand": 1,
+            "perHundredThousand": 0.96,
             "total": 2
           },
           "2024": {
             "incidences": 3,
-            "perHundredThousand": 1.4,
+            "perHundredThousand": 1.44,
             "total": 3
           }
         },
@@ -2607,7 +2607,7 @@
             "total": 426626
           }
         },
-        "departmentName": "Apurímac"
+        "departmentName": "Apur\u00EDmac"
       },
       "geometry": {
         "type": "Polygon",
@@ -2963,7 +2963,7 @@
                 "all": 13
               },
               "perHundredThousand": {
-                "all": 1.7
+                "all": 1.71
               }
             },
             "male": {
@@ -2975,7 +2975,7 @@
                 "all": 1
               },
               "perHundredThousand": {
-                "all": 0.1
+                "all": 0.14
               }
             },
             "total": 14
@@ -3002,7 +3002,7 @@
                 "all": 7
               },
               "perHundredThousand": {
-                "all": 0.9
+                "all": 0.93
               }
             },
             "total": 21
@@ -3017,7 +3017,7 @@
                 "all": 23
               },
               "perHundredThousand": {
-                "all": 2.9
+                "all": 2.91
               }
             },
             "male": {
@@ -3029,7 +3029,7 @@
                 "all": 9
               },
               "perHundredThousand": {
-                "all": 1.2
+                "all": 1.18
               }
             },
             "total": 32
@@ -3044,7 +3044,7 @@
                 "all": 17
               },
               "perHundredThousand": {
-                "all": 2.1
+                "all": 2.12
               }
             },
             "male": {
@@ -3056,7 +3056,7 @@
                 "all": 2
               },
               "perHundredThousand": {
-                "all": 0.3
+                "all": 0.26
               }
             },
             "total": 19
@@ -3071,7 +3071,7 @@
                 "all": 34
               },
               "perHundredThousand": {
-                "all": 4.2
+                "all": 4.17
               }
             },
             "male": {
@@ -3083,7 +3083,7 @@
                 "all": 4
               },
               "perHundredThousand": {
-                "all": 0.5
+                "all": 0.51
               }
             },
             "total": 38
@@ -3378,17 +3378,17 @@
         "feminicideData": {
           "2015": {
             "incidences": 5,
-            "perHundredThousand": 0.7,
+            "perHundredThousand": 0.74,
             "total": 5
           },
           "2016": {
             "incidences": 6,
-            "perHundredThousand": 0.9,
+            "perHundredThousand": 0.86,
             "total": 6
           },
           "2017": {
             "incidences": 9,
-            "perHundredThousand": 1.3,
+            "perHundredThousand": 1.27,
             "total": 9
           },
           "2018": {
@@ -3403,22 +3403,22 @@
           },
           "2020": {
             "incidences": 10,
-            "perHundredThousand": 1.3,
+            "perHundredThousand": 1.31,
             "total": 10
           },
           "2021": {
             "incidences": 8,
-            "perHundredThousand": 1,
+            "perHundredThousand": 1.03,
             "total": 8
           },
           "2022": {
             "incidences": 11,
-            "perHundredThousand": 1.4,
+            "perHundredThousand": 1.39,
             "total": 11
           },
           "2023": {
             "incidences": 20,
-            "perHundredThousand": 2.5,
+            "perHundredThousand": 2.49,
             "total": 20
           },
           "2024": {
@@ -4219,7 +4219,7 @@
                 "all": 3
               },
               "perHundredThousand": {
-                "all": 0.9
+                "all": 0.92
               }
             },
             "male": {
@@ -4246,7 +4246,7 @@
                 "all": 30
               },
               "perHundredThousand": {
-                "all": 9.2
+                "all": 9.18
               }
             },
             "male": {
@@ -4258,7 +4258,7 @@
                 "all": 10
               },
               "perHundredThousand": {
-                "all": 2.9
+                "all": 2.91
               }
             },
             "total": 40
@@ -4273,7 +4273,7 @@
                 "all": 1
               },
               "perHundredThousand": {
-                "all": 0.3
+                "all": 0.31
               }
             },
             "male": {
@@ -4300,7 +4300,7 @@
                 "all": 7
               },
               "perHundredThousand": {
-                "all": 2.1
+                "all": 2.15
               }
             },
             "male": {
@@ -4312,7 +4312,7 @@
                 "all": 1
               },
               "perHundredThousand": {
-                "all": 0.3
+                "all": 0.29
               }
             },
             "total": 8
@@ -4327,7 +4327,7 @@
                 "all": 12
               },
               "perHundredThousand": {
-                "all": 3.7
+                "all": 3.69
               }
             },
             "male": {
@@ -4634,47 +4634,47 @@
         "feminicideData": {
           "2015": {
             "incidences": 2,
-            "perHundredThousand": 0.6,
+            "perHundredThousand": 0.63,
             "total": 2
           },
           "2016": {
             "incidences": 3,
-            "perHundredThousand": 0.9,
+            "perHundredThousand": 0.94,
             "total": 3
           },
           "2017": {
             "incidences": 6,
-            "perHundredThousand": 1.9,
+            "perHundredThousand": 1.87,
             "total": 6
           },
           "2018": {
             "incidences": 9,
-            "perHundredThousand": 2.8,
+            "perHundredThousand": 2.79,
             "total": 9
           },
           "2019": {
             "incidences": 2,
-            "perHundredThousand": 0.6,
+            "perHundredThousand": 0.62,
             "total": 2
           },
           "2020": {
             "incidences": 7,
-            "perHundredThousand": 2.2,
+            "perHundredThousand": 2.15,
             "total": 7
           },
           "2021": {
             "incidences": 5,
-            "perHundredThousand": 1.5,
+            "perHundredThousand": 1.53,
             "total": 5
           },
           "2022": {
             "incidences": 1,
-            "perHundredThousand": 0.3,
+            "perHundredThousand": 0.31,
             "total": 1
           },
           "2023": {
             "incidences": 4,
-            "perHundredThousand": 1.2,
+            "perHundredThousand": 1.23,
             "total": 4
           },
           "2024": {
@@ -5475,7 +5475,7 @@
                 "all": 6
               },
               "perHundredThousand": {
-                "all": 0.8
+                "all": 0.83
               }
             },
             "male": {
@@ -5502,7 +5502,7 @@
                 "all": 14
               },
               "perHundredThousand": {
-                "all": 1.9
+                "all": 1.93
               }
             },
             "male": {
@@ -5514,7 +5514,7 @@
                 "all": 9
               },
               "perHundredThousand": {
-                "all": 1.2
+                "all": 1.24
               }
             },
             "total": 23
@@ -5529,7 +5529,7 @@
                 "all": 4
               },
               "perHundredThousand": {
-                "all": 0.6
+                "all": 0.55
               }
             },
             "male": {
@@ -5556,7 +5556,7 @@
                 "all": 11
               },
               "perHundredThousand": {
-                "all": 1.5
+                "all": 1.52
               }
             },
             "male": {
@@ -5568,7 +5568,7 @@
                 "all": 6
               },
               "perHundredThousand": {
-                "all": 0.8
+                "all": 0.83
               }
             },
             "total": 17
@@ -5583,7 +5583,7 @@
                 "all": 27
               },
               "perHundredThousand": {
-                "all": 3.7
+                "all": 3.73
               }
             },
             "male": {
@@ -5595,7 +5595,7 @@
                 "all": 3
               },
               "perHundredThousand": {
-                "all": 0.4
+                "all": 0.41
               }
             },
             "total": 30
@@ -5890,12 +5890,12 @@
         "feminicideData": {
           "2015": {
             "incidences": 2,
-            "perHundredThousand": 0.3,
+            "perHundredThousand": 0.28,
             "total": 2
           },
           "2016": {
             "incidences": 5,
-            "perHundredThousand": 0.7,
+            "perHundredThousand": 0.71,
             "total": 5
           },
           "2017": {
@@ -5910,22 +5910,22 @@
           },
           "2019": {
             "incidences": 5,
-            "perHundredThousand": 0.7,
+            "perHundredThousand": 0.69,
             "total": 5
           },
           "2020": {
             "incidences": 4,
-            "perHundredThousand": 0.6,
+            "perHundredThousand": 0.55,
             "total": 4
           },
           "2021": {
             "incidences": 4,
-            "perHundredThousand": 0.6,
+            "perHundredThousand": 0.55,
             "total": 4
           },
           "2022": {
             "incidences": 9,
-            "perHundredThousand": 1.2,
+            "perHundredThousand": 1.24,
             "total": 9
           },
           "2023": {
@@ -5935,7 +5935,7 @@
           },
           "2024": {
             "incidences": 11,
-            "perHundredThousand": 1.5,
+            "perHundredThousand": 1.52,
             "total": 11
           }
         },
@@ -6501,7 +6501,7 @@
                 "all": 4
               },
               "perHundredThousand": {
-                "all": 0.7
+                "all": 0.69
               }
             },
             "male": {
@@ -6582,7 +6582,7 @@
                 "all": 1
               },
               "perHundredThousand": {
-                "all": 0.2
+                "all": 0.16
               }
             },
             "male": {
@@ -6916,52 +6916,52 @@
         "feminicideData": {
           "2015": {
             "incidences": 3,
-            "perHundredThousand": 0.6,
+            "perHundredThousand": 0.58,
             "total": 3
           },
           "2016": {
             "incidences": 2,
-            "perHundredThousand": 0.4,
+            "perHundredThousand": 0.38,
             "total": 2
           },
           "2017": {
             "incidences": 1,
-            "perHundredThousand": 0.2,
+            "perHundredThousand": 0.18,
             "total": 1
           },
           "2018": {
             "incidences": 2,
-            "perHundredThousand": 0.4,
+            "perHundredThousand": 0.36,
             "total": 2
           },
           "2019": {
             "incidences": 6,
-            "perHundredThousand": 1.1,
+            "perHundredThousand": 1.06,
             "total": 6
           },
           "2020": {
             "incidences": 5,
-            "perHundredThousand": 0.9,
+            "perHundredThousand": 0.86,
             "total": 5
           },
           "2021": {
             "incidences": 5,
-            "perHundredThousand": 0.9,
+            "perHundredThousand": 0.85,
             "total": 5
           },
           "2022": {
             "incidences": 1,
-            "perHundredThousand": 0.2,
+            "perHundredThousand": 0.17,
             "total": 1
           },
           "2023": {
             "incidences": 2,
-            "perHundredThousand": 0.3,
+            "perHundredThousand": 0.33,
             "total": 2
           },
           "2024": {
             "incidences": 1,
-            "perHundredThousand": 0.2,
+            "perHundredThousand": 0.16,
             "total": 1
           }
         },
@@ -7203,7 +7203,7 @@
                 "all": 19
               },
               "perHundredThousand": {
-                "all": 2.8
+                "all": 2.83
               }
             },
             "male": {
@@ -7215,7 +7215,7 @@
                 "all": 2
               },
               "perHundredThousand": {
-                "all": 0.3
+                "all": 0.29
               }
             },
             "total": 21
@@ -7230,7 +7230,7 @@
                 "all": 30
               },
               "perHundredThousand": {
-                "all": 4.4
+                "all": 4.43
               }
             },
             "male": {
@@ -7242,7 +7242,7 @@
                 "all": 2
               },
               "perHundredThousand": {
-                "all": 0.3
+                "all": 0.29
               }
             },
             "total": 32
@@ -7257,7 +7257,7 @@
                 "all": 32
               },
               "perHundredThousand": {
-                "all": 4.7
+                "all": 4.69
               }
             },
             "male": {
@@ -7269,7 +7269,7 @@
                 "all": 4
               },
               "perHundredThousand": {
-                "all": 0.6
+                "all": 0.57
               }
             },
             "total": 36
@@ -7284,7 +7284,7 @@
                 "all": 21
               },
               "perHundredThousand": {
-                "all": 3.1
+                "all": 3.06
               }
             },
             "male": {
@@ -7296,7 +7296,7 @@
                 "all": 3
               },
               "perHundredThousand": {
-                "all": 0.4
+                "all": 0.43
               }
             },
             "total": 24
@@ -7311,7 +7311,7 @@
                 "all": 12
               },
               "perHundredThousand": {
-                "all": 1.7
+                "all": 1.74
               }
             },
             "male": {
@@ -7323,7 +7323,7 @@
                 "all": 2
               },
               "perHundredThousand": {
-                "all": 0.3
+                "all": 0.28
               }
             },
             "total": 14
@@ -7618,52 +7618,52 @@
         "feminicideData": {
           "2015": {
             "incidences": 3,
-            "perHundredThousand": 0.5,
+            "perHundredThousand": 0.48,
             "total": 3
           },
           "2016": {
             "incidences": 4,
-            "perHundredThousand": 0.6,
+            "perHundredThousand": 0.63,
             "total": 4
           },
           "2017": {
             "incidences": 10,
-            "perHundredThousand": 1.6,
+            "perHundredThousand": 1.55,
             "total": 10
           },
           "2018": {
             "incidences": 13,
-            "perHundredThousand": 2,
+            "perHundredThousand": 1.99,
             "total": 13
           },
           "2019": {
             "incidences": 10,
-            "perHundredThousand": 1.5,
+            "perHundredThousand": 1.51,
             "total": 10
           },
           "2020": {
             "incidences": 7,
-            "perHundredThousand": 1,
+            "perHundredThousand": 1.04,
             "total": 7
           },
           "2021": {
             "incidences": 8,
-            "perHundredThousand": 1.2,
+            "perHundredThousand": 1.18,
             "total": 8
           },
           "2022": {
             "incidences": 13,
-            "perHundredThousand": 1.9,
+            "perHundredThousand": 1.91,
             "total": 13
           },
           "2023": {
             "incidences": 9,
-            "perHundredThousand": 1.3,
+            "perHundredThousand": 1.31,
             "total": 9
           },
           "2024": {
             "incidences": 15,
-            "perHundredThousand": 2.2,
+            "perHundredThousand": 2.17,
             "total": 15
           }
         },
@@ -8667,7 +8667,7 @@
                 "all": 1
               },
               "perHundredThousand": {
-                "all": 0.6
+                "all": 0.55
               }
             },
             "male": {
@@ -9082,52 +9082,52 @@
         "feminicideData": {
           "2015": {
             "incidences": 1,
-            "perHundredThousand": 0.5,
+            "perHundredThousand": 0.51,
             "total": 1
           },
           "2016": {
             "incidences": 4,
-            "perHundredThousand": 2.1,
+            "perHundredThousand": 2.07,
             "total": 4
           },
           "2017": {
             "incidences": 3,
-            "perHundredThousand": 1.6,
+            "perHundredThousand": 1.58,
             "total": 3
           },
           "2018": {
             "incidences": 2,
-            "perHundredThousand": 1.1,
+            "perHundredThousand": 1.07,
             "total": 2
           },
           "2019": {
             "incidences": 3,
-            "perHundredThousand": 1.6,
+            "perHundredThousand": 1.63,
             "total": 3
           },
           "2020": {
             "incidences": 1,
-            "perHundredThousand": 0.6,
+            "perHundredThousand": 0.55,
             "total": 1
           },
           "2021": {
             "incidences": 2,
-            "perHundredThousand": 1.1,
+            "perHundredThousand": 1.13,
             "total": 2
           },
           "2022": {
             "incidences": 3,
-            "perHundredThousand": 1.7,
+            "perHundredThousand": 1.73,
             "total": 3
           },
           "2023": {
             "incidences": 5,
-            "perHundredThousand": 3,
+            "perHundredThousand": 2.95,
             "total": 5
           },
           "2024": {
             "incidences": 3,
-            "perHundredThousand": 1.8,
+            "perHundredThousand": 1.81,
             "total": 3
           }
         },
@@ -9637,7 +9637,7 @@
                 "all": 12
               },
               "perHundredThousand": {
-                "all": 3.2
+                "all": 3.19
               }
             },
             "male": {
@@ -9664,7 +9664,7 @@
                 "all": 16
               },
               "perHundredThousand": {
-                "all": 4.3
+                "all": 4.27
               }
             },
             "male": {
@@ -9703,7 +9703,7 @@
                 "all": 1
               },
               "perHundredThousand": {
-                "all": 0.3
+                "all": 0.26
               }
             },
             "total": 32
@@ -9718,7 +9718,7 @@
                 "all": 29
               },
               "perHundredThousand": {
-                "all": 7.8
+                "all": 7.81
               }
             },
             "male": {
@@ -9730,7 +9730,7 @@
                 "all": 3
               },
               "perHundredThousand": {
-                "all": 0.8
+                "all": 0.79
               }
             },
             "total": 32
@@ -9745,7 +9745,7 @@
                 "all": 26
               },
               "perHundredThousand": {
-                "all": 7
+                "all": 7.04
               }
             },
             "male": {
@@ -9757,7 +9757,7 @@
                 "all": 1
               },
               "perHundredThousand": {
-                "all": 0.3
+                "all": 0.27
               }
             },
             "total": 27
@@ -10052,17 +10052,17 @@
         "feminicideData": {
           "2015": {
             "incidences": 3,
-            "perHundredThousand": 0.8,
+            "perHundredThousand": 0.81,
             "total": 3
           },
           "2016": {
             "incidences": 7,
-            "perHundredThousand": 1.9,
+            "perHundredThousand": 1.88,
             "total": 7
           },
           "2017": {
             "incidences": 5,
-            "perHundredThousand": 1.3,
+            "perHundredThousand": 1.34,
             "total": 5
           },
           "2018": {
@@ -10072,12 +10072,12 @@
           },
           "2019": {
             "incidences": 5,
-            "perHundredThousand": 1.3,
+            "perHundredThousand": 1.33,
             "total": 5
           },
           "2020": {
             "incidences": 10,
-            "perHundredThousand": 2.7,
+            "perHundredThousand": 2.66,
             "total": 10
           },
           "2021": {
@@ -10087,12 +10087,12 @@
           },
           "2022": {
             "incidences": 5,
-            "perHundredThousand": 1.3,
+            "perHundredThousand": 1.34,
             "total": 5
           },
           "2023": {
             "incidences": 8,
-            "perHundredThousand": 2.2,
+            "perHundredThousand": 2.15,
             "total": 8
           },
           "2024": {
@@ -10163,7 +10163,7 @@
             "total": 746509
           }
         },
-        "departmentName": "Huánuco"
+        "departmentName": "Hu\u00E1nuco"
       },
       "geometry": {
         "type": "Polygon",
@@ -10864,7 +10864,7 @@
                 "all": 9
               },
               "perHundredThousand": {
-                "all": 1.7
+                "all": 1.73
               }
             },
             "male": {
@@ -10891,7 +10891,7 @@
                 "all": 4
               },
               "perHundredThousand": {
-                "all": 0.8
+                "all": 0.76
               }
             },
             "male": {
@@ -11198,52 +11198,52 @@
         "feminicideData": {
           "2015": {
             "incidences": 3,
-            "perHundredThousand": 0.7,
+            "perHundredThousand": 0.71,
             "total": 3
           },
           "2016": {
             "incidences": 1,
-            "perHundredThousand": 0.2,
+            "perHundredThousand": 0.23,
             "total": 1
           },
           "2017": {
             "incidences": 1,
-            "perHundredThousand": 0.2,
+            "perHundredThousand": 0.22,
             "total": 1
           },
           "2018": {
             "incidences": 3,
-            "perHundredThousand": 0.7,
+            "perHundredThousand": 0.65,
             "total": 3
           },
           "2019": {
             "incidences": 3,
-            "perHundredThousand": 0.6,
+            "perHundredThousand": 0.63,
             "total": 3
           },
           "2020": {
             "incidences": 3,
-            "perHundredThousand": 0.6,
+            "perHundredThousand": 0.62,
             "total": 3
           },
           "2021": {
             "incidences": 6,
-            "perHundredThousand": 1.2,
+            "perHundredThousand": 1.21,
             "total": 6
           },
           "2022": {
             "incidences": 3,
-            "perHundredThousand": 0.6,
+            "perHundredThousand": 0.59,
             "total": 3
           },
           "2023": {
             "incidences": 5,
-            "perHundredThousand": 1,
+            "perHundredThousand": 0.96,
             "total": 5
           },
           "2024": {
             "incidences": 6,
-            "perHundredThousand": 1.1,
+            "perHundredThousand": 1.13,
             "total": 6
           }
         },
@@ -11745,7 +11745,7 @@
                 "all": 8
               },
               "perHundredThousand": {
-                "all": 1.2
+                "all": 1.17
               }
             },
             "male": {
@@ -11757,7 +11757,7 @@
                 "all": 1
               },
               "perHundredThousand": {
-                "all": 0.1
+                "all": 0.15
               }
             },
             "total": 9
@@ -11772,7 +11772,7 @@
                 "all": 9
               },
               "perHundredThousand": {
-                "all": 1.3
+                "all": 1.31
               }
             },
             "male": {
@@ -11784,7 +11784,7 @@
                 "all": 2
               },
               "perHundredThousand": {
-                "all": 0.3
+                "all": 0.29
               }
             },
             "total": 11
@@ -11799,7 +11799,7 @@
                 "all": 5
               },
               "perHundredThousand": {
-                "all": 0.7
+                "all": 0.73
               }
             },
             "male": {
@@ -11826,7 +11826,7 @@
                 "all": 5
               },
               "perHundredThousand": {
-                "all": 0.7
+                "all": 0.72
               }
             },
             "male": {
@@ -12160,12 +12160,12 @@
         "feminicideData": {
           "2015": {
             "incidences": 7,
-            "perHundredThousand": 1.1,
+            "perHundredThousand": 1.07,
             "total": 7
           },
           "2016": {
             "incidences": 4,
-            "perHundredThousand": 0.6,
+            "perHundredThousand": 0.61,
             "total": 4
           },
           "2017": {
@@ -12175,37 +12175,37 @@
           },
           "2018": {
             "incidences": 10,
-            "perHundredThousand": 1.5,
+            "perHundredThousand": 1.49,
             "total": 10
           },
           "2019": {
             "incidences": 7,
-            "perHundredThousand": 1,
+            "perHundredThousand": 1.03,
             "total": 7
           },
           "2020": {
             "incidences": 9,
-            "perHundredThousand": 1.3,
+            "perHundredThousand": 1.32,
             "total": 9
           },
           "2021": {
             "incidences": 6,
-            "perHundredThousand": 0.9,
+            "perHundredThousand": 0.87,
             "total": 6
           },
           "2022": {
             "incidences": 4,
-            "perHundredThousand": 0.6,
+            "perHundredThousand": 0.58,
             "total": 4
           },
           "2023": {
             "incidences": 16,
-            "perHundredThousand": 2.3,
+            "perHundredThousand": 2.32,
             "total": 16
           },
           "2024": {
             "incidences": 12,
-            "perHundredThousand": 1.7,
+            "perHundredThousand": 1.73,
             "total": 12
           }
         },
@@ -12271,7 +12271,7 @@
             "total": 1380561
           }
         },
-        "departmentName": "Junín"
+        "departmentName": "Jun\u00EDn"
       },
       "geometry": {
         "type": "Polygon",
@@ -12911,7 +12911,7 @@
                 "all": 12
               },
               "perHundredThousand": {
-                "all": 1.2
+                "all": 1.18
               }
             },
             "male": {
@@ -12938,7 +12938,7 @@
                 "all": 7
               },
               "perHundredThousand": {
-                "all": 0.7
+                "all": 0.68
               }
             },
             "male": {
@@ -12965,7 +12965,7 @@
                 "all": 6
               },
               "perHundredThousand": {
-                "all": 0.6
+                "all": 0.57
               }
             },
             "male": {
@@ -12992,7 +12992,7 @@
                 "all": 5
               },
               "perHundredThousand": {
-                "all": 0.5
+                "all": 0.47
               }
             },
             "male": {
@@ -13019,7 +13019,7 @@
                 "all": 2
               },
               "perHundredThousand": {
-                "all": 0.2
+                "all": 0.19
               }
             },
             "male": {
@@ -13326,22 +13326,22 @@
         "feminicideData": {
           "2015": {
             "incidences": 1,
-            "perHundredThousand": 0.1,
+            "perHundredThousand": 0.11,
             "total": 1
           },
           "2016": {
             "incidences": 5,
-            "perHundredThousand": 0.5,
+            "perHundredThousand": 0.53,
             "total": 5
           },
           "2017": {
             "incidences": 4,
-            "perHundredThousand": 0.4,
+            "perHundredThousand": 0.42,
             "total": 4
           },
           "2018": {
             "incidences": 14,
-            "perHundredThousand": 1.4,
+            "perHundredThousand": 1.43,
             "total": 14
           },
           "2019": {
@@ -13356,22 +13356,22 @@
           },
           "2021": {
             "incidences": 5,
-            "perHundredThousand": 0.5,
+            "perHundredThousand": 0.48,
             "total": 5
           },
           "2022": {
             "incidences": 7,
-            "perHundredThousand": 0.7,
+            "perHundredThousand": 0.67,
             "total": 7
           },
           "2023": {
             "incidences": 4,
-            "perHundredThousand": 0.4,
+            "perHundredThousand": 0.38,
             "total": 4
           },
           "2024": {
             "incidences": 4,
-            "perHundredThousand": 0.4,
+            "perHundredThousand": 0.37,
             "total": 4
           }
         },
@@ -13993,7 +13993,7 @@
                 "all": 21
               },
               "perHundredThousand": {
-                "all": 3.1
+                "all": 3.12
               }
             },
             "male": {
@@ -14005,7 +14005,7 @@
                 "all": 4
               },
               "perHundredThousand": {
-                "all": 0.6
+                "all": 0.63
               }
             },
             "total": 25
@@ -14020,7 +14020,7 @@
                 "all": 33
               },
               "perHundredThousand": {
-                "all": 4.9
+                "all": 4.85
               }
             },
             "male": {
@@ -14047,7 +14047,7 @@
                 "all": 30
               },
               "perHundredThousand": {
-                "all": 4.4
+                "all": 4.37
               }
             },
             "male": {
@@ -14059,7 +14059,7 @@
                 "all": 19
               },
               "perHundredThousand": {
-                "all": 2.9
+                "all": 2.92
               }
             },
             "total": 49
@@ -14074,7 +14074,7 @@
                 "all": 8
               },
               "perHundredThousand": {
-                "all": 1.2
+                "all": 1.15
               }
             },
             "male": {
@@ -14101,7 +14101,7 @@
                 "all": 12
               },
               "perHundredThousand": {
-                "all": 1.7
+                "all": 1.72
               }
             },
             "male": {
@@ -14418,12 +14418,12 @@
           },
           "2017": {
             "incidences": 7,
-            "perHundredThousand": 1.1,
+            "perHundredThousand": 1.09,
             "total": 7
           },
           "2018": {
             "incidences": 4,
-            "perHundredThousand": 0.6,
+            "perHundredThousand": 0.61,
             "total": 4
           },
           "2019": {
@@ -14433,27 +14433,27 @@
           },
           "2020": {
             "incidences": 4,
-            "perHundredThousand": 0.6,
+            "perHundredThousand": 0.59,
             "total": 4
           },
           "2021": {
             "incidences": 2,
-            "perHundredThousand": 0.3,
+            "perHundredThousand": 0.29,
             "total": 2
           },
           "2022": {
             "incidences": 5,
-            "perHundredThousand": 0.7,
+            "perHundredThousand": 0.73,
             "total": 5
           },
           "2023": {
             "incidences": 3,
-            "perHundredThousand": 0.4,
+            "perHundredThousand": 0.43,
             "total": 3
           },
           "2024": {
             "incidences": 4,
-            "perHundredThousand": 0.6,
+            "perHundredThousand": 0.57,
             "total": 4
           }
         },
@@ -14767,7 +14767,7 @@
                 "all": 168
               },
               "perHundredThousand": {
-                "all": 3
+                "all": 3.05
               }
             },
             "male": {
@@ -14779,7 +14779,7 @@
                 "all": 38
               },
               "perHundredThousand": {
-                "all": 0.7
+                "all": 0.74
               }
             },
             "total": 206
@@ -14794,7 +14794,7 @@
                 "all": 227
               },
               "perHundredThousand": {
-                "all": 4
+                "all": 4.05
               }
             },
             "male": {
@@ -14806,7 +14806,7 @@
                 "all": 64
               },
               "perHundredThousand": {
-                "all": 1.2
+                "all": 1.23
               }
             },
             "total": 291
@@ -14821,7 +14821,7 @@
                 "all": 340
               },
               "perHundredThousand": {
-                "all": 6
+                "all": 5.97
               }
             },
             "male": {
@@ -14833,7 +14833,7 @@
                 "all": 50
               },
               "perHundredThousand": {
-                "all": 0.9
+                "all": 0.95
               }
             },
             "total": 390
@@ -14848,7 +14848,7 @@
                 "all": 310
               },
               "perHundredThousand": {
-                "all": 5.4
+                "all": 5.36
               }
             },
             "male": {
@@ -14860,7 +14860,7 @@
                 "all": 13
               },
               "perHundredThousand": {
-                "all": 0.2
+                "all": 0.24
               }
             },
             "total": 323
@@ -14875,7 +14875,7 @@
                 "all": 302
               },
               "perHundredThousand": {
-                "all": 5.1
+                "all": 5.14
               }
             },
             "male": {
@@ -14887,7 +14887,7 @@
                 "all": 59
               },
               "perHundredThousand": {
-                "all": 1.1
+                "all": 1.09
               }
             },
             "total": 361
@@ -15182,12 +15182,12 @@
         "feminicideData": {
           "2015": {
             "incidences": 36,
-            "perHundredThousand": 0.7,
+            "perHundredThousand": 0.73,
             "total": 36
           },
           "2016": {
             "incidences": 38,
-            "perHundredThousand": 0.8,
+            "perHundredThousand": 0.75,
             "total": 38
           },
           "2017": {
@@ -15197,17 +15197,17 @@
           },
           "2018": {
             "incidences": 38,
-            "perHundredThousand": 0.7,
+            "perHundredThousand": 0.72,
             "total": 38
           },
           "2019": {
             "incidences": 45,
-            "perHundredThousand": 0.8,
+            "perHundredThousand": 0.83,
             "total": 45
           },
           "2020": {
             "incidences": 32,
-            "perHundredThousand": 0.6,
+            "perHundredThousand": 0.58,
             "total": 32
           },
           "2021": {
@@ -15217,12 +15217,12 @@
           },
           "2022": {
             "incidences": 43,
-            "perHundredThousand": 0.8,
+            "perHundredThousand": 0.75,
             "total": 43
           },
           "2023": {
             "incidences": 31,
-            "perHundredThousand": 0.5,
+            "perHundredThousand": 0.54,
             "total": 31
           },
           "2024": {
@@ -15955,7 +15955,7 @@
                 "all": 13
               },
               "perHundredThousand": {
-                "all": 2.6
+                "all": 2.62
               }
             },
             "male": {
@@ -15982,7 +15982,7 @@
                 "all": 11
               },
               "perHundredThousand": {
-                "all": 2.2
+                "all": 2.19
               }
             },
             "male": {
@@ -15994,7 +15994,7 @@
                 "all": 5
               },
               "perHundredThousand": {
-                "all": 0.9
+                "all": 0.93
               }
             },
             "total": 16
@@ -16021,7 +16021,7 @@
                 "all": 2
               },
               "perHundredThousand": {
-                "all": 0.4
+                "all": 0.37
               }
             },
             "total": 3
@@ -16036,7 +16036,7 @@
                 "all": 7
               },
               "perHundredThousand": {
-                "all": 1.4
+                "all": 1.38
               }
             },
             "male": {
@@ -16063,7 +16063,7 @@
                 "all": 4
               },
               "perHundredThousand": {
-                "all": 0.8
+                "all": 0.78
               }
             },
             "male": {
@@ -16375,22 +16375,22 @@
           },
           "2016": {
             "incidences": 1,
-            "perHundredThousand": 0.2,
+            "perHundredThousand": 0.21,
             "total": 1
           },
           "2017": {
             "incidences": 2,
-            "perHundredThousand": 0.4,
+            "perHundredThousand": 0.42,
             "total": 2
           },
           "2018": {
             "incidences": 4,
-            "perHundredThousand": 0.8,
+            "perHundredThousand": 0.83,
             "total": 4
           },
           "2019": {
             "incidences": 6,
-            "perHundredThousand": 1.2,
+            "perHundredThousand": 1.22,
             "total": 6
           },
           "2020": {
@@ -16405,7 +16405,7 @@
           },
           "2022": {
             "incidences": 3,
-            "perHundredThousand": 0.6,
+            "perHundredThousand": 0.59,
             "total": 3
           },
           "2023": {
@@ -16415,7 +16415,7 @@
           },
           "2024": {
             "incidences": 4,
-            "perHundredThousand": 0.8,
+            "perHundredThousand": 0.78,
             "total": 4
           }
         },
@@ -18081,7 +18081,7 @@
                 "all": 5
               },
               "perHundredThousand": {
-                "all": 6.6
+                "all": 6.61
               }
             },
             "male": {
@@ -18108,7 +18108,7 @@
                 "all": 6
               },
               "perHundredThousand": {
-                "all": 7.7
+                "all": 7.66
               }
             },
             "male": {
@@ -18120,7 +18120,7 @@
                 "all": 1
               },
               "perHundredThousand": {
-                "all": 1
+                "all": 0.99
               }
             },
             "total": 7
@@ -18135,7 +18135,7 @@
                 "all": 10
               },
               "perHundredThousand": {
-                "all": 12.4
+                "all": 12.35
               }
             },
             "male": {
@@ -18189,7 +18189,7 @@
                 "all": 66
               },
               "perHundredThousand": {
-                "all": 76.4
+                "all": 76.44
               }
             },
             "male": {
@@ -18496,42 +18496,42 @@
         "feminicideData": {
           "2015": {
             "incidences": 1,
-            "perHundredThousand": 1.6,
+            "perHundredThousand": 1.61,
             "total": 1
           },
           "2016": {
             "incidences": 2,
-            "perHundredThousand": 3.1,
+            "perHundredThousand": 3.11,
             "total": 2
           },
           "2017": {
             "incidences": 2,
-            "perHundredThousand": 3,
+            "perHundredThousand": 2.98,
             "total": 2
           },
           "2018": {
             "incidences": 4,
-            "perHundredThousand": 5.7,
+            "perHundredThousand": 5.72,
             "total": 4
           },
           "2019": {
             "incidences": 1,
-            "perHundredThousand": 1.4,
+            "perHundredThousand": 1.37,
             "total": 1
           },
           "2020": {
             "incidences": 2,
-            "perHundredThousand": 2.7,
+            "perHundredThousand": 2.65,
             "total": 2
           },
           "2021": {
             "incidences": 5,
-            "perHundredThousand": 6.4,
+            "perHundredThousand": 6.39,
             "total": 5
           },
           "2022": {
             "incidences": 2,
-            "perHundredThousand": 2.5,
+            "perHundredThousand": 2.47,
             "total": 2
           },
           "2023": {
@@ -18541,7 +18541,7 @@
           },
           "2024": {
             "incidences": 5,
-            "perHundredThousand": 5.8,
+            "perHundredThousand": 5.79,
             "total": 5
           }
         },
@@ -19099,7 +19099,7 @@
                 "all": 1
               },
               "perHundredThousand": {
-                "all": 1.1
+                "all": 1.11
               }
             },
             "male": {
@@ -19153,7 +19153,7 @@
                 "all": 12
               },
               "perHundredThousand": {
-                "all": 13
+                "all": 13.05
               }
             },
             "male": {
@@ -19519,27 +19519,27 @@
           },
           "2016": {
             "incidences": 1,
-            "perHundredThousand": 1.2,
+            "perHundredThousand": 1.18,
             "total": 1
           },
           "2017": {
             "incidences": 1,
-            "perHundredThousand": 1.2,
+            "perHundredThousand": 1.16,
             "total": 1
           },
           "2018": {
             "incidences": 1,
-            "perHundredThousand": 1.2,
+            "perHundredThousand": 1.15,
             "total": 1
           },
           "2019": {
             "incidences": 2,
-            "perHundredThousand": 2.3,
+            "perHundredThousand": 2.26,
             "total": 2
           },
           "2020": {
             "incidences": 1,
-            "perHundredThousand": 1.1,
+            "perHundredThousand": 1.11,
             "total": 1
           },
           "2021": {
@@ -19554,7 +19554,7 @@
           },
           "2023": {
             "incidences": 1,
-            "perHundredThousand": 1.1,
+            "perHundredThousand": 1.08,
             "total": 1
           },
           "2024": {
@@ -19965,7 +19965,7 @@
                 "all": 3
               },
               "perHundredThousand": {
-                "all": 2.1
+                "all": 2.14
               }
             },
             "total": 8
@@ -19980,7 +19980,7 @@
                 "all": 5
               },
               "perHundredThousand": {
-                "all": 3.8
+                "all": 3.82
               }
             },
             "male": {
@@ -19992,7 +19992,7 @@
                 "all": 1
               },
               "perHundredThousand": {
-                "all": 0.7
+                "all": 0.72
               }
             },
             "total": 6
@@ -20007,7 +20007,7 @@
                 "all": 12
               },
               "perHundredThousand": {
-                "all": 9.2
+                "all": 9.22
               }
             },
             "male": {
@@ -20034,7 +20034,7 @@
                 "all": 2
               },
               "perHundredThousand": {
-                "all": 1.5
+                "all": 1.55
               }
             },
             "male": {
@@ -20061,7 +20061,7 @@
                 "all": 4
               },
               "perHundredThousand": {
-                "all": 3.1
+                "all": 3.12
               }
             },
             "male": {
@@ -20368,17 +20368,17 @@
         "feminicideData": {
           "2015": {
             "incidences": 1,
-            "perHundredThousand": 0.8,
+            "perHundredThousand": 0.76,
             "total": 1
           },
           "2016": {
             "incidences": 1,
-            "perHundredThousand": 0.8,
+            "perHundredThousand": 0.76,
             "total": 1
           },
           "2017": {
             "incidences": 4,
-            "perHundredThousand": 3,
+            "perHundredThousand": 3.04,
             "total": 4
           },
           "2018": {
@@ -20388,17 +20388,17 @@
           },
           "2019": {
             "incidences": 1,
-            "perHundredThousand": 0.8,
+            "perHundredThousand": 0.76,
             "total": 1
           },
           "2020": {
             "incidences": 2,
-            "perHundredThousand": 1.5,
+            "perHundredThousand": 1.52,
             "total": 2
           },
           "2021": {
             "incidences": 1,
-            "perHundredThousand": 0.8,
+            "perHundredThousand": 0.76,
             "total": 1
           },
           "2022": {
@@ -20408,12 +20408,12 @@
           },
           "2023": {
             "incidences": 2,
-            "perHundredThousand": 1.6,
+            "perHundredThousand": 1.55,
             "total": 2
           },
           "2024": {
             "incidences": 1,
-            "perHundredThousand": 0.8,
+            "perHundredThousand": 0.78,
             "total": 1
           }
         },
@@ -21042,7 +21042,7 @@
                 "all": 2
               },
               "perHundredThousand": {
-                "all": 0.2
+                "all": 0.19
               }
             },
             "male": {
@@ -21069,7 +21069,7 @@
                 "all": 6
               },
               "perHundredThousand": {
-                "all": 0.6
+                "all": 0.58
               }
             },
             "male": {
@@ -21096,7 +21096,7 @@
                 "all": 7
               },
               "perHundredThousand": {
-                "all": 0.7
+                "all": 0.66
               }
             },
             "male": {
@@ -21108,7 +21108,7 @@
                 "all": 2
               },
               "perHundredThousand": {
-                "all": 0.2
+                "all": 0.19
               }
             },
             "total": 9
@@ -21123,7 +21123,7 @@
                 "all": 3
               },
               "perHundredThousand": {
-                "all": 0.3
+                "all": 0.28
               }
             },
             "male": {
@@ -21430,17 +21430,17 @@
         "feminicideData": {
           "2015": {
             "incidences": 2,
-            "perHundredThousand": 0.2,
+            "perHundredThousand": 0.21,
             "total": 2
           },
           "2016": {
             "incidences": 3,
-            "perHundredThousand": 0.3,
+            "perHundredThousand": 0.32,
             "total": 3
           },
           "2017": {
             "incidences": 5,
-            "perHundredThousand": 0.5,
+            "perHundredThousand": 0.52,
             "total": 5
           },
           "2018": {
@@ -21455,27 +21455,27 @@
           },
           "2020": {
             "incidences": 6,
-            "perHundredThousand": 0.6,
+            "perHundredThousand": 0.59,
             "total": 6
           },
           "2021": {
             "incidences": 5,
-            "perHundredThousand": 0.5,
+            "perHundredThousand": 0.49,
             "total": 5
           },
           "2022": {
             "incidences": 4,
-            "perHundredThousand": 0.4,
+            "perHundredThousand": 0.38,
             "total": 4
           },
           "2023": {
             "incidences": 5,
-            "perHundredThousand": 0.5,
+            "perHundredThousand": 0.47,
             "total": 5
           },
           "2024": {
             "incidences": 7,
-            "perHundredThousand": 0.7,
+            "perHundredThousand": 0.66,
             "total": 7
           }
         },
@@ -21997,7 +21997,7 @@
                 "all": 1
               },
               "perHundredThousand": {
-                "all": 0.2
+                "all": 0.16
               }
             },
             "male": {
@@ -22051,7 +22051,7 @@
                 "all": 3
               },
               "perHundredThousand": {
-                "all": 0.5
+                "all": 0.48
               }
             },
             "male": {
@@ -22078,7 +22078,7 @@
                 "all": 34
               },
               "perHundredThousand": {
-                "all": 5.5
+                "all": 5.52
               }
             },
             "male": {
@@ -22090,7 +22090,7 @@
                 "all": 1
               },
               "perHundredThousand": {
-                "all": 0.2
+                "all": 0.17
               }
             },
             "total": 35
@@ -22105,7 +22105,7 @@
                 "all": 4
               },
               "perHundredThousand": {
-                "all": 0.7
+                "all": 0.65
               }
             },
             "male": {
@@ -22412,17 +22412,17 @@
         "feminicideData": {
           "2015": {
             "incidences": 3,
-            "perHundredThousand": 0.5,
+            "perHundredThousand": 0.48,
             "total": 3
           },
           "2016": {
             "incidences": 1,
-            "perHundredThousand": 0.2,
+            "perHundredThousand": 0.16,
             "total": 1
           },
           "2017": {
             "incidences": 8,
-            "perHundredThousand": 1.3,
+            "perHundredThousand": 1.28,
             "total": 8
           },
           "2018": {
@@ -22432,12 +22432,12 @@
           },
           "2019": {
             "incidences": 8,
-            "perHundredThousand": 1.3,
+            "perHundredThousand": 1.28,
             "total": 8
           },
           "2020": {
             "incidences": 6,
-            "perHundredThousand": 1,
+            "perHundredThousand": 0.96,
             "total": 6
           },
           "2021": {
@@ -22447,17 +22447,17 @@
           },
           "2022": {
             "incidences": 10,
-            "perHundredThousand": 1.6,
+            "perHundredThousand": 1.61,
             "total": 10
           },
           "2023": {
             "incidences": 6,
-            "perHundredThousand": 1,
+            "perHundredThousand": 0.97,
             "total": 6
           },
           "2024": {
             "incidences": 6,
-            "perHundredThousand": 1,
+            "perHundredThousand": 0.98,
             "total": 6
           }
         },
@@ -23375,7 +23375,7 @@
                 "all": 8
               },
               "perHundredThousand": {
-                "all": 1.9
+                "all": 1.88
               }
             },
             "male": {
@@ -23387,7 +23387,7 @@
                 "all": 1
               },
               "perHundredThousand": {
-                "all": 0.2
+                "all": 0.21
               }
             },
             "total": 9
@@ -23402,7 +23402,7 @@
                 "all": 12
               },
               "perHundredThousand": {
-                "all": 2.8
+                "all": 2.78
               }
             },
             "male": {
@@ -23414,7 +23414,7 @@
                 "all": 3
               },
               "perHundredThousand": {
-                "all": 0.6
+                "all": 0.62
               }
             },
             "total": 15
@@ -23429,7 +23429,7 @@
                 "all": 6
               },
               "perHundredThousand": {
-                "all": 1.4
+                "all": 1.37
               }
             },
             "male": {
@@ -23456,7 +23456,7 @@
                 "all": 22
               },
               "perHundredThousand": {
-                "all": 5
+                "all": 4.95
               }
             },
             "male": {
@@ -23483,7 +23483,7 @@
                 "all": 40
               },
               "perHundredThousand": {
-                "all": 8.9
+                "all": 8.89
               }
             },
             "male": {
@@ -23790,12 +23790,12 @@
         "feminicideData": {
           "2015": {
             "incidences": 2,
-            "perHundredThousand": 0.5,
+            "perHundredThousand": 0.52,
             "total": 2
           },
           "2016": {
             "incidences": 2,
-            "perHundredThousand": 0.5,
+            "perHundredThousand": 0.51,
             "total": 2
           },
           "2017": {
@@ -23805,12 +23805,12 @@
           },
           "2018": {
             "incidences": 1,
-            "perHundredThousand": 0.2,
+            "perHundredThousand": 0.24,
             "total": 1
           },
           "2019": {
             "incidences": 6,
-            "perHundredThousand": 1.4,
+            "perHundredThousand": 1.44,
             "total": 6
           },
           "2020": {
@@ -23820,12 +23820,12 @@
           },
           "2021": {
             "incidences": 7,
-            "perHundredThousand": 1.6,
+            "perHundredThousand": 1.62,
             "total": 7
           },
           "2022": {
             "incidences": 3,
-            "perHundredThousand": 0.7,
+            "perHundredThousand": 0.68,
             "total": 3
           },
           "2023": {
@@ -23835,7 +23835,7 @@
           },
           "2024": {
             "incidences": 2,
-            "perHundredThousand": 0.4,
+            "perHundredThousand": 0.44,
             "total": 2
           }
         },
@@ -23901,7 +23901,7 @@
             "total": 945523
           }
         },
-        "departmentName": "San Martín"
+        "departmentName": "San Mart\u00EDn"
       },
       "geometry": {
         "type": "Polygon",
@@ -24589,7 +24589,7 @@
                 "all": 8
               },
               "perHundredThousand": {
-                "all": 4.4
+                "all": 4.38
               }
             },
             "male": {
@@ -24616,7 +24616,7 @@
                 "all": 5
               },
               "perHundredThousand": {
-                "all": 2.7
+                "all": 2.69
               }
             },
             "male": {
@@ -24643,7 +24643,7 @@
                 "all": 13
               },
               "perHundredThousand": {
-                "all": 6.9
+                "all": 6.88
               }
             },
             "male": {
@@ -24655,7 +24655,7 @@
                 "all": 2
               },
               "perHundredThousand": {
-                "all": 1
+                "all": 1.02
               }
             },
             "total": 15
@@ -24670,7 +24670,7 @@
                 "all": 5
               },
               "perHundredThousand": {
-                "all": 2.6
+                "all": 2.61
               }
             },
             "male": {
@@ -24682,7 +24682,7 @@
                 "all": 3
               },
               "perHundredThousand": {
-                "all": 1.5
+                "all": 1.51
               }
             },
             "total": 8
@@ -24697,7 +24697,7 @@
                 "all": 19
               },
               "perHundredThousand": {
-                "all": 9.8
+                "all": 9.76
               }
             },
             "male": {
@@ -25004,12 +25004,12 @@
         "feminicideData": {
           "2015": {
             "incidences": 2,
-            "perHundredThousand": 1.2,
+            "perHundredThousand": 1.21,
             "total": 2
           },
           "2016": {
             "incidences": 4,
-            "perHundredThousand": 2.4,
+            "perHundredThousand": 2.38,
             "total": 4
           },
           "2017": {
@@ -25019,37 +25019,37 @@
           },
           "2018": {
             "incidences": 4,
-            "perHundredThousand": 2.3,
+            "perHundredThousand": 2.28,
             "total": 4
           },
           "2019": {
             "incidences": 3,
-            "perHundredThousand": 1.7,
+            "perHundredThousand": 1.67,
             "total": 3
           },
           "2020": {
             "incidences": 5,
-            "perHundredThousand": 2.7,
+            "perHundredThousand": 2.73,
             "total": 5
           },
           "2021": {
             "incidences": 1,
-            "perHundredThousand": 0.5,
+            "perHundredThousand": 0.54,
             "total": 1
           },
           "2022": {
             "incidences": 2,
-            "perHundredThousand": 1.1,
+            "perHundredThousand": 1.06,
             "total": 2
           },
           "2023": {
             "incidences": 2,
-            "perHundredThousand": 1,
+            "perHundredThousand": 1.04,
             "total": 2
           },
           "2024": {
             "incidences": 1,
-            "perHundredThousand": 0.5,
+            "perHundredThousand": 0.51,
             "total": 1
           }
         },
@@ -25382,7 +25382,7 @@
                 "all": 1
               },
               "perHundredThousand": {
-                "all": 0.8
+                "all": 0.85
               }
             },
             "male": {
@@ -25394,7 +25394,7 @@
                 "all": 1
               },
               "perHundredThousand": {
-                "all": 0.7
+                "all": 0.73
               }
             },
             "total": 2
@@ -25409,7 +25409,7 @@
                 "all": 9
               },
               "perHundredThousand": {
-                "all": 7.5
+                "all": 7.52
               }
             },
             "male": {
@@ -25421,7 +25421,7 @@
                 "all": 2
               },
               "perHundredThousand": {
-                "all": 1.4
+                "all": 1.43
               }
             },
             "total": 11
@@ -25436,7 +25436,7 @@
                 "all": 15
               },
               "perHundredThousand": {
-                "all": 12.4
+                "all": 12.36
               }
             },
             "male": {
@@ -25775,12 +25775,12 @@
           },
           "2016": {
             "incidences": 3,
-            "perHundredThousand": 2.8,
+            "perHundredThousand": 2.82,
             "total": 3
           },
           "2017": {
             "incidences": 2,
-            "perHundredThousand": 1.8,
+            "perHundredThousand": 1.84,
             "total": 2
           },
           "2018": {
@@ -25790,12 +25790,12 @@
           },
           "2019": {
             "incidences": 1,
-            "perHundredThousand": 0.9,
+            "perHundredThousand": 0.88,
             "total": 1
           },
           "2020": {
             "incidences": 2,
-            "perHundredThousand": 1.7,
+            "perHundredThousand": 1.73,
             "total": 2
           },
           "2021": {
@@ -25815,7 +25815,7 @@
           },
           "2024": {
             "incidences": 1,
-            "perHundredThousand": 0.8,
+            "perHundredThousand": 0.81,
             "total": 1
           }
         },
@@ -26045,7 +26045,7 @@
                 "all": 1
               },
               "perHundredThousand": {
-                "all": 0.4
+                "all": 0.36
               }
             },
             "male": {
@@ -26072,7 +26072,7 @@
                 "all": 1
               },
               "perHundredThousand": {
-                "all": 0.3
+                "all": 0.35
               }
             },
             "male": {
@@ -26099,7 +26099,7 @@
                 "all": 2
               },
               "perHundredThousand": {
-                "all": 0.7
+                "all": 0.68
               }
             },
             "male": {
@@ -26126,7 +26126,7 @@
                 "all": 5
               },
               "perHundredThousand": {
-                "all": 1.7
+                "all": 1.66
               }
             },
             "male": {
@@ -26153,7 +26153,7 @@
                 "all": 2
               },
               "perHundredThousand": {
-                "all": 0.7
+                "all": 0.65
               }
             },
             "male": {
@@ -26460,12 +26460,12 @@
         "feminicideData": {
           "2015": {
             "incidences": 4,
-            "perHundredThousand": 1.6,
+            "perHundredThousand": 1.63,
             "total": 4
           },
           "2016": {
             "incidences": 2,
-            "perHundredThousand": 0.8,
+            "perHundredThousand": 0.79,
             "total": 2
           },
           "2017": {
@@ -26480,22 +26480,22 @@
           },
           "2019": {
             "incidences": 2,
-            "perHundredThousand": 0.7,
+            "perHundredThousand": 0.73,
             "total": 2
           },
           "2020": {
             "incidences": 3,
-            "perHundredThousand": 1.1,
+            "perHundredThousand": 1.07,
             "total": 3
           },
           "2021": {
             "incidences": 3,
-            "perHundredThousand": 1,
+            "perHundredThousand": 1.04,
             "total": 3
           },
           "2022": {
             "incidences": 1,
-            "perHundredThousand": 0.3,
+            "perHundredThousand": 0.34,
             "total": 1
           },
           "2023": {
@@ -26505,7 +26505,7 @@
           },
           "2024": {
             "incidences": 3,
-            "perHundredThousand": 1,
+            "perHundredThousand": 0.98,
             "total": 3
           }
         },

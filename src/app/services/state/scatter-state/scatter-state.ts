@@ -217,7 +217,8 @@ export class ScatterState {
     const logMax = Math.log10(range.max);
     const logRange = logMax - logMin || 1;
     const axisMinLog = logMin - ScatterState.AXIS_PADDING_FRACTION * logRange;
-    return Math.pow(10, axisMinLog + ScatterState.ZERO_OFFSET_FRACTION * logRange);
+    // return Math.pow(10, axisMinLog + ScatterState.ZERO_OFFSET_FRACTION * logRange);
+    return Math.pow(10, axisMinLog);
   }
 
   private computeZeroReplacement(values: number[]): number {

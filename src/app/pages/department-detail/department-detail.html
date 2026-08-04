@@ -20,7 +20,8 @@
 
                 @if (hasSelectedDepartment) {
                   <div class="metric-row">
-                      <p class="heading-small heading-card">{{ selectedDepartment }} / {{ 'departmentDetail.indicatorsSuffix' | transloco }}</p>
+                      <!-- <p class="heading-small heading-card">{{ selectedDepartment }} / {{ 'departmentDetail.indicatorsSuffix' | transloco }}</p> -->
+                       <p class="heading-small heading-card">{{ 'departmentDetail.indicatorsSuffix' | transloco }}</p>
                       <nz-radio-group
                           [ngModel]="selectedMetric"
                           (ngModelChange)="onMetricChange($event)"

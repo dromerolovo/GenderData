@@ -35,7 +35,7 @@ export const TOPICS = {
         label: 'Métrica',
         options: [
           { label: 'Casos', value: 'incidences' },
-          { label: 'Por cada 100,000 hab', value: 'perHundredThousand' },
+          { label: 'Tasa, por cada 100,000 hab', value: 'perHundredThousand' },
         ],
       },
       ageGroup: {
@@ -78,8 +78,8 @@ export const TOPICS = {
         label: 'Métrica',
         options: [
           { label: 'Casos', value: 'incidences' },
-          { label: 'Por cada 1,000 hab', value: 'perThousand' },
-          { label: 'Por cada 100,000 hab', value: 'perHundredThousand' },
+          { label: 'Tasa, por cada 1,000 hab', value: 'perThousand' },
+          { label: 'Tasa, por cada 100,000 hab', value: 'perHundredThousand' },
         ],
       },
       ageGroup: {
@@ -125,7 +125,7 @@ export const TOPICS = {
         label: 'Métrica',
         options: [
           { label: 'Casos', value: 'incidences' },
-          { label: 'Por cada 100,000 hab', value: 'perHundredThousand' },
+          { label: 'Tasa, por cada 100,000 hab', value: 'perHundredThousand' },
         ],
       },
       ageGroup: {
@@ -171,7 +171,7 @@ export const TOPICS = {
         label: 'Métrica',
         options: [
           { label: 'Casos', value: 'incidences' },
-          { label: 'Por cada 100,000 hab', value: 'perHundredThousand' },
+          { label: 'Tasa, por cada 100,000 hab', value: 'perHundredThousand' },
         ],
       },
     }

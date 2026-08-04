@@ -20,7 +20,7 @@
   ],
   "indicators": [
     { "key": "human-trafficking", "label": "Trata de Personas", "content": "Denuncias por trata de personas registradas en sistemas administrativos del Estado.\nFuente: Ministerio del Interior y Ministerio de Justicia.\nElaboración: INEI." },
-    { "key": "teenage-pregnancy", "label": "Embarazo Adolescente", "content": "Nacimientos de madres adolescentes registrados por departamento.\nFuente: Ministerio de Salud y Ministerio del Interior.\nElaboración: INEI." },
+    { "key": "teenage-pregnancy", "label": "Embarazo Adolescente", "content": "Nacidos vivos de madres adolescentes registrados por departamento.\nFuente: Ministerio de Salud y Ministerio del Interior.\nElaboración: INEI." },
     { "key": "rape", "label": "Violación Sexual", "content": "Casos de violación sexual atendidos en los Centros de Emergencia Mujer (CEM).\nFuente: Programa Nacional Warmi Ñan – MIMP" },
     { "key": "feminicide", "label": "Feminicidio", "content": "Casos de feminicidio registrados a nivel departamental.\nFuente: MIMP, PNP y Ministerio Público.\nElaboración: INEI." }
   ],
