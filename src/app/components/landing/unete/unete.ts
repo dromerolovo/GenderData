@@ -1,4 +1,5 @@
-import { Component, ElementRef, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, ElementRef, ViewChild, AfterViewInit, PLATFORM_ID, inject } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { TranslocoPipe } from '@jsverse/transloco';
@@ -13,8 +14,11 @@ gsap.registerPlugin(ScrollTrigger);
 })
 export class Unete implements AfterViewInit {
   @ViewChild('section') sectionRef!: ElementRef<HTMLElement>;
+  private platformId = inject(PLATFORM_ID);
 
   ngAfterViewInit(): void {
+    if (!isPlatformBrowser(this.platformId)) return;
+
     const el = this.sectionRef.nativeElement;
     gsap.fromTo(el.querySelectorAll('.line-clip-inner'),
       { y: 72, opacity: 0 },

@@ -1,4 +1,5 @@
-import { Component, OnDestroy, ElementRef, ViewChild, AfterViewInit, inject, effect, ChangeDetectorRef } from '@angular/core';
+import { Component, OnDestroy, ElementRef, ViewChild, AfterViewInit, inject, effect, ChangeDetectorRef, PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { Chart, registerables, Scale, LinearScale, CartesianScaleOptions, ChartEvent } from 'chart.js';
 import { ScatterState, DepartmentScatterPoint, ReferenceLogAdjustment, AxisRange } from '../../../services/state/scatter-state/scatter-state';
 import { TOPICS, TopicKey, getTopicLabelKey } from '../../../core/ssot/topics';
@@ -47,6 +48,7 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
   private chart?: Chart;
   private cdr = inject(ChangeDetectorRef);
   private scatterState = inject(ScatterState);
+  private platformId = inject(PLATFORM_ID);
   private xGlobalRange: AxisRange | null = null;
   private yGlobalRange: AxisRange | null = null;
   private xHasZero = false;
@@ -103,6 +105,8 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
   }
 
   ngAfterViewInit() {
+    if (!isPlatformBrowser(this.platformId)) return;
+
     const data = this.scatterState.departmentData();
     this.isPlaceholder = data.points.length === 0;
     if (!this.isPlaceholder) {

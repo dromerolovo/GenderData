@@ -1,4 +1,5 @@
-import { Component, ElementRef, ViewChild, AfterViewInit, inject } from '@angular/core';
+import { Component, ElementRef, ViewChild, AfterViewInit, inject, PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { gsap } from 'gsap';
 import { PixelateHero } from '../pixelate-hero/pixelate-hero';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
@@ -12,6 +13,7 @@ import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 export class Hero implements AfterViewInit {
   @ViewChild('container') containerRef!: ElementRef<HTMLElement>;
   private transloco = inject(TranslocoService);
+  private platformId = inject(PLATFORM_ID);
 
   get lines(): string[] {
     return [
@@ -21,6 +23,8 @@ export class Hero implements AfterViewInit {
   }
 
   ngAfterViewInit(): void {
+    if (!isPlatformBrowser(this.platformId)) return;
+
     const el = this.containerRef.nativeElement;
     const inners = el.querySelectorAll('.line-clip-inner');
     const sub = el.querySelector('.sub');

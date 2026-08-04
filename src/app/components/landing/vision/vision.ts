@@ -1,4 +1,5 @@
-import { Component, ElementRef, ViewChild, AfterViewInit, inject } from '@angular/core';
+import { Component, ElementRef, ViewChild, AfterViewInit, inject, PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
@@ -14,6 +15,7 @@ gsap.registerPlugin(ScrollTrigger);
 export class Vision implements AfterViewInit {
   @ViewChild('section') sectionRef!: ElementRef<HTMLElement>;
   private transloco = inject(TranslocoService);
+  private platformId = inject(PLATFORM_ID);
 
   get cards() {
     return [
@@ -24,6 +26,8 @@ export class Vision implements AfterViewInit {
   }
 
   ngAfterViewInit(): void {
+    if (!isPlatformBrowser(this.platformId)) return;
+
     const el = this.sectionRef.nativeElement;
 
     gsap.fromTo(el.querySelectorAll('.line-clip-inner'),

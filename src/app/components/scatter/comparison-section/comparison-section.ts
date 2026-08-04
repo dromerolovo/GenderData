@@ -1,5 +1,5 @@
-import { Component, HostListener, inject, OnInit, output, signal, computed } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, HostListener, inject, OnInit, output, signal, computed, PLATFORM_ID } from '@angular/core';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { NzSelectModule } from 'ng-zorro-antd/select';
@@ -31,6 +31,7 @@ export class ComparisonSection implements OnInit {
   filterSelectOpenA: Record<string, boolean> = {};
   filterSelectOpenB: Record<string, boolean> = {};
   private scatterState = inject(ScatterState);
+  private platformId = inject(PLATFORM_ID);
   private selectedYear = signal<number>(2024);
   selectedTopicA = signal<TopicKey | "">("");
   selectedTopicB = signal<TopicKey | "">("");
@@ -38,13 +39,17 @@ export class ComparisonSection implements OnInit {
   readonly availableYearsList = getAllYears();
 
   ngOnInit(): void {
-    this.sectionVisible = window.innerWidth >= ComparisonSection.COLLAPSE_BREAKPOINT;
+    if (isPlatformBrowser(this.platformId)) {
+      this.sectionVisible = window.innerWidth >= ComparisonSection.COLLAPSE_BREAKPOINT;
+    }
     this.sectionVisibleChange.emit(this.sectionVisible);
   }
 
   @HostListener('window:resize')
   onResize(): void {
-    this.sectionVisible = window.innerWidth >= ComparisonSection.COLLAPSE_BREAKPOINT;
+    if (isPlatformBrowser(this.platformId)) {
+      this.sectionVisible = window.innerWidth >= ComparisonSection.COLLAPSE_BREAKPOINT;
+    }
     this.sectionVisibleChange.emit(this.sectionVisible);
   }
 
