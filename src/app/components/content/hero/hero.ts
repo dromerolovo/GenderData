@@ -16,6 +16,7 @@ export class Hero implements AfterViewInit {
   @Input() showLogo = false;
   @Input() showPixelate = true;
   @Input() variant: 'default' | 'warm' = 'default';
+  @Input() compact = false;
 
   private platformId = inject(PLATFORM_ID);
 

@@ -1,0 +1,30 @@
+@use '../../../../styles/tokens/colors' as *;
+@use '../../../../styles/tokens/typography' as *;
+
+.data-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.data-footer__divider {
+  height: 1px;
+  background: rgba(28,2,49,0.08);
+}
+
+.data-footer__text {
+  font-family: $font-family-base;
+  font-size: 12px;
+  line-height: 18px;
+  color: rgba(28,2,49,0.5);
+  margin: 0;
+}
+
+.data-footer__link {
+  color: $color-primary;
+  text-decoration: none;
+}
+
+.data-footer__link:hover {
+  text-decoration: underline;
+}

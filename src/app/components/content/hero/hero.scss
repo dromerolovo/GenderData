@@ -15,6 +15,10 @@
   font-family: $font-family-base;
 }
 
+.hero--compact {
+  min-height: 460px;
+}
+
 .hero .blobs {
   position: absolute;
   inset: 0;

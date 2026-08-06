@@ -1,4 +1,4 @@
-<section class="hero" #container>
+<section class="hero" [class.hero--compact]="compact" #container>
   <div class="blobs" [class.blobs--warm]="variant === 'warm'"></div>
 
   @if (showLogo) {

@@ -1,0 +1,36 @@
+@use '../../../../styles/tokens/colors' as *;
+@use '../../../../styles/tokens/typography' as *;
+
+.section-header {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.section-header__row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.section-header__title {
+  font-family: $font-family-base;
+  font-size: 22px;
+  font-weight: 400;
+  color: $color-purple-900;
+  margin: 0;
+}
+
+.section-header__index {
+  font-family: $font-family-base;
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba($color-primary, 0.55);
+  flex-shrink: 0;
+}
+
+.section-header__divider {
+  height: 1px;
+  background: rgba(28,2,49,0.08);
+}
