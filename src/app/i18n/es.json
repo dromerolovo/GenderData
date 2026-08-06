@@ -207,6 +207,10 @@
     "vsPeruInline": "vs Perú",
     "nationalRankingLine": "Ranking Nacional:"
   },
+  "metodologia": {
+    "pageTitle": "Metodología",
+    "pageDescription": "Conoce cómo se recopilan y procesan los datos presentados en esta plataforma"
+  },
   "comparison": {
     "pageTitle": "Comparación de indicadores",
     "pageDescription": "Explora la relación entre dos indicadores por departamento",

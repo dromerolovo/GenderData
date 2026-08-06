@@ -6,4 +6,5 @@ export const routes: Routes = [
   {path: 'mapa-peru', loadComponent: () => import('./pages/mapa-peru/mapa-peru').then(m => m.MapaPeru) },
   {path: 'perfil-departamental', loadComponent: () => import('./pages/department-detail/department-detail').then(m => m.DepartmentDetail) },
   {path: 'comparacion', loadComponent: () => import('./pages/scatter-page/scatter-page').then(m => m.ScatterPage) },
+  {path: 'metodologia', loadComponent: () => import('./pages/metodologia/metodologia').then(m => m.Metodologia) },
 ];

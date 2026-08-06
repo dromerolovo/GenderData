@@ -207,6 +207,10 @@
     "vsPeruInline": "vs Peru",
     "nationalRankingLine": "National Ranking:"
   },
+  "metodologia": {
+    "pageTitle": "Methodology",
+    "pageDescription": "Learn how the data presented on this platform is collected and processed"
+  },
   "comparison": {
     "pageTitle": "Indicator Comparison",
     "pageDescription": "Explore the relationship between two indicators by department",
