@@ -21,7 +21,9 @@ const LANG_STORAGE_KEY = 'app-lang';
 })
 export class App {
   isCollapsed = false;
-  isLandingRoute = signal(false);
+  isFullBleedRoute = signal(false);
+
+  private static readonly FULL_BLEED_ROUTES = ['/home', '/metodologia'];
 
   protected scrollCue = inject(ScrollCue);
   protected transloco = inject(TranslocoService);
@@ -32,7 +34,7 @@ export class App {
 
   constructor() {
     this.router.events.pipe(filter(e => e instanceof NavigationEnd)).subscribe((e: NavigationEnd) => {
-      this.isLandingRoute.set(e.urlAfterRedirects === '/home');
+      this.isFullBleedRoute.set(App.FULL_BLEED_ROUTES.includes(e.urlAfterRedirects));
     });
 
     if (isPlatformBrowser(this.platformId)) {

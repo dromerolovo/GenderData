@@ -209,7 +209,11 @@
   },
   "metodologia": {
     "pageTitle": "Methodology",
-    "pageDescription": "Learn how the data presented on this platform is collected and processed"
+    "pageDescription": "Learn how the data presented on this platform is collected and processed",
+    "hero": {
+      "title": "Gender Data Methodology",
+      "subtitle": "How we collect, process, and visualize Peru's gender data. Full transparency about our sources and formulas."
+    }
   },
   "comparison": {
     "pageTitle": "Indicator Comparison",

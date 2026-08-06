@@ -1,0 +1,81 @@
+@use '../../../../styles/tokens/colors' as *;
+@use '../../../../styles/tokens/typography' as *;
+
+.hero {
+  position: relative;
+  z-index: 0;
+  min-height: calc(100vh - 72px);
+  padding: 80px 56px 0;
+  text-align: center;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: #fff;
+  font-family: $font-family-base;
+}
+
+.hero .blobs {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(700px 480px at 78% 88%, rgba(253,224,206,0.85) 0%, transparent 60%),
+    radial-gradient(600px 420px at 14% 78%, rgba(232,206,253,0.78) 0%, transparent 60%),
+    radial-gradient(560px 380px at 50% 110%, rgba(250,209,219,0.6) 0%, transparent 65%),
+    radial-gradient(420px 340px at 8% 30%, rgba(253,224,206,0.4) 0%, transparent 70%),
+    radial-gradient(420px 340px at 92% 18%, rgba(232,206,253,0.45) 0%, transparent 70%);
+  animation: blob-shift 14s ease-in-out infinite alternate;
+}
+
+.hero .blobs--warm {
+  background:
+    radial-gradient(1200px 460px at 4% 100%, rgba(255,199,77,0.55) 0%, transparent 55%),
+    radial-gradient(1200px 460px at 96% 100%, rgba(255,199,77,0.55) 0%, transparent 55%),
+    radial-gradient(1000px 380px at 50% 100%, rgba(253,224,206,0.5) 0%, transparent 55%);
+}
+
+@keyframes blob-shift {
+  0%   { transform: translate3d(0,0,0) scale(1); }
+  100% { transform: translate3d(-12px,8px,0) scale(1.04); }
+}
+
+.hero-logo {
+  display: block;
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 24px;
+  position: relative;
+  z-index: 2;
+}
+
+.line-clip { display: block; overflow: hidden; }
+.line-clip-inner { display: block; }
+
+.hero h1 {
+  font-size: clamp(28px, 3.3vw, 48px);
+  line-height: 1.17;
+  letter-spacing: -0.01em;
+  font-weight: 500;
+  color: $color-purple-900;
+  margin: 0 auto;
+  max-width: 920px;
+  position: relative;
+  z-index: 2;
+}
+
+.hero .sub {
+  font-size: 16px;
+  line-height: 25px;
+  letter-spacing: 0.2px;
+  color: rgba(28,2,49,0.75);
+  max-width: 640px;
+  margin: 24px auto 0;
+  text-wrap: pretty;
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 880px) {
+  .hero h1 { font-size: 40px; line-height: 48px; }
+}

@@ -1,9 +1,10 @@
 import { Component } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
+import { Hero } from '../../components/content/hero/hero';
 
 @Component({
   selector: 'app-metodologia',
-  imports: [TranslocoPipe],
+  imports: [Hero, TranslocoPipe],
   templateUrl: './metodologia.html',
   styleUrl: './metodologia.scss',
 })

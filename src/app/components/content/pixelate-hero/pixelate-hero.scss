@@ -1,0 +1,29 @@
+.pix-wrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  aspect-ratio: 1280 / 800;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.pix-grid {
+  position: absolute;
+  inset: 0;
+  display: grid;
+}
+
+.pix-tile {
+  display: block;
+  background-image: url("/assets/hero-bg.png");
+  background-repeat: no-repeat;
+  will-change: opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pix-tile {
+    opacity: 1;
+  }
+}

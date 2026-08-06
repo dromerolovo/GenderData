@@ -209,7 +209,11 @@
   },
   "metodologia": {
     "pageTitle": "Metodología",
-    "pageDescription": "Conoce cómo se recopilan y procesan los datos presentados en esta plataforma"
+    "pageDescription": "Conoce cómo se recopilan y procesan los datos presentados en esta plataforma",
+    "hero": {
+      "title": "Metodología Gender Data",
+      "subtitle": "Cómo recopilamos, procesamos y visualizamos los datos de género del Perú. Transparencia total sobre nuestras fuentes y fórmulas."
+    }
   },
   "comparison": {
     "pageTitle": "Comparación de indicadores",

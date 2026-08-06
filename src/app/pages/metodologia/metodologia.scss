@@ -1,18 +1,5 @@
-@use '../../../styles/tokens/colors' as *;
-
 .page-container {
   max-width: 1400px;
   margin: 0 auto;
   padding-bottom: 24px;
-}
-
-.page-title {
-  font-size: 32px;
-  font-weight: 600;
-  color: $color-purple-800;
-  margin: 0;
-}
-
-.page-description {
-  margin: 0 0 24px 0;
 }

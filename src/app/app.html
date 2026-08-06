@@ -53,8 +53,8 @@
         </div>
       </div>
     </nz-header>
-    <nz-content [style.overflow-y]="isLandingRoute() ? 'auto' : 'hidden'">
-      <div class="inner-content" [class.no-padding]="isLandingRoute()">
+    <nz-content [style.overflow-y]="isFullBleedRoute() ? 'auto' : 'hidden'">
+      <div class="inner-content" [class.no-padding]="isFullBleedRoute()">
         <router-outlet></router-outlet>
       </div>
     </nz-content>

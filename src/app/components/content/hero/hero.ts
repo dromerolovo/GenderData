@@ -1,33 +1,38 @@
-import { Component, ElementRef, ViewChild, AfterViewInit, inject, PLATFORM_ID } from '@angular/core';
+import { Component, ElementRef, ViewChild, AfterViewInit, Input, inject, PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { gsap } from 'gsap';
 import { PixelateHero } from '../pixelate-hero/pixelate-hero';
-import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-hero',
-  imports: [PixelateHero, TranslocoPipe],
+  imports: [PixelateHero],
   templateUrl: './hero.html',
   styleUrl: './hero.scss',
 })
 export class Hero implements AfterViewInit {
   @ViewChild('container') containerRef!: ElementRef<HTMLElement>;
-  private transloco = inject(TranslocoService);
-  private platformId = inject(PLATFORM_ID);
+  @Input() lines: string[] = [];
+  @Input() subtitle = '';
+  @Input() showLogo = false;
+  @Input() showPixelate = true;
+  @Input() variant: 'default' | 'warm' = 'default';
 
-  get lines(): string[] {
-    return [
-      this.transloco.translate('home.hero.line1'),
-      this.transloco.translate('home.hero.line2'),
-    ];
-  }
+  private platformId = inject(PLATFORM_ID);
 
   ngAfterViewInit(): void {
     if (!isPlatformBrowser(this.platformId)) return;
 
     const el = this.containerRef.nativeElement;
+    const logo = el.querySelector('.hero-logo');
     const inners = el.querySelectorAll('.line-clip-inner');
     const sub = el.querySelector('.sub');
+
+    if (logo) {
+      gsap.fromTo(logo,
+        { y: 24, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.9, ease: 'expo.out' }
+      );
+    }
 
     gsap.fromTo(inners,
       { y: 80, opacity: 0 },
