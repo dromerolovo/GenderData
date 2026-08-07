@@ -1,0 +1,26 @@
+import { Component, Input } from '@angular/core';
+
+export interface SimpleItemsListEntry {
+  badge: string;
+  description: string;
+}
+
+export interface SimpleItemsListItem {
+  index?: string;
+  label: string;
+  description?: string;
+  entries?: SimpleItemsListEntry[];
+  notes?: string[];
+  paragraphs?: string[];
+}
+
+@Component({
+  selector: 'app-simple-items-list',
+  imports: [],
+  templateUrl: './simple-items-list.html',
+  styleUrl: './simple-items-list.scss',
+})
+export class SimpleItemsList {
+  @Input() items: SimpleItemsListItem[] = [];
+  @Input() bordered = true;
+}

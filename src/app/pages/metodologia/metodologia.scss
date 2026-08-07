@@ -53,13 +53,9 @@
 
 .toc-nav__index {
   font-size: 14px;
-  font-weight: 700;
-  color: $color-purple-200;
+  font-weight: 600;
+  color: $color-purple-700;
   min-width: 20px;
-}
-
-.toc-nav__item--active .toc-nav__index {
-  color: $color-purple-600;
 }
 
 .toc-nav__label {
