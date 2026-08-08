@@ -1,7 +1,7 @@
-<app-section-header title="Cómo funciona la plataforma" index="02"></app-section-header>
+<app-section-header [title]="'metodologia.plataforma.title' | transloco" index="02"></app-section-header>
 
 <p class="section-text">
-  GenderData parte de una premisa simple: los datos sobre desigualdad de género en el Perú existen. El problema es que están dispersos, son difíciles de comparar y rara vez llegan a quienes más los necesitan.
+  {{ 'metodologia.plataforma.paragraph' | transloco }}
 </p>
 
 <app-simple-items-list [items]="items"></app-simple-items-list>

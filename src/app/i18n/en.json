@@ -213,6 +213,172 @@
     "hero": {
       "title": "Gender Data Methodology",
       "subtitle": "How we collect, process, and visualize Peru's gender data. Full transparency about our sources and formulas."
+    },
+    "nav": {
+      "desafioGlobal": "Global Challenge",
+      "plataforma": "The Platform",
+      "aproximacion": "Methodological Approach",
+      "fuentesDatos": "Data Sources",
+      "formulas": "Calculation Formulas",
+      "limitaciones": "Limitations"
+    },
+    "desafioGlobal": {
+      "title": "The global challenge of gender data",
+      "paragraph1": "The global challenge is no longer just producing more gender data, but turning it into accessible, contextualized evidence that helps us understand structural patterns of inequality and act on them.",
+      "stat1": {
+        "metric": "57.4%",
+        "description": "Only 57.4% of gender-related SDG indicators have at least some data recorded — the rest have no measurement available at all. (UN Women, Gender Snapshot 2025)"
+      },
+      "stat2": {
+        "metric": "0.53/1",
+        "description": "The Gender Data Outlook 2024 (PARIS21 and UN Women) reveals that countries score an average of 0.53 out of 1.0 in gender data capacity — roughly halfway there."
+      },
+      "paragraph2": "The Gender Data Outlook 2024, produced by PARIS21 and UN Women, assesses the capacity of 83 countries across three dimensions: institutional environment, and the production and accessibility of gender data.",
+      "paragraph3": "Together, the countries assessed reach an average score of 0.533 out of 1, just slightly over half of their potential capacity. Peru is not among the countries included, and the report does not specify the reason for its absence.",
+      "footer": {
+        "text": "Source: PARIS21 and UN Women. Gender Data Outlook 2024. UN Women Data Hub. Available at:",
+        "linkText": "data.unwomen.org/publications/gender-data-outlook-2024"
+      }
+    },
+    "plataforma": {
+      "title": "How the platform works",
+      "paragraph": "GenderData starts from a simple premise: data on gender inequality in Peru exists. The problem is that it's scattered, hard to compare, and rarely reaches those who need it most.",
+      "items": {
+        "problema": {
+          "label": "The Problem",
+          "description": "Data in PDFs, technical reports, and institutional portals: fragmented, in different formats, and hard to compare."
+        },
+        "fuentesOficiales": {
+          "label": "Official Sources",
+          "description": "INEI, MIMP, MINSA, PNP, MP, Programa Nacional Warmi Ñan."
+        },
+        "genderData": {
+          "label": "Gender Data",
+          "description": "Official data transformed into accessible visualizations that are comparable by department and year."
+        },
+        "impacto": {
+          "label": "Impact",
+          "description": "Journalists, activists, government officials, researchers, and others."
+        }
+      }
+    },
+    "aproximacion": {
+      "title": "Our methodological approach",
+      "paragraph": "GenderData works exclusively with official sources from the Peruvian State, transforming them into accessible visualizations that are comparable at the departmental level. We do not produce our own data — a methodological decision that guarantees traceability and rigor across the entire platform.",
+      "items": {
+        "recopilacion": {
+          "label": "Collection",
+          "description": "Identification and download of the official source for each indicator and available year."
+        },
+        "estandarizacion": {
+          "label": "Standardization",
+          "description": "Cleaning, normalization, and construction of indicators that are comparable across departments and years."
+        },
+        "visualizacion": {
+          "label": "Visualization",
+          "description": "Design of charts and exploration tools built for diverse users: journalists, activists, educators, government officials, researchers, and the general public."
+        }
+      }
+    },
+    "fuentesDatos": {
+      "title": "Data sources",
+      "paragraph": "Placeholder text: here we will list the official data sources used, their update frequency, and their level of territorial disaggregation.",
+      "items": {
+        "feminicidios": {
+          "label": "Femicides",
+          "entry1Description": "Interinstitutional Statistical Committee on Crime (CEIC). PNP, Public Prosecutor's Office, INEI, and MIMP. Prepared by: INEI.",
+          "entry2Description": "MIMP – Number of femicide victim cases attended by the Women's Emergency Centers (CEM), by age group, relationship to the aggressor, and department."
+        },
+        "embarazoAdolescente": {
+          "label": "Teenage Pregnancy",
+          "entry1Description": "Ministry of Health – Online Live Birth Certificate Registration System (CNV). Prepared by: INEI.",
+          "note1": "Note: This indicator only considers live births. Pregnancies that ended in miscarriage, induced abortion, or stillbirth are not included, so the actual total number of teenage pregnancies is higher than what this indicator shows.",
+          "note2": "In Gender Data, the national total is calculated excluding records without a specified department, since they cannot be assigned to one."
+        },
+        "poblacionReferencia": {
+          "label": "Reference Population",
+          "paragraph1": "Human trafficking, rape, and femicides: population estimated by the National Institute of Statistics and Informatics (INEI).",
+          "paragraph2": "Teenage pregnancy: The population denominators — women aged 10-14 and 15-19 by department — come from district-level estimates by the Ministry of Health, built from different editions of INEI's demographic bulletins. This can produce year-to-year variations in the population base used for calculation that don't necessarily reflect real demographic change, especially in transition years between editions. For this reason, year-over-year changes in departmental rates should be interpreted with caution.",
+          "paragraph3": "Source: Ministry of Health – General Office of Information Technologies, based on INEI data — 2017 National Census and demographic bulletins."
+        }
+      }
+    },
+    "formulas": {
+      "title": "Calculation Formulas",
+      "paragraph": "Each indicator can be explored in two ways:",
+      "statCasos": {
+        "metric": "Cases",
+        "description": "Total number of recorded incidents."
+      },
+      "statTasa": {
+        "metric": "Rate",
+        "description": "Rate per 100,000 / 1,000 inhabitants: Adjusts cases to population size to allow fairer comparisons between departments with different numbers of inhabitants."
+      },
+      "items": {
+        "item01": {
+          "label": "Human trafficking · Rape · Femicides:",
+          "formula": "(Cases in the department ÷ Population of the department) × 100,000",
+          "description": "The number of cases per 100,000 inhabitants. It allows comparison between departments with different population sizes. Without this normalization, Lima would always show higher absolute figures, hiding critical realities in smaller regions."
+        },
+        "item02": {
+          "label": "Teenage pregnancy:",
+          "formula": "(Live births to mothers aged 10 to 19 ÷ Women aged 10 to 19 in the department) × 1,000",
+          "description": "The number of live births to teenage mothers per 1,000 women aged 10 to 19. It reflects the frequency of live births to teenage mothers relative to the female population aged 10 to 19."
+        },
+        "item03": {
+          "label": "% of national total:",
+          "formula": "(Cases in the department ÷ Total national cases) × 100",
+          "description": "Data for Metropolitan Lima and Lima Region are presented together under a single category: Lima. Callao remains an independent unit."
+        },
+        "item04": {
+          "label": "Rate – Comparison with Peru:",
+          "formula": "(Departmental rate − National rate) ÷ National rate",
+          "formulaNoteLabel": "*National rate:",
+          "formulaNoteText": "This is the rate calculated for the entire country using national case totals and the corresponding reference population."
+        },
+        "item05": {
+          "label": "National Ranking:",
+          "description": "Descending order by year and indicator. The relative position of each territorial unit compared to the rest of the country. In the Cases view, rank 1 corresponds to the unit with the most cases. In the Rate view, rank 1 corresponds to the one with the highest rate."
+        },
+        "item06": {
+          "label": "Choropleth Map Classification",
+          "description": "The map uses 8 colors to represent the territorial distribution of each indicator. 3 algorithms are used depending on the indicator:",
+          "highlight1Label": "Successive base-2 division:",
+          "highlight1Text": "Generates breakpoints by successively dividing the maximum value by powers of 2.",
+          "highlight2Label": "Jenks Classifier (Natural Breaks):",
+          "highlight2Text": "Sorts the data from lowest to highest and tests every possible combination of breakpoints to minimize within-class variance.",
+          "highlight3Label": "Log10 Algorithm:",
+          "highlight3Text": "Converts values to logarithmic space and calculates equidistant intervals within that space."
+        },
+        "item07": {
+          "label": "Comparison Chart",
+          "block1": "Since the data show high dispersion in some indicators, a logarithmic scale needs to be used instead of a linear one.",
+          "block2": "The way we generate the ticks is by converting all the data to logarithmic space, and then finding the maximum and minimum. If the value is 0, a padding is subtracted from the minimum value prior to 0; that becomes its replacement value (for visualization purposes). A padding is added to the maximum for aesthetic reasons.",
+          "block3": "The ticks are then generated using a lerp formula, where min and max are in logarithmic space:",
+          "block4Formula": "min + (i ÷ (number of ticks − 1)) × (max − min)",
+          "block5": "Once the ticks are generated through a loop, they are converted back to the original scale using an operation like Math.pow(10, x). The tick with the lowest value is replaced with the label 0.",
+          "block6": "It's important to note that the minimums, maximums, and ticks are generated using all the values across all years, so that the ticks remain stable even when the year changes."
+        }
+      }
+    },
+    "limitaciones": {
+      "title": "Limitations and methodological notes",
+      "paragraph": "Transparency about the limitations of the data is a fundamental part of our methodology. The numbers on the platform should be read with these considerations in mind.",
+      "items": {
+        "cambiosFuentes": {
+          "label": "Changes in sources over time",
+          "paragraph1": "Some indicators — such as Human trafficking and Femicides — have different sources depending on the period, which can introduce methodological variations between years. These discontinuities are documented for each indicator and should be taken into account when interpreting historical trends.",
+          "paragraph2": "The Programa Nacional Aurora changed its name to Programa Nacional Warmi Ñan in May 2025. As a result, data prior to that date was produced under the name Programa Nacional Aurora, even though the platform displays the program's current name."
+        },
+        "subregistro": {
+          "label": "Underreporting",
+          "description": "Official data only reflects cases reported to or recorded by the justice or health system. Phenomena such as sexual violence or trafficking have high, well-recognized underreporting rates. The numbers on the platform represent the floor, not the ceiling, of reality."
+        },
+        "definicionesLima": {
+          "label": "Administrative definitions of Lima",
+          "description": "On the platform, the Lima category includes Metropolitan Lima and the provinces of the Lima department. The Constitutional Province of Callao is presented independently."
+        }
+      }
     }
   },
   "comparison": {

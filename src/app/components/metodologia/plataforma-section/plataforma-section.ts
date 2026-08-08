@@ -1,10 +1,11 @@
 import { Component } from '@angular/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { SectionHeader } from '../../content/section-header/section-header';
 import { SimpleItemsList, SimpleItemsListItem } from '../../content/simple-items-list/simple-items-list';
 
 @Component({
   selector: 'app-plataforma-section',
-  imports: [SectionHeader, SimpleItemsList],
+  imports: [SectionHeader, SimpleItemsList, TranslocoPipe],
   templateUrl: './plataforma-section.html',
   styleUrl: './plataforma-section.scss',
 })
@@ -12,23 +13,23 @@ export class PlataformaSection {
   items: SimpleItemsListItem[] = [
     {
       index: '01',
-      label: 'El Problema',
-      description: 'Datos en PDFs, informes técnicos y portales institucionales: fragmentados, con formatos distintos y difíciles de comparar.',
+      label: 'metodologia.plataforma.items.problema.label',
+      description: 'metodologia.plataforma.items.problema.description',
     },
     {
       index: '02',
-      label: 'Fuentes Oficiales',
-      description: 'INEI, MIMP, MINSA, PNP, MP, Programa Nacional Warmi Ñan.',
+      label: 'metodologia.plataforma.items.fuentesOficiales.label',
+      description: 'metodologia.plataforma.items.fuentesOficiales.description',
     },
     {
       index: '03',
-      label: 'Gender Data',
-      description: 'Datos oficiales transformados en visualizaciones accesibles y comparables por departamento y año.',
+      label: 'metodologia.plataforma.items.genderData.label',
+      description: 'metodologia.plataforma.items.genderData.description',
     },
     {
       index: '04',
-      label: 'Impacto',
-      description: 'Periodistas, Activistas, Funcionarias, Investigadoras y otros.',
+      label: 'metodologia.plataforma.items.impacto.label',
+      description: 'metodologia.plataforma.items.impacto.description',
     },
   ];
 }

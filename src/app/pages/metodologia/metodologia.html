@@ -17,7 +17,7 @@
           [class.toc-nav__item--active]="activeIndex() === i"
           (click)="scrollToSection(i)">
           <span class="toc-nav__index">{{ item.index }}</span>
-          <span class="toc-nav__label">{{ item.label }}</span>
+          <span class="toc-nav__label">{{ item.label | transloco }}</span>
         </button>
       }
     </nav>

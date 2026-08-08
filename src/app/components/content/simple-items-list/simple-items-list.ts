@@ -1,4 +1,5 @@
 import { Component, Input } from '@angular/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 
 export interface SimpleItemsListEntry {
   badge: string;
@@ -30,7 +31,7 @@ export interface SimpleItemsListItem {
 
 @Component({
   selector: 'app-simple-items-list',
-  imports: [],
+  imports: [TranslocoPipe],
   templateUrl: './simple-items-list.html',
   styleUrl: './simple-items-list.scss',
 })

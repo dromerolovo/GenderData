@@ -1,18 +1,18 @@
-<app-section-header title="Fórmulas de cálculo" index="05"></app-section-header>
+<app-section-header [title]="'metodologia.formulas.title' | transloco" index="05"></app-section-header>
 
 <p class="section-text">
-  Cada indicador se puede explorar de dos formas:
+  {{ 'metodologia.formulas.paragraph' | transloco }}
 </p>
 
 <div class="section-stats">
   <app-stat-card
-    metric="Casos"
-    description="Número total de incidencias registradas."
+    [metric]="'metodologia.formulas.statCasos.metric' | transloco"
+    [description]="'metodologia.formulas.statCasos.description' | transloco"
     variant="primary">
   </app-stat-card>
   <app-stat-card
-    metric="Tasa"
-    description="Tasa por cada 100,000 / 1,000 hab.: Ajusta los casos al tamaño de la población para permitir comparaciones más justas entre departamentos con distinto número de habitantes."
+    [metric]="'metodologia.formulas.statTasa.metric' | transloco"
+    [description]="'metodologia.formulas.statTasa.description' | transloco"
     variant="secondary">
   </app-stat-card>
 </div>

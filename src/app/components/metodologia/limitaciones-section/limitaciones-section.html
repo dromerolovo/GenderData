@@ -1,7 +1,7 @@
-<app-section-header title="Limitaciones y notas metodológicas" index="06"></app-section-header>
+<app-section-header [title]="'metodologia.limitaciones.title' | transloco" index="06"></app-section-header>
 
 <p class="section-text">
-  La transparencia sobre las limitaciones de los datos es parte fundamental de nuestra metodología. Los números en la plataforma deben leerse con estas consideraciones en mente.
+  {{ 'metodologia.limitaciones.paragraph' | transloco }}
 </p>
 
 <app-simple-items-list [items]="items"></app-simple-items-list>

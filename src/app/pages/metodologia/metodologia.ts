@@ -29,12 +29,12 @@ export class Metodologia implements AfterViewInit, OnDestroy {
   activeIndex = signal(0);
 
   navItems: TocNavItem[] = [
-    { index: '01', label: 'Desafío Global' },
-    { index: '02', label: 'La Plataforma' },
-    { index: '03', label: 'Aproximación Metodológica' },
-    { index: '04', label: 'Fuentes de Datos' },
-    { index: '05', label: 'Fórmulas de cálculo' },
-    { index: '06', label: 'Limitaciones' },
+    { index: '01', label: 'metodologia.nav.desafioGlobal' },
+    { index: '02', label: 'metodologia.nav.plataforma' },
+    { index: '03', label: 'metodologia.nav.aproximacion' },
+    { index: '04', label: 'metodologia.nav.fuentesDatos' },
+    { index: '05', label: 'metodologia.nav.formulas' },
+    { index: '06', label: 'metodologia.nav.limitaciones' },
   ];
 
   ngAfterViewInit(): void {

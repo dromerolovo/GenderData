@@ -213,6 +213,172 @@
     "hero": {
       "title": "Metodología Gender Data",
       "subtitle": "Cómo recopilamos, procesamos y visualizamos los datos de género del Perú. Transparencia total sobre nuestras fuentes y fórmulas."
+    },
+    "nav": {
+      "desafioGlobal": "Desafío Global",
+      "plataforma": "La Plataforma",
+      "aproximacion": "Aproximación Metodológica",
+      "fuentesDatos": "Fuentes de Datos",
+      "formulas": "Fórmulas de cálculo",
+      "limitaciones": "Limitaciones"
+    },
+    "desafioGlobal": {
+      "title": "El desafío global de los datos de género",
+      "paragraph1": "El desafío global ya no es únicamente producir más datos de género, sino transformarlos en evidencia accesible, contextualizada y útil para comprender patrones estructurales de desigualdad y actuar sobre ellos.",
+      "stat1": {
+        "metric": "57.4%",
+        "description": "Solo el 57.4% de los indicadores ODS relacionados con género cuentan con al menos algún dato registrado – el resto no tiene ninguna medición disponible. (ONU Mujeres, Gender Snapshot 2025)"
+      },
+      "stat2": {
+        "metric": "0.53/1",
+        "description": "El Gender Data Outlook 2024 (PARIS21 y ONU Mujeres) revela que los países obtienen en promedio 0.53 sobre 1.0 en capacidad de datos de género – a mitad de camino."
+      },
+      "paragraph2": "El Gender Data Outlook 2024, elaborado por PARIS21 y ONU Mujeres, evalúa la capacidad de 83 países a partir de tres dimensiones: entorno institucional, producción y accesibilidad de los datos de género.",
+      "paragraph3": "En conjunto, los países evaluados alcanzan una puntuación promedio de 0.533 sobre 1, apenas un poco más de la mitad de su capacidad potencial. Perú no forma parte de los países incluidos y el informe no especifica la causa de su ausencia.",
+      "footer": {
+        "text": "Fuente: PARIS21 y ONU Mujeres. Gender Data Outlook 2024. UN Women Data Hub. Disponible en:",
+        "linkText": "data.unwomen.org/publications/gender-data-outlook-2024"
+      }
+    },
+    "plataforma": {
+      "title": "Cómo funciona la plataforma",
+      "paragraph": "GenderData parte de una premisa simple: los datos sobre desigualdad de género en el Perú existen. El problema es que están dispersos, son difíciles de comparar y rara vez llegan a quienes más los necesitan.",
+      "items": {
+        "problema": {
+          "label": "El Problema",
+          "description": "Datos en PDFs, informes técnicos y portales institucionales: fragmentados, con formatos distintos y difíciles de comparar."
+        },
+        "fuentesOficiales": {
+          "label": "Fuentes Oficiales",
+          "description": "INEI, MIMP, MINSA, PNP, MP, Programa Nacional Warmi Ñan."
+        },
+        "genderData": {
+          "label": "Gender Data",
+          "description": "Datos oficiales transformados en visualizaciones accesibles y comparables por departamento y año."
+        },
+        "impacto": {
+          "label": "Impacto",
+          "description": "Periodistas, Activistas, Funcionarias, Investigadoras y otros."
+        }
+      }
+    },
+    "aproximacion": {
+      "title": "Nuestra aproximación metodológica",
+      "paragraph": "GenderData trabaja exclusivamente con fuentes oficiales del Estado peruano, transformándolas en visualizaciones accesibles y comparables a nivel departamental. No producimos datos propios, una decisión metodológica que garantiza trazabilidad y rigor en toda la plataforma.",
+      "items": {
+        "recopilacion": {
+          "label": "Recopilación",
+          "description": "Identificación y descarga de la fuente oficial para cada indicador y año disponible."
+        },
+        "estandarizacion": {
+          "label": "Estandarización",
+          "description": "Limpieza, normalización y construcción de indicadores comparables entre departamentos y años."
+        },
+        "visualizacion": {
+          "label": "Visualización",
+          "description": "Diseño de gráficos y herramientas de exploración pensadas para diversas usuarias: periodistas, activistas, docentes, funcionarias, investigadoras y ciudadanía en general."
+        }
+      }
+    },
+    "fuentesDatos": {
+      "title": "Fuentes de datos",
+      "paragraph": "Texto de relleno: aquí listaremos las fuentes oficiales de datos utilizadas, su periodicidad de actualización y su nivel de desagregación territorial.",
+      "items": {
+        "feminicidios": {
+          "label": "Feminicidios",
+          "entry1Description": "Comité Estadístico Interinstitucional de la Criminalidad (CEIC). PNP, Ministerio Público, INEI y MIMP. Elaboración: INEI.",
+          "entry2Description": "MIMP – Número de casos de víctimas de feminicidio atendidas por los CEM, según grupo de edad, vínculo relacional y departamento."
+        },
+        "embarazoAdolescente": {
+          "label": "Embarazo Adolescente",
+          "entry1Description": "Ministerio de Salud – Sistema de Registro del Certificado del Nacido Vivo en Línea (CNV). Elaboración: INEI.",
+          "note1": "Nota: Este indicador solo considera nacidos vivos. Los embarazos que terminaron en aborto espontáneo, aborto inducido o muerte fetal no están incluidos, por lo que el número total de embarazos adolescentes es mayor al que muestra este indicador.",
+          "note2": "En Gender Data, el total nacional se calcula excluyendo los registros sin departamento especificado, ya que no es posible asignarlos a un departamento."
+        },
+        "poblacionReferencia": {
+          "label": "Población de Referencia",
+          "paragraph1": "Trata de personas, violación sexual y feminicidios: población estimada por el Instituto Nacional de Estadística e Informática (INEI).",
+          "paragraph2": "Embarazo adolescente: Los denominadores poblacionales —mujeres de 10-14 y de 15-19 años por departamento— provienen de estimaciones distritales del Ministerio de Salud, elaboradas a partir de distintas ediciones de los boletines demográficos del INEI. Esto puede generar variaciones interanuales en la población utilizada como base de cálculo que no necesariamente reflejan cambios demográficos reales, especialmente en los años de transición entre una edición y otra. Por ello, se recomienda interpretar con cautela los cambios año a año en las tasas departamentales.",
+          "paragraph3": "Fuente: Ministerio de Salud – Oficina General de Tecnologías de la Información, con base en información del INEI —Censo Nacional 2017 y boletines demográficos."
+        }
+      }
+    },
+    "formulas": {
+      "title": "Fórmulas de cálculo",
+      "paragraph": "Cada indicador se puede explorar de dos formas:",
+      "statCasos": {
+        "metric": "Casos",
+        "description": "Número total de incidencias registradas."
+      },
+      "statTasa": {
+        "metric": "Tasa",
+        "description": "Tasa por cada 100,000 / 1,000 hab.: Ajusta los casos al tamaño de la población para permitir comparaciones más justas entre departamentos con distinto número de habitantes."
+      },
+      "items": {
+        "item01": {
+          "label": "Trata de personas · Violación sexual · Feminicidios:",
+          "formula": "(Casos en el departamento ÷ Población del departamento) × 100,000",
+          "description": "El número de casos por cada 100,000 habitantes. Permite comparar departamentos con poblaciones de distinto tamaño. Sin esta normalización, Lima siempre tendría cifras absolutas más altas, ocultando realidades críticas en regiones más pequeñas."
+        },
+        "item02": {
+          "label": "Embarazo adolescente:",
+          "formula": "(Nacidos vivos de madres de 10 a 19 años ÷ Mujeres de 10 a 19 años en el departamento) × 1,000",
+          "description": "El número de nacidos vivos de madres adolescentes por cada 1,000 mujeres de 10 a 19 años. Refleja la frecuencia de nacidos vivos de madres adolescentes en relación con la población femenina de 10 a 19 años."
+        },
+        "item03": {
+          "label": "% del total nacional:",
+          "formula": "(Casos del departamento ÷ Total de casos nacionales) × 100",
+          "description": "Los datos de Lima Metropolitana y Región Lima se presentan de forma unificada bajo una sola categoría: Lima. El Callao se mantiene como unidad independiente."
+        },
+        "item04": {
+          "label": "Tasa - Comparación con Perú:",
+          "formula": "(Tasa departamental − Tasa nacional) ÷ Tasa nacional",
+          "formulaNoteLabel": "*Tasa nacional:",
+          "formulaNoteText": "Corresponde a la tasa calculada para todo el país utilizando los totales nacionales de casos y la población de referencia correspondiente."
+        },
+        "item05": {
+          "label": "Ranking Nacional:",
+          "description": "Ordenamiento descendente por año e indicador. La posición relativa de cada unidad territorial frente al resto del país. En la vista Casos, el puesto 1 corresponde a la unidad con más casos. En la vista Tasa, el puesto 1 corresponde a la de mayor tasa."
+        },
+        "item06": {
+          "label": "Clasificación del mapa choropleth",
+          "description": "El mapa utiliza 8 colores para representar la distribución territorial de cada indicador. Se usan 3 algoritmos según el indicador:",
+          "highlight1Label": "División sucesiva base 2:",
+          "highlight1Text": "Genera límites dividiendo sucesivamente el valor máximo entre potencias de 2.",
+          "highlight2Label": "Clasificador Jenks (Natural Breaks):",
+          "highlight2Text": "Ordena los datos de menor a mayor y prueba todas las combinaciones posibles de puntos de corte para minimizar la varianza intra-clase.",
+          "highlight3Label": "Algoritmo Log10:",
+          "highlight3Text": "Convierte los valores al espacio logarítmico, calcula intervalos equidistantes en ese espacio."
+        },
+        "item07": {
+          "label": "Gráfico de comparación",
+          "block1": "Como los datos presentan una alta dispersión en algunos indicadores, se necesita usar una escala logarítmica en vez de lineal.",
+          "block2": "La manera en como generamos los ticks es llevando al campo logarítmico todos los datos, y después se procede a hallar el máximo y el mínimo. Si el valor es 0, se resta un padding al valor mínimo anterior al 0; ese sería su valor de reemplazo (para fines de visualización). Se añade un padding al máximo por fines estéticos.",
+          "block3": "Posteriormente se generan los \"ticks\" a través de una fórmula lerp, donde min y max están en campo logarítmico:",
+          "block4Formula": "min + (i ÷ (número de ticks − 1)) × (max − min)",
+          "block5": "Una vez que se generan los ticks mediante un loop, se convierte de nuevo a la escala original haciendo una operación como Math.pow(10, x). El tick con el menor valor es reemplazado por la etiqueta 0.",
+          "block6": "Es importante considerar que los mínimos y máximos, así como los ticks, se generan con todos los valores de todos los años, de esta manera todos los ticks se mantienen estables aunque cambie el año."
+        }
+      }
+    },
+    "limitaciones": {
+      "title": "Limitaciones y notas metodológicas",
+      "paragraph": "La transparencia sobre las limitaciones de los datos es parte fundamental de nuestra metodología. Los números en la plataforma deben leerse con estas consideraciones en mente.",
+      "items": {
+        "cambiosFuentes": {
+          "label": "Cambios en las fuentes a lo largo del tiempo",
+          "paragraph1": "Algunos indicadores - como Trata de personas y Feminicidios - tienen fuentes distintas según el período, lo que puede introducir variaciones metodológicas entre años. Estas discontinuidades están documentadas en cada indicador y deben tenerse en cuenta al interpretar tendencias históricas.",
+          "paragraph2": "El Programa Nacional Aurora cambió su denominación a Programa Nacional Warmi Ñan en mayo de 2025. Por ello, los datos anteriores a esa fecha fueron producidos bajo el nombre Programa Nacional Aurora, aunque en la plataforma se presenta el nombre vigente del programa."
+        },
+        "subregistro": {
+          "label": "Subregistro",
+          "description": "Los datos oficiales reflejan únicamente los casos denunciados o registrados por el sistema de justicia o salud. Fenómenos como la violencia sexual o la trata tienen tasas de subregistro altas y reconocidas. Los números en la plataforma representan el piso, no el techo, de la realidad."
+        },
+        "definicionesLima": {
+          "label": "Definiciones administrativas de Lima",
+          "description": "En la plataforma, la categoría Lima comprende Lima Metropolitana y las provincias del departamento de Lima. La Provincia Constitucional del Callao se presenta de manera independiente."
+        }
+      }
     }
   },
   "comparison": {
