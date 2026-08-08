@@ -38,6 +38,10 @@ export class App {
     this.router.events.pipe(filter(e => e instanceof NavigationEnd)).subscribe((e: NavigationEnd) => {
       this.isFullBleedRoute.set(App.FULL_BLEED_ROUTES.includes(e.urlAfterRedirects));
       this.isHomeActive.set(App.HOME_ROUTES.includes(e.urlAfterRedirects));
+
+      if (isPlatformBrowser(this.platformId)) {
+        document.querySelector('nz-content')?.scrollTo({ top: 0 });
+      }
     });
 
     if (isPlatformBrowser(this.platformId)) {
