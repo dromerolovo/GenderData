@@ -5,13 +5,27 @@ export interface SimpleItemsListEntry {
   description: string;
 }
 
+export interface SimpleItemsListHighlight {
+  label: string;
+  text: string;
+}
+
+export interface SimpleItemsListBlock {
+  type: 'paragraph' | 'formula';
+  text: string;
+}
+
 export interface SimpleItemsListItem {
   index?: string;
   label: string;
   description?: string;
+  formula?: string;
+  formulaNote?: SimpleItemsListHighlight;
   entries?: SimpleItemsListEntry[];
   notes?: string[];
   paragraphs?: string[];
+  highlights?: SimpleItemsListHighlight[];
+  blocks?: SimpleItemsListBlock[];
 }
 
 @Component({

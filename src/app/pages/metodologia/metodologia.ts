@@ -6,6 +6,8 @@ import { DesafioGlobalSection } from '../../components/metodologia/desafio-globa
 import { PlataformaSection } from '../../components/metodologia/plataforma-section/plataforma-section';
 import { AproximacionMetodologicaSection } from '../../components/metodologia/aproximacion-metodologica-section/aproximacion-metodologica-section';
 import { FuentesDatosSection } from '../../components/metodologia/fuentes-datos-section/fuentes-datos-section';
+import { FormulasSection } from '../../components/metodologia/formulas-section/formulas-section';
+import { LimitacionesSection } from '../../components/metodologia/limitaciones-section/limitaciones-section';
 
 interface TocNavItem {
   index: string;
@@ -14,7 +16,7 @@ interface TocNavItem {
 
 @Component({
   selector: 'app-metodologia',
-  imports: [Hero, TranslocoPipe, DesafioGlobalSection, PlataformaSection, AproximacionMetodologicaSection, FuentesDatosSection],
+  imports: [Hero, TranslocoPipe, DesafioGlobalSection, PlataformaSection, AproximacionMetodologicaSection, FuentesDatosSection, FormulasSection, LimitacionesSection],
   templateUrl: './metodologia.html',
   styleUrl: './metodologia.scss',
 })
@@ -31,6 +33,8 @@ export class Metodologia implements AfterViewInit, OnDestroy {
     { index: '02', label: 'La Plataforma' },
     { index: '03', label: 'Aproximación Metodológica' },
     { index: '04', label: 'Fuentes de Datos' },
+    { index: '05', label: 'Fórmulas de cálculo' },
+    { index: '06', label: 'Limitaciones' },
   ];
 
   ngAfterViewInit(): void {

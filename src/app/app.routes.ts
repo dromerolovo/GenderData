@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
 
 export const routes: Routes = [
-  {path: '', pathMatch: 'full', redirectTo: '/home' },
+  {path: '', pathMatch: 'full', loadComponent: () => import('./components/landing/landing-page').then(m => m.LandingPage) },
   {path: 'home', loadComponent: () => import('./components/landing/landing-page').then(m => m.LandingPage) },
   {path: 'mapa-peru', loadComponent: () => import('./pages/mapa-peru/mapa-peru').then(m => m.MapaPeru) },
   {path: 'perfil-departamental', loadComponent: () => import('./pages/department-detail/department-detail').then(m => m.DepartmentDetail) },

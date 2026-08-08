@@ -7,6 +7,26 @@
       <div class="simple-items-list__content">
         <p class="simple-items-list__label">{{ item.label }}</p>
 
+        @if (item.blocks) {
+          @for (block of item.blocks; track $index) {
+            @if (block.type === 'formula') {
+              <p class="simple-items-list__formula">{{ block.text }}</p>
+            } @else {
+              <p class="simple-items-list__description">{{ block.text }}</p>
+            }
+          }
+        }
+
+        @if (item.formula) {
+          <p class="simple-items-list__formula">{{ item.formula }}</p>
+        }
+
+        @if (item.formulaNote) {
+          <p class="simple-items-list__formula-note">
+            <strong>{{ item.formulaNote.label }}</strong> {{ item.formulaNote.text }}
+          </p>
+        }
+
         @if (item.description) {
           <p class="simple-items-list__description">{{ item.description }}</p>
         }
@@ -26,6 +46,16 @@
           @for (paragraph of item.paragraphs; track $index) {
             <p class="simple-items-list__description">{{ paragraph }}</p>
           }
+        }
+
+        @if (item.highlights) {
+          <div class="simple-items-list__highlights">
+            @for (highlight of item.highlights; track highlight.label) {
+              <p class="simple-items-list__description">
+                <strong>{{ highlight.label }}</strong> {{ highlight.text }}
+              </p>
+            }
+          </div>
         }
 
         @if (item.notes) {

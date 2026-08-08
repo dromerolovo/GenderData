@@ -63,6 +63,32 @@
   margin: 0;
 }
 
+.simple-items-list__formula {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-size: 18px;
+  color: $color-purple-900;
+  margin: 4px 0;
+  text-wrap: pretty;
+}
+
+.simple-items-list__formula-note {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-size: 15px;
+  line-height: 22px;
+  color: rgba(28,2,49,0.75);
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.simple-items-list__highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 4px;
+}
+
 .simple-items-list__description {
   font-family: $font-family-base;
   font-size: 16px;

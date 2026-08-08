@@ -7,8 +7,8 @@
     </div>
     <div class="sidebar-nav">
       <ul nz-menu nzTheme="light" nzMode="inline" [nzInlineCollapsed]="isCollapsed">
-        <li nz-menu-item routerLink="/home" routerLinkActive="ant-menu-item-selected" [routerLinkActiveOptions]="{exact:true}" #homeActive="routerLinkActive">
-          <img class="menu-icon ant-menu-item-icon" [src]="homeActive.isActive ? 'svg/sidebar/Home_Selected.svg' : 'svg/sidebar/Home_Default.svg'" alt="Home" />
+        <li nz-menu-item routerLink="/home" [class.ant-menu-item-selected]="isHomeActive()">
+          <img class="menu-icon ant-menu-item-icon" [src]="isHomeActive() ? 'svg/sidebar/Home_Selected.svg' : 'svg/sidebar/Home_Default.svg'" alt="Home" />
           <span>{{ 'nav.home' | transloco }}</span>
         </li>
         <li nz-menu-item (click)="navigateToMap()" routerLinkActive="ant-menu-item-selected" [routerLinkActiveOptions]="{exact:true}" routerLink="/mapa-peru" #indicadoresActive="routerLinkActive">

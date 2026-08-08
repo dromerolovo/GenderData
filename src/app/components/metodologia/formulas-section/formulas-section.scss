@@ -1,0 +1,28 @@
+@use '../../../../styles/tokens/typography' as *;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.section-text {
+  font-family: $font-family-base;
+  font-size: 16px;
+  line-height: 25px;
+  letter-spacing: 0.2px;
+  color: rgba(28,2,49,0.75);
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.section-stats {
+  display: flex;
+  gap: 16px;
+}
+
+@media (max-width: 880px) {
+  .section-stats {
+    flex-direction: column;
+  }
+}

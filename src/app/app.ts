@@ -22,8 +22,10 @@ const LANG_STORAGE_KEY = 'app-lang';
 export class App {
   isCollapsed = false;
   isFullBleedRoute = signal(false);
+  isHomeActive = signal(false);
 
-  private static readonly FULL_BLEED_ROUTES = ['/home', '/metodologia'];
+  private static readonly FULL_BLEED_ROUTES = ['/', '/home', '/metodologia'];
+  private static readonly HOME_ROUTES = ['/', '/home'];
 
   protected scrollCue = inject(ScrollCue);
   protected transloco = inject(TranslocoService);
@@ -35,6 +37,7 @@ export class App {
   constructor() {
     this.router.events.pipe(filter(e => e instanceof NavigationEnd)).subscribe((e: NavigationEnd) => {
       this.isFullBleedRoute.set(App.FULL_BLEED_ROUTES.includes(e.urlAfterRedirects));
+      this.isHomeActive.set(App.HOME_ROUTES.includes(e.urlAfterRedirects));
     });
 
     if (isPlatformBrowser(this.platformId)) {
