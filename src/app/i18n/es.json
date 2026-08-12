@@ -385,10 +385,11 @@
     "pageTitle": "Quiénes Somos",
     "pageDescription": "Conoce quiénes estamos detrás de GenderData",
     "hero": {
-      "title": "Quiénes Somos",
-      "subtitle": "Conoce el equipo y la misión detrás de GenderData."
-    },
-    "placeholder": "Próximamente encontrarás aquí más información sobre nuestro equipo y misión."
+      "title": "Transformamos cifras en conciencia.",
+      "leadBrand": "GenderData",
+      "leadText": " es una plataforma de datos abiertos sin fines de lucro, que visibiliza la desigualdad de género en el Perú.",
+      "paragraph2": "Transformamos información oficial en visualizaciones y mapas interactivos. Al analizar los datos desde múltiples dimensiones, revelamos desigualdades estructurales que de otra forma permanecerían invisibles y fortalecemos la acción de organizaciones, activistas, periodistas y tomadores de decisión que impulsan la justicia de género."
+    }
   },
   "comparison": {
     "pageTitle": "Comparación de indicadores",

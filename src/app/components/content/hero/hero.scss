@@ -19,6 +19,15 @@
   min-height: 460px;
 }
 
+.hero--tight {
+  min-height: auto;
+  padding-bottom: 40px;
+}
+
+.hero--top-spacing-large {
+  padding-top: 180px;
+}
+
 .hero .blobs {
   position: absolute;
   inset: 0;
@@ -37,6 +46,13 @@
     radial-gradient(1200px 460px at 4% 100%, rgba(255,199,77,0.55) 0%, transparent 55%),
     radial-gradient(1200px 460px at 96% 100%, rgba(255,199,77,0.55) 0%, transparent 55%),
     radial-gradient(1000px 380px at 50% 100%, rgba(253,224,206,0.5) 0%, transparent 55%);
+}
+
+.hero .blobs--magenta {
+  background:
+    radial-gradient(900px 420px at 42% -15%, rgba(139,10,245,0.28) 0%, transparent 62%),
+    radial-gradient(900px 420px at 58% -15%, rgba(230,25,75,0.3) 0%, transparent 62%),
+    radial-gradient(1100px 480px at 50% -20%, rgba(217,157,251,0.4) 0%, transparent 65%);
 }
 
 @keyframes blob-shift {
@@ -68,6 +84,11 @@
   z-index: 2;
 }
 
+.hero h1.hero-title--large {
+  font-size: clamp(36px, 4.6vw, 64px);
+  max-width: 780px;
+}
+
 .hero .sub {
   font-size: 16px;
   line-height: 25px;
@@ -82,4 +103,5 @@
 
 @media (max-width: 880px) {
   .hero h1 { font-size: 40px; line-height: 48px; }
+  .hero h1.hero-title--large { font-size: 44px; line-height: 50px; }
 }

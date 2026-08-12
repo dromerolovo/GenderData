@@ -15,8 +15,11 @@ export class Hero implements AfterViewInit {
   @Input() subtitle = '';
   @Input() showLogo = false;
   @Input() showPixelate = true;
-  @Input() variant: 'default' | 'warm' = 'default';
+  @Input() variant: 'default' | 'warm' | 'magenta' = 'default';
   @Input() compact = false;
+  @Input() titleSize: 'default' | 'large' = 'default';
+  @Input() topSpacing: 'default' | 'large' = 'default';
+  @Input() heroHeight: 'default' | 'tight' = 'default';
 
   private platformId = inject(PLATFORM_ID);
 
@@ -39,9 +42,11 @@ export class Hero implements AfterViewInit {
       { y: 80, opacity: 0 },
       { y: 0, opacity: 1, duration: 1.1, stagger: 0.1, ease: 'expo.out', delay: 0.2 }
     );
-    gsap.fromTo(sub,
-      { y: 32, opacity: 0 },
-      { y: 0, opacity: 1, duration: 1, ease: 'expo.out', delay: 0.65 }
-    );
+    if (sub) {
+      gsap.fromTo(sub,
+        { y: 32, opacity: 0 },
+        { y: 0, opacity: 1, duration: 1, ease: 'expo.out', delay: 0.65 }
+      );
+    }
   }
 }

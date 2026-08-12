@@ -1,0 +1,37 @@
+@use '../../../../styles/tokens/colors' as *;
+@use '../../../../styles/tokens/typography' as *;
+
+.text-block {
+  padding: 0 8% 100px;
+  margin-left: 50%;
+  max-width: 460px;
+  box-sizing: content-box;
+
+  ::ng-deep p {
+    font-family: $font-family-base;
+    font-size: 16px;
+    line-height: 25px;
+    letter-spacing: 0.1px;
+    color: rgba(28,2,49,0.78);
+    margin: 0 0 24px;
+    text-wrap: pretty;
+  }
+
+  ::ng-deep p:last-child {
+    margin-bottom: 0;
+  }
+
+  ::ng-deep strong,
+  ::ng-deep b {
+    color: $color-purple-600;
+    font-weight: $font-weight-medium;
+  }
+}
+
+@media (max-width: 880px) {
+  .text-block {
+    margin-left: 0;
+    padding: 0 20px 60px;
+    max-width: none;
+  }
+}
