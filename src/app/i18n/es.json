@@ -381,6 +381,15 @@
       }
     }
   },
+  "aboutUs": {
+    "pageTitle": "Quiénes Somos",
+    "pageDescription": "Conoce quiénes estamos detrás de GenderData",
+    "hero": {
+      "title": "Quiénes Somos",
+      "subtitle": "Conoce el equipo y la misión detrás de GenderData."
+    },
+    "placeholder": "Próximamente encontrarás aquí más información sobre nuestro equipo y misión."
+  },
   "comparison": {
     "pageTitle": "Comparación de indicadores",
     "pageDescription": "Explora la relación entre dos indicadores por departamento",

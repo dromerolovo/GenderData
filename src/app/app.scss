@@ -109,6 +109,10 @@ nz-header {
   &:hover {
     color: $color-primary;
   }
+
+  &--active {
+    color: $color-primary;
+  }
 }
 
 .lang-switcher {

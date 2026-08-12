@@ -40,7 +40,7 @@
           <nz-icon class="trigger" [nzType]="isCollapsed ? 'menu-unfold' : 'menu-fold'" />
         </span>
         <div class="header-right">
-          <span class="header-nav-link">{{ 'header.aboutUs' | transloco }}</span>
+          <span class="header-nav-link" routerLink="/quienes-somos" routerLinkActive="header-nav-link--active" [routerLinkActiveOptions]="{exact:true}">{{ 'header.aboutUs' | transloco }}</span>
           <span class="header-nav-link">{{ 'header.genderInequality' | transloco }}</span>
           <div class="lang-switcher">
             <button type="button" [class.active]="transloco.getActiveLang() === 'es'" (click)="setLanguage('es')">ES</button>

@@ -7,4 +7,5 @@ export const routes: Routes = [
   {path: 'perfil-departamental', loadComponent: () => import('./pages/department-detail/department-detail').then(m => m.DepartmentDetail) },
   {path: 'comparacion', loadComponent: () => import('./pages/scatter-page/scatter-page').then(m => m.ScatterPage) },
   {path: 'metodologia', loadComponent: () => import('./pages/metodologia/metodologia').then(m => m.Metodologia) },
+  {path: 'quienes-somos', loadComponent: () => import('./pages/about-us/about-us').then(m => m.AboutUs) },
 ];

@@ -381,6 +381,15 @@
       }
     }
   },
+  "aboutUs": {
+    "pageTitle": "About Us",
+    "pageDescription": "Learn who is behind GenderData",
+    "hero": {
+      "title": "About Us",
+      "subtitle": "Meet the team and mission behind GenderData."
+    },
+    "placeholder": "More information about our team and mission is coming soon."
+  },
   "comparison": {
     "pageTitle": "Indicator Comparison",
     "pageDescription": "Explore the relationship between two indicators by department",

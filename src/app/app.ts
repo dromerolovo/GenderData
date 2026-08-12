@@ -24,7 +24,7 @@ export class App {
   isFullBleedRoute = signal(false);
   isHomeActive = signal(false);
 
-  private static readonly FULL_BLEED_ROUTES = ['/', '/home', '/metodologia'];
+  private static readonly FULL_BLEED_ROUTES = ['/', '/home', '/metodologia', '/quienes-somos'];
   private static readonly HOME_ROUTES = ['/', '/home'];
 
   protected scrollCue = inject(ScrollCue);
