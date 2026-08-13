@@ -389,6 +389,15 @@
       "leadBrand": "GenderData",
       "leadText": " is a nonprofit open-data platform that makes gender inequality visible in Peru.",
       "paragraph2": "We turn official information into interactive visualizations and maps. By analyzing data across multiple dimensions, we reveal structural inequalities that would otherwise remain invisible, strengthening the work of organizations, activists, journalists, and decision-makers who drive gender justice."
+    },
+    "purpose": {
+      "tag": "Purpose",
+      "heading": "Why was Gender Data born?",
+      "paragraph1": "From a question we couldn't ignore: why, if the data exists, isn't anyone acting on it?",
+      "paragraph2": "Women grow up learning to protect themselves: not walking alone at night, sharing the taxi's license plate, thinking twice before going out. These aren't tips, they're warnings built on the real stories of women across Latin America.",
+      "paragraph3": "For years we accepted it as normal, until it stopped being so. Gender inequality isn't experienced the same way by everyone. It intensifies for indigenous, Afro-descendant, and rural women, LGBTIQ+ people, girls, and adolescents.",
+      "paragraph4": "The data exists, but it isn't cross-referenced, analyzed, or communicated in a way that lets us understand the scale of the problem or act on it.",
+      "paragraph5": "Gender Data was born to close that gap."
     }
   },
   "comparison": {

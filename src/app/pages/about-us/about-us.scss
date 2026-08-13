@@ -1,0 +1,48 @@
+@use '../../../styles/tokens/colors' as *;
+@use '../../../styles/tokens/typography' as *;
+
+.purpose {
+  position: relative;
+}
+
+.purpose-media {
+  position: absolute;
+  left: 8%;
+  top: 0;
+  width: 38%;
+  height: auto;
+  display: block;
+}
+
+.purpose .tag-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 8px;
+  background: $color-purple-50;
+  color: $color-purple-800;
+  font-family: $font-family-base;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.purpose h2 {
+  font-family: $font-family-base;
+  font-size: clamp(28px, 3.2vw, 40px);
+  line-height: 1.17;
+  letter-spacing: -0.01em;
+  font-weight: 500;
+  color: $color-purple-900;
+  margin: 0 0 20px;
+  text-wrap: balance;
+}
+
+@media (max-width: 880px) {
+  .purpose-media {
+    position: static;
+    width: 100%;
+    margin-bottom: 24px;
+  }
+}
