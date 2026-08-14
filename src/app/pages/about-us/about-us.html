@@ -25,3 +25,26 @@
     <p>{{ 'aboutUs.purpose.paragraph5' | transloco }}</p>
   </app-text-block>
 </section>
+
+<app-centered-block
+  [tag]="'aboutUs.mission.tag' | transloco"
+  [heading]="'aboutUs.mission.heading' | transloco"
+  imageSrc="/assets/images/balance.png"
+  [imageAlt]="'aboutUs.mission.heading' | transloco"
+  spacing="tight">
+  <p>{{ 'aboutUs.mission.paragraph' | transloco }}</p>
+</app-centered-block>
+
+<app-centered-block [tag]="'aboutUs.vision.tag' | transloco" bodySize="large">
+  <p>{{ 'aboutUs.vision.paragraph' | transloco }}</p>
+</app-centered-block>
+
+<section class="audience">
+  <div class="audience-frame">
+    <img class="audience-media" src="/assets/images/people.png" alt="" />
+    <div class="audience-content">
+      <h2>{{ 'aboutUs.audience.heading' | transloco }}</h2>
+      <p [innerHTML]="'aboutUs.audience.paragraphHtml' | transloco"></p>
+    </div>
+  </div>
+</section>

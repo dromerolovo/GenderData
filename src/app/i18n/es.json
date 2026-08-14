@@ -398,6 +398,19 @@
       "paragraph3": "Durante años lo aceptamos como algo normal, hasta que deje de serlo. La desigualdad de género no se vive igual para todas. Se intensifica en mujeres indígenas, afrodescendientes, rurales, LGBTIQ+, niñas y adolescentes.",
       "paragraph4": "Los datos existen, pero no se cruzan, no se analizan ni se comunican de forma que permitan entender la magnitud del problema ni actuar sobre él.",
       "paragraph5": "Gender Data nace para cerrar esa brecha."
+    },
+    "mission": {
+      "tag": "Misión",
+      "heading": "Visibilizar datos que revelan desigualdades de género",
+      "paragraph": "Cruzándolos para descubrir patrones que antes no se veían y transformarlos en información clara y accesible. Para que más personas puedan entender estas brechas, cuestionarlas y actuar sobre ellas, contribuyendo a transformar las estructuras que históricamente han limitado los derechos y oportunidades de las mujeres."
+    },
+    "vision": {
+      "tag": "Visión",
+      "paragraph": "Una sociedad donde los datos sean escuchados y el Estado actúe en consecuencia; donde la justicia de género transforme las relaciones de poder en equidad y todas las personas tengan las mismas oportunidades, dignidad y respeto."
+    },
+    "audience": {
+      "heading": "¿Para quién está dirigida la plataforma?",
+      "paragraphHtml": "Ponemos los datos al alcance de: <em>feministas</em>, <em>activistas</em>, <em>periodistas</em>, <em>investigadoras</em>, <em>tomadoras de decisión</em>, <em>organizaciones</em> e <em>instituciones</em> y cualquier persona comprometida con la igualdad de género."
     }
   },
   "comparison": {

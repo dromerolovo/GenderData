@@ -398,6 +398,19 @@
       "paragraph3": "For years we accepted it as normal, until it stopped being so. Gender inequality isn't experienced the same way by everyone. It intensifies for indigenous, Afro-descendant, and rural women, LGBTIQ+ people, girls, and adolescents.",
       "paragraph4": "The data exists, but it isn't cross-referenced, analyzed, or communicated in a way that lets us understand the scale of the problem or act on it.",
       "paragraph5": "Gender Data was born to close that gap."
+    },
+    "mission": {
+      "tag": "Mission",
+      "heading": "Make visible the data that reveals gender inequalities",
+      "paragraph": "Cross-referencing it to uncover patterns that used to go unseen and turning them into clear, accessible information. So more people can understand these gaps, question them, and act on them, helping transform the structures that have historically limited women's rights and opportunities."
+    },
+    "vision": {
+      "tag": "Vision",
+      "paragraph": "A society where data is heard and the State acts accordingly; where gender justice transforms power relations into equity and everyone has the same opportunities, dignity, and respect."
+    },
+    "audience": {
+      "heading": "Who is the platform for?",
+      "paragraphHtml": "We put data within reach of: <em>feminists</em>, <em>activists</em>, <em>journalists</em>, <em>researchers</em>, <em>decision-makers</em>, <em>organizations</em>, and <em>institutions</em>, and anyone committed to gender equality."
     }
   },
   "comparison": {
