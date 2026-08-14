@@ -122,3 +122,13 @@
     padding: 0 20px;
   }
 }
+
+.team {
+  padding-bottom: 100px;
+}
+
+@media (max-width: 880px) {
+  .team {
+    padding-bottom: 60px;
+  }
+}

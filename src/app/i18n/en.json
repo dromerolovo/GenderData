@@ -14,7 +14,9 @@
   },
   "common": {
     "peru": "Peru",
-    "inhabitants": "inhabitants"
+    "inhabitants": "inhabitants",
+    "previous": "Previous",
+    "next": "Next"
   },
   "map": {
     "tooltip": {
@@ -411,6 +413,34 @@
     "audience": {
       "heading": "Who is the platform for?",
       "paragraphHtml": "We put data within reach of: <em>feminists</em>, <em>activists</em>, <em>journalists</em>, <em>researchers</em>, <em>decision-makers</em>, <em>organizations</em>, and <em>institutions</em>, and anyone committed to gender equality."
+    },
+    "team": {
+      "tag": "Team",
+      "heading": "The people behind the project",
+      "paragraph": "A special thanks to the team that built GenderData and believes in using data to guide decision-making.",
+      "members": {
+        "katy": {
+          "name": "Katy Sanchez",
+          "role": "Institutional Management Advisor"
+        },
+        "diego": {
+          "name": "Diego Romero-Lovo",
+          "role": "Technology & Development"
+        },
+        "miluzka": {
+          "name": "Miluzka Gamarra",
+          "role": "Founder & Researcher"
+        },
+        "vinicius": {
+          "name": "Vinicius Pineschi",
+          "role": "Product Design"
+        }
+      }
+    },
+    "donation": {
+      "tag": "Join Us",
+      "heading": "Support us with your donation",
+      "paragraph": "We know these numbers can be heartbreaking, but that's exactly why we must make them visible. Join us and help this information reach more people and turn into action against gender inequalities. No data, no evidence. No evidence, no change."
     }
   },
   "comparison": {

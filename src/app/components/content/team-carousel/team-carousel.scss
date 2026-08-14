@@ -1,0 +1,75 @@
+@use '../../../../styles/tokens/colors' as *;
+@use '../../../../styles/tokens/typography' as *;
+
+.team-carousel {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.team-carousel__track {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-behavior: smooth;
+  padding: 4px 8%;
+  // Without this, scroll-snap-align: start on the first/last item silently
+  // eats the container's own left/right padding (its default inset is 0),
+  // so the browser auto-scrolls past it even at rest. Matching scroll-padding
+  // to the padding keeps the same 8% gutter visible at both scroll extremes.
+  scroll-padding-inline: 8%;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.team-carousel__item {
+  flex: 0 0 260px;
+  scroll-snap-align: start;
+}
+
+@media (max-width: 640px) {
+  .team-carousel__item {
+    flex-basis: 68vw;
+  }
+}
+
+.team-carousel__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.team-carousel__arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid $color-purple-100;
+  background: $color-light-background;
+  color: $color-purple-500;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  &:hover {
+    background: $color-purple-50;
+    color: $color-purple-600;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-purple-500;
+    outline-offset: 2px;
+  }
+}

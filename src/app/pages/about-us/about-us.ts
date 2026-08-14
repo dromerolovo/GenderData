@@ -3,11 +3,19 @@ import { TranslocoPipe } from '@jsverse/transloco';
 import { Hero } from '../../components/content/hero/hero';
 import { TextBlock } from '../../components/content/text-block/text-block';
 import { CenteredBlock } from '../../components/content/centered-block/centered-block';
+import { TeamCarousel, TeamCarouselMember } from '../../components/content/team-carousel/team-carousel';
 
 @Component({
   selector: 'app-about-us',
-  imports: [Hero, TextBlock, CenteredBlock, TranslocoPipe],
+  imports: [Hero, TextBlock, CenteredBlock, TeamCarousel, TranslocoPipe],
   templateUrl: './about-us.html',
   styleUrl: './about-us.scss',
 })
-export class AboutUs {}
+export class AboutUs {
+  readonly teamMembers: TeamCarouselMember[] = [
+    { nameKey: 'aboutUs.team.members.katy.name', roleKey: 'aboutUs.team.members.katy.role', image: '/assets/images/team/Katy.png' },
+    { nameKey: 'aboutUs.team.members.diego.name', roleKey: 'aboutUs.team.members.diego.role', image: '/assets/images/team/Diego.png' },
+    { nameKey: 'aboutUs.team.members.miluzka.name', roleKey: 'aboutUs.team.members.miluzka.role', image: '/assets/images/team/Miluzka.png' },
+    { nameKey: 'aboutUs.team.members.vinicius.name', roleKey: 'aboutUs.team.members.vinicius.role', image: '/assets/images/team/Vini.png' },
+  ];
+}

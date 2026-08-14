@@ -14,7 +14,9 @@
   },
   "common": {
     "peru": "Perú",
-    "inhabitants": "hab"
+    "inhabitants": "hab",
+    "previous": "Anterior",
+    "next": "Siguiente"
   },
   "map": {
     "tooltip": {
@@ -411,6 +413,34 @@
     "audience": {
       "heading": "¿Para quién está dirigida la plataforma?",
       "paragraphHtml": "Ponemos los datos al alcance de: <em>feministas</em>, <em>activistas</em>, <em>periodistas</em>, <em>investigadoras</em>, <em>tomadoras de decisión</em>, <em>organizaciones</em> e <em>instituciones</em> y cualquier persona comprometida con la igualdad de género."
+    },
+    "team": {
+      "tag": "Equipo",
+      "heading": "Las personas detrás del proyecto",
+      "paragraph": "Un agradecimiento especial al equipo que levantó GenderData y que creen en el uso de data para guiar la toma de decisiones.",
+      "members": {
+        "katy": {
+          "name": "Katy Sanchez",
+          "role": "Asesora en Gestión Institucional"
+        },
+        "diego": {
+          "name": "Diego Romero-Lovo",
+          "role": "Tecnología y Desarrollo"
+        },
+        "miluzka": {
+          "name": "Miluzka Gamarra",
+          "role": "Fundadora & Investigadora"
+        },
+        "vinicius": {
+          "name": "Vinicius Pineschi",
+          "role": "Diseño de Producto"
+        }
+      }
+    },
+    "donation": {
+      "tag": "Únete",
+      "heading": "Apóyanos con tu donación",
+      "paragraph": "Sabemos que estas cifras pueden romper el corazón, pero con más razón debemos visibilizarlas. Súmate y ayuda a que esta información llegue a más personas y se convierta en acción frente a las desigualdades de género. Sin datos, no hay evidencia. Sin evidencia, no hay cambio."
     }
   },
   "comparison": {

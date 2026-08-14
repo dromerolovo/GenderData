@@ -48,3 +48,20 @@
     </div>
   </div>
 </section>
+
+<section class="team">
+  <app-centered-block
+    [tag]="'aboutUs.team.tag' | transloco"
+    [heading]="'aboutUs.team.heading' | transloco"
+    spacing="tight">
+    <p>{{ 'aboutUs.team.paragraph' | transloco }}</p>
+  </app-centered-block>
+
+  <app-team-carousel [members]="teamMembers"></app-team-carousel>
+</section>
+
+<app-centered-block
+  [tag]="'aboutUs.donation.tag' | transloco"
+  [heading]="'aboutUs.donation.heading' | transloco">
+  <p>{{ 'aboutUs.donation.paragraph' | transloco }}</p>
+</app-centered-block>
