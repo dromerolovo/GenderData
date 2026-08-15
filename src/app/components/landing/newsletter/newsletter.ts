@@ -1,4 +1,4 @@
-import { Component, ElementRef, ViewChild, AfterViewInit, inject, PLATFORM_ID } from '@angular/core';
+import { Component, ElementRef, ViewChild, AfterViewInit, OnDestroy, inject, PLATFORM_ID } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { isPlatformBrowser } from '@angular/common';
 import { gsap } from 'gsap';
@@ -13,10 +13,11 @@ gsap.registerPlugin(ScrollTrigger);
   templateUrl: './newsletter.html',
   styleUrl: './newsletter.scss',
 })
-export class Newsletter implements AfterViewInit {
+export class Newsletter implements AfterViewInit, OnDestroy {
   @ViewChild('section') sectionRef!: ElementRef<HTMLElement>;
   private transloco = inject(TranslocoService);
   private platformId = inject(PLATFORM_ID);
+  private triggers: ScrollTrigger[] = [];
 
   email = '';
   accepted = false;
@@ -39,11 +40,17 @@ export class Newsletter implements AfterViewInit {
 
     const el = this.sectionRef.nativeElement;
     const newsletter = el.querySelector('.newsletter');
-    gsap.fromTo(newsletter,
+    const tween = gsap.fromTo(newsletter,
       { opacity: 0, y: 32 },
       { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out',
         scrollTrigger: { trigger: el, start: 'top 82%', once: true, scroller: 'nz-content' } }
     );
+    if (tween.scrollTrigger) this.triggers.push(tween.scrollTrigger);
+  }
+
+  ngOnDestroy(): void {
+    this.triggers.forEach((t) => t.kill());
+    this.triggers = [];
   }
 
   submit(event: Event): void {

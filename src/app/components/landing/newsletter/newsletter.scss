@@ -1,1 +1,218 @@
-// Styles live in global styles.scss under .newsletter
+@use '../../../../styles/tokens/colors' as *;
+@use '../../../../styles/tokens/typography' as *;
+
+.newsletter-outer {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 56px;
+  width: 100%;
+  font-family: $font-family-base;
+}
+
+.newsletter {
+  margin: 40px -32px 0;
+  border-radius: 20px;
+  background: linear-gradient(135deg, $color-orange-secondary-50 0%, $color-purple-50 100%);
+  padding: 48px 56px;
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 56px;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.newsletter::before {
+  content: "";
+  position: absolute;
+  right: -80px;
+  top: -120px;
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(232, 206, 253, 0.5) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.newsletter h3 {
+  font-size: 32px;
+  line-height: 40px;
+  font-weight: 400;
+  color: rgba(0, 0, 0, 0.85);
+  margin: 0 0 16px;
+}
+
+.newsletter > div > p {
+  font-size: 16px;
+  line-height: 25px;
+  color: rgba(0, 0, 0, 0.7);
+  margin: 0;
+}
+
+.newsletter .form-label {
+  font-size: 16px;
+  font-weight: 600;
+  color: $color-purple-600;
+  margin-bottom: 16px;
+}
+
+.newsletter .form-row {
+  display: flex;
+  gap: 8px;
+}
+
+.newsletter .form-row .input-wrap {
+  flex: 1;
+  background: #fff;
+  border-radius: 8px;
+  border: 1px solid #E1E6EA;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  transition: border-color 0.12s, box-shadow 0.12s;
+}
+
+.newsletter .form-row .input-wrap:focus-within {
+  border-color: $color-purple-300;
+  box-shadow: 0 0 0 3px rgba(162, 59, 247, 0.16);
+}
+
+.newsletter .form-row input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 12px 0;
+  font-family: inherit;
+  font-size: 16px;
+  color: $text-headings;
+}
+
+.newsletter .form-row input::placeholder {
+  color: $color-purple-800;
+  opacity: 0.5;
+}
+
+.newsletter .form-row button {
+  padding: 12px 24px;
+  background: linear-gradient(180deg, #6F08C4 0%, #A23BF7 98%);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: filter 0.12s, transform 0.12s;
+}
+
+.newsletter .form-row button:hover:not(:disabled) {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.newsletter .form-row button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.newsletter .legal {
+  font-size: 14px;
+  color: $text-headings;
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.newsletter .legal .check {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  border: 1.5px solid $color-purple-300;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  background: #fff;
+  flex-shrink: 0;
+  transition: background 0.12s;
+}
+
+.newsletter .legal .check.on {
+  background: $color-purple-500;
+  border-color: $color-purple-500;
+}
+
+.newsletter .legal .check.on::after {
+  content: "";
+  width: 8px;
+  height: 4px;
+  border-left: 2px solid #fff;
+  border-bottom: 2px solid #fff;
+  transform: rotate(-45deg) translate(1px, -1px);
+}
+
+.newsletter .legal a {
+  color: $color-purple-600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.ns-success {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 22px;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 10px;
+  border: 1px solid #D0ECAC;
+  color: #527C1D;
+  font-weight: 600;
+  animation: newsletter-pop-in 0.35s ease forwards;
+}
+
+@keyframes newsletter-pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.ns-success .dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #89CE31;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ns-success__title {
+  font-size: 16px;
+}
+
+.ns-success__body {
+  font-size: 13px;
+  font-weight: 500;
+  color: #5C6670;
+  margin-top: 2px;
+}
+
+@media (max-width: 1180px) {
+  .newsletter {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 40px;
+    margin: 32px 0 0;
+  }
+}

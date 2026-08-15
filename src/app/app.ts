@@ -10,6 +10,7 @@ import { ScrollCue } from './services/ui/scroll-cue/scroll-cue';
 import { filter } from 'rxjs/operators';
 import { PLATFORM_ID } from '@angular/core';
 import { TranslocoService, TranslocoPipe } from '@jsverse/transloco';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 const LANG_STORAGE_KEY = 'app-lang';
 
@@ -41,6 +42,7 @@ export class App {
 
       if (isPlatformBrowser(this.platformId)) {
         document.querySelector('nz-content')?.scrollTo({ top: 0 });
+        setTimeout(() => ScrollTrigger.refresh());
       }
     });
 
