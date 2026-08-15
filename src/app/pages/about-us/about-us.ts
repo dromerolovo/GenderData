@@ -4,10 +4,11 @@ import { Hero } from '../../components/content/hero/hero';
 import { TextBlock } from '../../components/content/text-block/text-block';
 import { CenteredBlock } from '../../components/content/centered-block/centered-block';
 import { TeamCarousel, TeamCarouselMember } from '../../components/content/team-carousel/team-carousel';
+import { Footer } from '../../components/landing/footer/footer';
 
 @Component({
   selector: 'app-about-us',
-  imports: [Hero, TextBlock, CenteredBlock, TeamCarousel, TranslocoPipe],
+  imports: [Hero, TextBlock, CenteredBlock, TeamCarousel, Footer, TranslocoPipe],
   templateUrl: './about-us.html',
   styleUrl: './about-us.scss',
 })
