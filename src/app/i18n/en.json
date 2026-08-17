@@ -158,11 +158,12 @@
     "newsletter": {
       "heading": "Subscribe to our newsletter",
       "body": "By subscribing, you'll receive notifications about platform updates, foundation news, and exclusive access to events.",
-      "successTitle": "Thanks for subscribing!",
-      "successBody": "We sent a confirmation email to {{email}}.",
+      "successBody": "Thanks for subscribing! {{email}} has been added to our newsletter.",
+      "error": "Something went wrong. Please try again.",
       "formLabel": "I want to stay informed",
       "emailPlaceholder": "Enter your e-mail",
       "submit": "Subscribe",
+      "submitting": "Subscribing...",
       "legalPrefix": "By subscribing, you agree to our",
       "privacyPolicy": "Privacy Policy"
     },

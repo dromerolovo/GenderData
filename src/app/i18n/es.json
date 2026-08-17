@@ -158,11 +158,12 @@
     "newsletter": {
       "heading": "Suscríbete al newsletter",
       "body": "Al suscribirte, recibirás notificaciones sobre actualizaciones de la plataforma, noticias de la fundación y acceso exclusivo a eventos.",
-      "successTitle": "¡Gracias por suscribirte!",
-      "successBody": "Te enviamos un correo de confirmación a {{email}}.",
+      "successBody": "¡Gracias por suscribirte! Agregamos {{email}} a nuestro newsletter.",
+      "error": "Algo salió mal. Por favor, intenta de nuevo.",
       "formLabel": "Quiero seguir informada",
       "emailPlaceholder": "Ingresa tu e-mail",
       "submit": "Suscribir",
+      "submitting": "Suscribiendo...",
       "legalPrefix": "Al suscribirte, aceptas nuestra",
       "privacyPolicy": "Política de Privacidad"
     },

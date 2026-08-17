@@ -4,6 +4,8 @@ import { isPlatformBrowser } from '@angular/common';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
+import { NzMessageService } from 'ng-zorro-antd/message';
+import { NewsletterService } from '../../../services/newsletter/newsletter.service';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -17,22 +19,20 @@ export class Newsletter implements AfterViewInit, OnDestroy {
   @ViewChild('section') sectionRef!: ElementRef<HTMLElement>;
   private transloco = inject(TranslocoService);
   private platformId = inject(PLATFORM_ID);
+  private message = inject(NzMessageService);
+  private newsletterService = inject(NewsletterService);
   private triggers: ScrollTrigger[] = [];
 
   email = '';
   accepted = false;
-  sent = false;
-
-  get successBody(): string {
-    return this.transloco.translate('home.newsletter.successBody', { email: this.email });
-  }
+  submitting = false;
 
   get valid(): boolean {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.email);
   }
 
   get canSubmit(): boolean {
-    return this.valid && this.accepted;
+    return this.valid && this.accepted && !this.submitting;
   }
 
   ngAfterViewInit(): void {
@@ -56,6 +56,21 @@ export class Newsletter implements AfterViewInit, OnDestroy {
   submit(event: Event): void {
     event.preventDefault();
     if (!this.canSubmit) return;
-    this.sent = true;
+
+    this.submitting = true;
+    this.newsletterService.subscribe(this.email).subscribe({
+      next: () => {
+        this.submitting = false;
+        this.message.success(
+          this.transloco.translate('home.newsletter.successBody', { email: this.email }),
+        );
+        this.email = '';
+        this.accepted = false;
+      },
+      error: () => {
+        this.submitting = false;
+        this.message.error(this.transloco.translate('home.newsletter.error'));
+      },
+    });
   }
 }
