@@ -6,8 +6,8 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const SIGNUP_TAG = 'website-newsletter';
 
 mailchimp.setConfig({
-  apiKey: process.env.MAILCHIMP_API_KEY,
-  server: process.env.MAILCHIMP_SERVER_PREFIX,
+  apiKey: process.env['MAILCHIMP_API_KEY'],
+  server: process.env['MAILCHIMP_SERVER_PREFIX'],
 });
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
@@ -21,8 +21,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(400).json({ error: 'A valid email is required' });
   }
 
-  const listId = process.env.MAILCHIMP_LIST_ID;
-  if (!process.env.MAILCHIMP_API_KEY || !process.env.MAILCHIMP_SERVER_PREFIX || !listId) {
+  const listId = process.env['MAILCHIMP_LIST_ID'];
+  if (!process.env['MAILCHIMP_API_KEY'] || !process.env['MAILCHIMP_SERVER_PREFIX'] || !listId) {
     console.error('Mailchimp environment variables are not configured');
     return res.status(500).json({ error: 'Newsletter service is not configured' });
   }
