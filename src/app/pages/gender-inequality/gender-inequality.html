@@ -1,9 +1,27 @@
-<app-hero
-  [lines]="[('genderInequality.hero.title' | transloco)]"
-  [showPixelate]="false"
-  [compact]="true"
-  titleSize="large"
-  topSpacing="large"
-  heroHeight="tight"
-  variant="warm-top">
-</app-hero>
+<section class="what-is">
+  <div class="what-is-gradient" aria-hidden="true"></div>
+
+  <div class="what-is-inner">
+    <h2 class="what-is-title">{{ 'genderInequality.whatIs.title' | transloco }}</h2>
+
+    <div class="what-is-columns">
+      <div class="what-is-col">
+        <p>{{ 'genderInequality.whatIs.paragraph1' | transloco }}</p>
+        <p>{{ 'genderInequality.whatIs.paragraph2' | transloco }}</p>
+      </div>
+
+      <div class="what-is-col">
+        <p class="what-is-questions-heading">{{ 'genderInequality.whatIs.questionsHeading' | transloco }}</p>
+        <ul class="what-is-questions">
+          <li>{{ 'genderInequality.whatIs.question1' | transloco }}</li>
+          <li>{{ 'genderInequality.whatIs.question2' | transloco }}</li>
+          <li>{{ 'genderInequality.whatIs.question3' | transloco }}</li>
+          <li>{{ 'genderInequality.whatIs.question4' | transloco }}</li>
+        </ul>
+        <p>{{ 'genderInequality.whatIs.paragraph3' | transloco }}</p>
+        <p>{{ 'genderInequality.whatIs.paragraph4' | transloco }}</p>
+        <p>{{ 'genderInequality.whatIs.paragraph5' | transloco }}</p>
+      </div>
+    </div>
+  </div>
+</section>

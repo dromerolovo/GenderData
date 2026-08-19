@@ -447,6 +447,19 @@
   "genderInequality": {
     "hero": {
       "title": "Desigualdad de Género"
+    },
+    "whatIs": {
+      "title": "¿Qué entendemos por desigualdad de género?",
+      "paragraph1": "La desigualdad de género es un fenómeno social y estructural que se manifiesta cuando niñas y mujeres enfrentan condiciones de vida, oportunidades y derechos distintos —y desventajosos— en comparación con los hombres, únicamente por razón de género.",
+      "paragraph2": "Estas desigualdades se expresan en múltiples dimensiones de la vida: educación, salud, trabajo, ingresos, tiempo, participación política, violencia y acceso a recursos y servicios. No son hechos aislados ni decisiones individuales, sino el resultado de relaciones de poder históricas, normas sociales y estructuras institucionales.",
+      "questionsHeading": "Las preguntas siguen abiertas:",
+      "question1": "¿Viven las mujeres en las mismas condiciones que los hombres?",
+      "question2": "¿Tienen las mismas oportunidades?",
+      "question3": "¿Reciben el mismo trato?",
+      "question4": "¿Qué se está haciendo para cerrar estas brechas?",
+      "paragraph3": "La desigualdad de género no es un problema individual ni aislado: es estructural, social y colectivo, y limita el desarrollo de nuestras sociedades.",
+      "paragraph4": "¿Por qué es importante la data numérica para evidenciar las brechas?",
+      "paragraph5": "Buscamos demostrar, con datos, que la desigualdad de género es un fenómeno estructural y promover nuevas formas de leer, entender y cuestionar la desigualdad desde la evidencia."
     }
   },
   "comparison": {

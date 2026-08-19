@@ -447,6 +447,19 @@
   "genderInequality": {
     "hero": {
       "title": "Gender Inequality"
+    },
+    "whatIs": {
+      "title": "What do we mean by gender inequality?",
+      "paragraph1": "Gender inequality is a social and structural phenomenon that occurs when girls and women face living conditions, opportunities, and rights that are different —and disadvantageous— compared to men, solely because of their gender.",
+      "paragraph2": "These inequalities show up across multiple dimensions of life: education, health, work, income, time, political participation, violence, and access to resources and services. They are not isolated events or individual choices, but the result of historical power relations, social norms, and institutional structures.",
+      "questionsHeading": "The questions remain open:",
+      "question1": "Do women live under the same conditions as men?",
+      "question2": "Do they have the same opportunities?",
+      "question3": "Do they receive the same treatment?",
+      "question4": "What is being done to close these gaps?",
+      "paragraph3": "Gender inequality is not an individual or isolated problem: it is structural, social, and collective, and it limits the development of our societies.",
+      "paragraph4": "Why is numerical data important to make these gaps visible?",
+      "paragraph5": "We seek to demonstrate, with data, that gender inequality is a structural phenomenon, and to promote new ways of reading, understanding, and questioning inequality from the evidence."
     }
   },
   "comparison": {

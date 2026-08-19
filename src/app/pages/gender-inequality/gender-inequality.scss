@@ -1,0 +1,94 @@
+@use '../../../styles/tokens/colors' as *;
+@use '../../../styles/tokens/typography' as *;
+
+.what-is {
+  position: relative;
+}
+
+.what-is-gradient {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 200px;
+  pointer-events: none;
+  background:
+    radial-gradient(700px 260px at 42% -50px, rgba(244,100,11,0.45) 0%, transparent 62%),
+    radial-gradient(700px 260px at 58% -50px, rgba(246,131,60,0.45) 0%, transparent 62%),
+    radial-gradient(850px 300px at 50% -75px, rgba(250,193,157,0.55) 0%, transparent 65%);
+}
+
+.what-is-inner {
+  position: relative;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 140px 8% 100px;
+}
+
+.what-is-title {
+  font-family: $font-family-base;
+  font-size: clamp(28px, 3.2vw, 40px);
+  line-height: 1.17;
+  letter-spacing: -0.01em;
+  font-weight: 500;
+  color: $color-purple-900;
+  margin: 0 0 48px;
+  max-width: 640px;
+  text-wrap: balance;
+}
+
+.what-is-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+}
+
+.what-is-col {
+  p {
+    font-family: $font-family-base;
+    font-size: 16px;
+    line-height: 25px;
+    letter-spacing: 0.1px;
+    color: rgba(28, 2, 49, 0.78);
+    margin: 0 0 24px;
+    text-wrap: pretty;
+  }
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.what-is-questions-heading {
+  font-weight: $font-weight-medium;
+  color: $color-purple-900;
+}
+
+.what-is-questions {
+  list-style: none;
+  margin: 0 0 24px;
+  padding: 0;
+
+  li {
+    font-family: $font-family-base;
+    font-size: 16px;
+    line-height: 25px;
+    letter-spacing: 0.1px;
+    color: rgba(28, 2, 49, 0.78);
+  }
+}
+
+@media (max-width: 880px) {
+  .what-is-gradient {
+    height: 140px;
+  }
+
+  .what-is-inner {
+    padding: 88px 20px 60px;
+  }
+
+  .what-is-columns {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
