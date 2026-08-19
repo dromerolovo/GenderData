@@ -444,6 +444,11 @@
       "paragraph": "We know these numbers can be heartbreaking, but that's exactly why we must make them visible. Join us and help this information reach more people and turn into action against gender inequalities. No data, no evidence. No evidence, no change."
     }
   },
+  "genderInequality": {
+    "hero": {
+      "title": "Gender Inequality"
+    }
+  },
   "comparison": {
     "pageTitle": "Indicator Comparison",
     "pageDescription": "Explore the relationship between two indicators by department",

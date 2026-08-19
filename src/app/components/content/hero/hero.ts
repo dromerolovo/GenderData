@@ -15,7 +15,7 @@ export class Hero implements AfterViewInit {
   @Input() subtitle = '';
   @Input() showLogo = false;
   @Input() showPixelate = true;
-  @Input() variant: 'default' | 'warm' | 'magenta' = 'default';
+  @Input() variant: 'default' | 'warm' | 'warm-top' | 'magenta' = 'default';
   @Input() compact = false;
   @Input() titleSize: 'default' | 'large' = 'default';
   @Input() topSpacing: 'default' | 'large' = 'default';

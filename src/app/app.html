@@ -41,7 +41,7 @@
         </span>
         <div class="header-right">
           <span class="header-nav-link" routerLink="/quienes-somos" routerLinkActive="header-nav-link--active" [routerLinkActiveOptions]="{exact:true}">{{ 'header.aboutUs' | transloco }}</span>
-          <span class="header-nav-link">{{ 'header.genderInequality' | transloco }}</span>
+          <span class="header-nav-link" routerLink="/desigualdad-genero" routerLinkActive="header-nav-link--active" [routerLinkActiveOptions]="{exact:true}">{{ 'header.genderInequality' | transloco }}</span>
           <div class="lang-switcher">
             <button type="button" [class.active]="transloco.getActiveLang() === 'es'" (click)="setLanguage('es')">ES</button>
             <button type="button" [class.active]="transloco.getActiveLang() === 'en'" (click)="setLanguage('en')">EN</button>

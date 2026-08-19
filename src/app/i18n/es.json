@@ -444,6 +444,11 @@
       "paragraph": "Sabemos que estas cifras pueden romper el corazón, pero con más razón debemos visibilizarlas. Súmate y ayuda a que esta información llegue a más personas y se convierta en acción frente a las desigualdades de género. Sin datos, no hay evidencia. Sin evidencia, no hay cambio."
     }
   },
+  "genderInequality": {
+    "hero": {
+      "title": "Desigualdad de Género"
+    }
+  },
   "comparison": {
     "pageTitle": "Comparación de indicadores",
     "pageDescription": "Explora la relación entre dos indicadores por departamento",
