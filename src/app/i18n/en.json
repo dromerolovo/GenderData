@@ -460,6 +460,35 @@
       "paragraph3": "Gender inequality is not an individual or isolated problem: it is structural, social, and collective, and it limits the development of our societies.",
       "paragraph4": "Why is numerical data important to make these gaps visible?",
       "paragraph5": "We seek to demonstrate, with data, that gender inequality is a structural phenomenon, and to promote new ways of reading, understanding, and questioning inequality from the evidence."
+    },
+    "glossary": {
+      "title": "Glossary",
+      "terms": {
+        "brechaGenero": {
+          "label": "Gender gap",
+          "description": "Measurable difference between men and women in indicators such as income, education, political participation, or access to services."
+        },
+        "interseccionalidad": {
+          "label": "Intersectionality",
+          "description": "An analytical framework that recognizes how gender interacts with other social categories, such as ethnicity, social class, disability, or sexual orientation, to produce specific forms of discrimination."
+        },
+        "lgbtiq": {
+          "label": "LGBTIQ+",
+          "description": "Lesbian, gay, bisexual, trans, intersex, queer, and other diverse gender identities and sexual orientations."
+        },
+        "vbg": {
+          "label": "GBV",
+          "description": "Gender-Based Violence: any act of violence committed against a person because of their gender, resulting in physical, sexual, psychological, or economic harm."
+        },
+        "vcm": {
+          "label": "VAW",
+          "description": "Violence Against Women: any act of gender-based violence that causes or is likely to cause physical, sexual, or psychological harm to women, including threats, coercion, or arbitrary deprivation of liberty."
+        },
+        "violenciaEstructural": {
+          "label": "Structural violence",
+          "description": "A form of violence rooted in social, economic, and political structures that systematically perpetuates gender inequality and discrimination."
+        }
+      }
     }
   },
   "comparison": {

@@ -25,3 +25,33 @@
     </div>
   </div>
 </section>
+
+<section class="glossary">
+  <div class="glossary-inner">
+    <h2 class="glossary-title">{{ 'genderInequality.glossary.title' | transloco }}</h2>
+
+    <div class="glossary-grid">
+      <nav class="glossary-nav">
+        @for (term of glossaryTerms; track term.index; let i = $index) {
+          <button
+            type="button"
+            class="glossary-nav__item"
+            [class.glossary-nav__item--active]="activeIndex() === i"
+            (click)="scrollToTerm(i)">
+            <span class="glossary-nav__index">{{ term.index }}</span>
+            <span class="glossary-nav__label">{{ term.labelKey | transloco }}</span>
+          </button>
+        }
+      </nav>
+
+      <div class="glossary-content">
+        @for (term of glossaryTerms; track term.index; let i = $index) {
+          <article class="glossary-panel" #panel>
+            <app-section-header [title]="term.labelKey | transloco" [index]="term.index"></app-section-header>
+            <p class="glossary-description">{{ term.descriptionKey | transloco }}</p>
+          </article>
+        }
+      </div>
+    </div>
+  </div>
+</section>

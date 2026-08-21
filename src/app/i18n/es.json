@@ -460,6 +460,35 @@
       "paragraph3": "La desigualdad de género no es un problema individual ni aislado: es estructural, social y colectivo, y limita el desarrollo de nuestras sociedades.",
       "paragraph4": "¿Por qué es importante la data numérica para evidenciar las brechas?",
       "paragraph5": "Buscamos demostrar, con datos, que la desigualdad de género es un fenómeno estructural y promover nuevas formas de leer, entender y cuestionar la desigualdad desde la evidencia."
+    },
+    "glossary": {
+      "title": "Glosario",
+      "terms": {
+        "brechaGenero": {
+          "label": "Brecha de género",
+          "description": "Diferencia medible entre hombres y mujeres en indicadores como ingresos, educación, participación política o acceso a servicios."
+        },
+        "interseccionalidad": {
+          "label": "Interseccionalidad",
+          "description": "Marco analítico que reconoce cómo el género interactúa con otras categorías sociales, como la etnia, la clase social, la discapacidad o la orientación sexual, para producir formas específicas de discriminación."
+        },
+        "lgbtiq": {
+          "label": "LGBTIQ+",
+          "description": "Lesbianas, gays, bisexuales, trans, intersexuales, queer y otras identidades de género y orientaciones sexuales diversas."
+        },
+        "vbg": {
+          "label": "VBG",
+          "description": "Violencia Basada en Género: cualquier acto de violencia ejercido contra una persona por razón de su género, que resulta en daño físico, sexual, psicológico o económico."
+        },
+        "vcm": {
+          "label": "VCM",
+          "description": "Violencia contra la Mujer: todo acto de violencia basado en el género que causa o puede causar daño físico, sexual o psicológico a las mujeres, incluidas las amenazas, la coacción o la privación arbitraria de la libertad."
+        },
+        "violenciaEstructural": {
+          "label": "Violencia estructural",
+          "description": "Forma de violencia que se origina en las estructuras sociales, económicas y políticas, y que perpetúa la desigualdad y la discriminación de género de manera sistemática."
+        }
+      }
     }
   },
   "comparison": {
