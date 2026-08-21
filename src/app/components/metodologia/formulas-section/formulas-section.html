@@ -1,0 +1,20 @@
+<app-section-header [title]="'metodologia.formulas.title' | transloco" index="05"></app-section-header>
+
+<p class="section-text">
+  {{ 'metodologia.formulas.paragraph' | transloco }}
+</p>
+
+<div class="section-stats">
+  <app-stat-card
+    [metric]="'metodologia.formulas.statCasos.metric' | transloco"
+    [description]="'metodologia.formulas.statCasos.description' | transloco"
+    variant="primary">
+  </app-stat-card>
+  <app-stat-card
+    [metric]="'metodologia.formulas.statTasa.metric' | transloco"
+    [description]="'metodologia.formulas.statTasa.description' | transloco"
+    variant="secondary">
+  </app-stat-card>
+</div>
+
+<app-simple-items-list [items]="items"></app-simple-items-list>

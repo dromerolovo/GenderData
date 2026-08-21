@@ -7,8 +7,8 @@
     </div>
     <div class="sidebar-nav">
       <ul nz-menu nzTheme="light" nzMode="inline" [nzInlineCollapsed]="isCollapsed">
-        <li nz-menu-item routerLink="/home" routerLinkActive="ant-menu-item-selected" [routerLinkActiveOptions]="{exact:true}" #homeActive="routerLinkActive">
-          <img class="menu-icon ant-menu-item-icon" [src]="homeActive.isActive ? 'svg/sidebar/Home_Selected.svg' : 'svg/sidebar/Home_Default.svg'" alt="Home" />
+        <li nz-menu-item routerLink="/home" [class.ant-menu-item-selected]="isHomeActive()">
+          <img class="menu-icon ant-menu-item-icon" [src]="isHomeActive() ? 'svg/sidebar/Home_Selected.svg' : 'svg/sidebar/Home_Default.svg'" alt="Home" />
           <span>{{ 'nav.home' | transloco }}</span>
         </li>
         <li nz-menu-item (click)="navigateToMap()" routerLinkActive="ant-menu-item-selected" [routerLinkActiveOptions]="{exact:true}" routerLink="/mapa-peru" #indicadoresActive="routerLinkActive">
@@ -40,8 +40,8 @@
           <nz-icon class="trigger" [nzType]="isCollapsed ? 'menu-unfold' : 'menu-fold'" />
         </span>
         <div class="header-right">
-          <span class="header-nav-link">{{ 'header.aboutUs' | transloco }}</span>
-          <span class="header-nav-link">{{ 'header.genderInequality' | transloco }}</span>
+          <span class="header-nav-link" routerLink="/quienes-somos" routerLinkActive="header-nav-link--active" [routerLinkActiveOptions]="{exact:true}">{{ 'header.aboutUs' | transloco }}</span>
+          <span class="header-nav-link" routerLink="/desigualdad-genero" routerLinkActive="header-nav-link--active" [routerLinkActiveOptions]="{exact:true}">{{ 'header.genderInequality' | transloco }}</span>
           <div class="lang-switcher">
             <button type="button" [class.active]="transloco.getActiveLang() === 'es'" (click)="setLanguage('es')">ES</button>
             <button type="button" [class.active]="transloco.getActiveLang() === 'en'" (click)="setLanguage('en')">EN</button>
@@ -53,8 +53,8 @@
         </div>
       </div>
     </nz-header>
-    <nz-content [style.overflow-y]="isLandingRoute() ? 'auto' : 'hidden'">
-      <div class="inner-content" [class.no-padding]="isLandingRoute()">
+    <nz-content [style.overflow-y]="isFullBleedRoute() ? 'auto' : 'hidden'">
+      <div class="inner-content" [class.no-padding]="isFullBleedRoute()">
         <router-outlet></router-outlet>
       </div>
     </nz-content>

@@ -1,1 +1,160 @@
-// Styles live in global styles.scss under .foot
+@use '../../../../styles/tokens/colors' as *;
+@use '../../../../styles/tokens/typography' as *;
+
+.foot {
+  position: relative;
+  overflow: hidden;
+  margin-top: 80px;
+  padding: 80px 56px 32px;
+  background: #F6F5FA;
+  font-family: $font-family-base;
+}
+
+.foot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(700px 480px at 88% 110%, rgba(253, 224, 206, 0.55) 0%, transparent 60%),
+    radial-gradient(560px 380px at 8% -10%, rgba(232, 206, 253, 0.55) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.foot > * {
+  position: relative;
+  z-index: 1;
+}
+
+.foot-grid {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1.1fr 1.1fr;
+  gap: 40px;
+  padding-bottom: 56px;
+}
+
+.foot-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.foot-brand img {
+  width: 48px;
+  height: 48px;
+}
+
+.foot-brand b {
+  font-size: 32px;
+  color: $text-headings;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.foot-blurb {
+  font-size: 14px;
+  line-height: 22px;
+  color: #5C6670;
+  max-width: 280px;
+}
+
+.foot-col h5 {
+  font-size: 20px;
+  line-height: 32px;
+  font-weight: 400;
+  margin: 0 0 24px;
+  color: $color-purple-600;
+}
+
+.foot-col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.foot-col li a {
+  font-size: 16px;
+  color: $text-headings;
+  cursor: pointer;
+  transition: color 0.12s;
+}
+
+.foot-col li a:hover {
+  color: $color-purple-600;
+}
+
+.foot-col .contact {
+  font-size: 16px;
+  line-height: 25px;
+  color: $text-headings;
+}
+
+.foot-col .contact b {
+  display: block;
+  font-weight: 500;
+  margin-bottom: 2px;
+}
+
+.foot-bottom {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding-top: 32px;
+  border-top: 1px solid $color-purple-100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 16px;
+  color: $color-purple-600;
+}
+
+.foot-social {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.foot-social b {
+  font-weight: 700;
+}
+
+.foot-social .ico {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid $color-purple-200;
+  background: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.12s, transform 0.12s;
+}
+
+.foot-social .ico:hover {
+  background: $color-purple-50;
+  transform: translateY(-2px);
+}
+
+.foot-social .ico img {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+@media (max-width: 1180px) {
+  .foot-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 880px) {
+  .foot-grid {
+    grid-template-columns: 1fr;
+  }
+}

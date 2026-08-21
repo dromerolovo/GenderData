@@ -1,0 +1,32 @@
+<app-section-header [title]="'metodologia.desafioGlobal.title' | transloco" index="01"></app-section-header>
+
+<p class="section-text">
+  {{ 'metodologia.desafioGlobal.paragraph1' | transloco }}
+</p>
+
+<div class="section-stats">
+  <app-stat-card
+    [metric]="'metodologia.desafioGlobal.stat1.metric' | transloco"
+    [description]="'metodologia.desafioGlobal.stat1.description' | transloco"
+    variant="primary">
+  </app-stat-card>
+  <app-stat-card
+    [metric]="'metodologia.desafioGlobal.stat2.metric' | transloco"
+    [description]="'metodologia.desafioGlobal.stat2.description' | transloco"
+    variant="secondary">
+  </app-stat-card>
+</div>
+
+<p class="section-text">
+  {{ 'metodologia.desafioGlobal.paragraph2' | transloco }}
+</p>
+
+<p class="section-text">
+  {{ 'metodologia.desafioGlobal.paragraph3' | transloco }}
+</p>
+
+<app-data-footer
+  [text]="'metodologia.desafioGlobal.footer.text' | transloco"
+  [linkText]="'metodologia.desafioGlobal.footer.linkText' | transloco"
+  linkHref="https://data.unwomen.org/publications/gender-data-outlook-2024">
+</app-data-footer>

@@ -1,5 +1,5 @@
-import { Component, OnInit, OnDestroy, ElementRef, ViewChild, AfterViewInit } from '@angular/core';
-import { NgStyle } from '@angular/common';
+import { Component, OnDestroy, ElementRef, ViewChild, AfterViewInit, PLATFORM_ID, inject } from '@angular/core';
+import { NgStyle, isPlatformBrowser } from '@angular/common';
 
 const COLS = 16;
 const ROWS = 10;
@@ -14,6 +14,8 @@ interface Tile { c: number; r: number; delay: number; span: number; }
 })
 export class PixelateHero implements AfterViewInit, OnDestroy {
   @ViewChild('wrap') wrapRef!: ElementRef<HTMLDivElement>;
+
+  private platformId = inject(PLATFORM_ID);
 
   cols = COLS;
   rows = ROWS;
@@ -42,6 +44,8 @@ export class PixelateHero implements AfterViewInit, OnDestroy {
   }
 
   ngAfterViewInit(): void {
+    if (!isPlatformBrowser(this.platformId)) return;
+
     const wrap = this.wrapRef.nativeElement;
     const scroller = document.querySelector('nz-content') as HTMLElement;
     const tick = () => {
@@ -59,6 +63,8 @@ export class PixelateHero implements AfterViewInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    if (!isPlatformBrowser(this.platformId)) return;
+
     const onScroll = (this as any)._onScroll;
     const scroller = (this as any)._scroller as HTMLElement;
     if (onScroll) {

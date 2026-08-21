@@ -1,0 +1,134 @@
+@use '../../../styles/tokens/colors' as *;
+@use '../../../styles/tokens/typography' as *;
+
+.purpose {
+  position: relative;
+}
+
+.purpose-media {
+  position: absolute;
+  left: 8%;
+  top: 0;
+  width: 38%;
+  height: auto;
+  display: block;
+}
+
+.purpose .tag-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 8px;
+  background: $color-purple-50;
+  color: $color-purple-800;
+  font-family: $font-family-base;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.purpose h2 {
+  font-family: $font-family-base;
+  font-size: clamp(28px, 3.2vw, 40px);
+  line-height: 1.17;
+  letter-spacing: -0.01em;
+  font-weight: 500;
+  color: $color-purple-900;
+  margin: 0 0 20px;
+  text-wrap: balance;
+}
+
+@media (max-width: 880px) {
+  .purpose-media {
+    position: static;
+    width: 100%;
+    margin-bottom: 24px;
+  }
+}
+
+.audience {
+  padding: 0 8% 100px;
+}
+
+.audience-frame {
+  position: relative;
+  max-width: 1400px;
+  margin: 0 auto;
+  aspect-ratio: 2128 / 910;
+}
+
+.audience-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+}
+
+.audience-content {
+  position: absolute;
+  top: 14%;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 8%;
+  font-family: $font-family-base;
+}
+
+.audience-content h2 {
+  font-size: clamp(26px, 3.4vw, 40px);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  font-weight: 500;
+  color: $color-purple-900;
+  margin: 0 0 20px;
+  max-width: 620px;
+  text-wrap: balance;
+}
+
+.audience-content p {
+  font-size: 16px;
+  line-height: 25px;
+  letter-spacing: 0.1px;
+  color: rgba(28, 2, 49, 0.75);
+  margin: 0;
+  max-width: 620px;
+  text-wrap: pretty;
+
+  ::ng-deep em {
+    font-style: italic;
+    font-weight: 500;
+    color: $color-purple-600;
+  }
+}
+
+@media (max-width: 880px) {
+  .audience {
+    padding: 0 20px 60px;
+  }
+
+  .audience-frame {
+    aspect-ratio: auto;
+    min-height: 420px;
+  }
+
+  .audience-content {
+    padding: 0 20px;
+  }
+}
+
+.team {
+  padding-bottom: 100px;
+}
+
+@media (max-width: 880px) {
+  .team {
+    padding-bottom: 60px;
+  }
+}

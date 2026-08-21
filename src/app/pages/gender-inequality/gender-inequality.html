@@ -1,0 +1,57 @@
+<section class="what-is">
+  <div class="what-is-gradient" aria-hidden="true"></div>
+
+  <div class="what-is-inner">
+    <h2 class="what-is-title">{{ 'genderInequality.whatIs.title' | transloco }}</h2>
+
+    <div class="what-is-columns">
+      <div class="what-is-col">
+        <p>{{ 'genderInequality.whatIs.paragraph1' | transloco }}</p>
+        <p>{{ 'genderInequality.whatIs.paragraph2' | transloco }}</p>
+      </div>
+
+      <div class="what-is-col">
+        <p class="what-is-questions-heading">{{ 'genderInequality.whatIs.questionsHeading' | transloco }}</p>
+        <ul class="what-is-questions">
+          <li>{{ 'genderInequality.whatIs.question1' | transloco }}</li>
+          <li>{{ 'genderInequality.whatIs.question2' | transloco }}</li>
+          <li>{{ 'genderInequality.whatIs.question3' | transloco }}</li>
+          <li>{{ 'genderInequality.whatIs.question4' | transloco }}</li>
+        </ul>
+        <p>{{ 'genderInequality.whatIs.paragraph3' | transloco }}</p>
+        <p>{{ 'genderInequality.whatIs.paragraph4' | transloco }}</p>
+        <p>{{ 'genderInequality.whatIs.paragraph5' | transloco }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="glossary">
+  <div class="glossary-inner">
+    <h2 class="glossary-title">{{ 'genderInequality.glossary.title' | transloco }}</h2>
+
+    <div class="glossary-grid">
+      <nav class="glossary-nav">
+        @for (term of glossaryTerms; track term.index; let i = $index) {
+          <button
+            type="button"
+            class="glossary-nav__item"
+            [class.glossary-nav__item--active]="activeIndex() === i"
+            (click)="scrollToTerm(i)">
+            <span class="glossary-nav__index">{{ term.index }}</span>
+            <span class="glossary-nav__label">{{ term.labelKey | transloco }}</span>
+          </button>
+        }
+      </nav>
+
+      <div class="glossary-content">
+        @for (term of glossaryTerms; track term.index; let i = $index) {
+          <article class="glossary-panel" #panel>
+            <app-section-header [title]="term.labelKey | transloco" [index]="term.index"></app-section-header>
+            <p class="glossary-description">{{ term.descriptionKey | transloco }}</p>
+          </article>
+        }
+      </div>
+    </div>
+  </div>
+</section>

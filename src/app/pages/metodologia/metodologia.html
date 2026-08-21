@@ -1,0 +1,46 @@
+<app-hero
+  [lines]="[('metodologia.hero.title' | transloco)]"
+  [subtitle]="'metodologia.hero.subtitle' | transloco"
+  [showLogo]="true"
+  [showPixelate]="false"
+  [compact]="true"
+  variant="warm">
+</app-hero>
+
+<div class="page-container">
+  <section class="toc">
+    <nav class="toc-nav">
+      @for (item of navItems; track item.index; let i = $index) {
+        <button
+          type="button"
+          class="toc-nav__item"
+          [class.toc-nav__item--active]="activeIndex() === i"
+          (click)="scrollToSection(i)">
+          <span class="toc-nav__index">{{ item.index }}</span>
+          <span class="toc-nav__label">{{ item.label | transloco }}</span>
+        </button>
+      }
+    </nav>
+
+    <div class="toc-content">
+      <article class="toc-panel" #panel>
+        <app-desafio-global-section></app-desafio-global-section>
+      </article>
+      <article class="toc-panel" #panel>
+        <app-plataforma-section></app-plataforma-section>
+      </article>
+      <article class="toc-panel" #panel>
+        <app-aproximacion-metodologica-section></app-aproximacion-metodologica-section>
+      </article>
+      <article class="toc-panel" #panel>
+        <app-fuentes-datos-section></app-fuentes-datos-section>
+      </article>
+      <article class="toc-panel" #panel>
+        <app-formulas-section></app-formulas-section>
+      </article>
+      <article class="toc-panel" #panel>
+        <app-limitaciones-section></app-limitaciones-section>
+      </article>
+    </div>
+  </section>
+</div>

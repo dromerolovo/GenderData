@@ -10,6 +10,7 @@ import { ScrollCue } from './services/ui/scroll-cue/scroll-cue';
 import { filter } from 'rxjs/operators';
 import { PLATFORM_ID } from '@angular/core';
 import { TranslocoService, TranslocoPipe } from '@jsverse/transloco';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 const LANG_STORAGE_KEY = 'app-lang';
 
@@ -21,7 +22,11 @@ const LANG_STORAGE_KEY = 'app-lang';
 })
 export class App {
   isCollapsed = false;
-  isLandingRoute = signal(false);
+  isFullBleedRoute = signal(false);
+  isHomeActive = signal(false);
+
+  private static readonly FULL_BLEED_ROUTES = ['/', '/home', '/metodologia', '/quienes-somos', '/desigualdad-genero'];
+  private static readonly HOME_ROUTES = ['/', '/home'];
 
   protected scrollCue = inject(ScrollCue);
   protected transloco = inject(TranslocoService);
@@ -32,7 +37,13 @@ export class App {
 
   constructor() {
     this.router.events.pipe(filter(e => e instanceof NavigationEnd)).subscribe((e: NavigationEnd) => {
-      this.isLandingRoute.set(e.urlAfterRedirects === '/home');
+      this.isFullBleedRoute.set(App.FULL_BLEED_ROUTES.includes(e.urlAfterRedirects));
+      this.isHomeActive.set(App.HOME_ROUTES.includes(e.urlAfterRedirects));
+
+      if (isPlatformBrowser(this.platformId)) {
+        document.querySelector('nz-content')?.scrollTo({ top: 0 });
+        setTimeout(() => ScrollTrigger.refresh());
+      }
     });
 
     if (isPlatformBrowser(this.platformId)) {

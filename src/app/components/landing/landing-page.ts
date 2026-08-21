@@ -1,5 +1,6 @@
 import { Component, ViewEncapsulation } from '@angular/core';
-import { Hero } from './hero/hero';
+import { TranslocoPipe } from '@jsverse/transloco';
+import { Hero } from '../content/hero/hero';
 import { Statement } from './statement/statement';
 import { Fuentes } from './fuentes/fuentes';
 import { Methodology } from './methodology/methodology';
@@ -13,7 +14,7 @@ import { Footer } from './footer/footer';
   selector: 'app-landing-page',
   imports: [
     Hero, Statement, Fuentes, Methodology,
-    ProductShot, Vision, Unete, Newsletter, Footer,
+    ProductShot, Vision, Unete, Newsletter, Footer, TranslocoPipe,
   ],
   templateUrl: './landing-page.html',
   styleUrl: './landing-page.scss',

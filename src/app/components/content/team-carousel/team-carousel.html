@@ -1,0 +1,35 @@
+<div class="team-carousel">
+  <div class="team-carousel__track" #track>
+    @for (member of members; track member.image) {
+      <div class="team-carousel__item">
+        <app-team-member-card
+          [name]="member.nameKey | transloco"
+          [role]="member.roleKey | transloco"
+          [imageSrc]="member.image"
+          [imageAlt]="member.nameKey | transloco">
+        </app-team-member-card>
+      </div>
+    }
+  </div>
+
+  <div class="team-carousel__controls">
+    <button
+      type="button"
+      class="team-carousel__arrow"
+      [attr.aria-label]="'common.previous' | transloco"
+      (click)="scrollByCard(-1)">
+      <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12.5 15L7.5 10L12.5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+    <button
+      type="button"
+      class="team-carousel__arrow"
+      [attr.aria-label]="'common.next' | transloco"
+      (click)="scrollByCard(1)">
+      <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M7.5 5L12.5 10L7.5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+  </div>
+</div>

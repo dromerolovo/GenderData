@@ -14,7 +14,9 @@
   },
   "common": {
     "peru": "Peru",
-    "inhabitants": "inhabitants"
+    "inhabitants": "inhabitants",
+    "previous": "Previous",
+    "next": "Next"
   },
   "map": {
     "tooltip": {
@@ -102,8 +104,8 @@
       "titleLine2Html": "is <em>structural.</em>",
       "ledeLine1": "Without data, there is no evidence.",
       "ledeLine2": "Without evidence, there is no change.",
-      "body1": "According to UN Women's Gender Data Outlook 2024 report, only a small group of countries produce gender data that is sufficiently standardized and accessible to be measured on an international scale.",
-      "body2": "In Latin America, only four countries meet the minimum threshold. Peru is not among them — not because the data doesn't exist, but because it remains fragmented and unavailable under consistent standards. GenderData was created to help close that gap."
+      "body1": "The Gender Data Outlook 2024, produced by PARIS21 and UN Women, shows that the countries assessed are only about halfway toward their capacity to produce and make gender data accessible. Peru is not among the 83 countries included.",
+      "body2": "GenderData was created to bring together scattered information and turn it into clear, comparable, and useful evidence for understanding gender inequality in Peru and driving change."
     },
     "fuentes": {
       "label": "Official sources:"
@@ -156,11 +158,12 @@
     "newsletter": {
       "heading": "Subscribe to our newsletter",
       "body": "By subscribing, you'll receive notifications about platform updates, foundation news, and exclusive access to events.",
-      "successTitle": "Thanks for subscribing!",
-      "successBody": "We sent a confirmation email to {{email}}.",
+      "successBody": "Thanks for subscribing! {{email}} has been added to our newsletter.",
+      "error": "Something went wrong. Please try again.",
       "formLabel": "I want to stay informed",
       "emailPlaceholder": "Enter your e-mail",
       "submit": "Subscribe",
+      "submitting": "Subscribing...",
       "legalPrefix": "By subscribing, you agree to our",
       "privacyPolicy": "Privacy Policy"
     },
@@ -192,7 +195,8 @@
   },
   "contextData": {
     "contextPrefix": "Context",
-    "source": "Source"
+    "source": "Source",
+    "selectIndicator": "To see contexts select an indicator"
   },
   "regionalInsight": {
     "ratePerThousand": "Rate per 1,000 inhabitants",
@@ -205,6 +209,288 @@
     "percentOfNationalInline": "of national total",
     "vsPeruInline": "vs Peru",
     "nationalRankingLine": "National Ranking:"
+  },
+  "metodologia": {
+    "pageTitle": "Methodology",
+    "pageDescription": "Learn how the data presented on this platform is collected and processed",
+    "hero": {
+      "title": "Gender Data Methodology",
+      "subtitle": "How we collect, process, and visualize Peru's gender data. Full transparency about our sources and formulas."
+    },
+    "nav": {
+      "desafioGlobal": "Global Challenge",
+      "plataforma": "The Platform",
+      "aproximacion": "Methodological Approach",
+      "fuentesDatos": "Data Sources",
+      "formulas": "Calculation Formulas",
+      "limitaciones": "Limitations"
+    },
+    "desafioGlobal": {
+      "title": "The global challenge of gender data",
+      "paragraph1": "The global challenge is no longer just producing more gender data, but turning it into accessible, contextualized evidence that helps us understand structural patterns of inequality and act on them.",
+      "stat1": {
+        "metric": "57.4%",
+        "description": "Only 57.4% of gender-related SDG indicators have at least some data recorded — the rest have no measurement available at all. (UN Women, Gender Snapshot 2025)"
+      },
+      "stat2": {
+        "metric": "0.53/1",
+        "description": "The Gender Data Outlook 2024 (PARIS21 and UN Women) reveals that countries score an average of 0.53 out of 1.0 in gender data capacity — roughly halfway there."
+      },
+      "paragraph2": "The Gender Data Outlook 2024, produced by PARIS21 and UN Women, assesses the capacity of 83 countries across three dimensions: institutional environment, and the production and accessibility of gender data.",
+      "paragraph3": "Together, the countries assessed reach an average score of 0.533 out of 1, just slightly over half of their potential capacity. Peru is not among the countries included, and the report does not specify the reason for its absence.",
+      "footer": {
+        "text": "Source: PARIS21 and UN Women. Gender Data Outlook 2024. UN Women Data Hub. Available at:",
+        "linkText": "data.unwomen.org/publications/gender-data-outlook-2024"
+      }
+    },
+    "plataforma": {
+      "title": "How the platform works",
+      "paragraph": "GenderData starts from a simple premise: data on gender inequality in Peru exists. The problem is that it's scattered, hard to compare, and rarely reaches those who need it most.",
+      "items": {
+        "problema": {
+          "label": "The Problem",
+          "description": "Data in PDFs, technical reports, and institutional portals: fragmented, in different formats, and hard to compare."
+        },
+        "fuentesOficiales": {
+          "label": "Official Sources",
+          "description": "INEI, MIMP, MINSA, PNP, MP, Programa Nacional Warmi Ñan."
+        },
+        "genderData": {
+          "label": "Gender Data",
+          "description": "Official data transformed into accessible visualizations that are comparable by department and year."
+        },
+        "impacto": {
+          "label": "Impact",
+          "description": "Journalists, activists, government officials, researchers, and others."
+        }
+      }
+    },
+    "aproximacion": {
+      "title": "Our methodological approach",
+      "paragraph": "GenderData works exclusively with official sources from the Peruvian State, transforming them into accessible visualizations that are comparable at the departmental level. We do not produce our own data — a methodological decision that guarantees traceability and rigor across the entire platform.",
+      "items": {
+        "recopilacion": {
+          "label": "Collection",
+          "description": "Identification and download of the official source for each indicator and available year."
+        },
+        "estandarizacion": {
+          "label": "Standardization",
+          "description": "Cleaning, normalization, and construction of indicators that are comparable across departments and years."
+        },
+        "visualizacion": {
+          "label": "Visualization",
+          "description": "Design of charts and exploration tools built for diverse users: journalists, activists, educators, government officials, researchers, and the general public."
+        }
+      }
+    },
+    "fuentesDatos": {
+      "title": "Data sources",
+      "paragraph": "Placeholder text: here we will list the official data sources used, their update frequency, and their level of territorial disaggregation.",
+      "items": {
+        "feminicidios": {
+          "label": "Femicides",
+          "entry1Description": "Interinstitutional Statistical Committee on Crime (CEIC). PNP, Public Prosecutor's Office, INEI, and MIMP. Prepared by: INEI.",
+          "entry2Description": "MIMP – Number of femicide victim cases attended by the Women's Emergency Centers (CEM), by age group, relationship to the aggressor, and department.",
+          "note1": "Note: The rate per 100,000 women is a GenderData calculation based on INEI's current population projections, applied uniformly across the whole series. As a result, the 2015–2018 rates may differ from those originally published by INEI, which were calculated using earlier population projections. Since 2019, both series are practically equivalent."
+        },
+        "embarazoAdolescente": {
+          "label": "Teenage Pregnancy",
+          "entry1Description": "Ministry of Health – Online Live Birth Certificate Registration System (CNV). Prepared by: INEI.",
+          "note1": "Note: This indicator only considers live births. Pregnancies that ended in miscarriage, induced abortion, or stillbirth are not included, so the actual total number of teenage pregnancies is higher than what this indicator shows.",
+          "note2": "In Gender Data, the national total is calculated excluding records without a specified department, since they cannot be assigned to one."
+        },
+        "poblacionReferencia": {
+          "label": "Reference Population",
+          "paragraph1": "Human trafficking, rape, and femicides: population estimated by the National Institute of Statistics and Informatics (INEI).",
+          "paragraph2": "Teenage pregnancy: The population denominators — women aged 10-14 and 15-19 by department — come from district-level estimates by the Ministry of Health, built from different editions of INEI's demographic bulletins. This can produce year-to-year variations in the population base used for calculation that don't necessarily reflect real demographic change, especially in transition years between editions. For this reason, year-over-year changes in departmental rates should be interpreted with caution.",
+          "paragraph3": "Source: Ministry of Health – General Office of Information Technologies, based on INEI data — 2017 National Census and demographic bulletins."
+        }
+      }
+    },
+    "formulas": {
+      "title": "Calculation Formulas",
+      "paragraph": "Each indicator can be explored in two ways:",
+      "statCasos": {
+        "metric": "Cases",
+        "description": "Total number of recorded incidents."
+      },
+      "statTasa": {
+        "metric": "Rate",
+        "description": "Rate per 100,000 / 1,000 inhabitants: Adjusts cases to population size to allow fairer comparisons between departments with different numbers of inhabitants."
+      },
+      "items": {
+        "item01": {
+          "label": "Human trafficking · Rape · Femicides:",
+          "formula": "(Cases in the department ÷ Population of the department) × 100,000",
+          "description": "The number of cases per 100,000 inhabitants. It allows comparison between departments with different population sizes. Without this normalization, Lima would always show higher absolute figures, hiding critical realities in smaller regions."
+        },
+        "item02": {
+          "label": "Teenage pregnancy:",
+          "formula": "(Live births to mothers aged 10 to 19 ÷ Women aged 10 to 19 in the department) × 1,000",
+          "description": "The number of live births to teenage mothers per 1,000 women aged 10 to 19. It reflects the frequency of live births to teenage mothers relative to the female population aged 10 to 19."
+        },
+        "item03": {
+          "label": "% of national total:",
+          "formula": "(Cases in the department ÷ Total national cases) × 100",
+          "description": "Data for Metropolitan Lima and Lima Region are presented together under a single category: Lima. Callao remains an independent unit."
+        },
+        "item04": {
+          "label": "Rate – Comparison with Peru:",
+          "formula": "(Departmental rate − National rate) ÷ National rate",
+          "formulaNoteLabel": "*National rate:",
+          "formulaNoteText": "This is the rate calculated for the entire country using national case totals and the corresponding reference population."
+        },
+        "item05": {
+          "label": "National Ranking:",
+          "description": "Descending order by year and indicator. The relative position of each territorial unit compared to the rest of the country. In the Cases view, rank 1 corresponds to the unit with the most cases. In the Rate view, rank 1 corresponds to the one with the highest rate."
+        },
+        "item06": {
+          "label": "Choropleth Map Classification",
+          "description": "The map uses 8 colors to represent the territorial distribution of each indicator. 3 algorithms are used depending on the indicator:",
+          "highlight1Label": "Successive base-2 division:",
+          "highlight1Text": "Generates breakpoints by successively dividing the maximum value by powers of 2.",
+          "highlight2Label": "Jenks Classifier (Natural Breaks):",
+          "highlight2Text": "Sorts the data from lowest to highest and tests every possible combination of breakpoints to minimize within-class variance.",
+          "highlight3Label": "Log10 Algorithm:",
+          "highlight3Text": "Converts values to logarithmic space and calculates equidistant intervals within that space."
+        },
+        "item07": {
+          "label": "Comparison Chart",
+          "block1": "Since the data show high dispersion in some indicators, a logarithmic scale needs to be used instead of a linear one.",
+          "block2": "The way we generate the ticks is by converting all the data to logarithmic space, and then finding the maximum and minimum. If the value is 0, a padding is subtracted from the minimum value prior to 0; that becomes its replacement value (for visualization purposes). A padding is added to the maximum for aesthetic reasons.",
+          "block3": "The ticks are then generated using a lerp formula, where min and max are in logarithmic space:",
+          "block4Formula": "min + (i ÷ (number of ticks − 1)) × (max − min)",
+          "block5": "Once the ticks are generated through a loop, they are converted back to the original scale using an operation like Math.pow(10, x). The tick with the lowest value is replaced with the label 0.",
+          "block6": "It's important to note that the minimums, maximums, and ticks are generated using all the values across all years, so that the ticks remain stable even when the year changes."
+        }
+      }
+    },
+    "limitaciones": {
+      "title": "Limitations and methodological notes",
+      "paragraph": "Transparency about the limitations of the data is a fundamental part of our methodology. The numbers on the platform should be read with these considerations in mind.",
+      "items": {
+        "cambiosFuentes": {
+          "label": "Changes in sources over time",
+          "paragraph1": "Some indicators — such as Human trafficking and Femicides — have different sources depending on the period, which can introduce methodological variations between years. These discontinuities are documented for each indicator and should be taken into account when interpreting historical trends.",
+          "paragraph2": "The Programa Nacional Aurora changed its name to Programa Nacional Warmi Ñan in May 2025. As a result, data prior to that date was produced under the name Programa Nacional Aurora, even though the platform displays the program's current name."
+        },
+        "subregistro": {
+          "label": "Underreporting",
+          "description": "Official data only reflects cases reported to or recorded by the justice or health system. Phenomena such as sexual violence or trafficking have high, well-recognized underreporting rates. The numbers on the platform represent the floor, not the ceiling, of reality."
+        },
+        "definicionesLima": {
+          "label": "Administrative definitions of Lima",
+          "description": "On the platform, the Lima category includes Metropolitan Lima and the provinces of the Lima department. The Constitutional Province of Callao is presented independently."
+        }
+      }
+    }
+  },
+  "aboutUs": {
+    "pageTitle": "About Us",
+    "pageDescription": "Learn who is behind GenderData",
+    "hero": {
+      "title": "We turn numbers into awareness.",
+      "leadBrand": "GenderData",
+      "leadText": " is a nonprofit open-data platform that makes gender inequality visible in Peru.",
+      "paragraph2": "We turn official information into interactive visualizations and maps. By analyzing data across multiple dimensions, we reveal structural inequalities that would otherwise remain invisible, strengthening the work of organizations, activists, journalists, and decision-makers who drive gender justice."
+    },
+    "purpose": {
+      "tag": "Purpose",
+      "heading": "Why was Gender Data born?",
+      "paragraph1": "From a question we couldn't ignore: why, if the data exists, isn't anyone acting on it?",
+      "paragraph2": "Women grow up learning to protect themselves: not walking alone at night, sharing the taxi's license plate, thinking twice before going out. These aren't tips, they're warnings built on the real stories of women across Latin America.",
+      "paragraph3": "For years we accepted it as normal, until it stopped being so. Gender inequality isn't experienced the same way by everyone. It intensifies for indigenous, Afro-descendant, and rural women, LGBTIQ+ people, girls, and adolescents.",
+      "paragraph4": "The data exists, but it isn't cross-referenced, analyzed, or communicated in a way that lets us understand the scale of the problem or act on it.",
+      "paragraph5": "Gender Data was born to close that gap."
+    },
+    "mission": {
+      "tag": "Mission",
+      "heading": "Make visible the data that reveals gender inequalities",
+      "paragraph": "Cross-referencing it to uncover patterns that used to go unseen and turning them into clear, accessible information. So more people can understand these gaps, question them, and act on them, helping transform the structures that have historically limited women's rights and opportunities."
+    },
+    "vision": {
+      "tag": "Vision",
+      "paragraph": "A society where data is heard and the State acts accordingly; where gender justice transforms power relations into equity and everyone has the same opportunities, dignity, and respect."
+    },
+    "audience": {
+      "heading": "Who is the platform for?",
+      "paragraphHtml": "We put data within reach of: <em>feminists</em>, <em>activists</em>, <em>journalists</em>, <em>researchers</em>, <em>decision-makers</em>, <em>organizations</em>, and <em>institutions</em>, and anyone committed to gender equality."
+    },
+    "team": {
+      "tag": "Team",
+      "heading": "The people behind the project",
+      "paragraph": "A special thanks to the team that built GenderData and believes in using data to guide decision-making.",
+      "members": {
+        "katy": {
+          "name": "Jackeline Franco",
+          "role": "Institutional Management Advisor"
+        },
+        "diego": {
+          "name": "Diego Romero-Lovo",
+          "role": "Technology & Development"
+        },
+        "miluzka": {
+          "name": "Miluzka Gamarra",
+          "role": "Founder & Researcher"
+        },
+        "vinicius": {
+          "name": "Vinicius Pineschi",
+          "role": "Product Design"
+        }
+      }
+    },
+    "donation": {
+      "tag": "Join Us",
+      "heading": "Support us with your donation",
+      "paragraph": "We know these numbers can be heartbreaking, but that's exactly why we must make them visible. Join us and help this information reach more people and turn into action against gender inequalities. No data, no evidence. No evidence, no change."
+    }
+  },
+  "genderInequality": {
+    "hero": {
+      "title": "Gender Inequality"
+    },
+    "whatIs": {
+      "title": "What do we mean by gender inequality?",
+      "paragraph1": "Gender inequality is a social and structural phenomenon that occurs when girls and women face living conditions, opportunities, and rights that are different —and disadvantageous— compared to men, solely because of their gender.",
+      "paragraph2": "These inequalities show up across multiple dimensions of life: education, health, work, income, time, political participation, violence, and access to resources and services. They are not isolated events or individual choices, but the result of historical power relations, social norms, and institutional structures.",
+      "questionsHeading": "The questions remain open:",
+      "question1": "Do women live under the same conditions as men?",
+      "question2": "Do they have the same opportunities?",
+      "question3": "Do they receive the same treatment?",
+      "question4": "What is being done to close these gaps?",
+      "paragraph3": "Gender inequality is not an individual or isolated problem: it is structural, social, and collective, and it limits the development of our societies.",
+      "paragraph4": "Why is numerical data important to make these gaps visible?",
+      "paragraph5": "We seek to demonstrate, with data, that gender inequality is a structural phenomenon, and to promote new ways of reading, understanding, and questioning inequality from the evidence."
+    },
+    "glossary": {
+      "title": "Glossary",
+      "terms": {
+        "brechaGenero": {
+          "label": "Gender gap",
+          "description": "Measurable difference between men and women in indicators such as income, education, political participation, or access to services."
+        },
+        "interseccionalidad": {
+          "label": "Intersectionality",
+          "description": "An analytical framework that recognizes how gender interacts with other social categories, such as ethnicity, social class, disability, or sexual orientation, to produce specific forms of discrimination."
+        },
+        "lgbtiq": {
+          "label": "LGBTIQ+",
+          "description": "Lesbian, gay, bisexual, trans, intersex, queer, and other diverse gender identities and sexual orientations."
+        },
+        "vbg": {
+          "label": "GBV",
+          "description": "Gender-Based Violence: any act of violence committed against a person because of their gender, resulting in physical, sexual, psychological, or economic harm."
+        },
+        "vcm": {
+          "label": "VAW",
+          "description": "Violence Against Women: any act of gender-based violence that causes or is likely to cause physical, sexual, or psychological harm to women, including threats, coercion, or arbitrary deprivation of liberty."
+        },
+        "violenciaEstructural": {
+          "label": "Structural violence",
+          "description": "A form of violence rooted in social, economic, and political structures that systematically perpetuates gender inequality and discrimination."
+        }
+      }
+    }
   },
   "comparison": {
     "pageTitle": "Indicator Comparison",

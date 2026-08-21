@@ -14,7 +14,9 @@
   },
   "common": {
     "peru": "Perú",
-    "inhabitants": "hab"
+    "inhabitants": "hab",
+    "previous": "Anterior",
+    "next": "Siguiente"
   },
   "map": {
     "tooltip": {
@@ -31,7 +33,7 @@
   },
   "mapFilters": {
     "title": "Filtros de visualización",
-    "selectIndicator": "Seleccione el indicador",
+    "selectIndicator": "Indicador:",
     "selectIndicatorPlaceholder": "Selecciona un indicador"
   },
   "mapaPeru": {
@@ -71,8 +73,8 @@
       "label": "Métrica",
       "options": {
         "incidences": "Casos",
-        "perHundredThousand": "Por cada 100,000 hab",
-        "perThousand": "Por cada 1,000 hab"
+        "perHundredThousand": "Tasa, por cada 100,000 hab",
+        "perThousand": "Tasa, Por cada 1,000 hab"
       }
     },
     "ageGroup": {
@@ -102,8 +104,8 @@
       "titleLine2Html": "es <em>estructural.</em>",
       "ledeLine1": "Sin datos, no hay evidencia.",
       "ledeLine2": "Sin evidencia, no hay cambio.",
-      "body1": "Según el reporte Gender Data Outlook 2024 de ONU Mujeres, solo un grupo reducido de países produce datos de género suficientemente estandarizados y accesibles para ser medidos a escala internacional.",
-      "body2": "En América Latina, únicamente cuatro países cumplen el umbral mínimo. Perú no figura, no porque los datos no existan, sino porque siguen fragmentados y no están disponibles bajo los mismos estándares. GenderData nace para ayudar a cerrar esa brecha."
+      "body1": "El Gender Data Outlook 2024, elaborado por PARIS21 y ONU Mujeres, muestra que los países evaluados están apenas a mitad de camino en su capacidad para producir y hacer accesibles datos de género. Perú no forma parte de los 83 países incluidos.",
+      "body2": "GenderData nace para reunir información dispersa y convertirla en evidencia clara, comparable y útil para comprender la desigualdad de género en el Perú y generar cambios."
     },
     "fuentes": {
       "label": "Fuentes oficiales:"
@@ -156,11 +158,12 @@
     "newsletter": {
       "heading": "Suscríbete al newsletter",
       "body": "Al suscribirte, recibirás notificaciones sobre actualizaciones de la plataforma, noticias de la fundación y acceso exclusivo a eventos.",
-      "successTitle": "¡Gracias por suscribirte!",
-      "successBody": "Te enviamos un correo de confirmación a {{email}}.",
+      "successBody": "¡Gracias por suscribirte! Agregamos {{email}} a nuestro newsletter.",
+      "error": "Algo salió mal. Por favor, intenta de nuevo.",
       "formLabel": "Quiero seguir informada",
       "emailPlaceholder": "Ingresa tu e-mail",
       "submit": "Suscribir",
+      "submitting": "Suscribiendo...",
       "legalPrefix": "Al suscribirte, aceptas nuestra",
       "privacyPolicy": "Política de Privacidad"
     },
@@ -192,7 +195,8 @@
   },
   "contextData": {
     "contextPrefix": "Contexto",
-    "source": "Fuente"
+    "source": "Fuente",
+    "selectIndicator": "Para ver contextos selecciona un indicador"
   },
   "regionalInsight": {
     "ratePerThousand": "Tasa por 1,000 hab",
@@ -205,6 +209,288 @@
     "percentOfNationalInline": "del total nacional",
     "vsPeruInline": "vs Perú",
     "nationalRankingLine": "Ranking Nacional:"
+  },
+  "metodologia": {
+    "pageTitle": "Metodología",
+    "pageDescription": "Conoce cómo se recopilan y procesan los datos presentados en esta plataforma",
+    "hero": {
+      "title": "Metodología Gender Data",
+      "subtitle": "Cómo recopilamos, procesamos y visualizamos los datos de género del Perú. Transparencia total sobre nuestras fuentes y fórmulas."
+    },
+    "nav": {
+      "desafioGlobal": "Desafío Global",
+      "plataforma": "La Plataforma",
+      "aproximacion": "Aproximación Metodológica",
+      "fuentesDatos": "Fuentes de Datos",
+      "formulas": "Fórmulas de cálculo",
+      "limitaciones": "Limitaciones"
+    },
+    "desafioGlobal": {
+      "title": "El desafío global de los datos de género",
+      "paragraph1": "El desafío global ya no es únicamente producir más datos de género, sino transformarlos en evidencia accesible, contextualizada y útil para comprender patrones estructurales de desigualdad y actuar sobre ellos.",
+      "stat1": {
+        "metric": "57.4%",
+        "description": "Solo el 57.4% de los indicadores ODS relacionados con género cuentan con al menos algún dato registrado – el resto no tiene ninguna medición disponible. (ONU Mujeres, Gender Snapshot 2025)"
+      },
+      "stat2": {
+        "metric": "0.53/1",
+        "description": "El Gender Data Outlook 2024 (PARIS21 y ONU Mujeres) revela que los países obtienen en promedio 0.53 sobre 1.0 en capacidad de datos de género – a mitad de camino."
+      },
+      "paragraph2": "El Gender Data Outlook 2024, elaborado por PARIS21 y ONU Mujeres, evalúa la capacidad de 83 países a partir de tres dimensiones: entorno institucional, producción y accesibilidad de los datos de género.",
+      "paragraph3": "En conjunto, los países evaluados alcanzan una puntuación promedio de 0.533 sobre 1, apenas un poco más de la mitad de su capacidad potencial. Perú no forma parte de los países incluidos y el informe no especifica la causa de su ausencia.",
+      "footer": {
+        "text": "Fuente: PARIS21 y ONU Mujeres. Gender Data Outlook 2024. UN Women Data Hub. Disponible en:",
+        "linkText": "data.unwomen.org/publications/gender-data-outlook-2024"
+      }
+    },
+    "plataforma": {
+      "title": "Cómo funciona la plataforma",
+      "paragraph": "GenderData parte de una premisa simple: los datos sobre desigualdad de género en el Perú existen. El problema es que están dispersos, son difíciles de comparar y rara vez llegan a quienes más los necesitan.",
+      "items": {
+        "problema": {
+          "label": "El Problema",
+          "description": "Datos en PDFs, informes técnicos y portales institucionales: fragmentados, con formatos distintos y difíciles de comparar."
+        },
+        "fuentesOficiales": {
+          "label": "Fuentes Oficiales",
+          "description": "INEI, MIMP, MINSA, PNP, MP, Programa Nacional Warmi Ñan."
+        },
+        "genderData": {
+          "label": "Gender Data",
+          "description": "Datos oficiales transformados en visualizaciones accesibles y comparables por departamento y año."
+        },
+        "impacto": {
+          "label": "Impacto",
+          "description": "Periodistas, Activistas, Funcionarias, Investigadoras y otros."
+        }
+      }
+    },
+    "aproximacion": {
+      "title": "Nuestra aproximación metodológica",
+      "paragraph": "GenderData trabaja exclusivamente con fuentes oficiales del Estado peruano, transformándolas en visualizaciones accesibles y comparables a nivel departamental. No producimos datos propios, una decisión metodológica que garantiza trazabilidad y rigor en toda la plataforma.",
+      "items": {
+        "recopilacion": {
+          "label": "Recopilación",
+          "description": "Identificación y descarga de la fuente oficial para cada indicador y año disponible."
+        },
+        "estandarizacion": {
+          "label": "Estandarización",
+          "description": "Limpieza, normalización y construcción de indicadores comparables entre departamentos y años."
+        },
+        "visualizacion": {
+          "label": "Visualización",
+          "description": "Diseño de gráficos y herramientas de exploración pensadas para diversas usuarias: periodistas, activistas, docentes, funcionarias, investigadoras y ciudadanía en general."
+        }
+      }
+    },
+    "fuentesDatos": {
+      "title": "Fuentes de datos",
+      "paragraph": "Texto de relleno: aquí listaremos las fuentes oficiales de datos utilizadas, su periodicidad de actualización y su nivel de desagregación territorial.",
+      "items": {
+        "feminicidios": {
+          "label": "Feminicidios",
+          "entry1Description": "Comité Estadístico Interinstitucional de la Criminalidad (CEIC). PNP, Ministerio Público, INEI y MIMP. Elaboración: INEI.",
+          "entry2Description": "MIMP – Número de casos de víctimas de feminicidio atendidas por los CEM, según grupo de edad, vínculo relacional y departamento.",
+          "note1": "Nota: La tasa por 100 000 mujeres es un cálculo de GenderData a partir de las proyecciones de población vigentes del INEI, aplicadas de manera homogénea a toda la serie. Por ello, las tasas de 2015–2018 pueden diferir de las publicadas originalmente por el INEI, que fueron calculadas con proyecciones poblacionales anteriores. Desde 2019, ambas series son prácticamente equivalentes."
+        },
+        "embarazoAdolescente": {
+          "label": "Embarazo Adolescente",
+          "entry1Description": "Ministerio de Salud – Sistema de Registro del Certificado del Nacido Vivo en Línea (CNV). Elaboración: INEI.",
+          "note1": "Nota: Este indicador solo considera nacidos vivos. Los embarazos que terminaron en aborto espontáneo, aborto inducido o muerte fetal no están incluidos, por lo que el número total de embarazos adolescentes es mayor al que muestra este indicador.",
+          "note2": "En Gender Data, el total nacional se calcula excluyendo los registros sin departamento especificado, ya que no es posible asignarlos a un departamento."
+        },
+        "poblacionReferencia": {
+          "label": "Población de Referencia",
+          "paragraph1": "Trata de personas, violación sexual y feminicidios: población estimada por el Instituto Nacional de Estadística e Informática (INEI).",
+          "paragraph2": "Embarazo adolescente: Los denominadores poblacionales —mujeres de 10-14 y de 15-19 años por departamento— provienen de estimaciones distritales del Ministerio de Salud, elaboradas a partir de distintas ediciones de los boletines demográficos del INEI. Esto puede generar variaciones interanuales en la población utilizada como base de cálculo que no necesariamente reflejan cambios demográficos reales, especialmente en los años de transición entre una edición y otra. Por ello, se recomienda interpretar con cautela los cambios año a año en las tasas departamentales.",
+          "paragraph3": "Fuente: Ministerio de Salud – Oficina General de Tecnologías de la Información, con base en información del INEI —Censo Nacional 2017 y boletines demográficos."
+        }
+      }
+    },
+    "formulas": {
+      "title": "Fórmulas de cálculo",
+      "paragraph": "Cada indicador se puede explorar de dos formas:",
+      "statCasos": {
+        "metric": "Casos",
+        "description": "Número total de incidencias registradas."
+      },
+      "statTasa": {
+        "metric": "Tasa",
+        "description": "Tasa por cada 100,000 / 1,000 hab.: Ajusta los casos al tamaño de la población para permitir comparaciones más justas entre departamentos con distinto número de habitantes."
+      },
+      "items": {
+        "item01": {
+          "label": "Trata de personas · Violación sexual · Feminicidios:",
+          "formula": "(Casos en el departamento ÷ Población del departamento) × 100,000",
+          "description": "El número de casos por cada 100,000 habitantes. Permite comparar departamentos con poblaciones de distinto tamaño. Sin esta normalización, Lima siempre tendría cifras absolutas más altas, ocultando realidades críticas en regiones más pequeñas."
+        },
+        "item02": {
+          "label": "Embarazo adolescente:",
+          "formula": "(Nacidos vivos de madres de 10 a 19 años ÷ Mujeres de 10 a 19 años en el departamento) × 1,000",
+          "description": "El número de nacidos vivos de madres adolescentes por cada 1,000 mujeres de 10 a 19 años. Refleja la frecuencia de nacidos vivos de madres adolescentes en relación con la población femenina de 10 a 19 años."
+        },
+        "item03": {
+          "label": "% del total nacional:",
+          "formula": "(Casos del departamento ÷ Total de casos nacionales) × 100",
+          "description": "Los datos de Lima Metropolitana y Región Lima se presentan de forma unificada bajo una sola categoría: Lima. El Callao se mantiene como unidad independiente."
+        },
+        "item04": {
+          "label": "Tasa - Comparación con Perú:",
+          "formula": "(Tasa departamental − Tasa nacional) ÷ Tasa nacional",
+          "formulaNoteLabel": "*Tasa nacional:",
+          "formulaNoteText": "Corresponde a la tasa calculada para todo el país utilizando los totales nacionales de casos y la población de referencia correspondiente."
+        },
+        "item05": {
+          "label": "Ranking Nacional:",
+          "description": "Ordenamiento descendente por año e indicador. La posición relativa de cada unidad territorial frente al resto del país. En la vista Casos, el puesto 1 corresponde a la unidad con más casos. En la vista Tasa, el puesto 1 corresponde a la de mayor tasa."
+        },
+        "item06": {
+          "label": "Clasificación del mapa choropleth",
+          "description": "El mapa utiliza 8 colores para representar la distribución territorial de cada indicador. Se usan 3 algoritmos según el indicador:",
+          "highlight1Label": "División sucesiva base 2:",
+          "highlight1Text": "Genera límites dividiendo sucesivamente el valor máximo entre potencias de 2.",
+          "highlight2Label": "Clasificador Jenks (Natural Breaks):",
+          "highlight2Text": "Ordena los datos de menor a mayor y prueba todas las combinaciones posibles de puntos de corte para minimizar la varianza intra-clase.",
+          "highlight3Label": "Algoritmo Log10:",
+          "highlight3Text": "Convierte los valores al espacio logarítmico, calcula intervalos equidistantes en ese espacio."
+        },
+        "item07": {
+          "label": "Gráfico de comparación",
+          "block1": "Como los datos presentan una alta dispersión en algunos indicadores, se necesita usar una escala logarítmica en vez de lineal.",
+          "block2": "La manera en como generamos los ticks es llevando al campo logarítmico todos los datos, y después se procede a hallar el máximo y el mínimo. Si el valor es 0, se resta un padding al valor mínimo anterior al 0; ese sería su valor de reemplazo (para fines de visualización). Se añade un padding al máximo por fines estéticos.",
+          "block3": "Posteriormente se generan los \"ticks\" a través de una fórmula lerp, donde min y max están en campo logarítmico:",
+          "block4Formula": "min + (i ÷ (número de ticks − 1)) × (max − min)",
+          "block5": "Una vez que se generan los ticks mediante un loop, se convierte de nuevo a la escala original haciendo una operación como Math.pow(10, x). El tick con el menor valor es reemplazado por la etiqueta 0.",
+          "block6": "Es importante considerar que los mínimos y máximos, así como los ticks, se generan con todos los valores de todos los años, de esta manera todos los ticks se mantienen estables aunque cambie el año."
+        }
+      }
+    },
+    "limitaciones": {
+      "title": "Limitaciones y notas metodológicas",
+      "paragraph": "La transparencia sobre las limitaciones de los datos es parte fundamental de nuestra metodología. Los números en la plataforma deben leerse con estas consideraciones en mente.",
+      "items": {
+        "cambiosFuentes": {
+          "label": "Cambios en las fuentes a lo largo del tiempo",
+          "paragraph1": "Algunos indicadores - como Trata de personas y Feminicidios - tienen fuentes distintas según el período, lo que puede introducir variaciones metodológicas entre años. Estas discontinuidades están documentadas en cada indicador y deben tenerse en cuenta al interpretar tendencias históricas.",
+          "paragraph2": "El Programa Nacional Aurora cambió su denominación a Programa Nacional Warmi Ñan en mayo de 2025. Por ello, los datos anteriores a esa fecha fueron producidos bajo el nombre Programa Nacional Aurora, aunque en la plataforma se presenta el nombre vigente del programa."
+        },
+        "subregistro": {
+          "label": "Subregistro",
+          "description": "Los datos oficiales reflejan únicamente los casos denunciados o registrados por el sistema de justicia o salud. Fenómenos como la violencia sexual o la trata tienen tasas de subregistro altas y reconocidas. Los números en la plataforma representan el piso, no el techo, de la realidad."
+        },
+        "definicionesLima": {
+          "label": "Definiciones administrativas de Lima",
+          "description": "En la plataforma, la categoría Lima comprende Lima Metropolitana y las provincias del departamento de Lima. La Provincia Constitucional del Callao se presenta de manera independiente."
+        }
+      }
+    }
+  },
+  "aboutUs": {
+    "pageTitle": "Quiénes Somos",
+    "pageDescription": "Conoce quiénes estamos detrás de GenderData",
+    "hero": {
+      "title": "Transformamos cifras en conciencia.",
+      "leadBrand": "GenderData",
+      "leadText": " es una plataforma de datos abiertos sin fines de lucro, que visibiliza la desigualdad de género en el Perú.",
+      "paragraph2": "Transformamos información oficial en visualizaciones y mapas interactivos. Al analizar los datos desde múltiples dimensiones, revelamos desigualdades estructurales que de otra forma permanecerían invisibles y fortalecemos la acción de organizaciones, activistas, periodistas y tomadores de decisión que impulsan la justicia de género."
+    },
+    "purpose": {
+      "tag": "Propósito",
+      "heading": "¿Por qué nació Gender Data?",
+      "paragraph1": "De una pregunta que no podía ignorar: ¿por qué, si los datos existen, no se actúa?",
+      "paragraph2": "Las mujeres crecen aprendiendo a cuidarse: no caminar sola de noche, compartir la placa del taxi y pensar dos veces antes de salir. No son consejos, son advertencias construidas sobre historias reales de mujeres de Latinoamérica.",
+      "paragraph3": "Durante años lo aceptamos como algo normal, hasta que deje de serlo. La desigualdad de género no se vive igual para todas. Se intensifica en mujeres indígenas, afrodescendientes, rurales, LGBTIQ+, niñas y adolescentes.",
+      "paragraph4": "Los datos existen, pero no se cruzan, no se analizan ni se comunican de forma que permitan entender la magnitud del problema ni actuar sobre él.",
+      "paragraph5": "Gender Data nace para cerrar esa brecha."
+    },
+    "mission": {
+      "tag": "Misión",
+      "heading": "Visibilizar datos que revelan desigualdades de género",
+      "paragraph": "Cruzándolos para descubrir patrones que antes no se veían y transformarlos en información clara y accesible. Para que más personas puedan entender estas brechas, cuestionarlas y actuar sobre ellas, contribuyendo a transformar las estructuras que históricamente han limitado los derechos y oportunidades de las mujeres."
+    },
+    "vision": {
+      "tag": "Visión",
+      "paragraph": "Una sociedad donde los datos sean escuchados y el Estado actúe en consecuencia; donde la justicia de género transforme las relaciones de poder en equidad y todas las personas tengan las mismas oportunidades, dignidad y respeto."
+    },
+    "audience": {
+      "heading": "¿Para quién está dirigida la plataforma?",
+      "paragraphHtml": "Ponemos los datos al alcance de: <em>feministas</em>, <em>activistas</em>, <em>periodistas</em>, <em>investigadoras</em>, <em>tomadoras de decisión</em>, <em>organizaciones</em> e <em>instituciones</em> y cualquier persona comprometida con la igualdad de género."
+    },
+    "team": {
+      "tag": "Equipo",
+      "heading": "Las personas detrás del proyecto",
+      "paragraph": "Un agradecimiento especial al equipo que levantó GenderData y que creen en el uso de data para guiar la toma de decisiones.",
+      "members": {
+        "katy": {
+          "name": "Jackeline Franco",
+          "role": "Asesora en Gestión Institucional"
+        },
+        "diego": {
+          "name": "Diego Romero-Lovo",
+          "role": "Tecnología y Desarrollo"
+        },
+        "miluzka": {
+          "name": "Miluzka Gamarra",
+          "role": "Fundadora & Investigadora"
+        },
+        "vinicius": {
+          "name": "Vinicius Pineschi",
+          "role": "Diseño de Producto"
+        }
+      }
+    },
+    "donation": {
+      "tag": "Únete",
+      "heading": "Apóyanos con tu donación",
+      "paragraph": "Sabemos que estas cifras pueden romper el corazón, pero con más razón debemos visibilizarlas. Súmate y ayuda a que esta información llegue a más personas y se convierta en acción frente a las desigualdades de género. Sin datos, no hay evidencia. Sin evidencia, no hay cambio."
+    }
+  },
+  "genderInequality": {
+    "hero": {
+      "title": "Desigualdad de Género"
+    },
+    "whatIs": {
+      "title": "¿Qué entendemos por desigualdad de género?",
+      "paragraph1": "La desigualdad de género es un fenómeno social y estructural que se manifiesta cuando niñas y mujeres enfrentan condiciones de vida, oportunidades y derechos distintos —y desventajosos— en comparación con los hombres, únicamente por razón de género.",
+      "paragraph2": "Estas desigualdades se expresan en múltiples dimensiones de la vida: educación, salud, trabajo, ingresos, tiempo, participación política, violencia y acceso a recursos y servicios. No son hechos aislados ni decisiones individuales, sino el resultado de relaciones de poder históricas, normas sociales y estructuras institucionales.",
+      "questionsHeading": "Las preguntas siguen abiertas:",
+      "question1": "¿Viven las mujeres en las mismas condiciones que los hombres?",
+      "question2": "¿Tienen las mismas oportunidades?",
+      "question3": "¿Reciben el mismo trato?",
+      "question4": "¿Qué se está haciendo para cerrar estas brechas?",
+      "paragraph3": "La desigualdad de género no es un problema individual ni aislado: es estructural, social y colectivo, y limita el desarrollo de nuestras sociedades.",
+      "paragraph4": "¿Por qué es importante la data numérica para evidenciar las brechas?",
+      "paragraph5": "Buscamos demostrar, con datos, que la desigualdad de género es un fenómeno estructural y promover nuevas formas de leer, entender y cuestionar la desigualdad desde la evidencia."
+    },
+    "glossary": {
+      "title": "Glosario",
+      "terms": {
+        "brechaGenero": {
+          "label": "Brecha de género",
+          "description": "Diferencia medible entre hombres y mujeres en indicadores como ingresos, educación, participación política o acceso a servicios."
+        },
+        "interseccionalidad": {
+          "label": "Interseccionalidad",
+          "description": "Marco analítico que reconoce cómo el género interactúa con otras categorías sociales, como la etnia, la clase social, la discapacidad o la orientación sexual, para producir formas específicas de discriminación."
+        },
+        "lgbtiq": {
+          "label": "LGBTIQ+",
+          "description": "Lesbianas, gays, bisexuales, trans, intersexuales, queer y otras identidades de género y orientaciones sexuales diversas."
+        },
+        "vbg": {
+          "label": "VBG",
+          "description": "Violencia Basada en Género: cualquier acto de violencia ejercido contra una persona por razón de su género, que resulta en daño físico, sexual, psicológico o económico."
+        },
+        "vcm": {
+          "label": "VCM",
+          "description": "Violencia contra la Mujer: todo acto de violencia basado en el género que causa o puede causar daño físico, sexual o psicológico a las mujeres, incluidas las amenazas, la coacción o la privación arbitraria de la libertad."
+        },
+        "violenciaEstructural": {
+          "label": "Violencia estructural",
+          "description": "Forma de violencia que se origina en las estructuras sociales, económicas y políticas, y que perpetúa la desigualdad y la discriminación de género de manera sistemática."
+        }
+      }
+    }
   },
   "comparison": {
     "pageTitle": "Comparación de indicadores",

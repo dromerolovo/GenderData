@@ -1,0 +1,23 @@
+<section class="hero" [class.hero--compact]="compact" [class.hero--top-spacing-large]="topSpacing === 'large'" [class.hero--tight]="heroHeight === 'tight'" #container>
+  <div class="blobs" [class.blobs--warm]="variant === 'warm'" [class.blobs--warm-top]="variant === 'warm-top'" [class.blobs--magenta]="variant === 'magenta'"></div>
+
+  @if (showLogo) {
+    <img class="hero-logo" src="svg/gender-data-logo.svg" alt="GenderData logo" />
+  }
+
+  <h1 [class.hero-title--large]="titleSize === 'large'">
+    @for (line of lines; track $index) {
+      <span class="line-clip"><span class="line-clip-inner">{{ line }}</span></span>
+    }
+  </h1>
+
+  @if (subtitle) {
+    <p class="sub">
+      {{ subtitle }}
+    </p>
+  }
+
+  @if (showPixelate) {
+    <app-pixelate-hero />
+  }
+</section>

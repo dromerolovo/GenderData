@@ -1,5 +1,8 @@
 <div class="mkt">
-  <app-hero />
+  <app-hero
+    [lines]="[('home.hero.line1' | transloco), ('home.hero.line2' | transloco)]"
+    [subtitle]="'home.hero.subtitle' | transloco">
+  </app-hero>
   <app-statement />
   <app-fuentes />
   <app-methodology />

@@ -109,6 +109,34 @@ nz-header {
   &:hover {
     color: $color-primary;
   }
+
+  &--active {
+    color: $color-primary;
+  }
+}
+
+@media (max-width: 658px) {
+  nz-header {
+    height: auto;
+  }
+
+  .app-header {
+    height: auto;
+    min-height: 64px;
+    padding: 10px 0;
+  }
+
+  .header-right {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    row-gap: 8px;
+  }
+
+  .header-nav-link {
+    max-width: 88px;
+    line-height: 1.25;
+    text-align: center;
+  }
 }
 
 .lang-switcher {

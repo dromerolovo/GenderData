@@ -103,6 +103,13 @@ export class MapFilters implements OnInit {
     return filterKey === 'gender';
   }
 
+  showTeenagePregnancyAgeGroupTooltip(filterKey: string): boolean {
+    if (filterKey !== 'ageGroup') return false;
+    const topic = this.mapState.mapState$().activeTopicKey;
+    if (topic !== 'teenage-pregnancy') return false;
+    return this.currentFilter['metric'] !== 'incidences';
+  }
+
   isOnlyWomanMode(filterKey: string): boolean {
     const options = this.getEffectiveOptions(filterKey);
     const hasMale = options.some(opt => opt.value === 'male');

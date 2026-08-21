@@ -1,0 +1,19 @@
+<section class="centered-block" [class.centered-block--tight]="spacing === 'tight'">
+  <div class="centered-block__head">
+    @if (tag) {
+      <span class="tag-pill">{{ tag }}</span>
+    }
+    @if (heading) {
+      <h2>{{ heading }}</h2>
+    }
+    <div class="centered-block__body" [class.centered-block__body--large]="bodySize === 'large'">
+      <ng-content></ng-content>
+    </div>
+  </div>
+
+  @if (imageSrc) {
+    <div class="centered-block__media">
+      <img [src]="imageSrc" [alt]="imageAlt" />
+    </div>
+  }
+</section>

@@ -55,9 +55,9 @@
 .insight-divider {
   grid-column: 2;
   grid-row: 2;
-  height: 4px;
-  border-radius: 999px;
-  background-image: repeating-linear-gradient(to right, currentColor 0, currentColor 6px, transparent 6px, transparent 10px);
+  height: 10px;
+  border-radius: 0;
+  background-image: repeating-linear-gradient(to right, currentColor 0, currentColor 3px, transparent 3px, transparent 12px);
   mask-image: linear-gradient(to right, black 55%, transparent 95%);
   -webkit-mask-image: linear-gradient(to right, black 55%, transparent 95%);
 }

@@ -1,0 +1,71 @@
+<div class="simple-items-list" [class.simple-items-list--bordered]="bordered">
+  @for (item of items; track item.label; let last = $last) {
+    <div class="simple-items-list__row" [class.simple-items-list__row--last]="last">
+      @if (item.index) {
+        <span class="simple-items-list__badge">{{ item.index }}</span>
+      }
+      <div class="simple-items-list__content">
+        <p class="simple-items-list__label">{{ item.label | transloco }}</p>
+
+        @if (item.blocks) {
+          @for (block of item.blocks; track $index) {
+            @if (block.type === 'formula') {
+              <p class="simple-items-list__formula">{{ block.text | transloco }}</p>
+            } @else {
+              <p class="simple-items-list__description">{{ block.text | transloco }}</p>
+            }
+          }
+        }
+
+        @if (item.formula) {
+          <p class="simple-items-list__formula">{{ item.formula | transloco }}</p>
+        }
+
+        @if (item.formulaNote) {
+          <p class="simple-items-list__formula-note">
+            <strong>{{ item.formulaNote.label | transloco }}</strong> {{ item.formulaNote.text | transloco }}
+          </p>
+        }
+
+        @if (item.description) {
+          <p class="simple-items-list__description">{{ item.description | transloco }}</p>
+        }
+
+        @if (item.entries) {
+          <div class="simple-items-list__entries">
+            @for (entry of item.entries; track entry.badge) {
+              <div class="simple-items-list__entry">
+                <span class="simple-items-list__entry-badge">{{ entry.badge }}</span>
+                <p class="simple-items-list__description">{{ entry.description | transloco }}</p>
+              </div>
+            }
+          </div>
+        }
+
+        @if (item.paragraphs) {
+          @for (paragraph of item.paragraphs; track $index) {
+            <p class="simple-items-list__description">{{ paragraph | transloco }}</p>
+          }
+        }
+
+        @if (item.highlights) {
+          <div class="simple-items-list__highlights">
+            @for (highlight of item.highlights; track highlight.label) {
+              <p class="simple-items-list__description">
+                <strong>{{ highlight.label | transloco }}</strong> {{ highlight.text | transloco }}
+              </p>
+            }
+          </div>
+        }
+
+        @if (item.notes) {
+          <div class="simple-items-list__notes">
+            @for (note of item.notes; track $index) {
+              <p class="simple-items-list__note">{{ note | transloco }}</p>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  }
+</div>
