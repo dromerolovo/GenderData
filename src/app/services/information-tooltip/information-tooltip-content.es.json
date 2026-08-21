@@ -20,7 +20,7 @@
   ],
   "indicators": [
     { "key": "human-trafficking", "label": "Trata de Personas", "content": "Denuncias por trata de personas registradas en sistemas administrativos del Estado.\nFuente: Ministerio del Interior y Ministerio de Justicia.\nElaboración: INEI." },
-    { "key": "teenage-pregnancy", "label": "Embarazo Adolescente", "content": "Nacidos vivos de madres adolescentes registrados por departamento.\nFuente: Ministerio de Salud y Ministerio del Interior.\nElaboración: INEI." },
+    { "key": "teenage-pregnancy", "label": "Embarazo Adolescente", "content": "Mide los nacidos vivos de madres adolescentes. No incluye abortos, pérdidas gestacionales ni mortinatos.\n\nNota: El total nacional mostrado excluye los registros sin departamento especificado, ya que no es posible asignarlos territorialmente. Las variaciones interanuales pronunciadas en las tasas de algunos departamentos pueden estar influidas por cambios en la fuente poblacional utilizada en su cálculo. Ver metodología.\n\nFuente: Ministerio de Salud – Certificado del Nacido Vivo (CNV).\nElaboración: INEI." },
     { "key": "rape", "label": "Violación Sexual", "content": "Casos de violación sexual atendidos en los Centros de Emergencia Mujer (CEM).\nFuente: Programa Nacional Warmi Ñan – MIMP" },
     { "key": "feminicide", "label": "Feminicidio", "content": "Casos de feminicidio registrados a nivel departamental.\nFuente: INEI – Comité Estadístico Interinstitucional de la Criminalidad (CEIC) \nElaboración: INEI." }
   ],
@@ -33,5 +33,8 @@
     { "key": "rate", "label": "Por cada 100,000/1,000 hab", "content": "Ajusta los casos al tamaño de la población, como si todos los departamentos tuvieran el mismo número de habitantes, lo que permite comparar la incidencia de forma más justa." },
     { "key": "vsPeru", "label": "Versus Perú", "content": "Muestra si la tasa del departamento está por encima o por debajo de la tasa nacional del mismo año, para identificar dónde el problema es más grave." },
     { "key": "nationalRanking", "label": "Ranking nacional", "content": "Posición entre los 25 departamentos según la tasa (1 = mayor tasa)" }
+  ],
+  "teenage-pregnancy-age-group": [
+    { "key": "", "label": "", "content": "La tasa se calcula sobre la población femenina del grupo de edad seleccionado. Por ejemplo, si se selecciona '15–19 años', la tasa se expresa por cada 1,000 mujeres de 15 a 19 años." }
   ]
 }

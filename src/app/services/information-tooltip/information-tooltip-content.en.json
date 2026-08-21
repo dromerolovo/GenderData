@@ -20,7 +20,7 @@
   ],
   "indicators": [
     { "key": "human-trafficking", "label": "Human Trafficking", "content": "Human trafficking reports recorded in the State's administrative systems.\nSource: Ministry of the Interior and Ministry of Justice.\nCompiled by: INEI." },
-    { "key": "teenage-pregnancy", "label": "Teenage Pregnancy", "content": "Births to adolescent mothers recorded by department.\nSource: Ministry of Health and Ministry of the Interior.\nCompiled by: INEI." },
+    { "key": "teenage-pregnancy", "label": "Teenage Pregnancy", "content": "Measures live births to adolescent mothers. Does not include abortions, pregnancy losses, or stillbirths.\n\nNote: The national total shown excludes records without a specified department, since they cannot be assigned territorially. Sharp year-over-year variations in some departments' rates may be influenced by changes in the population source used to calculate them. See methodology.\n\nSource: Ministry of Health – Live Birth Certificate (CNV).\nCompiled by: INEI." },
     { "key": "rape", "label": "Rape", "content": "Rape cases attended at Women's Emergency Centers (CEM).\nSource: Warmi Ñan National Program – MIMP" },
     { "key": "feminicide", "label": "Femicide", "content": "Femicide cases recorded at the department level.\nSource: INEI – Interinstitutional Statistical Committee on Crime (CEIC) \nCompiled by: INEI." }
   ],
@@ -33,5 +33,8 @@
     { "key": "rate", "label": "Per 100,000/1,000 inhabitants", "content": "Adjusts cases to population size, as if every department had the same number of inhabitants, allowing a fairer comparison of incidence." },
     { "key": "vsPeru", "label": "Versus Peru", "content": "Shows whether the department's rate is above or below the national rate for the same year, to identify where the problem is more severe." },
     { "key": "nationalRanking", "label": "National ranking", "content": "Position among the 25 departments by rate (1 = highest rate)" }
+  ],
+  "teenage-pregnancy-age-group": [
+    { "key": "", "label": "", "content": "The rate is calculated based on the female population of the selected age group. For example, if you select '15–19 years', the rate is expressed per 1,000 women aged 15 to 19." }
   ]
 }

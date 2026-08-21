@@ -40,6 +40,8 @@
               </label>
               @if (filter.key === 'metric') {
                 <app-information-tooltip tooltipType="metric" [width]="500"/>
+              } @else if (showTeenagePregnancyAgeGroupTooltip(filter.key)) {
+                <app-information-tooltip tooltipType="teenage-pregnancy-age-group" [width]="500"/>
               }
             </div>
 
