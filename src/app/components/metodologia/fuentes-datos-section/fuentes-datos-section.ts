@@ -23,6 +23,9 @@ export class FuentesDatosSection {
           description: 'metodologia.fuentesDatos.items.feminicidios.entry2Description',
         },
       ],
+      notes: [
+        'metodologia.fuentesDatos.items.feminicidios.note1',
+      ],
     },
     {
       label: 'metodologia.fuentesDatos.items.embarazoAdolescente.label',

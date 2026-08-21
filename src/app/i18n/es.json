@@ -290,7 +290,8 @@
         "feminicidios": {
           "label": "Feminicidios",
           "entry1Description": "Comité Estadístico Interinstitucional de la Criminalidad (CEIC). PNP, Ministerio Público, INEI y MIMP. Elaboración: INEI.",
-          "entry2Description": "MIMP – Número de casos de víctimas de feminicidio atendidas por los CEM, según grupo de edad, vínculo relacional y departamento."
+          "entry2Description": "MIMP – Número de casos de víctimas de feminicidio atendidas por los CEM, según grupo de edad, vínculo relacional y departamento.",
+          "note1": "Nota: La tasa por 100 000 mujeres es un cálculo de GenderData a partir de las proyecciones de población vigentes del INEI, aplicadas de manera homogénea a toda la serie. Por ello, las tasas de 2015–2018 pueden diferir de las publicadas originalmente por el INEI, que fueron calculadas con proyecciones poblacionales anteriores. Desde 2019, ambas series son prácticamente equivalentes."
         },
         "embarazoAdolescente": {
           "label": "Embarazo Adolescente",

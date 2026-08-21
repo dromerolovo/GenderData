@@ -290,7 +290,8 @@
         "feminicidios": {
           "label": "Femicides",
           "entry1Description": "Interinstitutional Statistical Committee on Crime (CEIC). PNP, Public Prosecutor's Office, INEI, and MIMP. Prepared by: INEI.",
-          "entry2Description": "MIMP – Number of femicide victim cases attended by the Women's Emergency Centers (CEM), by age group, relationship to the aggressor, and department."
+          "entry2Description": "MIMP – Number of femicide victim cases attended by the Women's Emergency Centers (CEM), by age group, relationship to the aggressor, and department.",
+          "note1": "Note: The rate per 100,000 women is a GenderData calculation based on INEI's current population projections, applied uniformly across the whole series. As a result, the 2015–2018 rates may differ from those originally published by INEI, which were calculated using earlier population projections. Since 2019, both series are practically equivalent."
         },
         "embarazoAdolescente": {
           "label": "Teenage Pregnancy",
