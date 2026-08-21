@@ -9,7 +9,7 @@
     { "key": "nationalRate", "label": "National Rate", "content": "National average of the selected indicator for the year." }
   ],
   "scatter-legend": [
-    { "key": "", "label": "", "content": "Each bubble represents a department. Its position shows the relationship between the indicators, revealing patterns and possible correlations. The bubble size represents its population." }
+    { "key": "", "label": "", "content": "Each bubble represents a department. Its position shows how the values of both indicators intersect, revealing patterns or possible associations. The bubble size represents the population. Two indicators appearing related does not mean one causes the other." }
   ],
   "scatter-comparison": [
     { "key": "", "label": "", "content": "Choose two indicators to explore whether a relationship exists between them. Each bubble represents a department." }

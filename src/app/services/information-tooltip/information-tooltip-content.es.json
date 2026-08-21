@@ -9,7 +9,7 @@
     { "key": "nationalRate", "label": "Tasa Nacional", "content": "Promedio nacional del indicador seleccionado para el año." }
   ],
   "scatter-legend": [
-    { "key": "", "label": "", "content": "Cada burbuja representa un departamento. Su posición refleja los valores de los dos indicadores seleccionados y el tamaño representa la población del departamento." }
+    { "key": "", "label": "", "content": "Cada burbuja representa un departamento. Su posición permite observar cómo se cruzan los valores de ambos indicadores e identificar patrones o posibles asociaciones. El tamaño de la burbuja representa la población. Que dos indicadores aparezcan relacionados no significa que uno cause al otro." }
   ],
   "scatter-comparison": [
     { "key": "", "label": "", "content": "Elige dos indicadores para explorar si existe una relación entre ellos. Cada burbuja representa un departamento." }
