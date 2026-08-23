@@ -15,6 +15,8 @@
   "common": {
     "peru": "Peru",
     "inhabitants": "inhabitants",
+    "women": "women",
+    "men": "men",
     "previous": "Previous",
     "next": "Next"
   },
@@ -76,7 +78,9 @@
         "perHundredThousand": "Per 100,000 inhabitants",
         "perHundredThousandFemale": "Per 100,000 women",
         "perHundredThousandMale": "Per 100,000 men",
-        "perThousand": "Per 1,000 inhabitants"
+        "perThousand": "Per 1,000 inhabitants",
+        "perThousandFemale": "Per 1,000 women",
+        "perThousandMale": "Per 1,000 men"
       }
     },
     "ageGroup": {

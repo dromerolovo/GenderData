@@ -275,17 +275,26 @@ export function getOptionLabelKey(filterKey: string, value: string | number): st
   return `filters.${filterKey}.options.${value}`;
 }
 
+export function getMetricGender(
+  topic: TopicKey,
+  filterState: Record<string, any>
+): 'male' | 'female' {
+  const filters = TOPICS[topic].filters as Record<string, FilterDescriptor<string | number>>;
+  // Topics without a gender filter (teenage pregnancy, feminicide) are implicitly about women.
+  if (!filters['gender']) return 'female';
+  return filterState['gender'] === 'male' ? 'male' : 'female';
+}
+
 export function getMetricOptionLabelKey(
   topic: TopicKey,
   value: string | number,
   filterState: Record<string, any>
 ): string {
-  if (value === 'perHundredThousand') {
-    const filters = TOPICS[topic].filters as Record<string, FilterDescriptor<string | number>>;
-    // Topics without a gender filter (teenage pregnancy, feminicide) are implicitly about women.
-    const gender = filters['gender'] ? filterState['gender'] : 'female';
-    if (gender === 'male') return 'filters.metric.options.perHundredThousandMale';
-    if (gender === 'female') return 'filters.metric.options.perHundredThousandFemale';
+  if (value === 'perHundredThousand' || value === 'perThousand') {
+    const gender = getMetricGender(topic, filterState);
+    return gender === 'male'
+      ? `filters.metric.options.${value}Male`
+      : `filters.metric.options.${value}Female`;
   }
   return getOptionLabelKey('metric', value);
 }
