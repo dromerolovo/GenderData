@@ -74,6 +74,8 @@
       "options": {
         "incidences": "Casos",
         "perHundredThousand": "Tasa, por cada 100,000 hab",
+        "perHundredThousandFemale": "Tasa, por cada 100,000 mujeres",
+        "perHundredThousandMale": "Tasa, por cada 100,000 hombres",
         "perThousand": "Tasa, Por cada 1,000 hab"
       }
     },
