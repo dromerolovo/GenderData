@@ -1,12 +1,38 @@
 @use '../../../styles/tokens/colors' as *;
 @use '../../../styles/tokens/typography' as *;
 
+$hero-overlap: 80px;
+$hero-overlap-mobile: 40px;
+
 .page-container {
   max-width: 1400px;
-  margin: -80px auto 0;
+  margin: -#{$hero-overlap} auto 0;
   padding: 0 56px 80px;
   position: relative;
   z-index: 1;
+}
+
+// Mirrors the hero's ".blobs--warm" gradient. A radial-gradient paints in
+// every direction from its center, so anchoring it directly on
+// .page-container at the seam would bleed back up into the $hero-overlap
+// band and double-stack with the hero's own gradient there. Real
+// padding-top would push the whole .toc grid down and break the card
+// overlap, so instead this pseudo-element is sized/positioned to start
+// exactly at the seam and only paint downward from it.
+.page-container::before {
+  content: '';
+  position: absolute;
+  top: $hero-overlap;
+  left: 0;
+  right: 0;
+  height: 460px;
+  background-image:
+    radial-gradient(1200px 460px at 4% 0%, rgba(255,199,77,0.55) 0%, transparent 55%),
+    radial-gradient(1200px 460px at 96% 0%, rgba(255,199,77,0.55) 0%, transparent 55%),
+    radial-gradient(1000px 380px at 50% 0%, rgba(253,224,206,0.5) 0%, transparent 55%);
+  background-repeat: no-repeat;
+  pointer-events: none;
+  z-index: -1;
 }
 
 .toc {
@@ -84,8 +110,12 @@
 
 @media (max-width: 880px) {
   .page-container {
-    margin-top: -40px;
+    margin-top: -#{$hero-overlap-mobile};
     padding: 0 20px 60px;
+  }
+
+  .page-container::before {
+    top: $hero-overlap-mobile;
   }
 
   .toc {
