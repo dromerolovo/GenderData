@@ -7,7 +7,7 @@ import { NzRadioModule } from 'ng-zorro-antd/radio';
 import { NzSelectModule } from 'ng-zorro-antd/select';
 import { FormsModule } from '@angular/forms';
 import { MapState } from '../../../services/state/map-state/map-state';
-import { TOPICS, getEffectiveOptions, getTopicLabel, getTopicLabelKey, getFilterLabelKey, getOptionLabelKey, TopicKey } from '../../../core/ssot/topics';
+import { TOPICS, getEffectiveOptions, getTopicLabel, getTopicLabelKey, getFilterLabelKey, getOptionLabelKey, getMetricOptionLabelKey, TopicKey } from '../../../core/ssot/topics';
 import { FilterDescriptor, Option } from '../../../types/FilterTypes';
 import { GenderSwitcher } from '../../common/gender-switcher/gender-switcher';
 import { InformationTooltip } from '../../common/information-tooltip/information-tooltip';
@@ -27,7 +27,6 @@ export class MapFilters implements OnInit {
 
   protected readonly getTopicLabelKey = getTopicLabelKey;
   protected readonly getFilterLabelKey = getFilterLabelKey;
-  protected readonly getOptionLabelKey = getOptionLabelKey;
 
   availableTopics = computed(() =>
     (Object.keys(TOPICS) as TopicKey[])
@@ -67,6 +66,14 @@ export class MapFilters implements OnInit {
 
   get currentFilter(): Record<string, any> {
     return this.mapState.getActiveFilter();
+  }
+
+  getOptionLabel(filterKey: string, value: string | number): string {
+    const topic = this.mapState.mapState$().activeTopicKey;
+    if (filterKey === 'metric' && topic) {
+      return getMetricOptionLabelKey(topic, value, this.currentFilter);
+    }
+    return getOptionLabelKey(filterKey, value);
   }
 
   getEffectiveOptions(filterKey: string): readonly Option<string | number>[] {

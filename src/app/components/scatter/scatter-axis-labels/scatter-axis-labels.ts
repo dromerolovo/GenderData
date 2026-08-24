@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { TOPICS, TopicKey, getTopicLabelKey, getOptionLabelKey } from '../../../core/ssot/topics';
+import { TOPICS, TopicKey, getTopicLabelKey, getMetricOptionLabelKey, getMetricGender } from '../../../core/ssot/topics';
 import { ScatterState, VariableConfig } from '../../../services/state/scatter-state/scatter-state';
 import { TranslocoService } from '@jsverse/transloco';
 
@@ -36,15 +36,17 @@ export class ScatterAxisLabels {
       };
     }
 
-    const rawMetricLabel = this.transloco.translate(getOptionLabelKey('metric', metricValue as string | number));
+    const topic = variable.topic as TopicKey;
+    const rawMetricLabel = this.transloco.translate(getMetricOptionLabelKey(topic, metricValue as string | number, variable.filters ?? {}));
+    const gender = getMetricGender(topic, variable.filters ?? {});
 
     return {
       primary: topicLabel,
-      secondary: this.abbreviateMetricLabel(rawMetricLabel, metricValue as string),
+      secondary: this.abbreviateMetricLabel(rawMetricLabel, metricValue as string, gender),
     };
   }
 
-  private abbreviateMetricLabel(metricLabel: string, metricValue: string): string {
+  private abbreviateMetricLabel(metricLabel: string, metricValue: string, gender: 'male' | 'female'): string {
     let perUnit: number;
     if (metricValue === 'perHundredThousand') {
       perUnit = 100_000;
@@ -54,12 +56,13 @@ export class ScatterAxisLabels {
       return metricLabel;
     }
 
+    const isEnglish = this.transloco.getActiveLang() === 'en';
     const thousands = perUnit / 1000;
     const abbreviated = Number.isInteger(thousands)
       ? String(thousands)
-      : thousands.toLocaleString(this.transloco.getActiveLang() === 'en' ? 'en-US' : 'es-PE', { maximumFractionDigits: 1 });
+      : thousands.toLocaleString(isEnglish ? 'en-US' : 'es-PE', { maximumFractionDigits: 1 });
 
-    const inhabitants = this.transloco.translate('common.inhabitants');
-    return `${abbreviated}k ${inhabitants}`;
+    const unit = this.transloco.translate(gender === 'male' ? 'common.men' : 'common.women');
+    return isEnglish ? `${abbreviated}k ${unit}` : `${abbreviated} mil ${unit}`;
   }
 }

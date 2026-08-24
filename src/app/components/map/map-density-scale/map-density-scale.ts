@@ -4,7 +4,7 @@ import { NzRadioModule } from 'ng-zorro-antd/radio';
 import { FormsModule } from '@angular/forms';
 import { LegendState } from '../../../services/state/leyend-state/legend-state';
 import { MapState } from '../../../services/state/map-state/map-state';
-import { TOPICS, getEffectiveOptions, getTopicLabelKey, getOptionLabelKey } from '../../../core/ssot/topics';
+import { TOPICS, getEffectiveOptions, getTopicLabelKey, getMetricOptionLabelKey } from '../../../core/ssot/topics';
 import { FilterDescriptor } from '../../../types/FilterTypes';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 
@@ -86,7 +86,7 @@ export class MapDensityScale {
     if (current === 'incidences') return this.transloco.translate('map.scale.casesByDepartment');
     const optionValue = options?.find(opt => opt.value === current)?.value;
     return optionValue !== undefined
-      ? this.transloco.translate(getOptionLabelKey('metric', optionValue))
+      ? this.transloco.translate(getMetricOptionLabelKey(activeTopic, optionValue, this.mapState.getActiveFilter()))
       : this.transloco.translate('map.scale.casesByDepartment');
   }
 }

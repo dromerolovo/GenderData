@@ -22,7 +22,6 @@ export class Vision implements AfterViewInit, OnDestroy {
     return [
       { num: '01', title: this.transloco.translate('home.vision.card1.title'), desc: this.transloco.translate('home.vision.card1.desc'), cls: 'c1' },
       { num: '02', title: this.transloco.translate('home.vision.card2.title'), desc: this.transloco.translate('home.vision.card2.desc'), cls: 'c2' },
-      { num: '03', title: this.transloco.translate('home.vision.card3.title'), desc: this.transloco.translate('home.vision.card3.desc'), cls: 'c3' },
     ];
   }
 

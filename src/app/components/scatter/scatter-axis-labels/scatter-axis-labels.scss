@@ -29,7 +29,7 @@
 
 .axis-label--x {
   position: absolute;
-  left: 55%;
+  left: calc(50% + 43px);
   bottom: 60px;
   transform: translateX(-50%);
 }

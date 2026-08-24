@@ -4,7 +4,7 @@
   right: 0;
   bottom: 0;
   width: 100%;
-  aspect-ratio: 1280 / 800;
+  aspect-ratio: 1620 / 759;
   pointer-events: none;
   z-index: 1;
 }
@@ -13,11 +13,13 @@
   position: absolute;
   inset: 0;
   display: grid;
+  transform: scale(0.63);
+  transform-origin: center bottom;
 }
 
 .pix-tile {
   display: block;
-  background-image: url("/assets/hero-bg.png");
+  background-image: url("/assets/Homepage_NewImage.png");
   background-repeat: no-repeat;
   will-change: opacity;
 }

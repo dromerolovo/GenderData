@@ -70,9 +70,9 @@
     "variant": 1
   },
   {
-    "primaryMetric": "2,4 días",
-    "description": "En 2024, una mujer fue víctima de feminicidio cada 2,4 días en el Perú. Ese año, el 53,9% de los casos ocurrió en la vivienda de la víctima.",
-    "source": "CEIC – INEI 2024",
+    "primaryMetric": "52 hrs",
+    "description": "En 2024, una mujer fue víctima de feminicidio cada 52 horas en el Perú. Ese año, el 53,9% de los casos ocurrió en la vivienda de la víctima.",
+    "source": "CEIC – INEI, 2015 – 2024",
     "topic": "feminicide",
     "variant": 3
   },

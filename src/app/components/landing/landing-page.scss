@@ -160,6 +160,7 @@ app-landing-page button { font-family: inherit; }
 .feature.flip .copy   { order: 1; }
 .feature .visual { border-radius: 20px; height: 400px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; isolation: isolate; }
 .feature .visual.f1 { background: linear-gradient(180deg, var(--orange-200) 0%, var(--orange-50) 100%); }
+.feature .visual img { max-width: 85%; max-height: 85%; object-fit: contain; }
 .feature .visual.f2 { background: linear-gradient(180deg, var(--primary-200) 0%, var(--primary-50) 100%); }
 .feature .visual.f3 { background: linear-gradient(180deg, var(--pink-200) 0%, var(--pink-50) 100%); }
 .feature .copy { padding: 24px 0; }
@@ -255,8 +256,8 @@ app-landing-page button { font-family: inherit; }
 .gender-btn.disabled-btn { opacity: 0.4; cursor: not-allowed; }
 
 /* ── Vision ────────────────────────────────────────────────────────*/
-.vision { padding: 80px 24px; }
-.vision-cards { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: auto 1fr auto auto; column-gap: 24px; row-gap: 16px; margin-top: 16px; min-height: 420px; }
+.vision { padding: 80px 96px; }
+.vision-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); grid-template-rows: auto 1fr auto auto; column-gap: 24px; row-gap: 16px; margin-top: 16px; min-height: 420px; }
 .v-card { border-radius: 20px; padding: 32px 28px; display: grid; grid-template-rows: subgrid; grid-row: span 4; position: relative; overflow: hidden; transition: transform .2s ease, box-shadow .2s ease; }
 .v-card:hover { transform: translateY(-2px); box-shadow: 0 10px 22px -16px rgba(28,2,49,0.18); }
 .v-card.c1 { background: linear-gradient(155deg, var(--orange-50) 0%, var(--orange-100) 90%); }
