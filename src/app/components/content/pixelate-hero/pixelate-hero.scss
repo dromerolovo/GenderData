@@ -4,7 +4,7 @@
   right: 0;
   bottom: 0;
   width: 100%;
-  aspect-ratio: 2560 / 740;
+  aspect-ratio: 1620 / 759;
   pointer-events: none;
   z-index: 1;
 }
@@ -13,6 +13,8 @@
   position: absolute;
   inset: 0;
   display: grid;
+  transform: scale(0.63);
+  transform-origin: center bottom;
 }
 
 .pix-tile {
