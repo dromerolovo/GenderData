@@ -103,7 +103,7 @@
     "hero": {
       "line1": "Visibilizamos la desigualdad de género",
       "line2": "con datos para transformarla.",
-      "subtitle": "Convertimos datos oficiales en visualizaciones y mapas interactivos para entender la desigualdad de género y fortalecer la acción de quienes impulsan cambios desde una agenda feminista."
+      "subtitle": "Convertimos datos oficiales en visualizaciones y mapas interactivos para comprender las desigualdades de género y fortalecer la acción de quienes trabajan por una sociedad más igualitaria."
     },
     "statement": {
       "titleLine1": "La desigualdad de género",
@@ -404,10 +404,9 @@
       "tag": "Propósito",
       "heading": "¿Por qué nació Gender Data?",
       "paragraph1": "De una pregunta que no podía ignorar: ¿por qué, si los datos existen, no se actúa?",
-      "paragraph2": "Las mujeres crecen aprendiendo a cuidarse: no caminar sola de noche, compartir la placa del taxi y pensar dos veces antes de salir. No son consejos, son advertencias construidas sobre historias reales de mujeres de Latinoamérica.",
-      "paragraph3": "Durante años lo aceptamos como algo normal, hasta que deje de serlo. La desigualdad de género no se vive igual para todas. Se intensifica en mujeres indígenas, afrodescendientes, rurales, LGBTIQ+, niñas y adolescentes.",
-      "paragraph4": "Los datos existen, pero no se cruzan, no se analizan ni se comunican de forma que permitan entender la magnitud del problema ni actuar sobre él.",
-      "paragraph5": "Gender Data nace para cerrar esa brecha."
+      "paragraph2": "Las mujeres crecemos aprendiendo a cuidarnos: no caminar solas de noche, compartir la placa del taxi y pensar dos veces antes de salir solas. No son consejos, son advertencias construidas sobre historias reales de mujeres de mi familia y de mi país.",
+      "paragraph3": "Durante años acepté estas experiencias como algo normal. Pero empecé a preguntarme por qué tantas mujeres compartíamos los mismos miedos y si aquello que parecía cotidiano era, en realidad, parte de un problema mucho más amplio. Busqué respuestas en los datos oficiales y encontré información dispersa, difícil de comparar y con vacíos que impedían comprender el problema en toda su complejidad.",
+      "paragraph4": "GenderData nace para cerrar esa brecha."
     },
     "mission": {
       "tag": "Misión",

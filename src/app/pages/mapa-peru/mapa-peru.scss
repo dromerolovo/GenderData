@@ -3,7 +3,7 @@
 .page-container {
   max-width: 1400px;
   margin: 0 auto;
-  padding-bottom: 24px;
+  padding-bottom: 6px;
   position: relative;
 }
 
@@ -23,7 +23,7 @@
 .content-area {
   display: grid;
   grid-template-columns: 1fr 2fr;
-  height: calc(100vh - 215px);
+  height: calc(100vh - 200px);
   gap: 16px;
   align-items: start;
 }
@@ -33,7 +33,7 @@
   border-radius: 12px;
   overflow: hidden;
   box-shadow: 0 4px 24px rgba(139, 10, 245, 0.08), 0 1px 4px rgba(139, 10, 245, 0.04);
-  height: calc(100vh - 215px);
+  height: calc(100vh - 200px);
   transition: height 0.3s ease;
 
   &__scroll {
@@ -47,7 +47,7 @@
 
 .right-column {
   align-self: stretch;
-  height: calc(100vh - 215px);
+  height: calc(100vh - 200px);
 }
 
 .right-column__scroll {
@@ -87,7 +87,7 @@
   box-shadow: 0 4px 24px rgba(139, 10, 245, 0.08), 0 1px 4px rgba(139, 10, 245, 0.04);
   border-radius: 12px;
   overflow: hidden;
-  height: calc(100vh - 250px);
+  height: calc(100vh - 272px);
   flex-shrink: 0;
 }
 
@@ -108,11 +108,11 @@
     z-index: 1100;
     width: fit-content;
     height: fit-content;
-    max-height: calc(100vh - 231px);
+    max-height: calc(100vh - 216px);
     transition: none;
 
     &__scroll {
-      max-height: calc(100vh - 263px);
+      max-height: calc(100vh - 248px);
       overflow-y: auto;
     }
 
@@ -131,5 +131,5 @@
 }
 
 .body-small {
-  margin-bottom: 20.5px !important;
+  margin-bottom: 20px !important;
 }
