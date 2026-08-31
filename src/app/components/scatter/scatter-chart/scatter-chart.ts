@@ -31,7 +31,7 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
   private transloco = inject(TranslocoService);
   private static readonly AXIS_PADDING_FRACTION = 0.12;
   private static readonly FONT_FAMILY_BASE = '"Plus Jakarta Sans", sans-serif';
-  private static readonly X_AXIS_RESERVED_HEIGHT = 72;
+  private static readonly X_AXIS_RESERVED_HEIGHT = 58;
   private static readonly Y_AXIS_RESERVED_WIDTH = 88;
   private static readonly BUBBLE_BORDER_COLOR = '#EB476F';
   private static readonly BUBBLE_FILL_ACTIVE = 'rgba(245, 163, 183, 0.32)';
@@ -146,7 +146,7 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
           responsive: true,
           maintainAspectRatio: false,
           animation: false,
-          layout: { padding: { top: 60, right: 52, bottom: 42, left: 50 } },
+          layout: { padding: { top: 60, right: 52, bottom: 16, left: 50 } },
           plugins: { legend: { display: false }, tooltip: { enabled: false } },
           scales: {
             x: {
@@ -238,7 +238,7 @@ export class ScatterChart implements AfterViewInit, OnDestroy {
           padding: {
             top: 60,
             right: 52,
-            bottom: 42,
+            bottom: 16,
             left: 50,
           },
         },
