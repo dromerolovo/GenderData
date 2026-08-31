@@ -2,6 +2,8 @@ import { AfterViewInit, Component, ElementRef, OnDestroy, PLATFORM_ID, QueryList
 import { isPlatformBrowser } from '@angular/common';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { SectionHeader } from '../../components/content/section-header/section-header';
+import { Newsletter } from '../../components/landing/newsletter/newsletter';
+import { Footer } from '../../components/landing/footer/footer';
 
 interface GlossaryTerm {
   index: string;
@@ -11,7 +13,7 @@ interface GlossaryTerm {
 
 @Component({
   selector: 'app-gender-inequality',
-  imports: [SectionHeader, TranslocoPipe],
+  imports: [SectionHeader, Newsletter, Footer, TranslocoPipe],
   templateUrl: './gender-inequality.html',
   styleUrl: './gender-inequality.scss',
 })

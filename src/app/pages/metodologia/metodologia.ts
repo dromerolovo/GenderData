@@ -8,6 +8,8 @@ import { AproximacionMetodologicaSection } from '../../components/metodologia/ap
 import { FuentesDatosSection } from '../../components/metodologia/fuentes-datos-section/fuentes-datos-section';
 import { FormulasSection } from '../../components/metodologia/formulas-section/formulas-section';
 import { LimitacionesSection } from '../../components/metodologia/limitaciones-section/limitaciones-section';
+import { Newsletter } from '../../components/landing/newsletter/newsletter';
+import { Footer } from '../../components/landing/footer/footer';
 
 interface TocNavItem {
   index: string;
@@ -16,7 +18,7 @@ interface TocNavItem {
 
 @Component({
   selector: 'app-metodologia',
-  imports: [Hero, TranslocoPipe, DesafioGlobalSection, PlataformaSection, AproximacionMetodologicaSection, FuentesDatosSection, FormulasSection, LimitacionesSection],
+  imports: [Hero, TranslocoPipe, DesafioGlobalSection, PlataformaSection, AproximacionMetodologicaSection, FuentesDatosSection, FormulasSection, LimitacionesSection, Newsletter, Footer],
   templateUrl: './metodologia.html',
   styleUrl: './metodologia.scss',
 })
