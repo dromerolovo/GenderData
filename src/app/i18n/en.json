@@ -296,7 +296,7 @@
     },
     "fuentesDatos": {
       "title": "Data sources",
-      "paragraph": "Placeholder text: here we will list the official data sources used, their update frequency, and their level of territorial disaggregation.",
+      "paragraph": "All GenderData indicators come from official sources of the Peruvian State. The specific source for each indicator and period is detailed below.",
       "items": {
         "feminicidios": {
           "label": "Femicides",
@@ -306,15 +306,16 @@
         },
         "embarazoAdolescente": {
           "label": "Teenage Pregnancy",
-          "entry1Description": "Ministry of Health – Online Live Birth Certificate Registration System (CNV). Prepared by: INEI.",
+          "entry1Description": "Ministry of Health – Online Live Birth Certificate Registration System (CNV). Prepared by: INEI, statistical annex to the report «Perú: Nacidos Vivos en Madres Adolescentes, 2019-2025», Tables No. 16, No. 19, and No. 38. Cut-off date: May 22, 2026.",
           "note1": "Note: This indicator only considers live births. Pregnancies that ended in miscarriage, induced abortion, or stillbirth are not included, so the actual total number of teenage pregnancies is higher than what this indicator shows.",
-          "note2": "In Gender Data, the national total is calculated excluding records without a specified department, since they cannot be assigned to one."
+          "note2": "The map and departmental profiles show only the cases that the source assigns to a department. The national total, by contrast, is the one published by INEI and also includes cases where the mother's department of residence was not declared. These are very few —never more than 0.5% of the year's total— but they exist, which is why the sum of the 25 areas does not add up exactly to 100% of the national total."
         },
         "poblacionReferencia": {
           "label": "Reference Population",
           "paragraph1": "Human trafficking, rape, and femicides: population estimated by the National Institute of Statistics and Informatics (INEI).",
-          "paragraph2": "Teenage pregnancy: The population denominators — women aged 10-14 and 15-19 by department — come from district-level estimates by the Ministry of Health, built from different editions of INEI's demographic bulletins. This can produce year-to-year variations in the population base used for calculation that don't necessarily reflect real demographic change, especially in transition years between editions. For this reason, year-over-year changes in departmental rates should be interpreted with caution.",
-          "paragraph3": "Source: Ministry of Health – General Office of Information Technologies, based on INEI data — 2017 National Census and demographic bulletins."
+          "paragraph2": "Teenage pregnancy: the population denominators — women aged 10-14 and 15-19 by department — come from INEI, Demographic Analysis Bulletin No. 39, departmental tables 3.72 to 3.96, \"Women\" section. It is the population estimated as of June 30 of each year, taken as published, without interpolation. A single edition is used for all seven years, so the differences between years reflect the demographic projection and not a change of source.",
+          "paragraph3": "These projections are anchored to the 2017 National Census. The 2025 National Censuses counted 1,451,623 girls aged 10 to 14 and 1,393,521 adolescents aged 15 to 19, figures higher than those projected by Bulletin No. 39 for that same year. The census provides only the 2025 figure: there is not yet a census population series for 2019-2024. Using the census only for the last year and the projection for the previous ones would mix two different sources and produce a jump in the series that would not correspond to a real change. For this reason, the projection is kept for all seven years. When INEI publishes the post-census projections for the entire series, all seven years will be updated at once.",
+          "paragraph4": "Source: National Institute of Statistics and Informatics – Demographic Analysis Bulletin No. 39."
         }
       }
     },

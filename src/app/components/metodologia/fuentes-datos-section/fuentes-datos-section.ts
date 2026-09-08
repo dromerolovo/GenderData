@@ -31,7 +31,7 @@ export class FuentesDatosSection {
       label: 'metodologia.fuentesDatos.items.embarazoAdolescente.label',
       entries: [
         {
-          badge: '2019-2024',
+          badge: '2019-2025',
           description: 'metodologia.fuentesDatos.items.embarazoAdolescente.entry1Description',
         },
       ],
@@ -46,6 +46,7 @@ export class FuentesDatosSection {
         'metodologia.fuentesDatos.items.poblacionReferencia.paragraph1',
         'metodologia.fuentesDatos.items.poblacionReferencia.paragraph2',
         'metodologia.fuentesDatos.items.poblacionReferencia.paragraph3',
+        'metodologia.fuentesDatos.items.poblacionReferencia.paragraph4',
       ],
     },
   ];
