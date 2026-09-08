@@ -214,7 +214,12 @@
     "nationalRankingColon": "Ranking nacional:",
     "percentOfNationalInline": "del total nacional",
     "vsPeruInline": "vs Perú",
-    "nationalRankingLine": "Ranking Nacional:"
+    "nationalRankingLine": "Ranking Nacional:",
+    "ageGroup": {
+      "until14": "10–14",
+      "from15to19": "15–19",
+      "all": "Todas"
+    }
   },
   "metodologia": {
     "pageTitle": "Metodología",

@@ -32,6 +32,12 @@ export class DepartmentTopicInsightProvider implements IContextRegionalInsightPr
     const hasGender = 'gender' in TOPICS[this.topic].filters;
     const selectedGender = currentFilter['gender'] === 'male' ? 'hombre' : 'mujer';
 
+    const topicFilters = TOPICS[this.topic].filters as Record<string, { options: readonly { value: string | number }[] }>;
+    const ageGroupFilter = topicFilters['ageGroup'];
+    const selectedAgeGroup = ageGroupFilter
+      ? currentFilter['ageGroup'] ?? ageGroupFilter.options[0].value
+      : undefined;
+
     const departmentValue = this.dataState.getDepartmentValue(department!, this.topic, currentFilter);
 
     const totalYearAndGenderValue = this.dataState.getTotalForTopicYearAndGender(this.topic, currentFilter);
@@ -53,6 +59,7 @@ export class DepartmentTopicInsightProvider implements IContextRegionalInsightPr
       values,
       years,
       selectedGender,
+      selectedAgeGroup,
       modeOnlyWoman: !hasGender,
       diffPercentage,
       percentageOfTotal,
