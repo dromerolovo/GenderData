@@ -338,8 +338,14 @@
         },
         "item02": {
           "label": "Embarazo adolescente:",
-          "formula": "(Nacidos vivos de madres de 10 a 19 años ÷ Mujeres de 10 a 19 años en el departamento) × 1,000",
-          "description": "El número de nacidos vivos de madres adolescentes por cada 1,000 mujeres de 10 a 19 años. Refleja la frecuencia de nacidos vivos de madres adolescentes en relación con la población femenina de 10 a 19 años."
+          "formula1Label": "Niñas de 10 a 14 años:",
+          "formula1": "(Nacidos vivos de madres de 10 a 14 años ÷ Mujeres de 10 a 14 años en el departamento) × 1 000",
+          "formula2Label": "Adolescentes de 15 a 19 años:",
+          "formula2": "(Nacidos vivos de madres de 15 a 19 años ÷ Mujeres de 15 a 19 años en el departamento) × 1 000",
+          "formula3Label": "Grupo combinado de 10 a 19 años:",
+          "formula3": "((Nacidos vivos de madres de 10 a 14 + de 15 a 19) ÷ (Mujeres de 10 a 14 + Mujeres de 15 a 19)) × 1 000",
+          "description": "El número de nacidos vivos por cada 1 000 mujeres del mismo grupo de edad en el departamento.",
+          "note1": "La tasa de 10 a 19 no es la suma ni el promedio de las otras dos: se calcula sumando primero los casos y sumando primero las poblaciones, y recién ahí dividiendo."
         },
         "item03": {
           "label": "% del total nacional:",
@@ -354,7 +360,9 @@
         },
         "item05": {
           "label": "Ranking Nacional:",
-          "description": "Ordenamiento descendente por año e indicador. La posición relativa de cada unidad territorial frente al resto del país. En la vista Casos, el puesto 1 corresponde a la unidad con más casos. En la vista Tasa, el puesto 1 corresponde a la de mayor tasa."
+          "paragraph1": "Ordenamiento descendente por año e indicador. La posición relativa de cada unidad territorial frente al resto del país. En la vista Casos, el puesto 1 corresponde a la unidad con más casos. En la vista Tasa, el puesto 1 corresponde a la de mayor tasa.",
+          "paragraph2": "En embarazo adolescente el ranking se calcula por separado dentro de cada grupo de edad: un mismo departamento puede ocupar puestos distintos en 10-14, en 15-19 y en 10-19.",
+          "paragraph3": "Cuando dos o más departamentos tienen el mismo valor comparten el puesto, y el siguiente salta las posiciones ocupadas."
         },
         "item06": {
           "label": "Clasificación del mapa choropleth",

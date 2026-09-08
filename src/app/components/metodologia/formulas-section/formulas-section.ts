@@ -21,8 +21,15 @@ export class FormulasSection {
     {
       index: '02',
       label: 'metodologia.formulas.items.item02.label',
-      formula: 'metodologia.formulas.items.item02.formula',
-      description: 'metodologia.formulas.items.item02.description',
+      blocks: [
+        { type: 'formula', label: 'metodologia.formulas.items.item02.formula1Label', text: 'metodologia.formulas.items.item02.formula1' },
+        { type: 'formula', label: 'metodologia.formulas.items.item02.formula2Label', text: 'metodologia.formulas.items.item02.formula2' },
+        { type: 'formula', label: 'metodologia.formulas.items.item02.formula3Label', text: 'metodologia.formulas.items.item02.formula3' },
+        { type: 'paragraph', text: 'metodologia.formulas.items.item02.description' },
+      ],
+      notes: [
+        'metodologia.formulas.items.item02.note1',
+      ],
     },
     {
       index: '03',
@@ -42,7 +49,11 @@ export class FormulasSection {
     {
       index: '05',
       label: 'metodologia.formulas.items.item05.label',
-      description: 'metodologia.formulas.items.item05.description',
+      paragraphs: [
+        'metodologia.formulas.items.item05.paragraph1',
+        'metodologia.formulas.items.item05.paragraph2',
+        'metodologia.formulas.items.item05.paragraph3',
+      ],
     },
     {
       index: '06',

@@ -338,8 +338,14 @@
         },
         "item02": {
           "label": "Teenage pregnancy:",
-          "formula": "(Live births to mothers aged 10 to 19 ÷ Women aged 10 to 19 in the department) × 1,000",
-          "description": "The number of live births to teenage mothers per 1,000 women aged 10 to 19. It reflects the frequency of live births to teenage mothers relative to the female population aged 10 to 19."
+          "formula1Label": "Girls aged 10 to 14:",
+          "formula1": "(Live births to mothers aged 10 to 14 ÷ Women aged 10 to 14 in the department) × 1,000",
+          "formula2Label": "Adolescents aged 15 to 19:",
+          "formula2": "(Live births to mothers aged 15 to 19 ÷ Women aged 15 to 19 in the department) × 1,000",
+          "formula3Label": "Combined group aged 10 to 19:",
+          "formula3": "((Live births to mothers aged 10 to 14 + aged 15 to 19) ÷ (Women aged 10 to 14 + Women aged 15 to 19)) × 1,000",
+          "description": "The number of live births per 1,000 women in the same age group in the department.",
+          "note1": "The 10-to-19 rate is not the sum or the average of the other two: it is calculated by first adding up the cases and first adding up the populations, and only then dividing."
         },
         "item03": {
           "label": "% of national total:",
@@ -354,7 +360,9 @@
         },
         "item05": {
           "label": "National Ranking:",
-          "description": "Descending order by year and indicator. The relative position of each territorial unit compared to the rest of the country. In the Cases view, rank 1 corresponds to the unit with the most cases. In the Rate view, rank 1 corresponds to the one with the highest rate."
+          "paragraph1": "Descending order by year and indicator. The relative position of each territorial unit compared to the rest of the country. In the Cases view, rank 1 corresponds to the unit with the most cases. In the Rate view, rank 1 corresponds to the one with the highest rate.",
+          "paragraph2": "For teenage pregnancy, the ranking is calculated separately within each age group: the same department can hold different positions in 10-14, in 15-19, and in 10-19.",
+          "paragraph3": "When two or more departments have the same value they share the position, and the next one skips the positions already taken."
         },
         "item06": {
           "label": "Choropleth Map Classification",
