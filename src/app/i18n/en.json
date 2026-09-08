@@ -401,6 +401,14 @@
         "definicionesLima": {
           "label": "Administrative definitions of Lima",
           "description": "On the platform, the Lima category includes Metropolitan Lima and the provinces of the Lima department. The Constitutional Province of Callao is presented independently."
+        },
+        "actualizacionDatos": {
+          "label": "Data updates",
+          "description": "GenderData updates the indicators as official sources publish new information. Currently, the data on child and adolescent mothers is updated through 2025, while the human trafficking, rape, and femicide indicators have information available through 2024."
+        },
+        "poblacionesPequenas": {
+          "label": "Departments with small populations",
+          "description": "In departments with small populations, variations of just a few cases can translate into large changes in the rate - this should be taken into account when interpreting the data."
         }
       }
     }

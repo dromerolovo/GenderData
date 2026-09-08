@@ -401,6 +401,14 @@
         "definicionesLima": {
           "label": "Definiciones administrativas de Lima",
           "description": "En la plataforma, la categoría Lima comprende Lima Metropolitana y las provincias del departamento de Lima. La Provincia Constitucional del Callao se presenta de manera independiente."
+        },
+        "actualizacionDatos": {
+          "label": "Actualización de datos",
+          "description": "GenderData actualiza los indicadores en la medida en que las fuentes oficiales publican nueva información. Actualmente, los datos de madres niñas y adolescentes están actualizados hasta 2025, mientras que los indicadores de trata de personas, violación sexual y feminicidio cuentan con información disponible hasta 2024."
+        },
+        "poblacionesPequenas": {
+          "label": "Departamentos con poblaciones pequeñas",
+          "description": "En departamentos con poblaciones pequeñas, variaciones de pocos casos pueden traducirse en cambios grandes en la tasa - esto debe considerarse al interpretar los datos."
         }
       }
     }
