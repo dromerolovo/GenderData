@@ -91,6 +91,7 @@
         "from30to59": "30-59 years",
         "from60plus": "60+ years",
         "all": "All ages",
+        "allTeenagePregnancy": "10-19 years",
         "until14": "10-14 years",
         "from15to19": "15-19 years",
         "lessThan17": "0-17 years",
@@ -218,7 +219,7 @@
     "ageGroup": {
       "until14": "10–14",
       "from15to19": "15–19",
-      "all": "All"
+      "all": "10–19"
     }
   },
   "metodologia": {

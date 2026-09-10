@@ -275,6 +275,13 @@ export function getOptionLabelKey(filterKey: string, value: string | number): st
   return `filters.${filterKey}.options.${value}`;
 }
 
+export function getAgeGroupOptionLabelKey(topic: TopicKey | '', value: string | number): string {
+  if (topic === 'teenage-pregnancy' && value === 'all') {
+    return 'filters.ageGroup.options.allTeenagePregnancy';
+  }
+  return getOptionLabelKey('ageGroup', value);
+}
+
 export function getMetricGender(
   topic: TopicKey,
   filterState: Record<string, any>

@@ -5,7 +5,7 @@ import { NzIconModule } from 'ng-zorro-antd/icon';
 import { NzSelectModule } from 'ng-zorro-antd/select';
 import { ScatterState } from '../../../services/state/scatter-state/scatter-state';
 import { FilterDescriptor } from '../../../types/FilterTypes';
-import { TOPICS, getAllYears, topicHasYear, getTopicLabel, getEffectiveOptions, getTopicLabelKey, getFilterLabelKey, getOptionLabelKey, TopicKey } from '../../../core/ssot/topics';
+import { TOPICS, getAllYears, topicHasYear, getTopicLabel, getEffectiveOptions, getTopicLabelKey, getFilterLabelKey, getOptionLabelKey, getAgeGroupOptionLabelKey, TopicKey } from '../../../core/ssot/topics';
 import { Option } from '../../../types/FilterTypes';
 import { GenderSwitcher } from '../../common/gender-switcher/gender-switcher';
 import { InformationTooltip } from '../../common/information-tooltip/information-tooltip';
@@ -21,6 +21,7 @@ export class ComparisonSection implements OnInit {
   protected readonly getTopicLabelKey = getTopicLabelKey;
   protected readonly getFilterLabelKey = getFilterLabelKey;
   protected readonly getOptionLabelKey = getOptionLabelKey;
+  protected readonly getAgeGroupOptionLabelKey = getAgeGroupOptionLabelKey;
   private static readonly COLLAPSE_BREAKPOINT = 1400;
   sectionVisible = true;
   sectionVisibleChange = output<boolean>();
