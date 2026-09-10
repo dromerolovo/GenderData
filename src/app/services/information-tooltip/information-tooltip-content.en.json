@@ -20,7 +20,7 @@
   ],
   "indicators": [
     { "key": "human-trafficking", "label": "Human Trafficking", "content": "Human trafficking reports recorded in the State's administrative systems.\nSource: Ministry of the Interior and Ministry of Justice.\nCompiled by: INEI." },
-    { "key": "teenage-pregnancy", "label": "Teenage Pregnancy", "content": "Measures live births to adolescent mothers. Does not include abortions, pregnancy losses, or stillbirths.\n\nNote: The national total shown excludes records without a specified department, since they cannot be assigned territorially. Sharp year-over-year variations in some departments' rates may be influenced by changes in the population source used to calculate them. See methodology.\n\nSource: Ministry of Health – Live Birth Certificate (CNV).\nCompiled by: INEI." },
+    { "key": "teenage-pregnancy", "label": "Teenage Pregnancy", "content": "Live births to mothers aged 10 to 14, 15 to 19, and 10 to 19 as the total. Does not include abortions, pregnancy losses, or stillbirths.\n\nNote: the map and departmental profiles show only the cases that the source assigns to a department. The national total is the one published by INEI and also includes cases without a declared department.\n\nSource: Ministry of Health – Live Birth Certificate (CNV). Compiled by: INEI, 2019-2025 edition. Cut-off: May 22, 2026." },
     { "key": "rape", "label": "Rape", "content": "Rape cases attended at Women's Emergency Centers (CEM).\nSource: Warmi Ñan National Program – MIMP" },
     { "key": "feminicide", "label": "Femicide", "content": "Femicide cases recorded at the department level.\nSource: INEI – Interinstitutional Statistical Committee on Crime (CEIC) \nCompiled by: INEI." }
   ],
