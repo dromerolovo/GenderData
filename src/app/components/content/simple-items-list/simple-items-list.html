@@ -10,7 +10,12 @@
         @if (item.blocks) {
           @for (block of item.blocks; track $index) {
             @if (block.type === 'formula') {
-              <p class="simple-items-list__formula">{{ block.text | transloco }}</p>
+              <div class="simple-items-list__formula-block">
+                @if (block.label) {
+                  <p class="simple-items-list__block-label">{{ block.label | transloco }}</p>
+                }
+                <p class="simple-items-list__formula">{{ block.text | transloco }}</p>
+              </div>
             } @else {
               <p class="simple-items-list__description">{{ block.text | transloco }}</p>
             }

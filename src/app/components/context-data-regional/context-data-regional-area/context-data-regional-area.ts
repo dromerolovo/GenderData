@@ -6,6 +6,7 @@ import { DataState } from '../../../services/state/data-state/data-state';
 import { TOPICS, TopicKey } from '../../../core/ssot/topics';
 import { ContextDataRegionalInsight } from '../context-data-regional-insight/context-data-regional-insight';
 import { GenderSwitcher } from '../../common/gender-switcher/gender-switcher';
+import { AgeGroupDropdown } from '../../common/age-group-dropdown/age-group-dropdown';
 
 type RegionalInsightEntry = { data: ContextDataRegionalInsightType };
 
@@ -14,7 +15,7 @@ const REGIONAL_TOPICS = (Object.keys(TOPICS) as TopicKey[])
 
 @Component({
   selector: 'app-context-data-regional-area',
-  imports: [ContextDataRegionalInsight, GenderSwitcher],
+  imports: [ContextDataRegionalInsight, GenderSwitcher, AgeGroupDropdown],
   templateUrl: './context-data-regional-area.html',
   styleUrl: './context-data-regional-area.scss',
 })
@@ -25,6 +26,7 @@ export class ContextDataRegionalArea {
 
   insights = signal<RegionalInsightEntry[] | null>(null);
   readonly themes = ['purple', 'pink', 'yellow', 'orange'] as const;
+  readonly ageGroupOptions = TOPICS['teenage-pregnancy'].filters.ageGroup.options;
 
   constructor() {
     effect(() => {
@@ -50,6 +52,14 @@ export class ContextDataRegionalArea {
 
     const genderValue = switcherGender === 'hombre' ? 'male' : 'female';
     this.mapState.updateFilterValue(topic, 'gender', genderValue);
+  }
+
+  onAgeGroupChange(topic: RegionalTopicKey, ageGroup: string | number): void {
+    if (!('ageGroup' in TOPICS[topic].filters)) {
+      return;
+    }
+
+    this.mapState.updateFilterValue(topic, 'ageGroup', ageGroup);
   }
 
 }

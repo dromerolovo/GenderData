@@ -14,6 +14,7 @@ export interface SimpleItemsListHighlight {
 export interface SimpleItemsListBlock {
   type: 'paragraph' | 'formula';
   text: string;
+  label?: string;
 }
 
 export interface SimpleItemsListItem {

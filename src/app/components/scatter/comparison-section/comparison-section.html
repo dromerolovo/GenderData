@@ -76,7 +76,7 @@
 									(nzOpenChange)="onFilterOpenChange('A', filter.key, $event)"
 									[ngModel]="filtersA[filter.key]"
 									(ngModelChange)="onFilterChange('A', filter.key, $event)">
-									<nz-option *ngFor="let opt of getEffectiveOptionsFor('A', filter.key)" [nzValue]="opt.value" [nzLabel]="getOptionLabelKey(filter.key, opt.value) | transloco"></nz-option>
+									<nz-option *ngFor="let opt of getEffectiveOptionsFor('A', filter.key)" [nzValue]="opt.value" [nzLabel]="(filter.key === 'ageGroup' ? getAgeGroupOptionLabelKey(selectedTopicA(), opt.value) : getOptionLabelKey(filter.key, opt.value)) | transloco"></nz-option>
 								</nz-select>
 							}
 							<div *ngIf="!last" class="filter-group-divider"></div>
@@ -127,7 +127,7 @@
 									(nzOpenChange)="onFilterOpenChange('B', filter.key, $event)"
 									[ngModel]="filtersB[filter.key]"
 									(ngModelChange)="onFilterChange('B', filter.key, $event)">
-									<nz-option *ngFor="let opt of getEffectiveOptionsFor('B', filter.key)" [nzValue]="opt.value" [nzLabel]="getOptionLabelKey(filter.key, opt.value) | transloco"></nz-option>
+									<nz-option *ngFor="let opt of getEffectiveOptionsFor('B', filter.key)" [nzValue]="opt.value" [nzLabel]="(filter.key === 'ageGroup' ? getAgeGroupOptionLabelKey(selectedTopicB(), opt.value) : getOptionLabelKey(filter.key, opt.value)) | transloco"></nz-option>
 								</nz-select>
 							}
 							<div *ngIf="!last" class="filter-group-divider"></div>

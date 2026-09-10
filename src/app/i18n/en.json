@@ -91,6 +91,7 @@
         "from30to59": "30-59 years",
         "from60plus": "60+ years",
         "all": "All ages",
+        "allTeenagePregnancy": "10-19 years",
         "until14": "10-14 years",
         "from15to19": "15-19 years",
         "lessThan17": "0-17 years",
@@ -214,7 +215,12 @@
     "nationalRankingColon": "National ranking:",
     "percentOfNationalInline": "of national total",
     "vsPeruInline": "vs Peru",
-    "nationalRankingLine": "National Ranking:"
+    "nationalRankingLine": "National Ranking:",
+    "ageGroup": {
+      "until14": "10–14",
+      "from15to19": "15–19",
+      "all": "10–19"
+    }
   },
   "metodologia": {
     "pageTitle": "Methodology",
@@ -291,7 +297,7 @@
     },
     "fuentesDatos": {
       "title": "Data sources",
-      "paragraph": "Placeholder text: here we will list the official data sources used, their update frequency, and their level of territorial disaggregation.",
+      "paragraph": "All GenderData indicators come from official sources of the Peruvian State. The specific source for each indicator and period is detailed below.",
       "items": {
         "feminicidios": {
           "label": "Femicides",
@@ -301,15 +307,16 @@
         },
         "embarazoAdolescente": {
           "label": "Teenage Pregnancy",
-          "entry1Description": "Ministry of Health – Online Live Birth Certificate Registration System (CNV). Prepared by: INEI.",
+          "entry1Description": "Ministry of Health – Online Live Birth Certificate Registration System (CNV). Prepared by: INEI, statistical annex to the report «Perú: Nacidos Vivos en Madres Adolescentes, 2019-2025», Tables No. 16, No. 19, and No. 38. Cut-off date: May 22, 2026.",
           "note1": "Note: This indicator only considers live births. Pregnancies that ended in miscarriage, induced abortion, or stillbirth are not included, so the actual total number of teenage pregnancies is higher than what this indicator shows.",
-          "note2": "In Gender Data, the national total is calculated excluding records without a specified department, since they cannot be assigned to one."
+          "note2": "The map and departmental profiles show only the cases that the source assigns to a department. The national total, by contrast, is the one published by INEI and also includes cases where the mother's department of residence was not declared. These are very few —never more than 0.5% of the year's total— but they exist, which is why the sum of the 25 areas does not add up exactly to 100% of the national total."
         },
         "poblacionReferencia": {
           "label": "Reference Population",
           "paragraph1": "Human trafficking, rape, and femicides: population estimated by the National Institute of Statistics and Informatics (INEI).",
-          "paragraph2": "Teenage pregnancy: The population denominators — women aged 10-14 and 15-19 by department — come from district-level estimates by the Ministry of Health, built from different editions of INEI's demographic bulletins. This can produce year-to-year variations in the population base used for calculation that don't necessarily reflect real demographic change, especially in transition years between editions. For this reason, year-over-year changes in departmental rates should be interpreted with caution.",
-          "paragraph3": "Source: Ministry of Health – General Office of Information Technologies, based on INEI data — 2017 National Census and demographic bulletins."
+          "paragraph2": "Teenage pregnancy: the population denominators — women aged 10-14 and 15-19 by department — come from INEI, Demographic Analysis Bulletin No. 39, departmental tables 3.72 to 3.96, \"Women\" section. It is the population estimated as of June 30 of each year, taken as published, without interpolation. A single edition is used for all seven years, so the differences between years reflect the demographic projection and not a change of source.",
+          "paragraph3": "These projections are anchored to the 2017 National Census. The 2025 National Censuses counted 1,451,623 girls aged 10 to 14 and 1,393,521 adolescents aged 15 to 19, figures higher than those projected by Bulletin No. 39 for that same year. The census provides only the 2025 figure: there is not yet a census population series for 2019-2024. Using the census only for the last year and the projection for the previous ones would mix two different sources and produce a jump in the series that would not correspond to a real change. For this reason, the projection is kept for all seven years. When INEI publishes the post-census projections for the entire series, all seven years will be updated at once.",
+          "paragraph4": "Source: National Institute of Statistics and Informatics – Demographic Analysis Bulletin No. 39."
         }
       }
     },
@@ -332,8 +339,14 @@
         },
         "item02": {
           "label": "Teenage pregnancy:",
-          "formula": "(Live births to mothers aged 10 to 19 ÷ Women aged 10 to 19 in the department) × 1,000",
-          "description": "The number of live births to teenage mothers per 1,000 women aged 10 to 19. It reflects the frequency of live births to teenage mothers relative to the female population aged 10 to 19."
+          "formula1Label": "Girls aged 10 to 14:",
+          "formula1": "(Live births to mothers aged 10 to 14 ÷ Women aged 10 to 14 in the department) × 1,000",
+          "formula2Label": "Adolescents aged 15 to 19:",
+          "formula2": "(Live births to mothers aged 15 to 19 ÷ Women aged 15 to 19 in the department) × 1,000",
+          "formula3Label": "Combined group aged 10 to 19:",
+          "formula3": "((Live births to mothers aged 10 to 14 + aged 15 to 19) ÷ (Women aged 10 to 14 + Women aged 15 to 19)) × 1,000",
+          "description": "The number of live births per 1,000 women in the same age group in the department.",
+          "note1": "The 10-to-19 rate is not the sum or the average of the other two: it is calculated by first adding up the cases and first adding up the populations, and only then dividing."
         },
         "item03": {
           "label": "% of national total:",
@@ -348,7 +361,9 @@
         },
         "item05": {
           "label": "National Ranking:",
-          "description": "Descending order by year and indicator. The relative position of each territorial unit compared to the rest of the country. In the Cases view, rank 1 corresponds to the unit with the most cases. In the Rate view, rank 1 corresponds to the one with the highest rate."
+          "paragraph1": "Descending order by year and indicator. The relative position of each territorial unit compared to the rest of the country. In the Cases view, rank 1 corresponds to the unit with the most cases. In the Rate view, rank 1 corresponds to the one with the highest rate.",
+          "paragraph2": "For teenage pregnancy, the ranking is calculated separately within each age group: the same department can hold different positions in 10-14, in 15-19, and in 10-19.",
+          "paragraph3": "When two or more departments have the same value they share the position, and the next one skips the positions already taken."
         },
         "item06": {
           "label": "Choropleth Map Classification",
@@ -387,6 +402,14 @@
         "definicionesLima": {
           "label": "Administrative definitions of Lima",
           "description": "On the platform, the Lima category includes Metropolitan Lima and the provinces of the Lima department. The Constitutional Province of Callao is presented independently."
+        },
+        "actualizacionDatos": {
+          "label": "Data updates",
+          "description": "GenderData updates the indicators as official sources publish new information. Currently, the data on child and adolescent mothers is updated through 2025, while the human trafficking, rape, and femicide indicators have information available through 2024."
+        },
+        "poblacionesPequenas": {
+          "label": "Departments with small populations",
+          "description": "In departments with small populations, variations of just a few cases can translate into large changes in the rate - this should be taken into account when interpreting the data."
         }
       }
     }

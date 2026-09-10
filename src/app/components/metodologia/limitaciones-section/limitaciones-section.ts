@@ -29,5 +29,15 @@ export class LimitacionesSection {
       label: 'metodologia.limitaciones.items.definicionesLima.label',
       description: 'metodologia.limitaciones.items.definicionesLima.description',
     },
+    {
+      index: '04',
+      label: 'metodologia.limitaciones.items.actualizacionDatos.label',
+      description: 'metodologia.limitaciones.items.actualizacionDatos.description',
+    },
+    {
+      index: '05',
+      label: 'metodologia.limitaciones.items.poblacionesPequenas.label',
+      description: 'metodologia.limitaciones.items.poblacionesPequenas.description',
+    },
   ];
 }

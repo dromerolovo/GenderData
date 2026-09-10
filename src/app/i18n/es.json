@@ -91,6 +91,7 @@
         "from30to59": "30-59 años",
         "from60plus": "60 + años",
         "all": "Todas las edades",
+        "allTeenagePregnancy": "10-19 años",
         "until14": "10-14 años",
         "from15to19": "15-19 años",
         "lessThan17": "0-17 años",
@@ -214,7 +215,12 @@
     "nationalRankingColon": "Ranking nacional:",
     "percentOfNationalInline": "del total nacional",
     "vsPeruInline": "vs Perú",
-    "nationalRankingLine": "Ranking Nacional:"
+    "nationalRankingLine": "Ranking Nacional:",
+    "ageGroup": {
+      "until14": "10–14",
+      "from15to19": "15–19",
+      "all": "10–19"
+    }
   },
   "metodologia": {
     "pageTitle": "Metodología",
@@ -291,7 +297,7 @@
     },
     "fuentesDatos": {
       "title": "Fuentes de datos",
-      "paragraph": "Texto de relleno: aquí listaremos las fuentes oficiales de datos utilizadas, su periodicidad de actualización y su nivel de desagregación territorial.",
+      "paragraph": "Todos los indicadores de GenderData provienen de fuentes oficiales del Estado peruano. A continuación se detalla la fuente específica por indicador y período.",
       "items": {
         "feminicidios": {
           "label": "Feminicidios",
@@ -301,15 +307,16 @@
         },
         "embarazoAdolescente": {
           "label": "Embarazo Adolescente",
-          "entry1Description": "Ministerio de Salud – Sistema de Registro del Certificado del Nacido Vivo en Línea (CNV). Elaboración: INEI.",
+          "entry1Description": "Ministerio de Salud – Sistema de Registro del Certificado del Nacido Vivo en Línea (CNV). Elaboración: INEI, anexo estadístico del informe «Perú: Nacidos Vivos en Madres Adolescentes, 2019-2025», Cuadros N° 16, N° 19 y N° 38. Fecha de corte: 22 de mayo de 2026.",
           "note1": "Nota: Este indicador solo considera nacidos vivos. Los embarazos que terminaron en aborto espontáneo, aborto inducido o muerte fetal no están incluidos, por lo que el número total de embarazos adolescentes es mayor al que muestra este indicador.",
-          "note2": "En Gender Data, el total nacional se calcula excluyendo los registros sin departamento especificado, ya que no es posible asignarlos a un departamento."
+          "note2": "El mapa y las fichas departamentales muestran únicamente los casos que la fuente asigna a un departamento. El total nacional, en cambio, es el que publica el INEI e incluye además los casos en los que no se declaró el departamento de residencia de la madre. Son muy pocos —nunca más del 0,5% del total del año— pero existen, y por eso la suma de los 25 ámbitos no llega exactamente al 100% del total nacional."
         },
         "poblacionReferencia": {
           "label": "Población de Referencia",
           "paragraph1": "Trata de personas, violación sexual y feminicidios: población estimada por el Instituto Nacional de Estadística e Informática (INEI).",
-          "paragraph2": "Embarazo adolescente: Los denominadores poblacionales —mujeres de 10-14 y de 15-19 años por departamento— provienen de estimaciones distritales del Ministerio de Salud, elaboradas a partir de distintas ediciones de los boletines demográficos del INEI. Esto puede generar variaciones interanuales en la población utilizada como base de cálculo que no necesariamente reflejan cambios demográficos reales, especialmente en los años de transición entre una edición y otra. Por ello, se recomienda interpretar con cautela los cambios año a año en las tasas departamentales.",
-          "paragraph3": "Fuente: Ministerio de Salud – Oficina General de Tecnologías de la Información, con base en información del INEI —Censo Nacional 2017 y boletines demográficos."
+          "paragraph2": "Embarazo adolescente: los denominadores poblacionales —mujeres de 10-14 y de 15-19 años por departamento— provienen del INEI, Boletín de Análisis Demográfico N° 39, cuadros departamentales 3.72 a 3.96, sección \"Mujeres\". Es la población estimada al 30 de junio de cada año, tomada tal como se publica, sin interpolar. Se usa una sola edición para los siete años, de modo que las diferencias entre años reflejan la proyección demográfica y no un cambio de fuente.",
+          "paragraph3": "Estas proyecciones están ancladas al Censo Nacional 2017. Los Censos Nacionales 2025 contaron 1 451 623 niñas de 10 a 14 años y 1 393 521 adolescentes de 15 a 19, cifras superiores a las que proyectaba el Boletín N° 39 para ese mismo año. El censo aporta únicamente el dato de 2025: no existe todavía una serie poblacional censal para 2019-2024. Usar el censo solo en el último año y la proyección en los anteriores mezclaría dos fuentes distintas y produciría un salto en la serie que no correspondería a un cambio real. Por eso se mantiene la proyección para los siete años. Cuando el INEI publique las proyecciones post-censales de toda la serie, se actualizarán los siete años a la vez.",
+          "paragraph4": "Fuente: Instituto Nacional de Estadística e Informática – Boletín de Análisis Demográfico N° 39."
         }
       }
     },
@@ -332,8 +339,14 @@
         },
         "item02": {
           "label": "Embarazo adolescente:",
-          "formula": "(Nacidos vivos de madres de 10 a 19 años ÷ Mujeres de 10 a 19 años en el departamento) × 1,000",
-          "description": "El número de nacidos vivos de madres adolescentes por cada 1,000 mujeres de 10 a 19 años. Refleja la frecuencia de nacidos vivos de madres adolescentes en relación con la población femenina de 10 a 19 años."
+          "formula1Label": "Niñas de 10 a 14 años:",
+          "formula1": "(Nacidos vivos de madres de 10 a 14 años ÷ Mujeres de 10 a 14 años en el departamento) × 1 000",
+          "formula2Label": "Adolescentes de 15 a 19 años:",
+          "formula2": "(Nacidos vivos de madres de 15 a 19 años ÷ Mujeres de 15 a 19 años en el departamento) × 1 000",
+          "formula3Label": "Grupo combinado de 10 a 19 años:",
+          "formula3": "((Nacidos vivos de madres de 10 a 14 + de 15 a 19) ÷ (Mujeres de 10 a 14 + Mujeres de 15 a 19)) × 1 000",
+          "description": "El número de nacidos vivos por cada 1 000 mujeres del mismo grupo de edad en el departamento.",
+          "note1": "La tasa de 10 a 19 no es la suma ni el promedio de las otras dos: se calcula sumando primero los casos y sumando primero las poblaciones, y recién ahí dividiendo."
         },
         "item03": {
           "label": "% del total nacional:",
@@ -348,7 +361,9 @@
         },
         "item05": {
           "label": "Ranking Nacional:",
-          "description": "Ordenamiento descendente por año e indicador. La posición relativa de cada unidad territorial frente al resto del país. En la vista Casos, el puesto 1 corresponde a la unidad con más casos. En la vista Tasa, el puesto 1 corresponde a la de mayor tasa."
+          "paragraph1": "Ordenamiento descendente por año e indicador. La posición relativa de cada unidad territorial frente al resto del país. En la vista Casos, el puesto 1 corresponde a la unidad con más casos. En la vista Tasa, el puesto 1 corresponde a la de mayor tasa.",
+          "paragraph2": "En embarazo adolescente el ranking se calcula por separado dentro de cada grupo de edad: un mismo departamento puede ocupar puestos distintos en 10-14, en 15-19 y en 10-19.",
+          "paragraph3": "Cuando dos o más departamentos tienen el mismo valor comparten el puesto, y el siguiente salta las posiciones ocupadas."
         },
         "item06": {
           "label": "Clasificación del mapa choropleth",
@@ -387,6 +402,14 @@
         "definicionesLima": {
           "label": "Definiciones administrativas de Lima",
           "description": "En la plataforma, la categoría Lima comprende Lima Metropolitana y las provincias del departamento de Lima. La Provincia Constitucional del Callao se presenta de manera independiente."
+        },
+        "actualizacionDatos": {
+          "label": "Actualización de datos",
+          "description": "GenderData actualiza los indicadores en la medida en que las fuentes oficiales publican nueva información. Actualmente, los datos de madres niñas y adolescentes están actualizados hasta 2025, mientras que los indicadores de trata de personas, violación sexual y feminicidio cuentan con información disponible hasta 2024."
+        },
+        "poblacionesPequenas": {
+          "label": "Departamentos con poblaciones pequeñas",
+          "description": "En departamentos con poblaciones pequeñas, variaciones de pocos casos pueden traducirse en cambios grandes en la tasa - esto debe considerarse al interpretar los datos."
         }
       }
     }

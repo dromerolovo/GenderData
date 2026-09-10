@@ -72,6 +72,22 @@
   text-wrap: pretty;
 }
 
+.simple-items-list__formula-block {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.simple-items-list__block-label {
+  font-family: $font-family-base;
+  font-size: 15px;
+  line-height: 22px;
+  letter-spacing: 0.2px;
+  font-weight: 600;
+  color: $color-purple-700;
+  margin: 0;
+}
+
 .simple-items-list__formula-note {
   font-family: Georgia, 'Times New Roman', serif;
   font-style: italic;

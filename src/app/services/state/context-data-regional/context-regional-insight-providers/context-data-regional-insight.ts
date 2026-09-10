@@ -8,6 +8,7 @@ export type ContextDataRegionalInsight = {
   values: [number, number, number, number, number];
   years: [number, number, number, number, number];
   selectedGender: 'hombre' | 'mujer';
+  selectedAgeGroup?: string | number;
   modeOnlyWoman: boolean;
   diffPercentage?: number;
   percentageOfTotal?: number;

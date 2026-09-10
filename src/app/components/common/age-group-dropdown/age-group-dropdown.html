@@ -1,0 +1,28 @@
+<div class="age-dropdown" [class.age-dropdown--open]="open()">
+	<button
+		class="age-dropdown__trigger"
+		type="button"
+		[attr.aria-expanded]="open()"
+		aria-haspopup="listbox"
+		(click)="toggle()"
+	>
+		<span class="age-dropdown__value">{{ selectedLabelKey() | transloco }}</span>
+		<span class="age-dropdown__chevron" aria-hidden="true"></span>
+	</button>
+
+	@if (open()) {
+		<ul class="age-dropdown__panel" role="listbox">
+			@for (opt of options(); track opt.value) {
+				<li
+					class="age-dropdown__option"
+					role="option"
+					[attr.aria-selected]="isSelected(opt.value)"
+					[class.age-dropdown__option--selected]="isSelected(opt.value)"
+					(click)="select(opt.value)"
+				>
+					{{ optionLabelKey(opt.value) | transloco }}
+				</li>
+			}
+		</ul>
+	}
+</div>

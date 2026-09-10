@@ -14,7 +14,7 @@ export class DataState {
 
   constructor() {
     if (isPlatformBrowser(this.platformId)) {
-      d3.json('test1.geojson').then(
+      d3.json('data.geojson').then(
         (data: any) => { this.geoDataSignal.set(data ?? null); },
         () => { this.geoDataSignal.set(null); }
       );

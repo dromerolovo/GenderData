@@ -71,6 +71,7 @@ export const TOPICS = {
           { label: '2022', value: 2022 },
           { label: '2023', value: 2023 },
           { label: '2024', value: 2024 },
+          { label: '2025', value: 2025 },
         ],
       },
       metric: {
@@ -79,7 +80,6 @@ export const TOPICS = {
         options: [
           { label: 'Casos', value: 'incidences' },
           { label: 'Tasa, por cada 1,000 hab', value: 'perThousand' },
-          { label: 'Tasa, por cada 100,000 hab', value: 'perHundredThousand' },
         ],
       },
       ageGroup: {
@@ -273,6 +273,13 @@ export function getFilterLabelKey(filterKey: string): string {
 
 export function getOptionLabelKey(filterKey: string, value: string | number): string {
   return `filters.${filterKey}.options.${value}`;
+}
+
+export function getAgeGroupOptionLabelKey(topic: TopicKey | '', value: string | number): string {
+  if (topic === 'teenage-pregnancy' && value === 'all') {
+    return 'filters.ageGroup.options.allTeenagePregnancy';
+  }
+  return getOptionLabelKey('ageGroup', value);
 }
 
 export function getMetricGender(
