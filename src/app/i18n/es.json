@@ -299,6 +299,15 @@
       "title": "Fuentes de datos",
       "paragraph": "Todos los indicadores de GenderData provienen de fuentes oficiales del Estado peruano. A continuación se detalla la fuente específica por indicador y período.",
       "items": {
+        "trataPersonas": {
+          "label": "Trata de Personas",
+          "entry1Description": "Ministerio del Interior - Oficina de Planeamiento y Estadística. Elaboración: INEI.",
+          "entry2Description": "Ministerio de Justicia - Dirección General de Defensa Pública y Acceso a la Justicia - Sistema de Seguimiento de Casos. Elaboración: INEI."
+        },
+        "violacionSexual": {
+          "label": "Violación Sexual",
+          "entry1Description": "Programa Nacional Warmi Ñan (antes AURORA) - Subunidad de Gestión de la Información y del Conocimiento. Elaborado por el Observatorio Nacional de la Violencia contra las Mujeres y los Integrantes del Grupo Familiar. Portal Estadístico Warmi Ñan."
+        },
         "feminicidios": {
           "label": "Feminicidios",
           "entry1Description": "Comité Estadístico Interinstitucional de la Criminalidad (CEIC). PNP, Ministerio Público, INEI y MIMP. Elaboración: INEI.",

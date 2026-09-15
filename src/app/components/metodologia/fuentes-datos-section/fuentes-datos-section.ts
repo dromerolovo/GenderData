@@ -12,6 +12,28 @@ import { SimpleItemsList, SimpleItemsListItem } from '../../content/simple-items
 export class FuentesDatosSection {
   items: SimpleItemsListItem[] = [
     {
+      label: 'metodologia.fuentesDatos.items.trataPersonas.label',
+      entries: [
+        {
+          badge: '2022-2024',
+          description: 'metodologia.fuentesDatos.items.trataPersonas.entry1Description',
+        },
+        {
+          badge: '2019-2021',
+          description: 'metodologia.fuentesDatos.items.trataPersonas.entry2Description',
+        },
+      ],
+    },
+    {
+      label: 'metodologia.fuentesDatos.items.violacionSexual.label',
+      entries: [
+        {
+          badge: '2019-2024',
+          description: 'metodologia.fuentesDatos.items.violacionSexual.entry1Description',
+        },
+      ],
+    },
+    {
       label: 'metodologia.fuentesDatos.items.feminicidios.label',
       entries: [
         {

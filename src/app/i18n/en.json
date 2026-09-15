@@ -299,6 +299,15 @@
       "title": "Data sources",
       "paragraph": "All GenderData indicators come from official sources of the Peruvian State. The specific source for each indicator and period is detailed below.",
       "items": {
+        "trataPersonas": {
+          "label": "Human Trafficking",
+          "entry1Description": "Ministry of the Interior - Office of Planning and Statistics. Prepared by: INEI.",
+          "entry2Description": "Ministry of Justice - General Directorate of Public Defense and Access to Justice - Case Tracking System. Prepared by: INEI."
+        },
+        "violacionSexual": {
+          "label": "Sexual Assault",
+          "entry1Description": "National Program Warmi Ñan (formerly AURORA) - Information and Knowledge Management Subunit. Prepared by the National Observatory on Violence against Women and Family Members. Warmi Ñan Statistical Portal."
+        },
         "feminicidios": {
           "label": "Femicides",
           "entry1Description": "Interinstitutional Statistical Committee on Crime (CEIC). PNP, Public Prosecutor's Office, INEI, and MIMP. Prepared by: INEI.",
