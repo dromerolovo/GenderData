@@ -22,22 +22,22 @@
   },
   {
     "primaryMetric": "6/day",
-    "description": "6 girls under 15 give birth every day in Peru: 2,056 in 2024. Only includes pregnancies that resulted in a live birth.",
-    "source": "MINSA – Live Birth Certificate (CNV) 2024",
+    "description": "Every day, 6 girls under 15 give birth in Peru. Between 2019 and 2025 there were 16,274. The figure only includes pregnancies that resulted in a live birth.",
+    "source": "INEI – CNV, 2019–2025",
     "topic": "teenage-pregnancy",
     "variant": 1
   },
   {
-    "primaryMetric": "2,056",
-    "description": "In 2024, the highest figure in the series was recorded: 2,056 live births to mothers aged 10 to 14. Among them, 12 girls were 11 years old and 63 were 12.",
-    "source": "MINSA – CNV, 2019 – 2024",
+    "primaryMetric": "3X",
+    "description": "Growing up in a rural area marks a gap of more than 3 times: in 2025 there were 82 births per 1,000 rural adolescents, compared to 23 in urban areas.",
+    "source": "INEI – ENDES 2025",
     "topic": "teenage-pregnancy",
     "variant": 3
   },
   {
-    "primaryMetric": "81",
-    "description": "In 2024, Ucayali and Loreto recorded 81 live births per 1,000 adolescents aged 15 to 19. Both have held the country's highest rates since 2019.",
-    "source": "MINSA – CNV, 2019 – 2024",
+    "primaryMetric": "7 years",
+    "description": "Ucayali has recorded the highest birth rate among girls aged 10 to 14 in all seven years of the series. Among adolescents aged 15 to 19, the rate has remained at the same level as in 2019, while it declined nationally.",
+    "source": "INEI – CNV, 2019–2025",
     "topic": "teenage-pregnancy",
     "variant": 2
   },
