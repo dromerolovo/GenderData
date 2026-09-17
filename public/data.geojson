@@ -2419,14 +2419,14 @@
                 "until17": 2,
                 "from18to29": 0,
                 "from30to59": 1,
-                "from60plus": 1,
-                "all": 4
+                "from60plus": 0,
+                "all": 3
               },
               "perHundredThousand": {
-                "all": 1.81
+                "all": 1.36
               }
             },
-            "total": 5
+            "total": 4
           },
           "2022": {
             "female": {
@@ -3662,14 +3662,14 @@
                 "until17": 1,
                 "from18to29": 2,
                 "from30to59": 2,
-                "from60plus": 2,
-                "all": 7
+                "from60plus": 0,
+                "all": 5
               },
               "perHundredThousand": {
-                "all": 0.93
+                "all": 0.67
               }
             },
-            "total": 21
+            "total": 19
           },
           "2022": {
             "female": {
@@ -12584,8 +12584,8 @@
             },
             "male": {
               "incidences": {
-                "until17": 0,
-                "from18to29": 1,
+                "until17": 1,
+                "from18to29": 0,
                 "from30to59": 0,
                 "from60plus": 0,
                 "all": 1
@@ -19548,14 +19548,14 @@
           "2022": {
             "female": {
               "incidences": {
-                "until17": 9,
-                "from18to29": 3,
+                "until17": 0,
+                "from18to29": 0,
                 "from30to59": 0,
                 "from60plus": 0,
-                "all": 12
+                "all": 0
               },
               "perHundredThousand": {
-                "all": 13.05
+                "all": 0
               }
             },
             "male": {
@@ -19570,7 +19570,7 @@
                 "all": 0
               }
             },
-            "total": 12
+            "total": 0
           },
           "2023": {
             "female": {
