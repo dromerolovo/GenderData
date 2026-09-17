@@ -18,7 +18,8 @@
     "women": "women",
     "men": "men",
     "previous": "Previous",
-    "next": "Next"
+    "next": "Next",
+    "source": "Source:"
   },
   "map": {
     "tooltip": {

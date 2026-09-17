@@ -48,6 +48,16 @@ export class FuentesDatosSection {
       notes: [
         'metodologia.fuentesDatos.items.feminicidios.note1',
       ],
+      links: [
+        {
+          label: 'Perú: Feminicidio y Violencia contra la Mujer, 2015 - 2024',
+          href: 'https://drive.google.com/file/d/1yxvuolB8cL-GA0eWtc1XQWePzn2S41Pc/view?usp=drive_link',
+        },
+        {
+          label: 'Anexo',
+          href: 'https://docs.google.com/spreadsheets/d/1fO63yXyvdNX5T0v_0Vrp0TN9QkJDuebe/edit?usp=drive_link&ouid=102722313625221554441&rtpof=true&sd=true',
+        },
+      ],
     },
     {
       label: 'metodologia.fuentesDatos.items.embarazoAdolescente.label',
