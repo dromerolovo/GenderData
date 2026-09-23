@@ -172,8 +172,8 @@
       "emailPlaceholder": "Enter your e-mail",
       "submit": "Subscribe",
       "submitting": "Subscribing...",
-      "legalPrefix": "By subscribing, you agree to our",
-      "privacyPolicy": "Privacy Policy"
+      "consent": "I agree to receive the GenderData newsletter.",
+      "dataPrivacy": "Data use and privacy"
     },
     "footer": {
       "blurb": "We make gender inequality visible with data to transform it.",
@@ -185,8 +185,7 @@
       "aboutUs": "About Us",
       "methodology": "Methodology",
       "genderInequality": "Gender Inequality",
-      "terms": "Terms and Conditions",
-      "privacy": "Privacy Policy",
+      "dataPrivacy": "Data use and privacy",
       "contactHeading": "Contact Us",
       "emailLabel": "Email",
       "followUs": "Follow us:",

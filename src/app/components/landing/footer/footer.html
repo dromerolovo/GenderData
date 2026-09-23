@@ -25,8 +25,7 @@
         <li><a href="#">{{ 'home.footer.aboutUs' | transloco }}</a></li>
         <li><a href="#">{{ 'home.footer.methodology' | transloco }}</a></li>
         <li><a href="#">{{ 'home.footer.genderInequality' | transloco }}</a></li>
-        <li><a href="#">{{ 'home.footer.terms' | transloco }}</a></li>
-        <li><a href="#">{{ 'home.footer.privacy' | transloco }}</a></li>
+        <li><a href="#" (click)="dataPrivacy.open($event)">{{ 'home.footer.dataPrivacy' | transloco }}</a></li>
       </ul>
     </div>
 
@@ -54,3 +53,6 @@
     <span>{{ 'home.footer.copyright' | transloco }}</span>
   </div>
 </footer>
+
+<!-- kept outside .foot: `.foot > *` would trap the overlay in a z-index:1 stacking context -->
+<app-data-privacy-modal #dataPrivacy />

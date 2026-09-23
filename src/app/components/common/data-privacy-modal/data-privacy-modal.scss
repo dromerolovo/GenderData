@@ -1,0 +1,212 @@
+@use '../../../../styles/tokens/colors' as *;
+@use '../../../../styles/tokens/typography' as *;
+
+// The overlay is fixed to the viewport, so the host must never open a stacking
+// context of its own — otherwise a host-targeting rule in a parent component
+// (e.g. `.foot > *`) would trap the backdrop beneath the app chrome.
+:host {
+  position: static !important;
+  z-index: auto !important;
+}
+
+.dp-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(28, 2, 49, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+  font-family: $font-family-base;
+  animation: dp-fade 0.16s ease-out;
+}
+
+.dp-modal {
+  background: $color-light-background;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 760px;
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 24px 64px rgba(28, 2, 49, 0.28);
+  animation: dp-rise 0.2s ease-out;
+}
+
+.dp-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 28px 32px 20px;
+  border-bottom: 1px solid $color-purple-100;
+  background: linear-gradient(135deg, $color-orange-secondary-50 0%, $color-purple-50 100%);
+  flex-shrink: 0;
+}
+
+.dp-head h2 {
+  font-size: $font-heading-small;
+  line-height: 32px;
+  font-weight: $font-weight-regular;
+  color: $text-headings;
+  margin: 0;
+}
+
+.dp-head .dp-updated {
+  display: block;
+  margin-top: 6px;
+  font-size: $font-body-small;
+  color: rgba(0, 0, 0, 0.55);
+}
+
+.dp-close {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.7);
+  color: $color-purple-700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.12s, color 0.12s;
+}
+
+.dp-close svg {
+  width: 20px;
+  height: 20px;
+}
+
+.dp-close:hover {
+  background: $color-purple-100;
+  color: $color-purple-900;
+}
+
+.dp-body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 24px 32px 32px;
+  color: $text-color;
+  font-size: $font-body-regular;
+  line-height: 25px;
+}
+
+.dp-body:focus-visible {
+  outline: 2px solid $color-purple-300;
+  outline-offset: -2px;
+}
+
+.dp-section {
+  margin-top: 28px;
+}
+
+.dp-section h3 {
+  font-size: $font-heading-xsmall;
+  line-height: 24px;
+  font-weight: $font-weight-medium;
+  color: $color-purple-700;
+  margin: 0 0 10px;
+}
+
+// The document is injected with [innerHTML], so its nodes carry no component
+// scoping attribute — these rules have to pierce encapsulation to reach them.
+.dp-rich ::ng-deep {
+  :first-child {
+    margin-top: 0;
+  }
+
+  :last-child {
+    margin-bottom: 0;
+  }
+
+  p {
+    margin: 0 0 12px;
+  }
+
+  strong {
+    font-weight: $font-weight-medium;
+    color: $text-headings;
+  }
+
+  a {
+    color: $color-purple-600;
+    text-decoration: underline;
+  }
+
+  a:hover {
+    color: $color-purple-500;
+  }
+
+  ul {
+    margin: 0 0 12px;
+    padding-left: 20px;
+  }
+
+  li {
+    margin-bottom: 6px;
+  }
+
+  blockquote {
+    margin: 0 0 12px;
+    padding: 10px 16px;
+    border-left: 3px solid $color-purple-200;
+    background: $color-purple-50;
+    border-radius: 0 8px 8px 0;
+    font-style: italic;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0 0 16px;
+    font-size: $font-body-small;
+  }
+
+  th,
+  td {
+    border: 1px solid $color-purple-100;
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th {
+    background: $color-purple-50;
+    font-weight: $font-weight-medium;
+    color: $text-headings;
+  }
+}
+
+@keyframes dp-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes dp-rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 720px) {
+  .dp-backdrop {
+    padding: 0;
+  }
+
+  .dp-modal {
+    border-radius: 0;
+    max-width: none;
+    height: 100%;
+  }
+
+  .dp-head {
+    padding: 20px 20px 16px;
+  }
+
+  .dp-body {
+    padding: 20px 20px 28px;
+  }
+}

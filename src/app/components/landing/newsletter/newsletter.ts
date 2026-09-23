@@ -6,12 +6,13 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { NzMessageService } from 'ng-zorro-antd/message';
 import { NewsletterService } from '../../../services/newsletter/newsletter.service';
+import { DataPrivacyModal } from '../../common/data-privacy-modal/data-privacy-modal';
 
 gsap.registerPlugin(ScrollTrigger);
 
 @Component({
   selector: 'app-newsletter',
-  imports: [FormsModule, TranslocoPipe],
+  imports: [FormsModule, TranslocoPipe, DataPrivacyModal],
   templateUrl: './newsletter.html',
   styleUrl: './newsletter.scss',
 })

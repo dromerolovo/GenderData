@@ -172,8 +172,8 @@
       "emailPlaceholder": "Ingresa tu e-mail",
       "submit": "Suscribir",
       "submitting": "Suscribiendo...",
-      "legalPrefix": "Al suscribirte, aceptas nuestra",
-      "privacyPolicy": "Política de Privacidad"
+      "consent": "Acepto recibir el newsletter de GenderData.",
+      "dataPrivacy": "Uso de datos y privacidad"
     },
     "footer": {
       "blurb": "Visibilizamos la desigualdad de género con datos para transformarla.",
@@ -185,8 +185,7 @@
       "aboutUs": "Quiénes Somos",
       "methodology": "Metodología",
       "genderInequality": "Desigualdad de Género",
-      "terms": "Términos y Condiciones",
-      "privacy": "Políticas de Privacidad",
+      "dataPrivacy": "Uso de datos y privacidad",
       "contactHeading": "Contáctanos",
       "emailLabel": "Correo electrónico",
       "followUs": "Síguenos en:",
