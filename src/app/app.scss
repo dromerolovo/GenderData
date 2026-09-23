@@ -1,6 +1,7 @@
 
 @use '../styles/tokens/colors.scss' as *;
 @use '../styles/tokens/typography.scss' as *;
+@use '../styles/mixins/scrollbar' as *;
 
 :host {
   display: flex;
@@ -195,6 +196,10 @@ nz-content {
   margin: 0;
   background: $color-purple-50;
   overflow: hidden;
+
+  // Scroller for the full-bleed routes (home, metodología, quiénes somos,
+  // desigualdad de género) — see isFullBleedRoute() in app.ts.
+  @include themed-scrollbar;
 }
 
 .inner-content {

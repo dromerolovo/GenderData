@@ -1,0 +1,46 @@
+@use '../tokens/colors' as *;
+
+/// The app's themed scrollbar: a rounded purple thumb on a tinted track, with
+/// the platform stepper buttons removed. Apply to any element that scrolls.
+@mixin themed-scrollbar(
+  $width: 10px,
+  $track: $color-purple-50,
+  $thumb: $color-purple-300,
+  $thumb-hover: $color-purple-600,
+  $inset: 2px
+) {
+  &::-webkit-scrollbar {
+    width: $width;
+  }
+
+  &::-webkit-scrollbar-button {
+    display: none;
+    height: 0;
+    width: 0;
+  }
+
+  &::-webkit-scrollbar-button:single-button,
+  &::-webkit-scrollbar-button:vertical:decrement,
+  &::-webkit-scrollbar-button:vertical:increment,
+  &::-webkit-scrollbar-button:horizontal:decrement,
+  &::-webkit-scrollbar-button:horizontal:increment {
+    display: none;
+    height: 0;
+    width: 0;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: $track;
+    border-radius: 999px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: $thumb;
+    border-radius: 999px;
+    border: $inset solid $track;
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    background: $thumb-hover;
+  }
+}

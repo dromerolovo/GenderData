@@ -1,5 +1,6 @@
 @use '../../../../styles/tokens/colors' as *;
 @use '../../../../styles/tokens/typography' as *;
+@use '../../../../styles/mixins/scrollbar' as *;
 
 // The overlay is fixed to the viewport, so the host must never open a stacking
 // context of its own — otherwise a host-targeting rule in a parent component
@@ -100,40 +101,8 @@
   outline-offset: -2px;
 }
 
-// Same scrollbar treatment as the other scrolling panels (see .comparison-scroll).
-.dp-body::-webkit-scrollbar {
-  width: 10px;
-}
-
-.dp-body::-webkit-scrollbar-button {
-  display: none;
-  height: 0;
-  width: 0;
-}
-
-.dp-body::-webkit-scrollbar-button:single-button,
-.dp-body::-webkit-scrollbar-button:vertical:decrement,
-.dp-body::-webkit-scrollbar-button:vertical:increment,
-.dp-body::-webkit-scrollbar-button:horizontal:decrement,
-.dp-body::-webkit-scrollbar-button:horizontal:increment {
-  display: none;
-  height: 0;
-  width: 0;
-}
-
-.dp-body::-webkit-scrollbar-track {
-  background: $color-purple-50;
-  border-radius: 999px;
-}
-
-.dp-body::-webkit-scrollbar-thumb {
-  background: $color-purple-300;
-  border-radius: 999px;
-  border: 2px solid $color-purple-50;
-}
-
-.dp-body::-webkit-scrollbar-thumb:hover {
-  background: $color-purple-600;
+.dp-body {
+  @include themed-scrollbar;
 }
 
 .dp-section {
