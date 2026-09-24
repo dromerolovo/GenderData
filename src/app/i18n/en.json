@@ -13,8 +13,8 @@
     "joinUs": "Join Us"
   },
   "common": {
-    "peru": "Peru",
-    "inhabitants": "inhabitants",
+    "peru": "Perú",
+    "inhabitants": "people",
     "women": "women",
     "men": "men",
     "previous": "Previous",
@@ -26,6 +26,7 @@
       "rate": "Rate",
       "nationalRate": "National Rate",
       "cases": "Cases",
+      "casesInline": "cases",
       "average": "Average",
       "hint": "Double-click to drill down into the department"
     },
@@ -76,12 +77,12 @@
       "label": "Metric",
       "options": {
         "incidences": "Cases",
-        "perHundredThousand": "Per 100,000 inhabitants",
-        "perHundredThousandFemale": "Per 100,000 women",
-        "perHundredThousandMale": "Per 100,000 men",
-        "perThousand": "Per 1,000 inhabitants",
-        "perThousandFemale": "Per 1,000 women",
-        "perThousandMale": "Per 1,000 men"
+        "perHundredThousand": "Rate per 100,000 people",
+        "perHundredThousandFemale": "Rate per 100,000 women",
+        "perHundredThousandMale": "Rate per 100,000 men",
+        "perThousand": "Rate per 1,000 people",
+        "perThousandFemale": "Rate per 1,000 women",
+        "perThousandMale": "Rate per 1,000 men"
       }
     },
     "ageGroup": {
@@ -203,12 +204,12 @@
   "contextData": {
     "contextPrefix": "Context",
     "source": "Source",
-    "selectIndicator": "To see contexts select an indicator"
+    "selectIndicator": "Select an indicator to see its context"
   },
   "regionalInsight": {
-    "ratePerThousand": "Rate per 1,000 inhabitants",
-    "ratePerHundredThousand": "Rate per 100,000 inhabitants",
-    "ratePer100kOr1k": "Per 100,000/1,000 inhabitants",
+    "ratePerThousand": "Rate per 1,000 people",
+    "ratePerHundredThousand": "Rate per 100,000 people",
+    "ratePer100kOr1k": "Rate per 100,000/1,000 people",
     "vsPeru": "Versus Peru",
     "percentOfNational": "% of national total",
     "nationalRanking": "National ranking",
@@ -226,7 +227,7 @@
     "pageTitle": "Methodology",
     "pageDescription": "Learn how the data presented on this platform is collected and processed",
     "hero": {
-      "title": "Gender Data Methodology",
+      "title": "GenderData Methodology",
       "subtitle": "How we collect, process, and visualize Peru's gender data. Full transparency about our sources and formulas."
     },
     "nav": {
@@ -265,7 +266,7 @@
         },
         "fuentesOficiales": {
           "label": "Official Sources",
-          "description": "INEI, MIMP, MINSA, PNP, MP, Programa Nacional Warmi Ñan."
+          "description": "INEI, MIMP, MINSA, PNP, MP, Warmi Ñan National Program."
         },
         "genderData": {
           "label": "Gender Data",
@@ -305,8 +306,8 @@
           "entry2Description": "Ministry of Justice - General Directorate of Public Defense and Access to Justice - Case Tracking System. Prepared by: INEI."
         },
         "violacionSexual": {
-          "label": "Sexual Assault",
-          "entry1Description": "National Program Warmi Ñan (formerly AURORA) - Information and Knowledge Management Subunit. Prepared by the National Observatory on Violence against Women and Family Members. Warmi Ñan Statistical Portal."
+          "label": "Rape",
+          "entry1Description": "Warmi Ñan National Program (formerly AURORA) - Information and Knowledge Management Subunit. Prepared by the National Observatory on Violence against Women and Family Members. Warmi Ñan Statistical Portal."
         },
         "feminicidios": {
           "label": "Femicides",
@@ -338,13 +339,13 @@
       },
       "statTasa": {
         "metric": "Rate",
-        "description": "Rate per 100,000 / 1,000 inhabitants: Adjusts cases to population size to allow fairer comparisons between departments with different numbers of inhabitants."
+        "description": "Rate per 100,000 / 1,000 people: Adjusts cases to population size to allow fairer comparisons between departments with different population sizes."
       },
       "items": {
         "item01": {
           "label": "Human trafficking · Rape · Femicides:",
           "formula": "(Cases in the department ÷ Population of the department) × 100,000",
-          "description": "The number of cases per 100,000 inhabitants. It allows comparison between departments with different population sizes. Without this normalization, Lima would always show higher absolute figures, hiding critical realities in smaller regions."
+          "description": "The number of cases per 100,000 people. It allows comparison between departments with different population sizes. Without this normalization, Lima would always show higher absolute figures, hiding critical realities in smaller regions."
         },
         "item02": {
           "label": "Teenage pregnancy:",
@@ -402,7 +403,7 @@
         "cambiosFuentes": {
           "label": "Changes in sources over time",
           "paragraph1": "Some indicators — such as Human trafficking and Femicides — have different sources depending on the period, which can introduce methodological variations between years. These discontinuities are documented for each indicator and should be taken into account when interpreting historical trends.",
-          "paragraph2": "The Programa Nacional Aurora changed its name to Programa Nacional Warmi Ñan in May 2025. As a result, data prior to that date was produced under the name Programa Nacional Aurora, even though the platform displays the program's current name."
+          "paragraph2": "The Aurora National Program changed its name to the Warmi Ñan National Program in May 2025. As a result, data prior to that date was produced under the name Aurora National Program, even though the platform displays the program's current name."
         },
         "subregistro": {
           "label": "Underreporting",
@@ -434,12 +435,11 @@
     },
     "purpose": {
       "tag": "Purpose",
-      "heading": "Why was Gender Data born?",
-      "paragraph1": "From a question we couldn't ignore: why, if the data exists, isn't anyone acting on it?",
-      "paragraph2": "Women grow up learning to protect themselves: not walking alone at night, sharing the taxi's license plate, thinking twice before going out. These aren't tips, they're warnings built on the real stories of women across Latin America.",
-      "paragraph3": "For years we accepted it as normal, until it stopped being so. Gender inequality isn't experienced the same way by everyone. It intensifies for indigenous, Afro-descendant, and rural women, LGBTIQ+ people, girls, and adolescents.",
-      "paragraph4": "The data exists, but it isn't cross-referenced, analyzed, or communicated in a way that lets us understand the scale of the problem or act on it.",
-      "paragraph5": "Gender Data was born to close that gap."
+      "heading": "Why was GenderData born?",
+      "paragraph1": "From a question I couldn't ignore: why, if the data exists, is no one acting on it?",
+      "paragraph2": "We women grow up learning to protect ourselves: not walking alone at night, sharing the taxi's license plate, thinking twice before going out alone. These aren't tips, they're warnings built on the real stories of women in my family and in my country.",
+      "paragraph3": "For years I accepted these experiences as normal. But I began to wonder why so many of us shared the same fears, and whether what seemed ordinary was in fact part of a much larger problem. I looked for answers in the official data and found scattered information, hard to compare and full of gaps that made it impossible to understand the problem in all its complexity.",
+      "paragraph4": "GenderData was born to close that gap."
     },
     "mission": {
       "tag": "Mission",
@@ -480,7 +480,7 @@
     "donation": {
       "tag": "Join Us",
       "heading": "Support us with your donation",
-      "paragraph": "We know these numbers can be heartbreaking, but that's exactly why we must make them visible. Join us and help this information reach more people and turn into action against gender inequalities. No data, no evidence. No evidence, no change."
+      "paragraph": "We know these numbers can be heartbreaking, but that's exactly why we must make them visible. Join us and help this information reach more people and turn into action against gender inequalities. Without data, there is no evidence. Without evidence, there is no change."
     }
   },
   "genderInequality": {
@@ -546,6 +546,7 @@
     "closeAria": "Close",
     "yearRowLabel": "Year:",
     "nationalRateLabel": "National rate:",
-    "casesUnit": "cases"
+    "casesUnit": "cases",
+      "bothIndicatorsRequired": "Both indicators must be selected"
   }
 }

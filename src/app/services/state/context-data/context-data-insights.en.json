@@ -43,21 +43,21 @@
   },
   {
     "primaryMetric": "95%",
-    "description": "Between 2020 and 2024, 95% of sexual assault victims treated were women.",
+    "description": "Between 2020 and 2024, 95% of rape victims treated were women.",
     "source": "MIMP – AURORA, 2020 – 2024",
     "topic": "rape",
     "variant": 1
   },
   {
     "primaryMetric": "64%",
-    "description": "In 2024, 64% of female sexual assault victims treated were minors.",
+    "description": "In 2024, 64% of female rape victims treated were minors.",
     "source": "MIMP – AURORA 2024",
     "topic": "rape",
     "variant": 3
   },
   {
     "primaryMetric": "12,924",
-    "description": "In 2024, sexual assault cases treated reached their highest level since 2019: 12,924.",
+    "description": "In 2024, rape cases treated reached their highest level since 2019: 12,924.",
     "source": "MIMP – AURORA, 2019 – 2024",
     "topic": "rape",
     "variant": 2
@@ -70,16 +70,16 @@
     "variant": 1
   },
   {
-    "primaryMetric": "2.4 days",
-    "description": "In 2024, a woman was a victim of femicide every 2.4 days in Peru. That year, 53.9% of cases occurred in the victim's home.",
-    "source": "CEIC – INEI 2024",
+    "primaryMetric": "52 hrs",
+    "description": "In 2024, a woman was a victim of femicide every 52 hours in Peru. That year, 53.9% of cases occurred in the victim's home.",
+    "source": "CEIC – INEI, 2015 – 2024",
     "topic": "feminicide",
     "variant": 3
   },
   {
     "primaryMetric": "5.8",
     "description": "Lima recorded the most femicides in 2024 (41 cases), but Madre de Dios had the highest rate: 5.8 per 100,000 women.",
-    "source": "CEIC – INEI 2024",
+    "source": "CEIC – INEI, 2015 – 2024",
     "topic": "feminicide",
     "variant": 2
   }

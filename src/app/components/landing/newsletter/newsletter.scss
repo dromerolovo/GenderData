@@ -127,6 +127,7 @@
 }
 
 .newsletter .legal .check {
+  position: relative;
   width: 16px;
   height: 16px;
   border-radius: 4px;
@@ -138,6 +139,26 @@
   background: #fff;
   flex-shrink: 0;
   transition: background 0.12s;
+}
+
+// The real checkbox carries the semantics and keyboard behaviour; it is hidden
+// visually but stays in the tab order, so it must not use display/visibility.
+.newsletter .legal .check-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.newsletter .legal .check:focus-within {
+  outline: 2px solid $color-purple-500;
+  outline-offset: 2px;
 }
 
 .newsletter .legal .check.on {
