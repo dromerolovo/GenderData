@@ -158,3 +158,18 @@
     grid-template-columns: 1fr;
   }
 }
+
+// Four social icons no longer fit beside the copyright on a phone, so let the
+// bottom row stack and the icons wrap instead of being clipped by .foot.
+@media (max-width: 640px) {
+  .foot-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .foot-social {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+}

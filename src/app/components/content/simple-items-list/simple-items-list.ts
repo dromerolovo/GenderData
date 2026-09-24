@@ -11,6 +11,11 @@ export interface SimpleItemsListHighlight {
   text: string;
 }
 
+export interface SimpleItemsListLink {
+  label: string;
+  href: string;
+}
+
 export interface SimpleItemsListBlock {
   type: 'paragraph' | 'formula';
   text: string;
@@ -28,6 +33,7 @@ export interface SimpleItemsListItem {
   paragraphs?: string[];
   highlights?: SimpleItemsListHighlight[];
   blocks?: SimpleItemsListBlock[];
+  links?: SimpleItemsListLink[];
 }
 
 @Component({

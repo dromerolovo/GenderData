@@ -8,7 +8,7 @@
     "methodology": "Metodología"
   },
   "header": {
-    "aboutUs": "Quienes Somos",
+    "aboutUs": "Quiénes Somos",
     "genderInequality": "Desigualdad de Género",
     "joinUs": "Únete"
   },
@@ -18,13 +18,15 @@
     "women": "mujeres",
     "men": "hombres",
     "previous": "Anterior",
-    "next": "Siguiente"
+    "next": "Siguiente",
+    "source": "Fuente:"
   },
   "map": {
     "tooltip": {
       "rate": "Tasa",
       "nationalRate": "Tasa Nacional",
       "cases": "Casos",
+      "casesInline": "casos",
       "average": "Promedio",
       "hint": "Haz doble-click para profundizar en el departamento"
     },
@@ -78,7 +80,7 @@
         "perHundredThousand": "Tasa, por cada 100,000 hab",
         "perHundredThousandFemale": "Tasa, por cada 100,000 mujeres",
         "perHundredThousandMale": "Tasa, por cada 100,000 hombres",
-        "perThousand": "Tasa, Por cada 1,000 hab",
+        "perThousand": "Tasa, por cada 1,000 hab",
         "perThousandFemale": "Tasa, por cada 1,000 mujeres",
         "perThousandMale": "Tasa, por cada 1,000 hombres"
       }
@@ -111,7 +113,7 @@
       "titleLine2Html": "es <em>estructural.</em>",
       "ledeLine1": "Sin datos, no hay evidencia.",
       "ledeLine2": "Sin evidencia, no hay cambio.",
-      "body1": "El Gender Data Outlook 2024, elaborado por PARIS21 y ONU Mujeres, muestra que los países evaluados están apenas a mitad de camino en su capacidad para producir y hacer accesibles datos de género. Perú no forma parte de los 83 países incluidos.",
+      "body1": "El GenderData Outlook 2024, elaborado por PARIS21 y ONU Mujeres, muestra que los países evaluados están apenas a mitad de camino en su capacidad para producir y hacer accesibles datos de género. Perú no forma parte de los 83 países incluidos.",
       "body2": "GenderData nace para reunir información dispersa y convertirla en evidencia clara, comparable y útil para comprender la desigualdad de género en el Perú y generar cambios."
     },
     "fuentes": {
@@ -153,7 +155,7 @@
       },
       "card3": {
         "title": "Difusión",
-        "desc": "Pondremos al servicio de organizaciones, activistas, periodistas y tomadoras de decisión que impulsan cambios hacia la igualdad de género."
+        "desc": "Pondremos la plataforma al servicio de organizaciones, activistas, periodistas y tomadoras de decisión que impulsan cambios hacia la igualdad de género."
       }
     },
     "unete": {
@@ -171,31 +173,30 @@
       "emailPlaceholder": "Ingresa tu e-mail",
       "submit": "Suscribir",
       "submitting": "Suscribiendo...",
-      "legalPrefix": "Al suscribirte, aceptas nuestra",
-      "privacyPolicy": "Política de Privacidad"
+      "consent": "Acepto recibir el newsletter de GenderData.",
+      "dataPrivacy": "Uso de datos y privacidad"
     },
     "footer": {
       "blurb": "Visibilizamos la desigualdad de género con datos para transformarla.",
       "exploreHeading": "Explora",
       "exploreIndicators": "Indicadores",
-      "exploreRegionalProfile": "Perfil Regional",
-      "exploreComparison": "Comparativo",
+      "exploreRegionalProfile": "Perfil Departamental",
+      "exploreComparison": "Comparación",
       "learnMoreHeading": "Conoce más",
       "aboutUs": "Quiénes Somos",
       "methodology": "Metodología",
       "genderInequality": "Desigualdad de Género",
-      "terms": "Términos y Condiciones",
-      "privacy": "Políticas de Privacidad",
+      "dataPrivacy": "Uso de datos y privacidad",
       "contactHeading": "Contáctanos",
       "emailLabel": "Correo electrónico",
       "followUs": "Síguenos en:",
-      "copyright": "©2026 Fundación Gender Data. Todos los derechos reservados"
+      "copyright": "©2026 Fundación GenderData. Todos los derechos reservados"
     }
   },
   "departmentDetail": {
     "title": "Perfil Departamental",
     "subtitle": "Visualiza los principales indicadores en simultáneo.",
-    "selectDepartment": "Seleccione un departamento",
+    "selectDepartment": "Selecciona un departamento",
     "departmentLabel": "Departamento",
     "selectDepartmentPlaceholder": "Selecciona un departamento",
     "indicatorsSuffix": "Indicadores"
@@ -226,7 +227,7 @@
     "pageTitle": "Metodología",
     "pageDescription": "Conoce cómo se recopilan y procesan los datos presentados en esta plataforma",
     "hero": {
-      "title": "Metodología Gender Data",
+      "title": "Metodología GenderData",
       "subtitle": "Cómo recopilamos, procesamos y visualizamos los datos de género del Perú. Transparencia total sobre nuestras fuentes y fórmulas."
     },
     "nav": {
@@ -246,12 +247,12 @@
       },
       "stat2": {
         "metric": "0.53/1",
-        "description": "El Gender Data Outlook 2024 (PARIS21 y ONU Mujeres) revela que los países obtienen en promedio 0.53 sobre 1.0 en capacidad de datos de género – a mitad de camino."
+        "description": "El GenderData Outlook 2024 (PARIS21 y ONU Mujeres) revela que los países obtienen en promedio 0.53 sobre 1.0 en capacidad de datos de género – a mitad de camino."
       },
-      "paragraph2": "El Gender Data Outlook 2024, elaborado por PARIS21 y ONU Mujeres, evalúa la capacidad de 83 países a partir de tres dimensiones: entorno institucional, producción y accesibilidad de los datos de género.",
+      "paragraph2": "El GenderData Outlook 2024, elaborado por PARIS21 y ONU Mujeres, evalúa la capacidad de 83 países a partir de tres dimensiones: entorno institucional, producción y accesibilidad de los datos de género.",
       "paragraph3": "En conjunto, los países evaluados alcanzan una puntuación promedio de 0.533 sobre 1, apenas un poco más de la mitad de su capacidad potencial. Perú no forma parte de los países incluidos y el informe no especifica la causa de su ausencia.",
       "footer": {
-        "text": "Fuente: PARIS21 y ONU Mujeres. Gender Data Outlook 2024. UN Women Data Hub. Disponible en:",
+        "text": "Fuente: PARIS21 y ONU Mujeres. GenderData Outlook 2024. UN Women Data Hub. Disponible en:",
         "linkText": "data.unwomen.org/publications/gender-data-outlook-2024"
       }
     },
@@ -268,7 +269,7 @@
           "description": "INEI, MIMP, MINSA, PNP, MP, Programa Nacional Warmi Ñan."
         },
         "genderData": {
-          "label": "Gender Data",
+          "label": "GenderData",
           "description": "Datos oficiales transformados en visualizaciones accesibles y comparables por departamento y año."
         },
         "impacto": {
@@ -299,6 +300,15 @@
       "title": "Fuentes de datos",
       "paragraph": "Todos los indicadores de GenderData provienen de fuentes oficiales del Estado peruano. A continuación se detalla la fuente específica por indicador y período.",
       "items": {
+        "trataPersonas": {
+          "label": "Trata de Personas",
+          "entry1Description": "Ministerio del Interior - Oficina de Planeamiento y Estadística. Elaboración: INEI.",
+          "entry2Description": "Ministerio de Justicia - Dirección General de Defensa Pública y Acceso a la Justicia - Sistema de Seguimiento de Casos. Elaboración: INEI."
+        },
+        "violacionSexual": {
+          "label": "Violación Sexual",
+          "entry1Description": "Programa Nacional Warmi Ñan (antes AURORA) - Subunidad de Gestión de la Información y del Conocimiento. Elaborado por el Observatorio Nacional de la Violencia contra las Mujeres y los Integrantes del Grupo Familiar. Portal Estadístico Warmi Ñan."
+        },
         "feminicidios": {
           "label": "Feminicidios",
           "entry1Description": "Comité Estadístico Interinstitucional de la Criminalidad (CEIC). PNP, Ministerio Público, INEI y MIMP. Elaboración: INEI.",
@@ -425,7 +435,7 @@
     },
     "purpose": {
       "tag": "Propósito",
-      "heading": "¿Por qué nació Gender Data?",
+      "heading": "¿Por qué nació GenderData?",
       "paragraph1": "De una pregunta que no podía ignorar: ¿por qué, si los datos existen, no se actúa?",
       "paragraph2": "Las mujeres crecemos aprendiendo a cuidarnos: no caminar solas de noche, compartir la placa del taxi y pensar dos veces antes de salir solas. No son consejos, son advertencias construidas sobre historias reales de mujeres de mi familia y de mi país.",
       "paragraph3": "Durante años acepté estas experiencias como algo normal. Pero empecé a preguntarme por qué tantas mujeres compartíamos los mismos miedos y si aquello que parecía cotidiano era, en realidad, parte de un problema mucho más amplio. Busqué respuestas en los datos oficiales y encontré información dispersa, difícil de comparar y con vacíos que impedían comprender el problema en toda su complejidad.",
@@ -523,7 +533,7 @@
   "comparison": {
     "pageTitle": "Comparación de indicadores",
     "pageDescription": "Explora la relación entre dos indicadores por departamento",
-    "selectTwoIndicators": "Seleccione dos indicadores",
+    "selectTwoIndicators": "Selecciona dos indicadores",
     "indicator1": "Indicador 1",
     "indicator2": "Indicador 2",
     "selectTopicPlaceholder": "Selecciona temática",
@@ -536,6 +546,7 @@
     "closeAria": "Cerrar",
     "yearRowLabel": "Año:",
     "nationalRateLabel": "Tasa nacional:",
-    "casesUnit": "casos"
+    "casesUnit": "casos",
+      "bothIndicatorsRequired": "¡Las dos temáticas deben estar seleccionadas!"
   }
 }

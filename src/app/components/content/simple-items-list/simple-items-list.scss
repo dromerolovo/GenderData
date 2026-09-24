@@ -160,3 +160,26 @@
   margin: 0;
   text-wrap: pretty;
 }
+
+.simple-items-list__source {
+  font-family: $font-family-base;
+  font-size: 14px;
+  line-height: 21px;
+  letter-spacing: 0.1px;
+  color: rgba(28,2,49,0.6);
+  margin-top: 4px;
+  text-wrap: pretty;
+}
+
+.simple-items-list__source-label {
+  font-weight: 600;
+}
+
+.simple-items-list__source-link {
+  color: $color-primary;
+  text-decoration: none;
+}
+
+.simple-items-list__source-link:hover {
+  text-decoration: underline;
+}

@@ -1,4 +1,5 @@
 import { Injectable, signal, computed, inject } from '@angular/core';
+import { TranslocoService } from '@jsverse/transloco';
 import { TopicKey, TOPICS } from '../../../core/ssot/topics';
 import { DataState } from '../data-state/data-state';
 
@@ -54,6 +55,7 @@ export class ScatterState {
   }
 
   private dataState = inject(DataState);
+  private transloco = inject(TranslocoService);
   public comparison = signal<ComparisonConfig>(ScatterState.defaultComparison);
   public hoveredDepartment = signal<string | null>(null);
   public departmentsSelected = signal<string[]>([]);
@@ -138,7 +140,7 @@ export class ScatterState {
     filtersB: Record<string, any>
   ) {
     if (!topicA || !topicB) {
-      alert('Las dos temáticas deben estar seleccionadas!');
+      alert(this.transloco.translate('comparison.bothIndicatorsRequired'));
       return;
     }
 

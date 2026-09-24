@@ -22,22 +22,22 @@
   },
   {
     "primaryMetric": "6/día",
-    "description": "6 niñas menores de 15 años dan a luz cada día en el Perú: 2 056 en 2024. Solo incluye embarazos que llegaron al parto con un nacido vivo.",
-    "source": "MINSA – Certificado de Nacido Vivo (CNV) 2024",
+    "description": "Cada día, 6 niñas menores de 15 años dan a luz en el Perú. Entre 2019 y 2025 fueron 16 274. La cifra solo incluye embarazos que llegaron al parto con un nacido vivo.",
+    "source": "INEI – CNV, 2019–2025",
     "topic": "teenage-pregnancy",
     "variant": 1
   },
   {
-    "primaryMetric": "2 056",
-    "description": "En 2024 se registró la cifra más alta de la serie: 2 056 nacidos vivos de madres de 10 a 14 años. Entre ellas, 12 niñas de 11 años y 63 de 12 años.",
-    "source": "MINSA – CNV, 2019 – 2024",
+    "primaryMetric": "3X",
+    "description": "Crecer en un área rural marca una brecha de más de 3 veces: en 2025 hubo 82 nacimientos por cada 1 000 adolescentes rurales, frente a 23 en áreas urbanas.",
+    "source": "INEI – ENDES 2025",
     "topic": "teenage-pregnancy",
     "variant": 3
   },
   {
-    "primaryMetric": "81",
-    "description": "En 2024, Ucayali y Loreto registraron 81 nacidos vivos por cada 1 000 adolescentes de 15 a 19 años. Ambos mantienen las tasas más altas del país desde 2019.",
-    "source": "MINSA – CNV, 2019 – 2024",
+    "primaryMetric": "7 años",
+    "description": "Ucayali registra la tasa más alta de nacimientos en niñas de 10 a 14 años los siete años de la serie. Entre las adolescentes de 15 a 19, la tasa se mantiene en el mismo nivel que en 2019, mientras que a nivel nacional disminuyó.",
+    "source": "INEI – CNV, 2019–2025",
     "topic": "teenage-pregnancy",
     "variant": 2
   },
@@ -79,7 +79,7 @@
   {
     "primaryMetric": "5,8",
     "description": "El departamento de Lima concentró más feminicidios en 2024 (41 casos), pero Madre de Dios tuvo la tasa más alta: 5,8 por cada 100 000 mujeres.",
-    "source": "CEIC – INEI 2024",
+    "source": "CEIC – INEI, 2015 – 2024",
     "topic": "feminicide",
     "variant": 2
   }

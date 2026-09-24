@@ -479,7 +479,9 @@ export class MapComponent implements OnInit, OnDestroy {
       const nationalRate = this.transloco.translate('map.tooltip.nationalRate');
       return `${nationalRate}: ${formatted}`;
     }
-    const cases = this.transloco.translate('map.tooltip.cases');
+    // Reads mid-sentence ("Perú: 248 cases"), so it uses the lowercase variant
+    // rather than the standalone `cases` label used by the tooltip and filters.
+    const cases = this.transloco.translate('map.tooltip.casesInline');
     return `${formatted} ${cases}`;
   }
 

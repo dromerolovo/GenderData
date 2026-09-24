@@ -28,18 +28,23 @@
           </button>
         </div>
         <div class="legal">
-          <span
-            class="check"
-            [class.on]="accepted"
-            (click)="accepted = !accepted"
-            role="checkbox"
-            [attr.aria-checked]="accepted"
-          ></span>
+          <label class="check" [class.on]="accepted">
+            <input
+              type="checkbox"
+              class="check-input"
+              name="accepted"
+              [(ngModel)]="accepted"
+              [attr.aria-label]="'home.newsletter.consent' | transloco"
+            />
+          </label>
           <span>
-            {{ 'home.newsletter.legalPrefix' | transloco }} <a href="#">{{ 'home.newsletter.privacyPolicy' | transloco }}</a>
+            {{ 'home.newsletter.consent' | transloco }}
+            <a href="#" (click)="dataPrivacy.open($event)">{{ 'home.newsletter.dataPrivacy' | transloco }}</a>
           </span>
         </div>
       </form>
     </div>
   </div>
+
+  <app-data-privacy-modal #dataPrivacy />
 </section>

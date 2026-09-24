@@ -4,7 +4,7 @@ import { MapState } from '../../../services/state/map-state/map-state';
 import { RegionalTopicKey } from '../../../services/state/context-data-regional/context-regional-insight-providers/context-data-regional-insight';
 import { InformationTooltip } from '../../common/information-tooltip/information-tooltip';
 import { InformationTooltipType } from '../../../services/information-tooltip/information-tooltip-content-builder';
-import { getTopicLabelKey } from '../../../core/ssot/topics';
+import { getMetricOptionLabelKey, getTopicLabelKey } from '../../../core/ssot/topics';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 
 const MIN_BAR_HEIGHT = 12;
@@ -102,9 +102,14 @@ export class ContextDataRegionalInsight implements OnChanges {
   }
 
   get metricLabel() {
-    const metric = this.mapState.mapState$().filters[this.topic()]?.['metric'];
-    if (metric === 'perThousand') return this.transloco.translate('regionalInsight.ratePerThousand');
-    if (metric === 'perHundredThousand') return this.transloco.translate('regionalInsight.ratePerHundredThousand');
+    const topic = this.topic();
+    const filters = this.mapState.mapState$().filters[topic] ?? {};
+    const metric = filters['metric'];
+    if (metric === 'perThousand' || metric === 'perHundredThousand') {
+      // Same helper the map filters use, so the label follows the gender
+      // switcher ("...women" / "...men") instead of staying neutral.
+      return this.transloco.translate(getMetricOptionLabelKey(topic, metric, filters));
+    }
     return this.transloco.translate('map.tooltip.cases');
   }
 
@@ -122,6 +127,25 @@ export class ContextDataRegionalInsight implements OnChanges {
 
   get hasDepartmentRank(): boolean {
     return this.departmentRank !== undefined && this.departmentRank !== null;
+  }
+
+  /** "8º" in Spanish, "8th" in English — the English suffix depends on the number. */
+  get departmentRankLabel(): string {
+    const rank = this.departmentRank;
+    if (rank === undefined || rank === null) return '';
+    if (this.transloco.getActiveLang() !== 'en') return `${rank}º`;
+
+    const lastTwo = rank % 100;
+    const lastOne = rank % 10;
+    // 11th, 12th and 13th break the 1st/2nd/3rd pattern.
+    const suffix =
+      lastTwo >= 11 && lastTwo <= 13 ? 'th'
+      : lastOne === 1 ? 'st'
+      : lastOne === 2 ? 'nd'
+      : lastOne === 3 ? 'rd'
+      : 'th';
+
+    return `${rank}${suffix}`;
   }
 
 }

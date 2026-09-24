@@ -41,7 +41,7 @@
 		@if (hasDepartmentRank) {
 			<div class="ranking-line">
 				<span>{{ 'regionalInsight.nationalRankingLine' | transloco }}</span>
-				<span class="cases-value">{{ departmentRank }}º</span>
+				<span class="cases-value">{{ departmentRankLabel }}</span>
 				<app-information-tooltip [tooltipType]="tooltipTypeForMetric()" filterKey="nationalRanking" direction="right"/>
 			</div>
 		}

@@ -70,6 +70,17 @@
             }
           </div>
         }
+
+        @if (item.links) {
+          <p class="simple-items-list__source">
+            <span class="simple-items-list__source-label">{{ 'common.source' | transloco }}</span>{{ ' ' }}@for (link of item.links; track link.href; let first = $first) {
+              @if (!first) {
+                <span>{{ ' · ' }}</span>
+              }
+              <a class="simple-items-list__source-link" [href]="link.href" target="_blank" rel="noopener noreferrer">{{ link.label }}</a>
+            }
+          </p>
+        }
       </div>
     </div>
   }
