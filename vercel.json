@@ -4,6 +4,14 @@
   "framework": null,
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/data.geojson",
+      "has": [{ "type": "header", "key": "sec-fetch-dest", "value": "document" }],
+      "destination": "/",
+      "permanent": false
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
