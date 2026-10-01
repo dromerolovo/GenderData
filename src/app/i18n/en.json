@@ -113,7 +113,7 @@
       "titleLine2Html": "is <em>structural.</em>",
       "ledeLine1": "Without data, there is no evidence.",
       "ledeLine2": "Without evidence, there is no change.",
-      "body1": "The Gender Data Outlook 2024, produced by PARIS21 and UN Women, shows that the countries assessed are only about halfway toward their capacity to produce and make gender data accessible. Peru is not among the 83 countries included.",
+      "body1": "The GenderData Outlook 2024, produced by PARIS21 and UN Women, shows that the countries assessed are only about halfway toward their capacity to produce and make gender data accessible. Peru is not among the 83 countries included.",
       "body2": "GenderData was created to bring together scattered information and turn it into clear, comparable, and useful evidence for understanding gender inequality in Peru and driving change."
     },
     "fuentes": {
@@ -190,7 +190,7 @@
       "contactHeading": "Contact Us",
       "emailLabel": "Email",
       "followUs": "Follow us:",
-      "copyright": "©2026 Gender Data Foundation. All rights reserved"
+      "copyright": "©2026 GenderData Foundation. All rights reserved"
     }
   },
   "departmentDetail": {
@@ -247,12 +247,12 @@
       },
       "stat2": {
         "metric": "0.53/1",
-        "description": "The Gender Data Outlook 2024 (PARIS21 and UN Women) reveals that countries score an average of 0.53 out of 1.0 in gender data capacity — roughly halfway there."
+        "description": "The GenderData Outlook 2024 (PARIS21 and UN Women) reveals that countries score an average of 0.53 out of 1.0 in gender data capacity — roughly halfway there."
       },
-      "paragraph2": "The Gender Data Outlook 2024, produced by PARIS21 and UN Women, assesses the capacity of 83 countries across three dimensions: institutional environment, and the production and accessibility of gender data.",
+      "paragraph2": "The GenderData Outlook 2024, produced by PARIS21 and UN Women, assesses the capacity of 83 countries across three dimensions: institutional environment, and the production and accessibility of gender data.",
       "paragraph3": "Together, the countries assessed reach an average score of 0.533 out of 1, just slightly over half of their potential capacity. Peru is not among the countries included, and the report does not specify the reason for its absence.",
       "footer": {
-        "text": "Source: PARIS21 and UN Women. Gender Data Outlook 2024. UN Women Data Hub. Available at:",
+        "text": "Source: PARIS21 and UN Women. GenderData Outlook 2024. UN Women Data Hub. Available at:",
         "linkText": "data.unwomen.org/publications/gender-data-outlook-2024"
       }
     },
@@ -269,7 +269,7 @@
           "description": "INEI, MIMP, MINSA, PNP, MP, Warmi Ñan National Program."
         },
         "genderData": {
-          "label": "Gender Data",
+          "label": "GenderData",
           "description": "Official data transformed into accessible visualizations that are comparable by department and year."
         },
         "impacto": {
