@@ -547,6 +547,11 @@
     "yearRowLabel": "Año:",
     "nationalRateLabel": "Tasa nacional:",
     "casesUnit": "casos",
-      "bothIndicatorsRequired": "¡Las dos temáticas deben estar seleccionadas!"
+    "bothIndicatorsRequired": "¡Las dos temáticas deben estar seleccionadas!"
+  },
+  "mobileNotice": {
+    "title": "Una mejor experiencia en desktop",
+    "p1": "GenderData aún no está optimizada para dispositivos móviles.",
+    "p2": "Para disfrutar de la mejor experiencia, te recomendamos acceder a la plataforma desde una computadora."
   }
 }
