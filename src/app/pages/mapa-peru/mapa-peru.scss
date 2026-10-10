@@ -95,7 +95,12 @@
   flex-shrink: 0;
 }
 
-@media (max-width: 1250px) {
+@media (max-width: 1249.98px) {
+  .page-title,
+  .body-small {
+    padding-right: 64px;
+  }
+
   .content-area {
     grid-template-columns: 1fr;
   }

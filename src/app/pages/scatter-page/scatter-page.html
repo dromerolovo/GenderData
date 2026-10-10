@@ -1,11 +1,14 @@
 <div class="page-container">
   <h1 class="page-title">{{ 'comparison.pageTitle' | transloco }}</h1>
   <p class="page-description body-small">{{ 'comparison.pageDescription' | transloco }}</p>
-  <div class="content-area" [class.content-area--collapsed]="!sidebarOpen">
-    <div class="left-column">
+  <div class="content-area">
+    <div class="left-column" [class.left-column--open]="filtersOpen">
+      <button type="button" class="filters-toggle" (click)="toggleFilters()" [attr.aria-expanded]="filtersOpen">
+        <nz-icon nzType="filter" nzTheme="outline"></nz-icon>
+      </button>
       <div class="filter-area">
         <div class="filter-area__scroll">
-          <app-comparison-section (sectionVisibleChange)="sidebarOpen = $event"></app-comparison-section>
+          <app-comparison-section></app-comparison-section>
         </div>
       </div>
       <div class="departments-area">
