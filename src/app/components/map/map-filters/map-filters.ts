@@ -24,6 +24,7 @@ export class MapFilters implements OnInit {
   public mapState = inject(MapState);
   private platformId = inject(PLATFORM_ID);
   filtersVisible = true;
+  private isCompact = false;
 
   protected readonly getTopicLabelKey = getTopicLabelKey;
   protected readonly getFilterLabelKey = getFilterLabelKey;
@@ -35,15 +36,23 @@ export class MapFilters implements OnInit {
   );
 
   ngOnInit(): void {
-    if (isPlatformBrowser(this.platformId)) {
-      this.filtersVisible = window.innerWidth >= MapFilters.COLLAPSE_BREAKPOINT;
-    }
+    this.syncCompactMode();
   }
 
   @HostListener('window:resize')
   onResize(): void {
-    if (isPlatformBrowser(this.platformId)) {
-      this.filtersVisible = window.innerWidth >= MapFilters.COLLAPSE_BREAKPOINT;
+    this.syncCompactMode();
+  }
+
+  private syncCompactMode(): void {
+    if (!isPlatformBrowser(this.platformId)) {
+      return;
+    }
+
+    const isCompact = window.innerWidth < MapFilters.COLLAPSE_BREAKPOINT;
+    if (isCompact !== this.isCompact) {
+      this.isCompact = isCompact;
+      this.filtersVisible = !isCompact;
     }
   }
 

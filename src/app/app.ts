@@ -7,6 +7,7 @@ import { NzMenuModule } from 'ng-zorro-antd/menu';
 import { MapState } from './services/state/map-state/map-state';
 import { PrimaryButton } from './components/common/primary-button/primary-button';
 import { ScrollCue } from './services/ui/scroll-cue/scroll-cue';
+import { MobileNotice } from './components/common/mobile-notice/mobile-notice';
 import { filter } from 'rxjs/operators';
 import { PLATFORM_ID } from '@angular/core';
 import { TranslocoService, TranslocoPipe } from '@jsverse/transloco';
@@ -16,7 +17,7 @@ const LANG_STORAGE_KEY = 'app-lang';
 
 @Component({
   selector: 'app-root',
-  imports: [CommonModule, RouterOutlet, RouterLink, RouterLinkActive, NzIconModule, NzLayoutModule, NzMenuModule, PrimaryButton, TranslocoPipe],
+  imports: [CommonModule, RouterOutlet, RouterLink, RouterLinkActive, NzIconModule, NzLayoutModule, NzMenuModule, PrimaryButton, MobileNotice, TranslocoPipe],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })

@@ -22,7 +22,7 @@
 
 .content-area {
   display: grid;
-  grid-template-columns: 1fr 2fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   height: calc(100vh - 200px);
   gap: 16px;
   align-items: start;
@@ -47,6 +47,7 @@
 
 .right-column {
   align-self: stretch;
+  min-width: 0;
   height: calc(100vh - 200px);
 }
 
@@ -95,9 +96,14 @@
   flex-shrink: 0;
 }
 
-@media (max-width: 1250px) {
+@media (max-width: 1249.98px) {
+  .page-title,
+  .body-small {
+    padding-right: 64px;
+  }
+
   .content-area {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .filter-area {

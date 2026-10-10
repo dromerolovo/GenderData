@@ -1,5 +1,6 @@
-import { Component, inject, NgZone } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, HostListener, inject, NgZone, OnInit, PLATFORM_ID } from '@angular/core';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { NzIconModule } from 'ng-zorro-antd/icon';
 import { ComparisonSection } from '../../components/scatter/comparison-section/comparison-section';
 import { ScatterChart } from '../../components/scatter/scatter-chart/scatter-chart';
 import { YearsSlider } from '../../components/scatter/years-slider/years-slider';
@@ -11,16 +12,18 @@ import { TranslocoPipe } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-scatter-page',
-  imports: [CommonModule, ComparisonSection, ScatterChart, YearsSlider, DepartmentsFilter, ScatterAxisLabels, TranslocoPipe],
+  imports: [CommonModule, NzIconModule, ComparisonSection, ScatterChart, YearsSlider, DepartmentsFilter, ScatterAxisLabels, TranslocoPipe],
   templateUrl: './scatter-page.html',
   styleUrl: './scatter-page.scss',
 })
-export class ScatterPage {
+export class ScatterPage implements OnInit {
   private static readonly MIN_SCATTER_YEAR = 2020;
   private static readonly MAX_SCATTER_YEAR = 2024;
   private static readonly YEAR_STEP_DURATION_MS = 850;
+  private static readonly COLLAPSE_BREAKPOINT = 1250;
 
-  sidebarOpen = true;
+  filtersOpen = true;
+  private isCompact = false;
   isPlaying = false;
   private playbackFrameId: number | null = null;
   private transitionFromYear: number | null = null;
@@ -30,6 +33,32 @@ export class ScatterPage {
   private dataState = inject(DataState);
   private scatterState = inject(ScatterState);
   private zone = inject(NgZone);
+  private platformId = inject(PLATFORM_ID);
+
+  ngOnInit(): void {
+    this.syncCompactMode();
+  }
+
+  @HostListener('window:resize')
+  onResize(): void {
+    this.syncCompactMode();
+  }
+
+  toggleFilters(): void {
+    this.filtersOpen = !this.filtersOpen;
+  }
+
+  private syncCompactMode(): void {
+    if (!isPlatformBrowser(this.platformId)) {
+      return;
+    }
+
+    const isCompact = window.innerWidth < ScatterPage.COLLAPSE_BREAKPOINT;
+    if (isCompact !== this.isCompact) {
+      this.isCompact = isCompact;
+      this.filtersOpen = !isCompact;
+    }
+  }
 
   get totalPopulation(): number | null {
     return this.dataState.getTotalPopulation(this.currentScatterYear);
