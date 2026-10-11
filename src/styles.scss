@@ -235,3 +235,15 @@ h1 {
   background: $color-purple-100 !important;
   font-weight: 500 !important;
 }
+// Lenis smooth scrolling (see services/ui/smooth-scroll)
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}

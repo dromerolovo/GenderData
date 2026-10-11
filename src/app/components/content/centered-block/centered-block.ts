@@ -13,4 +13,5 @@ export class CenteredBlock {
   @Input() imageAlt = '';
   @Input() bodySize: 'default' | 'large' = 'default';
   @Input() spacing: 'default' | 'tight' = 'default';
+  @Input() bodyWidth: 'default' | 'wide' = 'default';
 }

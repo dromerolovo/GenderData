@@ -428,7 +428,8 @@
     "pageTitle": "About Us",
     "pageDescription": "Learn who is behind GenderData",
     "hero": {
-      "title": "We turn numbers into awareness.",
+      "titleLine1": "We turn numbers",
+      "titleLine2": "into awareness.",
       "leadBrand": "GenderData",
       "leadText": " is a nonprofit open-data platform that makes gender inequality visible in Peru.",
       "paragraph2": "We turn official information into interactive visualizations and maps. By analyzing data across multiple dimensions, we reveal structural inequalities that would otherwise remain invisible, strengthening the work of organizations, activists, journalists, and decision-makers who drive gender justice."

@@ -3,12 +3,13 @@ import { isPlatformBrowser } from '@angular/common';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
+import { Reveal } from '../../../directives/reveal/reveal';
 
 gsap.registerPlugin(ScrollTrigger);
 
 @Component({
   selector: 'app-vision',
-  imports: [TranslocoPipe],
+  imports: [TranslocoPipe, Reveal],
   templateUrl: './vision.html',
   styleUrl: './vision.scss',
 })
@@ -30,20 +31,13 @@ export class Vision implements AfterViewInit, OnDestroy {
 
     const el = this.sectionRef.nativeElement;
 
-    const tween1 = gsap.fromTo(el.querySelectorAll('.line-clip-inner'),
-      { y: 72, opacity: 0 },
-      { y: 0, opacity: 1, duration: 1.1, ease: 'expo.out', stagger: 0.12,
-        scrollTrigger: { trigger: el, start: 'top 82%', once: true, scroller: 'nz-content' } }
-    );
-
-    const tween2 = gsap.fromTo(el.querySelectorAll('.v-card'),
+    const tween = gsap.fromTo(el.querySelectorAll('.v-card'),
       { opacity: 0, y: 40 },
       { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out', stagger: 0.12,
         scrollTrigger: { trigger: el.querySelector('.vision-cards'), start: 'top 82%', once: true, scroller: 'nz-content' } }
     );
 
-    if (tween1.scrollTrigger) this.triggers.push(tween1.scrollTrigger);
-    if (tween2.scrollTrigger) this.triggers.push(tween2.scrollTrigger);
+    if (tween.scrollTrigger) this.triggers.push(tween.scrollTrigger);
   }
 
   ngOnDestroy(): void {

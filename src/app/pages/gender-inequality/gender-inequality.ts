@@ -4,6 +4,8 @@ import { TranslocoPipe } from '@jsverse/transloco';
 import { SectionHeader } from '../../components/content/section-header/section-header';
 import { Newsletter } from '../../components/landing/newsletter/newsletter';
 import { Footer } from '../../components/landing/footer/footer';
+import { Reveal } from '../../directives/reveal/reveal';
+import { SmoothScroll } from '../../services/ui/smooth-scroll/smooth-scroll';
 
 interface GlossaryTerm {
   index: string;
@@ -13,7 +15,7 @@ interface GlossaryTerm {
 
 @Component({
   selector: 'app-gender-inequality',
-  imports: [SectionHeader, Newsletter, Footer, TranslocoPipe],
+  imports: [SectionHeader, Newsletter, Footer, Reveal, TranslocoPipe],
   templateUrl: './gender-inequality.html',
   styleUrl: './gender-inequality.scss',
 })
@@ -21,6 +23,7 @@ export class GenderInequality implements AfterViewInit, OnDestroy {
   @ViewChildren('panel') panelRefs!: QueryList<ElementRef<HTMLElement>>;
 
   private platformId = inject(PLATFORM_ID);
+  private smoothScroll = inject(SmoothScroll);
   private observer?: IntersectionObserver;
 
   activeIndex = signal(0);
@@ -58,6 +61,7 @@ export class GenderInequality implements AfterViewInit, OnDestroy {
   }
 
   scrollToTerm(index: number): void {
-    this.panelRefs.get(index)?.nativeElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const panel = this.panelRefs.get(index)?.nativeElement;
+    if (panel) this.smoothScroll.scrollToElement(panel);
   }
 }

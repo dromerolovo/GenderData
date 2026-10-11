@@ -1,5 +1,5 @@
 <section class="centered-block" [class.centered-block--tight]="spacing === 'tight'">
-  <div class="centered-block__head">
+  <div class="centered-block__head" [class.centered-block__head--wide]="bodyWidth === 'wide'">
     @if (tag) {
       <span class="tag-pill">{{ tag }}</span>
     }

@@ -55,11 +55,61 @@
     radial-gradient(1100px 480px at 50% -20%, rgba(250,193,157,0.55) 0%, transparent 65%);
 }
 
+// Magenta: blurred orbs drifting across the top edge instead of a static gradient.
 .hero .blobs--magenta {
-  background:
-    radial-gradient(900px 420px at 42% -15%, rgba(139,10,245,0.28) 0%, transparent 62%),
-    radial-gradient(900px 420px at 58% -15%, rgba(230,25,75,0.3) 0%, transparent 62%),
-    radial-gradient(1100px 480px at 50% -20%, rgba(217,157,251,0.4) 0%, transparent 65%);
+  background: none;
+  animation: none;
+}
+
+.hero .orb {
+  position: absolute;
+  top: -260px;
+  left: 50%;
+  width: 760px;
+  height: 460px;
+  margin-left: -380px;
+  border-radius: 50%;
+  filter: blur(48px);
+  will-change: transform;
+  animation: orb-drift 18s ease-in-out infinite alternate;
+}
+
+.hero .orb--purple {
+  background: radial-gradient(closest-side, rgba(139,10,245,0.42), transparent);
+  animation-duration: 19s;
+  animation-delay: -4s;
+}
+
+.hero .orb--pink {
+  background: radial-gradient(closest-side, rgba(230,25,75,0.38), transparent);
+  animation-name: orb-drift-reverse;
+  animation-duration: 23s;
+  animation-delay: -9s;
+}
+
+.hero .orb--lilac {
+  top: -300px;
+  width: 1000px;
+  margin-left: -500px;
+  background: radial-gradient(closest-side, rgba(217,157,251,0.55), transparent);
+  animation-duration: 27s;
+  animation-delay: -15s;
+}
+
+@keyframes orb-drift {
+  0%   { transform: translate3d(-32vw, 0, 0) scale(1); }
+  50%  { transform: translate3d(0, 40px, 0) scale(1.12); }
+  100% { transform: translate3d(32vw, 0, 0) scale(1); }
+}
+
+@keyframes orb-drift-reverse {
+  0%   { transform: translate3d(30vw, 20px, 0) scale(1.08); }
+  50%  { transform: translate3d(0, -10px, 0) scale(1); }
+  100% { transform: translate3d(-30vw, 30px, 0) scale(1.1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero .orb { animation: none; }
 }
 
 @keyframes blob-shift {
@@ -92,8 +142,11 @@
 }
 
 .hero h1.hero-title--large {
-  font-size: clamp(36px, 4.6vw, 64px);
-  max-width: 780px;
+  font-size: clamp(44px, 6.6vw, 96px);
+  font-weight: 300;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  max-width: none;
 }
 
 .hero .sub {
