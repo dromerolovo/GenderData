@@ -27,17 +27,19 @@
   color: $color-purple-800;
 }
 
+// Offsets mirror the chart layout padding (top 60, right 52, bottom 16, left 50)
+// and reserved axis sizes (y 88px, x 58px) so labels stay centered on the plot area.
 .axis-label--x {
   position: absolute;
   left: calc(50% + 43px);
-  bottom: 20px;
+  bottom: 4px;
   transform: translateX(-50%);
 }
 
 .axis-label--y {
   position: absolute;
-  left: -105px;
-  top: 50%;
+  left: -129px;
+  top: calc(50% - 7px);
   width: 320px;
   justify-content: center;
   transform: translateY(-50%) rotate(-90deg);

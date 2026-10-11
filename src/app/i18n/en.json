@@ -548,6 +548,11 @@
     "yearRowLabel": "Year:",
     "nationalRateLabel": "National rate:",
     "casesUnit": "cases",
-      "bothIndicatorsRequired": "Both indicators must be selected"
+    "bothIndicatorsRequired": "Both indicators must be selected"
+  },
+  "mobileNotice": {
+    "title": "A better experience on desktop",
+    "p1": "GenderData is not yet optimized for mobile devices.",
+    "p2": "For the best experience, we recommend accessing the platform from a computer."
   }
 }

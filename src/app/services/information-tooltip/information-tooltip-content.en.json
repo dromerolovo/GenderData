@@ -16,7 +16,7 @@
   ],
   "metric": [
     { "key": "cases", "label": "Cases", "content": "Total number of incidents recorded." },
-    { "key": "rate", "label": "Rate per 100,000/1,000 people", "content": "Adjusts cases to population size, as if every department had the same population size, allowing a fairer comparison of incidence." }
+    { "key": "rate", "label": "Rate per 100,000/1,000", "content": "Adjusts cases to population size, as if every department had the same population size, allowing a fairer comparison of incidence." }
   ],
   "indicators": [
     { "key": "human-trafficking", "label": "Human Trafficking", "content": "Human trafficking reports recorded in the State's administrative systems.\nSource: Ministry of the Interior and Ministry of Justice.\nCompiled by: INEI." },
@@ -30,7 +30,7 @@
     { "key": "nationalRanking", "label": "National ranking:", "content": "Position among the 25 departments by number of cases (1 = most cases)." }
   ],
   "indicators-regional-rates": [
-    { "key": "rate", "label": "Rate per 100,000/1,000 people", "content": "Adjusts cases to population size, as if every department had the same population size, allowing a fairer comparison of incidence." },
+    { "key": "rate", "label": "Rate per 100,000/1,000", "content": "Adjusts cases to population size, as if every department had the same population size, allowing a fairer comparison of incidence." },
     { "key": "vsPeru", "label": "Versus Peru", "content": "Shows whether the department's rate is above or below the national rate for the same year, to identify where the problem is more severe." },
     { "key": "nationalRanking", "label": "National ranking", "content": "Position among the 25 departments by rate (1 = highest rate)" }
   ],

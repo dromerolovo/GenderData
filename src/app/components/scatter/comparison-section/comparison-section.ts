@@ -1,5 +1,5 @@
-import { Component, HostListener, inject, OnInit, output, signal, computed, PLATFORM_ID } from '@angular/core';
-import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { Component, HostListener, inject, output, signal, computed } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { NzSelectModule } from 'ng-zorro-antd/select';
@@ -17,12 +17,11 @@ import { TranslocoPipe } from '@jsverse/transloco';
   templateUrl: './comparison-section.html',
   styleUrl: './comparison-section.scss',
 })
-export class ComparisonSection implements OnInit {
+export class ComparisonSection {
   protected readonly getTopicLabelKey = getTopicLabelKey;
   protected readonly getFilterLabelKey = getFilterLabelKey;
   protected readonly getOptionLabelKey = getOptionLabelKey;
   protected readonly getAgeGroupOptionLabelKey = getAgeGroupOptionLabelKey;
-  private static readonly COLLAPSE_BREAKPOINT = 1400;
   sectionVisible = true;
   sectionVisibleChange = output<boolean>();
   cardACollapsed = false;
@@ -32,27 +31,11 @@ export class ComparisonSection implements OnInit {
   filterSelectOpenA: Record<string, boolean> = {};
   filterSelectOpenB: Record<string, boolean> = {};
   private scatterState = inject(ScatterState);
-  private platformId = inject(PLATFORM_ID);
   private selectedYear = signal<number>(2024);
   selectedTopicA = signal<TopicKey | "">("");
   selectedTopicB = signal<TopicKey | "">("");
 
   readonly availableYearsList = getAllYears();
-
-  ngOnInit(): void {
-    if (isPlatformBrowser(this.platformId)) {
-      this.sectionVisible = window.innerWidth >= ComparisonSection.COLLAPSE_BREAKPOINT;
-    }
-    this.sectionVisibleChange.emit(this.sectionVisible);
-  }
-
-  @HostListener('window:resize')
-  onResize(): void {
-    if (isPlatformBrowser(this.platformId)) {
-      this.sectionVisible = window.innerWidth >= ComparisonSection.COLLAPSE_BREAKPOINT;
-    }
-    this.sectionVisibleChange.emit(this.sectionVisible);
-  }
 
   @HostListener('window:scroll')
   onWindowScroll(): void {

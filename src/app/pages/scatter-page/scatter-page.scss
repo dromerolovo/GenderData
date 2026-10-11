@@ -4,6 +4,7 @@
   max-width: 1400px;
   margin: 0 auto;
   padding-bottom: 24px;
+  position: relative;
 }
 
 .page-title {
@@ -24,11 +25,6 @@
     minmax(0, calc((((100% - 16px) * 2) / 3) + 57px));
   gap: 16px;
   align-items: start;
-  transition: grid-template-columns 0.3s ease;
-
-  &--collapsed {
-    grid-template-columns: 44px 1fr;
-  }
 }
 
 .left-column {
@@ -92,6 +88,10 @@
   background: $color-purple-600;
 }
 
+.filters-toggle {
+  display: none;
+}
+
 .filter-area,
 .departments-area {
   background: #ffffff;
@@ -124,6 +124,17 @@
   box-sizing: border-box;
   box-shadow: 0 4px 24px rgba(139, 10, 245, 0.08), 0 1px 4px rgba(139, 10, 245, 0.04);
   position: relative;
+}
+
+.chart-plot {
+  position: relative;
+  height: 100%;
+  min-height: 440px;
+
+  app-scatter-chart {
+    display: block;
+    height: 100%;
+  }
 }
 
 .chart-year-slider {
@@ -251,5 +262,92 @@
       margin: 0;
       line-height: 1;
     }
+  }
+}
+
+@media (max-width: 1249.98px) {
+  .page-title,
+  .page-description {
+    padding-right: 64px;
+  }
+
+  .content-area {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .left-column {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 1100;
+    width: fit-content;
+    max-height: calc(100vh - 216px);
+    gap: 0;
+    scrollbar-gutter: auto;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 24px rgba(139, 10, 245, 0.08), 0 1px 4px rgba(139, 10, 245, 0.04);
+
+    .filter-area,
+    .departments-area {
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    .departments-area {
+      border-top: 1px solid $color-purple-100;
+    }
+
+    &--open {
+      width: min(360px, calc(100vw - 32px));
+    }
+
+    &:not(.left-column--open) {
+      .filter-area,
+      .departments-area {
+        display: none;
+      }
+    }
+  }
+
+  .filters-toggle {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: flex-end;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: none;
+    background: #ffffff;
+    color: $color-purple-600;
+    font-size: 16px;
+    cursor: pointer;
+    transition: color 0.2s;
+
+    &:hover {
+      color: $color-purple-800;
+    }
+  }
+}
+
+@media (max-width: 800px) {
+  .chart-area {
+    padding-top: 136px;
+  }
+
+  .chart-label {
+    left: 24px;
+  }
+
+  .chart-year-slider {
+    top: 84px;
+    left: 24px;
+    right: 24px;
+    width: auto;
   }
 }
