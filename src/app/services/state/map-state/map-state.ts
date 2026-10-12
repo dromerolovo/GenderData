@@ -1,9 +1,11 @@
-import { Injectable, signal } from '@angular/core';
-import { TOPICS, buildDefaultFilter, TopicKey } from '../../../core/ssot/topics';
+import { Injectable, computed, inject, signal } from '@angular/core';
+import { TOPIC_KEYS, TopicKey, FilterKey, Filter, FilterValue } from '../../../core/ssot/topics';
+import { FilterOptions } from '../filter-options/filter-options';
 
 export interface MapStateModel {
   activeTopicKey: TopicKey | null;
-  filters: Record<TopicKey, Record<string, any>>;
+  /** Every topic's filter. Null until data.geojson is loaded, because the defaults come from the data. */
+  filters: Record<TopicKey, Filter> | null;
 }
 
 export type DisplayView = '3d' | '2d';
@@ -12,16 +14,29 @@ export type DisplayView = '3d' | '2d';
   providedIn: 'root',
 })
 export class MapState {
+  private filterOptions = inject(FilterOptions);
 
-  private mapStateSignal = signal<MapStateModel>({
-    activeTopicKey: null,
-    filters: Object.fromEntries(
-      (Object.keys(TOPICS) as TopicKey[]).map(key => [key, buildDefaultFilter(key)])
-    ) as Record<TopicKey, Record<string, any>>,
+  private activeTopicKeySignal = signal<TopicKey | null>(null);
+  /** Filters the user changed. Every other topic uses its default filter. */
+  private changedFiltersSignal = signal<ReadonlyMap<TopicKey, Filter>>(new Map());
+
+  private filtersSignal = computed((): Record<TopicKey, Filter> | null => {
+    if (!this.filterOptions.isReady()) return null;
+    const changed = this.changedFiltersSignal();
+    const filters = {} as Record<TopicKey, Filter>;
+    for (const topic of TOPIC_KEYS) {
+      filters[topic] = changed.get(topic) ?? this.filterOptions.buildDefaultFilter(topic);
+    }
+    return filters;
   });
 
+  public mapState$ = computed((): MapStateModel => ({
+    activeTopicKey: this.activeTopicKeySignal(),
+    filters: this.filtersSignal(),
+  }));
 
-  public mapState$ = this.mapStateSignal.asReadonly();
+  /** True once the filters exist. Components that read filters are only rendered after this. */
+  public isReady = computed(() => this.filtersSignal() !== null);
 
   private selectedDepartmentSignal = signal<string | null>(null);
   public selectedDepartment$ = this.selectedDepartmentSignal.asReadonly();
@@ -42,42 +57,57 @@ export class MapState {
   }
 
   setActiveTopicKey(topic: TopicKey | null) {
-    this.mapStateSignal.update((state) => ({
-      ...state,
-      activeTopicKey: topic,
-    }));
+    this.activeTopicKeySignal.set(topic);
   }
 
-  setFilter(topic: TopicKey, filter: Record<string, any>) {
-    this.mapStateSignal.update((state) => ({
-      ...state,
-      filters: {
-        ...state.filters,
-        [topic]: filter,
-      },
-    }));
+  /** Replaces a topic's whole filter. Can be called before the data is loaded. */
+  setFilter(topic: TopicKey, filter: Filter) {
+    this.changedFiltersSignal.update(changed => new Map(changed).set(topic, filter));
   }
 
-  updateFilterValue(topic: TopicKey, key: string, value: any) {
-    this.mapStateSignal.update((state) => ({
-      ...state,
-      filters: {
-        ...state.filters,
-        [topic]: {
-          ...state.filters[topic],
-          [key]: value,
-        },
-      },
-    }));
+  /** Puts a topic's filter back to its default (latest year, default of every level). */
+  resetFilter(topic: TopicKey) {
+    this.changedFiltersSignal.update(changed => {
+      const next = new Map(changed);
+      next.delete(topic);
+      return next;
+    });
   }
 
-  getActiveFilter(): Record<string, any> {
-    const state = this.mapStateSignal();
-    if (!state.activeTopicKey) return {};
-    return state.filters[state.activeTopicKey];
+  /**
+   * Sets one filter value and re-checks the filters below it (e.g. ageGroup → 'all' for rates).
+   * Values that aren't one of the topic's options are ignored (with a warning).
+   */
+  updateFilterValue(topic: TopicKey, key: FilterKey | 'year', value: FilterValue) {
+    const current = this.getTopicFilter(topic);
+    let next: Filter;
+    if (key === 'year') {
+      if (typeof value !== 'number') return this.warnInvalid(topic, key, value);
+      next = { ...current, year: value };
+    } else {
+      if (typeof value !== 'string' || !this.filterOptions.getOptions(topic, key, current).includes(value)) {
+        return this.warnInvalid(topic, key, value);
+      }
+      next = { ...current, [key]: value };
+    }
+    this.setFilter(topic, this.filterOptions.normalize(topic, next));
   }
 
-  getFilter(): Record<string, any> {
-    return this.getActiveFilter();
+  /** One topic's filter. Only call once `isReady()` is true. */
+  getTopicFilter(topic: TopicKey): Filter {
+    const filters = this.filtersSignal();
+    if (filters === null) {
+      throw new Error('[MapState] Filters read before data.geojson was loaded');
+    }
+    return filters[topic];
+  }
+
+  /** The active topic's filter, or the population filter when no topic is active (the base map). */
+  getActiveFilter(): Filter {
+    return this.getTopicFilter(this.activeTopicKeySignal() ?? 'population');
+  }
+
+  private warnInvalid(topic: TopicKey, key: string, value: FilterValue): void {
+    console.warn(`[MapState] Ignored invalid filter value: ${topic}.${key} = ${value}`);
   }
 }

@@ -1,10 +1,12 @@
 import { Injectable } from '@angular/core';
-import { TopicKey } from '../../ssot/topics';
+import { TopicKey, Filter } from '../../ssot/topics';
 import { EqualWidthClassifier } from './providers/EqualWidthClassifier';
 import { Log10Classifer } from './providers/Log10Classifer';
 import { IClassifierProvider } from './providers/IClassifierProvider';
 import { JenksClassifier } from './providers/JenksClassifier';
 import { DownwardsHalfClassifier } from './providers/DownwardsHalfClassifier';
+
+export type ExtrusionValues = { heightForExtrusion: number; colorForExtrusion: number };
 
 @Injectable({
   providedIn: 'root',
@@ -28,7 +30,7 @@ export class ChoroplethClassifier {
     return this.intervals;
   }
 
-  loadData(incidences: number[], topic: TopicKey, filter: any) {
+  loadData(incidences: number[], topic: TopicKey, filter: Filter) {
     this.incidences = incidences;
 
     if(incidences.every(v => v === 0)) {
@@ -75,7 +77,7 @@ export class ChoroplethClassifier {
     }
   }
 
-  getValuesFromExtrusion(value : number) : any {
+  getValuesFromExtrusion(value : number) : ExtrusionValues {
     return this.getValuesFromIncidences(value);
   }
 
@@ -91,7 +93,7 @@ export class ChoroplethClassifier {
     return fixedIntervals;
   }
 
-  private getValuesFromIncidences(value: number) : any {
+  private getValuesFromIncidences(value: number) : ExtrusionValues {
 
     const scale = 5;
     for (let i = 0; i < this.intervals.length; i++) {

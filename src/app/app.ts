@@ -80,7 +80,7 @@ export class App {
   onUnete(): void {}
 
   navigateToMap() {
-    this.mapState.setFilter('human-trafficking', { year: 2024, gender: 'female', metric: 'incidences', ageGroup: 'all' })
+    this.mapState.resetFilter('human-trafficking');
     this.router.navigate(['/mapa-peru']);
   }
 

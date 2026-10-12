@@ -1,5 +1,6 @@
-import { TOPICS } from '../../../../core/ssot/topics';
+import { topicHasFilter } from '../../../../core/ssot/topics';
 import { DataState } from '../../data-state/data-state';
+import { FilterOptions } from '../../filter-options/filter-options';
 import { MapState } from '../../map-state/map-state';
 import { DepartmentRankingCacheService } from '../department-ranking-cache.service';
 import { ContextDataRegionalInsight, RegionalTopicKey } from './context-data-regional-insight';
@@ -9,6 +10,7 @@ export class DepartmentTopicInsightProvider implements IContextRegionalInsightPr
   constructor(
     private mapState: MapState,
     private dataState: DataState,
+    private filterOptions: FilterOptions,
     private rankingCache: DepartmentRankingCacheService,
     private topic: RegionalTopicKey,
   ) {}
@@ -16,7 +18,7 @@ export class DepartmentTopicInsightProvider implements IContextRegionalInsightPr
   getInsight(): ContextDataRegionalInsight {
     const geoData = this.dataState.geoData$();
     const years = this.getLastFiveYears();
-    const currentFilter = this.mapState.mapState$().filters[this.topic] ?? {};
+    const currentFilter = this.mapState.getTopicFilter(this.topic);
     const department = this.mapState.getSelectedDepartment();
 
     const values = years.map((year) => {
@@ -29,16 +31,10 @@ export class DepartmentTopicInsightProvider implements IContextRegionalInsightPr
       return Number(value ?? 0);
     }) as [number, number, number, number, number];
 
-    const hasGender = 'gender' in TOPICS[this.topic].filters;
-    const selectedGender = currentFilter['gender'] === 'male' ? 'hombre' : 'mujer';
+    const hasGender = topicHasFilter(this.topic, 'gender');
+    const selectedGender = currentFilter.gender === 'male' ? 'hombre' : 'mujer';
 
-    const topicFilters = TOPICS[this.topic].filters as Record<string, { options: readonly { value: string | number }[] }>;
-    const ageGroupFilter = topicFilters['ageGroup'];
-    const selectedAgeGroup = ageGroupFilter
-      ? currentFilter['ageGroup'] ?? ageGroupFilter.options[0].value
-      : undefined;
-
-    const departmentValue = this.dataState.getDepartmentValue(department!, this.topic, currentFilter);
+    const departmentValue = department ? this.dataState.getDepartmentValue(department, this.topic, currentFilter) : null;
 
     const totalYearAndGenderValue = this.dataState.getTotalForTopicYearAndGender(this.topic, currentFilter);
     const avg = this.dataState.getAverageForTopicFilter(this.topic, currentFilter);
@@ -51,15 +47,13 @@ export class DepartmentTopicInsightProvider implements IContextRegionalInsightPr
       ? this.rankingCache.getDepartmentRanking(this.topic, currentFilter, geoData, department, this.dataState)
       : null;
 
-
-
     return {
       topic: this.topic,
-      label: TOPICS[this.topic].label,
       values,
       years,
       selectedGender,
-      selectedAgeGroup,
+      selectedAgeGroup: currentFilter.ageGroup,
+      ageGroupOptions: this.filterOptions.getOptions(this.topic, 'ageGroup', currentFilter),
       modeOnlyWoman: !hasGender,
       diffPercentage,
       percentageOfTotal,
@@ -68,10 +62,6 @@ export class DepartmentTopicInsightProvider implements IContextRegionalInsightPr
   }
 
   private getLastFiveYears(): [number, number, number, number, number] {
-    const allYears = TOPICS[this.topic].filters.year.options
-      .map(option => Number(option.value))
-      .sort((a, b) => a - b);
-
-    return allYears.slice(-5) as [number, number, number, number, number];
+    return this.filterOptions.getYears(this.topic).slice(-5) as [number, number, number, number, number];
   }
 }

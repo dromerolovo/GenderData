@@ -8,7 +8,9 @@
       </button>
       <div class="filter-area">
         <div class="filter-area__scroll">
-          <app-comparison-section></app-comparison-section>
+          @if (isReady) {
+            <app-comparison-section></app-comparison-section>
+          }
         </div>
       </div>
       <div class="departments-area">

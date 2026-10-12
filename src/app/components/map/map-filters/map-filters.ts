@@ -7,8 +7,8 @@ import { NzRadioModule } from 'ng-zorro-antd/radio';
 import { NzSelectModule } from 'ng-zorro-antd/select';
 import { FormsModule } from '@angular/forms';
 import { MapState } from '../../../services/state/map-state/map-state';
-import { TOPICS, getEffectiveOptions, getTopicLabel, getTopicLabelKey, getFilterLabelKey, getOptionLabelKey, getMetricOptionLabelKey, TopicKey } from '../../../core/ssot/topics';
-import { FilterDescriptor, Option } from '../../../types/FilterTypes';
+import { TOPICS, INDICATOR_TOPIC_KEYS, getTopicLabelKey, getFilterLabelKey, getOptionLabelKey, getMetricOptionLabelKey, topicHasFilter, TopicKey, FilterKey, Filter } from '../../../core/ssot/topics';
+import { FilterOptions } from '../../../services/state/filter-options/filter-options';
 import { GenderSwitcher } from '../../common/gender-switcher/gender-switcher';
 import { InformationTooltip } from '../../common/information-tooltip/information-tooltip';
 import { TranslocoPipe } from '@jsverse/transloco';
@@ -22,6 +22,7 @@ import { TranslocoPipe } from '@jsverse/transloco';
 export class MapFilters implements OnInit {
   private static readonly COLLAPSE_BREAKPOINT = 1250;
   public mapState = inject(MapState);
+  private filterOptions = inject(FilterOptions);
   private platformId = inject(PLATFORM_ID);
   filtersVisible = true;
   private isCompact = false;
@@ -29,11 +30,7 @@ export class MapFilters implements OnInit {
   protected readonly getTopicLabelKey = getTopicLabelKey;
   protected readonly getFilterLabelKey = getFilterLabelKey;
 
-  availableTopics = computed(() =>
-    (Object.keys(TOPICS) as TopicKey[])
-      .filter(key => key !== 'population')
-      .map(key => ({ label: getTopicLabel(key), value: key }))
-  );
+  availableTopics = computed(() => INDICATOR_TOPIC_KEYS.map(key => ({ value: key })));
 
   ngOnInit(): void {
     this.syncCompactMode();
@@ -56,28 +53,27 @@ export class MapFilters implements OnInit {
     }
   }
 
-  get activeTopicFilters(): FilterDescriptor<string | number>[] {
+  /** The active topic's filters below the year: gender first, then metric, then the rest. */
+  get activeTopicFilters(): FilterKey[] {
     const topic = this.mapState.mapState$().activeTopicKey;
-    if (!topic) return [];
-    const filters = TOPICS[topic].filters as Record<string, FilterDescriptor<string | number>>;
-    const all = Object.values(filters).filter(f => f.key !== 'year');
-
-    const metric = all.find(f => f.key === 'metric');
-    const gender = all.find(f => f.key === 'gender');
-    const rest = all.filter(f => f.key !== 'metric' && f.key !== 'gender');
-
+    if (!topic || !this.mapState.isReady()) return [];
+    const levels = TOPICS[topic].levels;
+    const order: FilterKey[] = ['gender', 'metric'];
     return [
-      ...(gender ? [gender] : []),
-      ...(metric ? [metric] : []),
-      ...rest,
+      ...order.filter(key => levels.includes(key)),
+      ...levels.filter(key => !order.includes(key)),
     ];
   }
 
-  get currentFilter(): Record<string, any> {
+  get currentFilter(): Filter {
     return this.mapState.getActiveFilter();
   }
 
-  getOptionLabel(filterKey: string, value: string | number): string {
+  currentValue(key: FilterKey): string | null {
+    return this.currentFilter[key];
+  }
+
+  getOptionLabel(filterKey: FilterKey, value: string): string {
     const topic = this.mapState.mapState$().activeTopicKey;
     if (filterKey === 'metric' && topic) {
       return getMetricOptionLabelKey(topic, value, this.currentFilter);
@@ -85,51 +81,37 @@ export class MapFilters implements OnInit {
     return getOptionLabelKey(filterKey, value);
   }
 
-  getEffectiveOptions(filterKey: string): readonly Option<string | number>[] {
+  getEffectiveOptions(filterKey: FilterKey): string[] {
     const topic = this.mapState.mapState$().activeTopicKey;
     if (!topic) return [];
-    const options = getEffectiveOptions(topic, filterKey, this.currentFilter);
-    if (filterKey === 'metric') {
-      const hasPerThousand = options.some(o => o.value === 'perThousand');
-      if (hasPerThousand) return options.filter(o => o.value !== 'perHundredThousand');
+    const options = this.filterOptions.getOptions(topic, filterKey, this.currentFilter);
+    if (filterKey === 'metric' && options.includes('perThousand')) {
+      return options.filter(option => option !== 'perHundredThousand');
     }
     return options;
   }
 
-  setFilterValue(key: string, value: any): void {
+  setFilterValue(key: FilterKey, value: string): void {
     const topic = this.mapState.mapState$().activeTopicKey;
     if (!topic) return;
     this.mapState.updateFilterValue(topic, key, value);
-
-    if (key === 'metric') {
-      const updatedFilter = this.mapState.getActiveFilter();
-      const filters = TOPICS[topic].filters as Record<string, FilterDescriptor<string | number>>;
-      for (const [fKey, descriptor] of Object.entries(filters)) {
-        if (!descriptor.optionFilter) continue;
-        const effective = getEffectiveOptions(topic, fKey, updatedFilter);
-        const currentVal = updatedFilter[fKey];
-        if (!effective.some(opt => opt.value === currentVal)) {
-          this.mapState.updateFilterValue(topic, fKey, effective[0].value);
-        }
-      }
-    }
   }
 
-  isGenderFilter(filterKey: string): boolean {
+  isGenderFilter(filterKey: FilterKey): boolean {
     return filterKey === 'gender';
   }
 
-  showTeenagePregnancyAgeGroupTooltip(filterKey: string): boolean {
+  showTeenagePregnancyAgeGroupTooltip(filterKey: FilterKey): boolean {
     if (filterKey !== 'ageGroup') return false;
     const topic = this.mapState.mapState$().activeTopicKey;
     if (topic !== 'teenage-pregnancy') return false;
-    return this.currentFilter['metric'] !== 'incidences';
+    return this.currentFilter.metric !== 'incidences';
   }
 
-  isOnlyWomanMode(filterKey: string): boolean {
+  isOnlyWomanMode(filterKey: FilterKey): boolean {
     const options = this.getEffectiveOptions(filterKey);
-    const hasMale = options.some(opt => opt.value === 'male');
-    const hasFemale = options.some(opt => opt.value === 'female');
+    const hasMale = options.includes('male');
+    const hasFemale = options.includes('female');
     return hasFemale && !hasMale;
   }
 
@@ -137,7 +119,7 @@ export class MapFilters implements OnInit {
     return genderValue === 'male' ? 'hombre' : 'mujer';
   }
 
-  onGenderChange(filterKey: string, switcherGender: string): void {
+  onGenderChange(filterKey: FilterKey, switcherGender: string): void {
     const genderValue = switcherGender === 'hombre' ? 'male' : 'female';
     this.setFilterValue(filterKey, genderValue);
   }
@@ -149,13 +131,11 @@ export class MapFilters implements OnInit {
 
   private ensureFemaleDefaultForActiveTopic(): void {
     const topic = this.mapState.mapState$().activeTopicKey;
-    if (!topic) return;
-    const filters = TOPICS[topic].filters as Record<string, FilterDescriptor<string | number>>;
-    if (!filters['gender']) {
+    if (!topic || !this.mapState.isReady() || !topicHasFilter(topic, 'gender')) {
       return;
     }
 
-    const currentGender = this.mapState.getActiveFilter()['gender'];
+    const currentGender = this.mapState.getActiveFilter().gender;
     if (currentGender !== 'female') {
       this.mapState.updateFilterValue(topic, 'gender', 'female');
     }

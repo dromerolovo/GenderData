@@ -12,15 +12,15 @@
 
 	@if (open()) {
 		<ul class="age-dropdown__panel" role="listbox">
-			@for (opt of options(); track opt.value) {
+			@for (opt of options(); track opt) {
 				<li
 					class="age-dropdown__option"
 					role="option"
-					[attr.aria-selected]="isSelected(opt.value)"
-					[class.age-dropdown__option--selected]="isSelected(opt.value)"
-					(click)="select(opt.value)"
+					[attr.aria-selected]="isSelected(opt)"
+					[class.age-dropdown__option--selected]="isSelected(opt)"
+					(click)="select(opt)"
 				>
-					{{ optionLabelKey(opt.value) | transloco }}
+					{{ optionLabelKey(opt) | transloco }}
 				</li>
 			}
 		</ul>

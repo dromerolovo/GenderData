@@ -1,267 +1,86 @@
-import { Option, TopicShape, FilterDescriptor } from '../../types/FilterTypes';
+import type { Feature, FeatureCollection, Geometry } from 'geojson';
 
-export const TOPICS = {
-  'human-trafficking': {
-    label: 'Trata de Personas',
-    routeSlug: 'trafico-personas',
-    jsonKey: 'humanTraffickingData',
-    slogan1: 'personas son traficadas',
-    filters: {
-      year: {
-        key: 'year',
-        label: 'Año',
-        options: [
-          { label: '2020', value: 2020 },
-          { label: '2021', value: 2021 },
-          { label: '2022', value: 2022 },
-          { label: '2023', value: 2023 },
-          { label: '2024', value: 2024 },
-          
-          
-          
-        ],
-      },
-      gender: {
-        key: 'gender',
-        label: 'Género',
-        options: [
-          { label: 'Mujer', value: 'female' },
-          { label: 'Hombre', value: 'male' },
-          
-        ],
-      },
-      metric: {
-        key: 'metric',
-        label: 'Métrica',
-        options: [
-          { label: 'Casos', value: 'incidences' },
-          { label: 'Tasa, por cada 100,000 hab', value: 'perHundredThousand' },
-        ],
-      },
-      ageGroup: {
-        key: 'ageGroup',
-        label: 'Grupo de Edad',
-        options: [
-          { label: '0-17 años', value: 'until17' },
-          { label: '18-29 años', value: 'from18to29' },
-          { label: '30-59 años', value: 'from30to59' },
-          { label: '60 + años', value: 'from60plus' },
-          { label: 'Todas las edades', value: 'all' },
-        ],
-        optionFilter: {
-          dependsOnKey: 'metric',
-          allowedValues: { perHundredThousand: ['all'] }
-        }
-      },
-    },
-  },
-  'teenage-pregnancy': {
-    label: 'Embarazo Adolescente',
-    routeSlug: 'embarazo-adolescente',
-    jsonKey: 'teenagePregnancyData',
-    slogan1: 'embarazos adolescentes se reportan',
-    filters: {
-      year: {
-        key: 'year',
-        label: 'Año',
-        options: [
-          { label: '2019', value: 2019 },
-          { label: '2020', value: 2020 },
-          { label: '2021', value: 2021 },
-          { label: '2022', value: 2022 },
-          { label: '2023', value: 2023 },
-          { label: '2024', value: 2024 },
-          { label: '2025', value: 2025 },
-        ],
-      },
-      metric: {
-        key: 'metric',
-        label: 'Métrica',
-        options: [
-          { label: 'Casos', value: 'incidences' },
-          { label: 'Tasa, por cada 1,000 hab', value: 'perThousand' },
-        ],
-      },
-      ageGroup: {
-        key: 'ageGroup',
-        label: 'Grupo de Edad',
-        options: [
-          { label: '10-14 años', value: 'until14' },
-          { label: '15-19 años', value: 'from15to19' },
-          { label: 'Todas las edades', value: 'all' }
-        ],
-      },
-    },
-  },
-  'rape': {
-    label: 'Violación Sexual',
-    routeSlug: 'violacion',
-    jsonKey: 'rapeData',
-    slogan1: 'personas son violadas',
-    filters: {
-      year: {
-        key: 'year',
-        label: 'Año',
-        options: [
-          { label: '2019', value: 2019 },
-          { label: '2020', value: 2020 },
-          { label: '2021', value: 2021 },
-          { label: '2022', value: 2022 },
-          { label: '2023', value: 2023 },
-          { label: '2024', value: 2024 },
-        ]
-      },
-      gender: {
-        key: 'gender',
-        label: 'Género',
-        options: [
-          {label: 'Mujer', value: 'female'},
-          {label: 'Hombre', value: 'male'}
-          
-        ]
-      },
-      metric: {
-        key: 'metric',
-        label: 'Métrica',
-        options: [
-          { label: 'Casos', value: 'incidences' },
-          { label: 'Tasa, por cada 100,000 hab', value: 'perHundredThousand' },
-        ],
-      },
-      ageGroup: {
-        key: 'ageGroup',
-        label: 'Grupo de Edad',
-        options: [
-          {label: '0-17 años', value: 'lessThan17'},
-          { label: '18-59 años', value: 'from18to59' },
-          { label: '60 + años', value: 'moreThan60'},
-          {label: 'Todas las edades', value: 'all'},
-        ],
-        optionFilter: {
-          dependsOnKey: 'metric',
-          allowedValues: { perHundredThousand: ['all'] }
-        }
-      }
-    }
-  },
-  'feminicide': {
-    label: 'Feminicidio',
-    routeSlug: 'feminicidio',
-    jsonKey: 'feminicideData',
-    slogan1: 'feminicidios se producen',
-    filters: {
-      year: {
-        key: 'year',
-        label: 'Año',
-        options: [
-          { label: '2015', value: 2015 },
-          { label: '2016', value: 2016 },
-          { label: '2017', value: 2017 },
-          { label: '2018', value: 2018 },
-          { label: '2019', value: 2019 },
-          { label: '2020', value: 2020 },
-          { label: '2021', value: 2021 },
-          { label: '2022', value: 2022 },
-          { label: '2023', value: 2023 },
-          { label: '2024', value: 2024 },
-        ]
-      },
-      metric: {
-        key: 'metric',
-        label: 'Métrica',
-        options: [
-          { label: 'Casos', value: 'incidences' },
-          { label: 'Tasa, por cada 100,000 hab', value: 'perHundredThousand' },
-        ],
-      },
-    }
-  },
-  'population': {
-    label: 'Población',
-    routeSlug: 'poblacion',
-    jsonKey: 'populationData',
-    slogan1: '',
-    filters: {
-      year: {
-        key: 'year',
-        label: 'Año',
-        options: [
-          { label: '2015', value: 2015 },
-          { label: '2016', value: 2016 },
-          { label: '2017', value: 2017 },
-          { label: '2018', value: 2018 },
-          { label: '2019', value: 2019 },
-          { label: '2020', value: 2020 },
-          { label: '2021', value: 2021 },
-          { label: '2022', value: 2022 },
-          { label: '2023', value: 2023 },
-          { label: '2024', value: 2024 },
-        ]
-      },
-      gender: {
-        key: 'gender',
-        label: 'Género',
-        options: [
-          { label: 'Hombre', value: 'male' },
-          { label: 'Mujer', value: 'female' },
-          { label: 'Todos', value: 'all'}, 
-        ],
-      }
-    }
-  }
-} as const satisfies Record<string, TopicShape>;
+// ---- Topics: the structure of each topic's data ----
 
-export type TopicKey = keyof typeof TOPICS;
+export type TopicKey = 'human-trafficking' | 'teenage-pregnancy' | 'rape' | 'feminicide' | 'population';
 
-type OptionValues<F> = F extends { options: readonly { value: infer V }[] } ? V : never;
+export type FilterKey = 'gender' | 'metric' | 'ageGroup';
 
-export type TopicFilterState<T extends TopicKey> = {
-  [K in keyof typeof TOPICS[T]['filters']]: OptionValues<typeof TOPICS[T]['filters'][K]>;
+export type TopicJsonKey = 'humanTraffickingData' | 'teenagePregnancyData' | 'rapeData' | 'feminicideData' | 'populationData';
+
+export interface TopicDefinition {
+  jsonKey: TopicJsonKey;
+  /** Nesting order below the year, e.g. data[year][gender][metric][ageGroup]. The data path to reach the final value. */
+  levels: FilterKey[];
+}
+
+export const TOPICS: Record<TopicKey, TopicDefinition> = {
+  'human-trafficking': { jsonKey: 'humanTraffickingData', levels: ['gender', 'metric', 'ageGroup'] },
+  'teenage-pregnancy': { jsonKey: 'teenagePregnancyData', levels: ['metric', 'ageGroup'] },
+  'rape': { jsonKey: 'rapeData', levels: ['gender', 'metric', 'ageGroup'] },
+  'feminicide': { jsonKey: 'feminicideData', levels: ['metric'] },
+  'population': { jsonKey: 'populationData', levels: ['gender'] },
 };
 
-export type HumanTraffickingFilter = TopicFilterState<'human-trafficking'>;
-export type TeenagePregnancyFilter = TopicFilterState<'teenage-pregnancy'>;
-export type RapeFilter = TopicFilterState<'rape'>;
-export type FeminicideFilter = TopicFilterState<'feminicide'>;
-export type PopulationFilter = TopicFilterState<'population'>;
+export const TOPIC_KEYS = Object.keys(TOPICS) as TopicKey[];
 
-export function getFilterOptions(topic: TopicKey, filterKey: string) {
-  const filters = TOPICS[topic].filters as Record<string, { options: readonly { label: string; value: any }[] }>;
-  return filters[filterKey]?.options ?? [];
+/** Topics shown as indicators. `population` is only used as the base map and rate denominator. */
+export const INDICATOR_TOPIC_KEYS = TOPIC_KEYS.filter(topic => topic !== 'population');
+
+export function topicHasFilter(topic: TopicKey, key: FilterKey): boolean {
+  return TOPICS[topic].levels.includes(key);
 }
 
-export function getTopicLabel(topic: TopicKey): string {
-  return TOPICS[topic].label;
+// ---- Filters ----
+
+export type FilterValue = string | number;
+
+/** The selected value of every filter. A filter the topic doesn't have is `null`. */
+export interface Filter {
+  year: number;
+  gender: string | null;
+  metric: string | null;
+  ageGroup: string | null;
 }
 
-export function getAllYears(): number[] {
-  const years = new Set<number>();
-  for (const topic of Object.values(TOPICS)) {
-    for (const opt of topic.filters.year.options) {
-      years.add(opt.value);
-    }
-  }
-  return [...years].sort((a, b) => a - b);
+export function populationFilter(year: number, gender: 'all' | 'male' | 'female'): Filter {
+  return { year, gender, metric: null, ageGroup: null };
 }
 
-export function topicHasYear(topic: TopicKey, year: number): boolean {
-  return TOPICS[topic].filters.year.options.some(opt => opt.value === year);
+export function isRateMetric(metric: string | null): boolean {
+  return metric === 'perThousand' || metric === 'perHundredThousand';
 }
 
+/** One level of a topic's data: option value → next level, or the number at the last level. */
+export type DataNode = number | { [key: string]: DataNode };
 
-export function buildDefaultFilter(topic: TopicKey): Record<string, any> {
-  return Object.fromEntries(
-    Object.entries(TOPICS[topic].filters).map(([key, descriptor]) => {
-      const options = descriptor.options;
-      const defaultValue = key === 'year' ? options[options.length - 1].value : options[0].value;
-      return [key, defaultValue];
-    })
-  );
+/** One year of a topic. Besides its levels, every year has a `total`. */
+export interface TopicYearData {
+  total: number;
+  [key: string]: DataNode;
 }
 
-export function getTopicBySlug(slug: string): TopicKey | undefined {
-  return (Object.keys(TOPICS) as TopicKey[]).find(key => TOPICS[key].routeSlug === slug);
+export interface TopicData {
+  [year: string]: TopicYearData;
 }
+
+export interface TeenagePregnancyYearData extends TopicYearData {
+  population: { until14: number; from15to19: number };
+}
+
+export interface DepartmentProperties {
+  departmentName: string;
+  humanTraffickingData: TopicData;
+  teenagePregnancyData: { [year: string]: TeenagePregnancyYearData };
+  rapeData: TopicData;
+  feminicideData: TopicData;
+  populationData: TopicData;
+}
+
+export type DepartmentFeature = Feature<Geometry, DepartmentProperties>;
+export type GeoData = FeatureCollection<Geometry, DepartmentProperties>;
+
+// ---- Translation keys ----
 
 export function getTopicLabelKey(topic: TopicKey): string {
   return `topics.${topic}.label`;
@@ -271,54 +90,28 @@ export function getFilterLabelKey(filterKey: string): string {
   return `filters.${filterKey}.label`;
 }
 
-export function getOptionLabelKey(filterKey: string, value: string | number): string {
+export function getOptionLabelKey(filterKey: string, value: FilterValue): string {
   return `filters.${filterKey}.options.${value}`;
 }
 
-export function getAgeGroupOptionLabelKey(topic: TopicKey | '', value: string | number): string {
+export function getAgeGroupOptionLabelKey(topic: TopicKey | '', value: FilterValue): string {
   if (topic === 'teenage-pregnancy' && value === 'all') {
     return 'filters.ageGroup.options.allTeenagePregnancy';
   }
   return getOptionLabelKey('ageGroup', value);
 }
 
-export function getMetricGender(
-  topic: TopicKey,
-  filterState: Record<string, any>
-): 'male' | 'female' {
-  const filters = TOPICS[topic].filters as Record<string, FilterDescriptor<string | number>>;
-  // Topics without a gender filter (teenage pregnancy, feminicide) are implicitly about women.
-  if (!filters['gender']) return 'female';
-  return filterState['gender'] === 'male' ? 'male' : 'female';
+export function getMetricGender(topic: TopicKey, filter: Filter): 'male' | 'female' {
+  if (!topicHasFilter(topic, 'gender')) return 'female';
+  return filter.gender === 'male' ? 'male' : 'female';
 }
 
-export function getMetricOptionLabelKey(
-  topic: TopicKey,
-  value: string | number,
-  filterState: Record<string, any>
-): string {
+export function getMetricOptionLabelKey(topic: TopicKey, value: FilterValue, filter: Filter): string {
   if (value === 'perHundredThousand' || value === 'perThousand') {
-    const gender = getMetricGender(topic, filterState);
+    const gender = getMetricGender(topic, filter);
     return gender === 'male'
       ? `filters.metric.options.${value}Male`
       : `filters.metric.options.${value}Female`;
   }
   return getOptionLabelKey('metric', value);
-}
-
-export function getEffectiveOptions(
-  topic: TopicKey,
-  filterKey: string,
-  currentFilter: Record<string, any>
-): readonly Option<string | number>[] {
-  const filters = TOPICS[topic].filters as Record<string, FilterDescriptor<string | number>>;
-  const filter = filters[filterKey];
-  const constraint = filter.optionFilter;
-  if (!constraint) return filter.options;
-
-  const depValue = currentFilter[constraint.dependsOnKey];
-  const allowed = constraint.allowedValues[depValue];
-  if (!allowed) return filter.options;
-
-  return filter.options.filter(opt => allowed.includes(opt.value as string | number));
 }

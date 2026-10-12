@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, ElementRef, ViewChild, PLATFORM_ID, inject, ChangeDetectorRef, effect, Input, HostListener, signal } from '@angular/core';
+import { Component, OnInit, OnDestroy, ElementRef, ViewChild, PLATFORM_ID, inject, ChangeDetectorRef, effect, Input, HostListener, signal, untracked } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { Router } from '@angular/router';
@@ -20,7 +20,8 @@ import { InformationTooltip } from '../common/information-tooltip/information-to
 import { MapDensityScale } from './map-density-scale/map-density-scale';
 import { FormsModule } from '@angular/forms';
 import { NzSelectModule } from 'ng-zorro-antd/select';
-import { getFilterOptions, getOptionLabelKey, getTopicLabelKey, TOPICS, TopicKey } from '../../core/ssot/topics';
+import { getOptionLabelKey, getTopicLabelKey, topicHasFilter, isRateMetric, populationFilter, INDICATOR_TOPIC_KEYS, TopicKey, GeoData, Filter } from '../../core/ssot/topics';
+import { FilterOptions } from '../../services/state/filter-options/filter-options';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 
 @Component({
@@ -54,10 +55,12 @@ export class MapComponent implements OnInit, OnDestroy {
   // private tooltipConnector = inject(TooltipConnectorService);
 
   private dataState = inject(DataState);
+  private filterOptions = inject(FilterOptions);
   private router = inject(Router);
   private transloco = inject(TranslocoService);
   private animationId?: number;
   private previousTopicKey?: TopicKey | null;
+  private departmentYearsSynced = false;
   private sceneReady = signal(false);
   private resizeObserver?: ResizeObserver;
 
@@ -66,7 +69,8 @@ export class MapComponent implements OnInit, OnDestroy {
   get tooltipVisible() { return this.mouseHandler.tooltipVisible; }
   get tooltipContent() { return this.mouseHandler.tooltipContent; }
   get tooltipPosition() { return this.mouseHandler.tooltipPosition; }
-  get activeYear() { return this.mapState.getActiveFilter()['year']; }
+  get activeYear() { return this.mapState.getActiveFilter().year; }
+  get isReady() { return this.mapState.isReady(); }
   
 
   constructor() {
@@ -88,18 +92,16 @@ export class MapComponent implements OnInit, OnDestroy {
       if (geoData) {
         const topic = state.activeTopicKey;
         if (topic) {
-          const filter = this.mapState.getFilter();
-          const gender = filter['gender'];
-          const scaleValues = this.dataState.topicHasGender(topic) && gender !== 'all'
+          const filter = this.mapState.getTopicFilter(topic);
+          const scaleValues = this.dataState.topicHasGender(topic) && filter.gender !== 'all'
             ? this.dataState.getGenderCombinedDataSet(geoData.features, topic, filter)
             : this.dataState.getFilteredDataSet(geoData.features, topic, filter);
-          this.classifier.loadData(scaleValues, topic, filter);
           const validValues = scaleValues.filter((v): v is number => v != null);
+          this.classifier.loadData(validValues, topic, filter);
           const dataMin = validValues.length ? Math.min(...validValues) : 0;
           const dataMax = validValues.length ? Math.max(...validValues) : 0;
           this.legendState.updateLegendState(this.classifier.getIntervals(), this.classifier.getColors(), dataMin, dataMax);
-          const metric = filter['metric'];
-          const isRate = metric === 'perThousand' || metric === 'perHundredThousand';
+          const isRate = isRateMetric(filter.metric);
           const nationalValue = this.dataState.getAverageForTopicFilter(topic, filter);
           this.mouseHandler.setContext(nationalValue, isRate);
         }
@@ -121,22 +123,24 @@ export class MapComponent implements OnInit, OnDestroy {
       if (!selectedDepartment) return;
       this.focusSelectedDepartment(selectedDepartment);
     });
+
+    // Department view: once the filters exist, show every indicator at the same year.
+    effect(() => {
+      if (!this.departmentSelectionMode || this.departmentYearsSynced || !this.mapState.isReady()) return;
+      this.departmentYearsSynced = true;
+      untracked(() => {
+        const previousYear = this.mapState.getTopicFilter(this.previousTopicKey ?? 'population').year;
+        this.mapState.resetFilter('human-trafficking');
+        this.setYearForAllTopics(this.clampToDepartmentYears(previousYear));
+      });
+    });
   }
 
   ngOnInit(): void {
     if (isPlatformBrowser(this.platformId)) {
       if (this.departmentSelectionMode) {
         this.previousTopicKey = this.mapState.mapState$().activeTopicKey;
-        const previousYear = this.mapState.getActiveFilter()['year'];
         this.mapState.setActiveTopicKey('human-trafficking');
-        this.mapState.setFilter('human-trafficking', { year: 2024, gender: 'female', metric: 'incidences', ageGroup: 'all' });
-
-        if (previousYear !== undefined) {
-          const normalizedYear = Math.min(2024, Math.max(2020, previousYear));
-          const regionalTopics = (Object.keys(TOPICS) as TopicKey[]).filter(t => t !== 'population');
-          regionalTopics.forEach(t => this.mapState.updateFilterValue(t, 'year', normalizedYear));
-          this.mapState.updateFilterValue('population', 'year', normalizedYear);
-        }
       }
       this.sceneManager.initScene(this.canvasContainer.nativeElement);
       this.cameraController.setCamera(this.sceneManager.getCamera());
@@ -225,13 +229,13 @@ export class MapComponent implements OnInit, OnDestroy {
     this.resizeObserver.observe(this.canvasContainer.nativeElement);
   }
 
-  private processGeoData(data: any, mode: '2d' | '3d' = '3d'): void {
+  private processGeoData(data: GeoData, mode: '2d' | '3d' = '3d'): void {
     const topic = this.mapState.mapState$().activeTopicKey;
 
     const flatHeight = this.classifier.getExtrusionVals()[0] * 5;
 
     if (!topic || (this.departmentSelectionMode && !this.mapState.getSelectedDepartment())) {
-      data.features.forEach((feature: any) => {
+      data.features.forEach(feature => {
         const { meshes, borders } = this.geometryBuilder.createExtrudedRegion(
           feature, 0xFAF5FF, flatHeight, 0, mode, 0xE8CEFD
         );
@@ -241,23 +245,24 @@ export class MapComponent implements OnInit, OnDestroy {
       return;
     }
 
-    const filter = this.mapState.getFilter();
+    const filter = this.mapState.getTopicFilter(topic);
     
     const selectedDepartment = this.departmentSelectionMode ? this.mapState.getSelectedDepartment() : null;
     const normalizedSelectedDepartment = selectedDepartment
       ? this.normalizeDepartmentName(selectedDepartment)
       : null;
     const hasSelectedDepartmentMatch = normalizedSelectedDepartment
-      ? data.features.some((feature: any) =>
-          this.normalizeDepartmentName(String(feature?.properties?.['departmentName'] ?? '')) === normalizedSelectedDepartment
+      ? data.features.some(feature =>
+          this.normalizeDepartmentName(feature.properties.departmentName) === normalizedSelectedDepartment
         )
       : false;
     const lowestDensityColor = this.classifier.getColors()[0];
 
-    data.features.forEach((feature: any) => {
-      const incidences = this.dataState.getFilteredData(feature, topic, filter);
+    data.features.forEach(feature => {
+      // Missing values render like 0 (lowest color), as before.
+      const incidences = this.dataState.getFilteredData(feature, topic, filter) ?? 0;
       const values = this.classifier.getValuesFromExtrusion(incidences);
-      const featureDepartment = this.normalizeDepartmentName(String(feature?.properties?.['departmentName'] ?? ''));
+      const featureDepartment = this.normalizeDepartmentName(feature.properties.departmentName);
       const isSelectedDepartment = !!normalizedSelectedDepartment && featureDepartment === normalizedSelectedDepartment;
 
       let colorForExtrusion: number;
@@ -367,26 +372,30 @@ export class MapComponent implements OnInit, OnDestroy {
       this.mapState.updateFilterValue('population', 'year', year);
       return;
     }
-    const normalizedYear = this.departmentSelectionMode
-      ? Math.min(2024, Math.max(2020, year))
-      : year;
-
     if (!this.departmentSelectionMode) {
-      this.mapState.updateFilterValue(topic, 'year', normalizedYear);
+      this.mapState.updateFilterValue(topic, 'year', year);
       return;
     }
 
-    const regionalTopics = (Object.keys(TOPICS) as TopicKey[]).filter(currentTopic => currentTopic !== 'population');
-    regionalTopics.forEach(currentTopic => {
-      this.mapState.updateFilterValue(currentTopic, 'year', normalizedYear);
-    });
-
-    this.mapState.updateFilterValue('population', 'year', normalizedYear);
+    this.setYearForAllTopics(this.clampToDepartmentYears(year));
   }
 
-  get currentFilter(): Record<string, any> {
-    const topic = this.mapState.mapState$().activeTopicKey;
-    if (!topic) return this.mapState.mapState$().filters['population'];
+  /** The department view shows every indicator at once, so it only offers years all of them have. */
+  private departmentYears(): number[] {
+    return this.filterOptions.getCommonYears(INDICATOR_TOPIC_KEYS);
+  }
+
+  private clampToDepartmentYears(year: number): number {
+    const years = this.departmentYears();
+    return Math.min(years[years.length - 1], Math.max(years[0], year));
+  }
+
+  private setYearForAllTopics(year: number): void {
+    INDICATOR_TOPIC_KEYS.forEach(topic => this.mapState.updateFilterValue(topic, 'year', year));
+    this.mapState.updateFilterValue('population', 'year', year);
+  }
+
+  get currentFilter(): Filter {
     return this.mapState.getActiveFilter();
   }
 
@@ -394,19 +403,11 @@ export class MapComponent implements OnInit, OnDestroy {
     return this.mapState.mapState$().activeTopicKey !== null;
   }
 
-  get yearOptions() {
-    const topic = this.mapState.mapState$().activeTopicKey;
-    if (!topic) return TOPICS['population'].filters.year.options;
-    const options = TOPICS[topic].filters.year.options;
-
-    if (!this.departmentSelectionMode) {
-      return options;
+  get yearOptions(): number[] {
+    if (this.departmentSelectionMode) {
+      return this.departmentYears();
     }
-
-    return options.filter(option => {
-      const year = Number(option.value);
-      return year >= 2020 && year <= 2024;
-    });
+    return this.filterOptions.getYears(this.mapState.mapState$().activeTopicKey ?? 'population');
   }
 
   get activeTopicKey(): TopicKey | null {
@@ -436,19 +437,16 @@ export class MapComponent implements OnInit, OnDestroy {
   get activeMetricLabel(): string {
     const topic = this.mapState.mapState$().activeTopicKey;
     if (!topic) return 'Casos';
-    const filters = TOPICS[topic].filters as Record<string, any>;
-    if (!filters['metric']) return 'Casos';
-    const filter = this.mapState.getActiveFilter();
-    return getFilterOptions(topic, 'metric').find(opt => opt.value === filter['metric'])?.label ?? 'Casos';
+    const metric = this.mapState.getActiveFilter().metric;
+    if (metric === null) return 'Casos';
+    return this.transloco.translate(getOptionLabelKey('metric', metric));
   }
 
   get activeGenderLabel(): string {
     const topic = this.mapState.mapState$().activeTopicKey;
     if (!topic) return '';
-    const filters = TOPICS[topic].filters as Record<string, any>;
-    if (!filters['gender']) return '';
-    const filter = this.mapState.getActiveFilter();
-    const genderValue = getFilterOptions(topic, 'gender').find(opt => opt.value === filter['gender'])?.value ?? 'female';
+    if (!topicHasFilter(topic, 'gender')) return '';
+    const genderValue = this.mapState.getActiveFilter().gender ?? 'female';
     const label = this.transloco.translate(getOptionLabelKey('gender', genderValue));
     return `/ ${label}`;
   }
@@ -460,15 +458,14 @@ export class MapComponent implements OnInit, OnDestroy {
   get yearSummaryDisplay(): string {
     const topic = this.mapState.mapState$().activeTopicKey;
     if (!topic) {
-      const year = this.mapState.mapState$().filters['population']['year'] ?? 2024;
+      const year = this.mapState.getTopicFilter('population').year;
       const pop = this.dataState.getTotalPopulation(year);
       const inhabitants = this.transloco.translate('common.inhabitants');
       return pop ? `${Math.round(pop).toLocaleString('en-US')} ${inhabitants}` : '';
     }
     if (topic === 'population') return '';
-    const filter = this.mapState.getActiveFilter();
-    const metric = filter['metric'];
-    const isRate = metric === 'perThousand' || metric === 'perHundredThousand';
+    const filter = this.mapState.getTopicFilter(topic);
+    const isRate = isRateMetric(filter.metric);
     const val = isRate
       ? this.dataState.getAverageForTopicFilter(topic, filter)
       : this.dataState.getTotalForTopicYearAndGender(topic, filter);
@@ -487,12 +484,12 @@ export class MapComponent implements OnInit, OnDestroy {
 
   get departmentValue(): number | null {
     if (this.departmentSelectionMode) {
-      const year = this.mapState.getActiveFilter()['year'] ?? 2024;
+      const year = this.mapState.getActiveFilter().year;
       const department = this.mapState.getSelectedDepartment();
       if (!department) return this.dataState.getTotalPopulation(year);
-      return this.dataState.getDepartmentValue(department, 'population', { year, gender: 'all' });
+      return this.dataState.getDepartmentValue(department, 'population', populationFilter(year, 'all'));
     }
-    const year = this.mapState.getActiveFilter()['year'];
+    const year = this.mapState.getActiveFilter().year;
     return this.dataState.getTotalPopulation(year);
   }
 }

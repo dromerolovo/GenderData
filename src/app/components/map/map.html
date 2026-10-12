@@ -1,6 +1,7 @@
 <!-- <app-map-filters></app-map-filters> -->
 <app-map-display-controls></app-map-display-controls>
 
+@if (isReady) {
 <div class="map-label"> 
   @if(!departmentSelectionMode) {
     <div class="map-label__topic-row">
@@ -32,20 +33,23 @@
     </div>
   }
 </div>
+}
 
 <div #canvasContainer class="canvas-container"></div>
-@if (!departmentSelectionMode) {
+@if (isReady && !departmentSelectionMode) {
   <app-map-density-scale [forceEmptyState]="false"></app-map-density-scale>
 }
 
+@if (isReady) {
 <div class="year-filter-map">
   <label class="filter-label">{{ 'filters.year.label' | transloco }}</label>
-  <nz-select [nzOptionHeightPx]="40" [ngModel]="currentFilter['year']" (ngModelChange)="setYearFilterValue(+$event)">
-    @for (opt of yearOptions; track opt.value) {
-      <nz-option [nzValue]="opt.value" [nzLabel]="opt.label"></nz-option>
+  <nz-select [nzOptionHeightPx]="40" [ngModel]="currentFilter.year" (ngModelChange)="setYearFilterValue(+$event)">
+    @for (year of yearOptions; track year) {
+      <nz-option [nzValue]="year" [nzLabel]="year.toString()"></nz-option>
     }
   </nz-select>
 </div>
+}
 
 
 

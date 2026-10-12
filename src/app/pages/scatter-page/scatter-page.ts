@@ -8,6 +8,7 @@ import { DepartmentsFilter } from '../../components/scatter/departments-filter/d
 import { ScatterAxisLabels } from '../../components/scatter/scatter-axis-labels/scatter-axis-labels';
 import { DataState } from '../../services/state/data-state/data-state';
 import { ScatterState } from '../../services/state/scatter-state/scatter-state';
+import { FilterOptions } from '../../services/state/filter-options/filter-options';
 import { TranslocoPipe } from '@jsverse/transloco';
 
 @Component({
@@ -31,6 +32,7 @@ export class ScatterPage implements OnInit {
   private transitionProgress = 0;
 
   private dataState = inject(DataState);
+  private filterOptions = inject(FilterOptions);
   private scatterState = inject(ScatterState);
   private zone = inject(NgZone);
   private platformId = inject(PLATFORM_ID);
@@ -64,8 +66,13 @@ export class ScatterPage implements OnInit {
     return this.dataState.getTotalPopulation(this.currentScatterYear);
   }
 
+  /** The comparison filters come from data.geojson, so they're only shown once it's loaded. */
+  get isReady(): boolean {
+    return this.filterOptions.isReady();
+  }
+
   get currentScatterYear(): number {
-    return this.scatterState.comparison().varA.filters['year'] ?? 2024;
+    return this.scatterState.comparison().varA.filters.year;
   }
 
   onYearChange(year: number): void {

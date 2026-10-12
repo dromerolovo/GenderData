@@ -11,7 +11,7 @@
 				[years]="entry.data.years">
 				@if (entry.data.topic === 'teenage-pregnancy') {
 					<app-age-group-dropdown
-						[options]="ageGroupOptions"
+						[options]="entry.data.ageGroupOptions"
 						[value]="entry.data.selectedAgeGroup"
 						(valueChange)="onAgeGroupChange(entry.data.topic, $event)">
 					</app-age-group-dropdown>

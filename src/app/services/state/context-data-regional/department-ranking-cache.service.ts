@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { TopicKey } from '../../../core/ssot/topics';
+import { TopicKey, Filter, GeoData } from '../../../core/ssot/topics';
 import { DataState } from '../data-state/data-state';
 
 export type DepartmentRanking = {
@@ -19,8 +19,8 @@ export class DepartmentRankingCacheService {
 
   getDepartmentRanking(
     topic: TopicKey,
-    filter: Record<string, any>,
-    geoData: any,
+    filter: Filter,
+    geoData: GeoData | null,
     department: string,
     dataState: DataState,
   ): DepartmentRanking | null {
@@ -43,10 +43,10 @@ export class DepartmentRankingCacheService {
     return snapshot.byDepartment.get(department) ?? null;
   }
 
-  private buildCacheKey(topic: TopicKey, filter: Record<string, any>): string {
-    const normalizedFilter = Object.keys(filter)
-      .sort()
-      .map((key) => `${key}:${String(filter[key])}`)
+  private buildCacheKey(topic: TopicKey, filter: object): string {
+    const normalizedFilter = Object.entries(filter)
+      .sort(([a], [b]) => a.localeCompare(b))
+      .map(([key, value]) => `${key}:${String(value)}`)
       .join('|');
 
     return `${topic}|${normalizedFilter}`;
@@ -54,14 +54,14 @@ export class DepartmentRankingCacheService {
 
   private buildSnapshot(
     topic: TopicKey,
-    filter: Record<string, any>,
-    geoData: any,
+    filter: Filter,
+    geoData: GeoData,
     dataState: DataState,
   ): RankingSnapshot {
     const departmentValues = new Map<string, number>();
 
-    for (const feature of geoData.features ?? []) {
-      const departmentName = String(feature?.properties?.['departmentName'] ?? '');
+    for (const feature of geoData.features) {
+      const departmentName = feature.properties.departmentName;
       if (!departmentName) {
         continue;
       }

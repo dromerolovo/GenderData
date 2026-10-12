@@ -1,12 +1,14 @@
 import { Injectable } from '@angular/core';
 import * as THREE from 'three';
 import * as d3 from 'd3';
+import type { Position } from 'geojson';
+import { DepartmentFeature } from '../../../core/ssot/topics';
 
 @Injectable()
 export class GeometryBuilderService {
   
   createExtrudedRegion(
-    feature: any,
+    feature: DepartmentFeature,
     color: number,
     height: number,
     incidences: number,
@@ -19,7 +21,7 @@ export class GeometryBuilderService {
       .translate([0, 0]);
 
     const geom = feature.geometry;
-    let polygons: any[] = [];
+    let polygons: Position[][][] = [];
 
     if (geom.type === 'Polygon') {
       polygons = [geom.coordinates];
