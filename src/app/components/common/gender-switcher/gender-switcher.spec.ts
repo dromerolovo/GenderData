@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideTranslocoTesting } from '../../../testing/provide-transloco-testing';
 
 import { GenderSwitcher } from './gender-switcher';
 
@@ -8,7 +9,8 @@ describe('GenderSwitcher', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [GenderSwitcher]
+      imports: [GenderSwitcher],
+      providers: [provideTranslocoTesting()],
     })
     .compileComponents();
 

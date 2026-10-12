@@ -160,8 +160,23 @@
     },
     "unete": {
       "tag": "Únete",
-      "heading": "Apóyanos con tu donación",
-      "body": "Tu apoyo hace posible que más personas accedan a esta información y actúen frente a las desigualdades de género. Este trabajo requiere desarrollo, actualización y ampliación de datos, además de análisis continuo.",
+      "heading": "Avancemos juntas",
+      "body": "GenderData es una plataforma de uso libre. Si trabajas con esta información, hay tres formas de apoyarnos:",
+      "cite": {
+        "title": "Cítanos",
+        "description": "Todas nuestras visualizaciones pueden ser publicadas y adaptadas libremente, siempre y cuando se otorgue la debida atribución.",
+        "cta": "Cómo citar"
+      },
+      "collaborate": {
+        "title": "Colaboremos",
+        "description": "Trabajamos con periodistas, investigadoras y organizaciones que necesitan ir más allá de lo publicado.",
+        "cta": "Escríbenos"
+      },
+      "fund": {
+        "title": "Financia un análisis",
+        "description": "¿Tu institución necesita evidencia sobre desigualdad de género en un departamento o un sector? Podemos producirla.",
+        "cta": "Contáctanos"
+      },
       "kicker": "Que la información nos mueva. Que haya más acción que miedo."
     },
     "newsletter": {
@@ -174,10 +189,12 @@
       "submit": "Suscribir",
       "submitting": "Suscribiendo...",
       "consent": "Acepto recibir el newsletter de GenderData.",
-      "dataPrivacy": "Uso de datos y privacidad"
+      "dataPrivacy": "Uso de datos y privacidad",
+      "compactConsent": "Al suscribirte, aceptas nuestra",
+      "compactPrivacy": "Política de Privacidad"
     },
     "footer": {
-      "blurb": "Visibilizamos la desigualdad de género con datos para transformarla.",
+      "licenseText": "Los datos de GenderData son de uso público, abierto y gratuito, sujetos a citación.",
       "exploreHeading": "Explora",
       "exploreIndicators": "Indicadores",
       "exploreRegionalProfile": "Perfil Departamental",
@@ -428,13 +445,14 @@
     "pageTitle": "Quiénes Somos",
     "pageDescription": "Conoce quiénes estamos detrás de GenderData",
     "hero": {
-      "title": "Transformamos cifras en conciencia.",
+      "titleLine1": "Transformamos",
+      "titleLine2": "cifras en conciencia.",
       "leadBrand": "GenderData",
       "leadText": " es una plataforma de datos abiertos sin fines de lucro, que visibiliza la desigualdad de género en el Perú.",
       "paragraph2": "Transformamos información oficial en visualizaciones y mapas interactivos. Al analizar los datos desde múltiples dimensiones, revelamos desigualdades estructurales que de otra forma permanecerían invisibles y fortalecemos la acción de organizaciones, activistas, periodistas y tomadores de decisión que impulsan la justicia de género."
     },
     "purpose": {
-      "tag": "Misión",
+      "tag": "Propósito",
       "heading": "¿Por qué nació GenderData?",
       "paragraph1": "De una pregunta que no podía ignorar: ¿por qué, si los datos existen, no se actúa?",
       "paragraph2": "Las mujeres crecemos aprendiendo a cuidarnos: no caminar solas de noche, compartir la placa del taxi y pensar dos veces antes de salir solas. No son consejos, son advertencias construidas sobre historias reales de mujeres de mi familia y de mi país.",
@@ -476,11 +494,6 @@
           "role": "Diseño de Producto"
         }
       }
-    },
-    "donation": {
-      "tag": "Únete",
-      "heading": "Apóyanos con tu donación",
-      "paragraph": "Sabemos que estas cifras pueden romper el corazón, pero con más razón debemos visibilizarlas. Súmate y ayuda a que esta información llegue a más personas y se convierta en acción frente a las desigualdades de género. Sin datos, no hay evidencia. Sin evidencia, no hay cambio."
     }
   },
   "genderInequality": {
@@ -488,7 +501,8 @@
       "title": "Desigualdad de Género"
     },
     "whatIs": {
-      "title": "¿Qué entendemos por desigualdad de género?",
+      "titleLine1": "¿Qué entendemos por",
+      "titleLine2": "desigualdad de género?",
       "paragraph1": "La desigualdad de género es un fenómeno social y estructural que se manifiesta cuando niñas y mujeres enfrentan condiciones de vida, oportunidades y derechos distintos —y desventajosos— en comparación con los hombres, únicamente por razón de género.",
       "paragraph2": "Estas desigualdades se expresan en múltiples dimensiones de la vida: educación, salud, trabajo, ingresos, tiempo, participación política, violencia y acceso a recursos y servicios. No son hechos aislados ni decisiones individuales, sino el resultado de relaciones de poder históricas, normas sociales y estructuras institucionales.",
       "questionsHeading": "Las preguntas siguen abiertas:",
@@ -553,5 +567,22 @@
     "title": "Una mejor experiencia en desktop",
     "p1": "GenderData aún no está optimizada para dispositivos móviles.",
     "p2": "Para disfrutar de la mejor experiencia, te recomendamos acceder a la plataforma desde una computadora."
+  },
+  "alt": {
+    "logo": "GenderData",
+    "purposeIllustration": "Ilustración de un puño en alto que sostiene flores rojas, frente a un sol radiante y montañas",
+    "missionIllustration": "Ilustración de una mano que sostiene una balanza en equilibrio, entre el sol y la luna sobre montañas",
+    "audiencePortraits": "Retratos de mujeres diversas",
+    "featureIndicators": "Vista previa del filtro de indicadores de GenderData con «Embarazo adolescente» seleccionado",
+    "featureRegionalProfile": "Vista previa del mapa de perfil departamental de GenderData con Lima resaltada",
+    "featureComparison": "Vista previa del comparador de GenderData para seleccionar dos indicadores",
+    "creativeCommons": "Licencia Creative Commons",
+    "information": "Información",
+    "population": "Población",
+    "indicator": "Indicador",
+    "woman": "Mujer",
+    "man": "Hombre",
+    "view3d": "Vista 3D del mapa",
+    "view2d": "Vista 2D del mapa"
   }
 }

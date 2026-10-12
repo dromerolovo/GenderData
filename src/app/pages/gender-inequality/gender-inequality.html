@@ -1,8 +1,11 @@
 <section class="what-is">
   <div class="what-is-gradient" aria-hidden="true"></div>
 
-  <div class="what-is-inner">
-    <h2 class="what-is-title">{{ 'genderInequality.whatIs.title' | transloco }}</h2>
+  <div class="what-is-inner" appReveal>
+    <h2 class="what-is-title">
+      <span class="line-clip"><span class="line-clip-inner">{{ 'genderInequality.whatIs.titleLine1' | transloco }}</span></span>
+      <span class="line-clip"><span class="line-clip-inner">{{ 'genderInequality.whatIs.titleLine2' | transloco }}</span></span>
+    </h2>
 
     <div class="what-is-columns">
       <div class="what-is-col">
@@ -28,7 +31,7 @@
 
 <section class="glossary">
   <div class="glossary-inner">
-    <h2 class="glossary-title">{{ 'genderInequality.glossary.title' | transloco }}</h2>
+    <h2 class="glossary-title" appReveal>{{ 'genderInequality.glossary.title' | transloco }}</h2>
 
     <div class="glossary-grid">
       <nav class="glossary-nav">
@@ -46,7 +49,7 @@
 
       <div class="glossary-content">
         @for (term of glossaryTerms; track term.index; let i = $index) {
-          <article class="glossary-panel" #panel>
+          <article class="glossary-panel" #panel appReveal>
             <app-section-header [title]="term.labelKey | transloco" [index]="term.index"></app-section-header>
             <p class="glossary-description">{{ term.descriptionKey | transloco }}</p>
           </article>

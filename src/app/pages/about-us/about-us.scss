@@ -1,15 +1,52 @@
 @use '../../../styles/tokens/colors' as *;
 @use '../../../styles/tokens/typography' as *;
 
-.purpose {
-  position: relative;
+$purpose-media-width: 440px;
+$purpose-media-height: 601px; // 440px at the image's 408×557 ratio
+$purpose-media-gap: 192px;
+
+// Hero + intro text fill the first screen (minus the 64px header), so the
+// next section always starts below the fold.
+.intro {
+  min-height: calc(100vh - 64px);
+
+  // 80px from the heading: the hero's 40px bottom padding + 40px here.
+  app-text-block {
+    display: block;
+    margin-top: 40px;
+  }
 }
 
+.section-gap {
+  display: block;
+  margin-bottom: 80px;
+}
+
+@media (max-width: 880px) {
+  .intro {
+    min-height: 0;
+  }
+
+  .section-gap {
+    margin-bottom: 0;
+  }
+}
+
+.purpose {
+  position: relative;
+  margin-bottom: 140px;
+  // Keep room for the image plus app-text-block's 100px bottom padding.
+  min-height: $purpose-media-height + 100px;
+}
+
+// Fixed size, pinned a fixed gap left of the text column. app-text-block's text
+// starts at 58% of the section (50% margin + 8% padding), so 42% is its right offset.
 .purpose-media {
   position: absolute;
-  left: 8%;
   top: 0;
-  width: 34%;
+  right: calc(42% + #{$purpose-media-gap});
+  width: $purpose-media-width;
+  max-width: calc(58% - #{$purpose-media-gap});
   height: auto;
   display: block;
 }
@@ -40,9 +77,16 @@
 }
 
 @media (max-width: 880px) {
+  .purpose {
+    min-height: 0;
+    margin-bottom: 60px;
+  }
+
   .purpose-media {
     position: static;
     width: 100%;
+    height: auto;
+    max-width: none;
     margin-bottom: 24px;
   }
 }

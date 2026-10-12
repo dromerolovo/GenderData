@@ -1,36 +1,25 @@
-import { Component, ElementRef, ViewChild, AfterViewInit, OnDestroy, PLATFORM_ID, inject } from '@angular/core';
-import { isPlatformBrowser } from '@angular/common';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { Component } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
+import { Reveal } from '../../../directives/reveal/reveal';
+import { DataPrivacyModal } from '../../common/data-privacy-modal/data-privacy-modal';
 
-gsap.registerPlugin(ScrollTrigger);
+interface UneteCard {
+  key: 'cite' | 'collaborate' | 'fund';
+  icon: string;
+  // No href: the CTA opens the data use and privacy modal instead.
+  href?: string;
+}
 
 @Component({
   selector: 'app-unete',
-  imports: [TranslocoPipe],
+  imports: [TranslocoPipe, Reveal, DataPrivacyModal],
   templateUrl: './unete.html',
   styleUrl: './unete.scss',
 })
-export class Unete implements AfterViewInit, OnDestroy {
-  @ViewChild('section') sectionRef!: ElementRef<HTMLElement>;
-  private platformId = inject(PLATFORM_ID);
-  private triggers: ScrollTrigger[] = [];
-
-  ngAfterViewInit(): void {
-    if (!isPlatformBrowser(this.platformId)) return;
-
-    const el = this.sectionRef.nativeElement;
-    const tween = gsap.fromTo(el.querySelectorAll('.line-clip-inner'),
-      { y: 72, opacity: 0 },
-      { y: 0, opacity: 1, duration: 1.1, ease: 'expo.out', stagger: 0.12,
-        scrollTrigger: { trigger: el, start: 'top 82%', once: true, scroller: 'nz-content' } }
-    );
-    if (tween.scrollTrigger) this.triggers.push(tween.scrollTrigger);
-  }
-
-  ngOnDestroy(): void {
-    this.triggers.forEach((t) => t.kill());
-    this.triggers = [];
-  }
+export class Unete {
+  readonly cards: UneteCard[] = [
+    { key: 'cite', icon: '/assets/icons/unete-cite.svg' },
+    { key: 'collaborate', icon: '/assets/icons/unete-collaborate.svg', href: 'mailto:contacto@genderdata.org?subject=Colaboraci%C3%B3n' },
+    { key: 'fund', icon: '/assets/icons/unete-fund.svg', href: 'mailto:contacto@genderdata.org?subject=Financiar%20un%20an%C3%A1lisis' },
+  ];
 }

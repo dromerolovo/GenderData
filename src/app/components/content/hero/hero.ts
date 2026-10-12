@@ -1,11 +1,12 @@
 import { Component, ElementRef, ViewChild, AfterViewInit, Input, inject, PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { gsap } from 'gsap';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { PixelateHero } from '../pixelate-hero/pixelate-hero';
 
 @Component({
   selector: 'app-hero',
-  imports: [PixelateHero],
+  imports: [PixelateHero, TranslocoPipe],
   templateUrl: './hero.html',
   styleUrl: './hero.scss',
 })

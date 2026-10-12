@@ -5,9 +5,13 @@
         <img src="/assets/GenderData_Isotype.svg" alt="" width="48" height="48" />
         <b>GenderData</b>
       </div>
-      <p class="foot-blurb">
-        {{ 'home.footer.blurb' | transloco }}
-      </p>
+      <div class="foot-license">
+        <img src="/assets/icons/creative-commons.png" [alt]="'alt.creativeCommons' | transloco" width="56" height="56" />
+        <p>
+          {{ 'home.footer.licenseText' | transloco }}
+          <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0 →</a>
+        </p>
+      </div>
     </div>
 
     <div class="foot-col">

@@ -10,6 +10,7 @@ import { FormulasSection } from '../../components/metodologia/formulas-section/f
 import { LimitacionesSection } from '../../components/metodologia/limitaciones-section/limitaciones-section';
 import { Newsletter } from '../../components/landing/newsletter/newsletter';
 import { Footer } from '../../components/landing/footer/footer';
+import { SmoothScroll } from '../../services/ui/smooth-scroll/smooth-scroll';
 
 interface TocNavItem {
   index: string;
@@ -26,6 +27,7 @@ export class Metodologia implements AfterViewInit, OnDestroy {
   @ViewChildren('panel') panelRefs!: QueryList<ElementRef<HTMLElement>>;
 
   private platformId = inject(PLATFORM_ID);
+  private smoothScroll = inject(SmoothScroll);
   private observer?: IntersectionObserver;
 
   activeIndex = signal(0);
@@ -63,6 +65,7 @@ export class Metodologia implements AfterViewInit, OnDestroy {
   }
 
   scrollToSection(index: number): void {
-    this.panelRefs.get(index)?.nativeElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const panel = this.panelRefs.get(index)?.nativeElement;
+    if (panel) this.smoothScroll.scrollToElement(panel);
   }
 }

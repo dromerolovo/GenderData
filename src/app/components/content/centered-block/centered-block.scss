@@ -61,6 +61,23 @@
   max-width: 760px;
 }
 
+// Wide body: longer paragraph lines, heading kept at the default width.
+.centered-block__head--wide {
+  max-width: 960px;
+
+  h2 {
+    max-width: 720px;
+  }
+
+  .centered-block__body ::ng-deep p {
+    max-width: 800px;
+  }
+
+  .centered-block__body--large ::ng-deep p {
+    max-width: 960px;
+  }
+}
+
 .centered-block__media {
   max-width: 1040px;
   margin: 0 auto;
@@ -70,6 +87,7 @@
   display: block;
   width: 100%;
   height: auto;
+  border-radius: 16px;
 }
 
 @media (max-width: 880px) {

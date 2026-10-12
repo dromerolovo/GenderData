@@ -189,3 +189,61 @@
     margin: 32px 0 0;
   }
 }
+
+// Compact variant (mobile notice): single stacked card.
+.newsletter-outer--compact {
+  padding: 0;
+  text-align: left;
+}
+
+.newsletter--compact {
+  display: block;
+  margin: 0;
+  padding: 24px 16px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 8px 32px rgba(111, 8, 196, 0.08);
+
+  &::before {
+    display: none;
+  }
+
+  .form-label {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .form-row {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .form-row .input-wrap {
+    border-color: transparent;
+  }
+
+  .form-row button {
+    width: 100%;
+  }
+
+  .legal {
+    align-items: flex-start;
+    margin-top: 16px;
+    line-height: 22px;
+  }
+
+  .legal .check {
+    margin-top: 3px;
+  }
+
+  .feedback {
+    margin: 14px 0 0;
+    font-size: 14px;
+    line-height: 20px;
+    color: $color-purple-600;
+  }
+
+  .feedback--error {
+    color: #C0392B;
+  }
+}

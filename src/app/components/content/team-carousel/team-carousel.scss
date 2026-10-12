@@ -7,18 +7,20 @@
   gap: 32px;
 }
 
+// Sized so two cards show in full with half a card cropped at each edge
+// (3 card widths + 3 gaps fill the track); the track starts scrolled to the
+// middle (see team-carousel.ts).
+$card-gap: 24px;
+
 .team-carousel__track {
   display: flex;
-  gap: 24px;
+  gap: $card-gap;
   overflow-x: auto;
-  scroll-snap-type: x proximity;
   scroll-behavior: smooth;
-  padding: 4px 8%;
-  // Without this, scroll-snap-align: start on the first/last item silently
-  // eats the container's own left/right padding (its default inset is 0),
-  // so the browser auto-scrolls past it even at rest. Matching scroll-padding
-  // to the padding keeps the same 8% gutter visible at both scroll extremes.
-  scroll-padding-inline: 8%;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 4px 0;
   -ms-overflow-style: none;
   scrollbar-width: none;
 
@@ -28,8 +30,7 @@
 }
 
 .team-carousel__item {
-  flex: 0 0 260px;
-  scroll-snap-align: start;
+  flex: 0 0 calc((100% - 3 * #{$card-gap}) / 3);
 }
 
 @media (max-width: 640px) {

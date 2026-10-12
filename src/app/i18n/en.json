@@ -160,8 +160,23 @@
     },
     "unete": {
       "tag": "Join Us",
-      "heading": "Support us with a donation",
-      "body": "Your support makes it possible for more people to access this information and act on gender inequalities. This work requires ongoing development, updates, data expansion, and continuous analysis.",
+      "heading": "Let's move forward together",
+      "body": "GenderData is a free-to-use platform. If you work with this information, there are three ways to support us:",
+      "cite": {
+        "title": "Cite us",
+        "description": "All our visualizations can be freely published and adapted, as long as proper attribution is given.",
+        "cta": "How to cite"
+      },
+      "collaborate": {
+        "title": "Let's collaborate",
+        "description": "We work with journalists, researchers and organizations that need to go beyond what has been published.",
+        "cta": "Write to us"
+      },
+      "fund": {
+        "title": "Fund an analysis",
+        "description": "Does your institution need evidence on gender inequality in a department or sector? We can produce it.",
+        "cta": "Contact us"
+      },
       "kicker": "Let information move us. Let there be more action than fear."
     },
     "newsletter": {
@@ -174,10 +189,12 @@
       "submit": "Subscribe",
       "submitting": "Subscribing...",
       "consent": "I agree to receive the GenderData newsletter.",
-      "dataPrivacy": "Data use and privacy"
+      "dataPrivacy": "Data use and privacy",
+      "compactConsent": "By subscribing, you accept our",
+      "compactPrivacy": "Privacy Policy"
     },
     "footer": {
-      "blurb": "We make gender inequality visible with data to transform it.",
+      "licenseText": "GenderData's data is public, open and free to use, subject to citation.",
       "exploreHeading": "Explore",
       "exploreIndicators": "Indicators",
       "exploreRegionalProfile": "Regional Profile",
@@ -428,7 +445,8 @@
     "pageTitle": "About Us",
     "pageDescription": "Learn who is behind GenderData",
     "hero": {
-      "title": "We turn numbers into awareness.",
+      "titleLine1": "We turn numbers",
+      "titleLine2": "into awareness.",
       "leadBrand": "GenderData",
       "leadText": " is a nonprofit open-data platform that makes gender inequality visible in Peru.",
       "paragraph2": "We turn official information into interactive visualizations and maps. By analyzing data across multiple dimensions, we reveal structural inequalities that would otherwise remain invisible, strengthening the work of organizations, activists, journalists, and decision-makers who drive gender justice."
@@ -476,11 +494,6 @@
           "role": "Product Design"
         }
       }
-    },
-    "donation": {
-      "tag": "Join Us",
-      "heading": "Support us with your donation",
-      "paragraph": "We know these numbers can be heartbreaking, but that's exactly why we must make them visible. Join us and help this information reach more people and turn into action against gender inequalities. Without data, there is no evidence. Without evidence, there is no change."
     }
   },
   "genderInequality": {
@@ -488,7 +501,8 @@
       "title": "Gender Inequality"
     },
     "whatIs": {
-      "title": "What do we mean by gender inequality?",
+      "titleLine1": "What do we mean by",
+      "titleLine2": "gender inequality?",
       "paragraph1": "Gender inequality is a social and structural phenomenon that occurs when girls and women face living conditions, opportunities, and rights that are different —and disadvantageous— compared to men, solely because of their gender.",
       "paragraph2": "These inequalities show up across multiple dimensions of life: education, health, work, income, time, political participation, violence, and access to resources and services. They are not isolated events or individual choices, but the result of historical power relations, social norms, and institutional structures.",
       "questionsHeading": "The questions remain open:",
@@ -553,5 +567,22 @@
     "title": "A better experience on desktop",
     "p1": "GenderData is not yet optimized for mobile devices.",
     "p2": "For the best experience, we recommend accessing the platform from a computer."
+  },
+  "alt": {
+    "logo": "GenderData",
+    "purposeIllustration": "Illustration of a raised fist holding red flowers, in front of a radiant sun and mountains",
+    "missionIllustration": "Illustration of a hand holding a balanced scale, between the sun and the moon over mountains",
+    "audiencePortraits": "Portraits of diverse women",
+    "featureIndicators": "Preview of GenderData's indicator filter with “Teenage pregnancy” selected",
+    "featureRegionalProfile": "Preview of GenderData's department profile map with Lima highlighted",
+    "featureComparison": "Preview of GenderData's comparison tool for selecting two indicators",
+    "creativeCommons": "Creative Commons license",
+    "information": "Information",
+    "population": "Population",
+    "indicator": "Indicator",
+    "woman": "Woman",
+    "man": "Man",
+    "view3d": "3D map view",
+    "view2d": "2D map view"
   }
 }

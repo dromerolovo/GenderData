@@ -1,4 +1,4 @@
-import { Component, ElementRef, ViewChild, AfterViewInit, OnDestroy, inject, PLATFORM_ID } from '@angular/core';
+import { Component, ElementRef, Input, ViewChild, AfterViewInit, OnDestroy, inject, PLATFORM_ID, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { isPlatformBrowser } from '@angular/common';
 import { gsap } from 'gsap';
@@ -17,6 +17,11 @@ gsap.registerPlugin(ScrollTrigger);
   styleUrl: './newsletter.scss',
 })
 export class Newsletter implements AfterViewInit, OnDestroy {
+  // Compact: stacked form only, for the mobile notice. It sits outside the
+  // nz-content scroller and above ng-zorro's toasts, so it skips the scroll
+  // animation and shows the result inline instead.
+  @Input() compact = false;
+
   @ViewChild('section') sectionRef!: ElementRef<HTMLElement>;
   private transloco = inject(TranslocoService);
   private platformId = inject(PLATFORM_ID);
@@ -27,6 +32,7 @@ export class Newsletter implements AfterViewInit, OnDestroy {
   email = '';
   accepted = false;
   submitting = false;
+  feedback = signal<{ text: string; error: boolean } | null>(null);
 
   get valid(): boolean {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.email);
@@ -37,7 +43,7 @@ export class Newsletter implements AfterViewInit, OnDestroy {
   }
 
   ngAfterViewInit(): void {
-    if (!isPlatformBrowser(this.platformId)) return;
+    if (!isPlatformBrowser(this.platformId) || this.compact) return;
 
     const el = this.sectionRef.nativeElement;
     const newsletter = el.querySelector('.newsletter');
@@ -59,19 +65,28 @@ export class Newsletter implements AfterViewInit, OnDestroy {
     if (!this.canSubmit) return;
 
     this.submitting = true;
+    this.feedback.set(null);
     this.newsletterService.subscribe(this.email).subscribe({
       next: () => {
         this.submitting = false;
-        this.message.success(
-          this.transloco.translate('home.newsletter.successBody', { email: this.email }),
-        );
+        this.notify(this.transloco.translate('home.newsletter.successBody', { email: this.email }), false);
         this.email = '';
         this.accepted = false;
       },
       error: () => {
         this.submitting = false;
-        this.message.error(this.transloco.translate('home.newsletter.error'));
+        this.notify(this.transloco.translate('home.newsletter.error'), true);
       },
     });
+  }
+
+  private notify(text: string, error: boolean): void {
+    if (this.compact) {
+      this.feedback.set({ text, error });
+    } else if (error) {
+      this.message.error(text);
+    } else {
+      this.message.success(text);
+    }
   }
 }

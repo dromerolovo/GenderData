@@ -24,7 +24,7 @@
           <span class="heading-small chart-label__year-pill">{{ currentScatterYear }}</span>
         </div>
         <div class="chart-label__population">
-          <img class="population-icon" src="svg/population.svg" alt="Population icon" />
+          <img class="population-icon" src="svg/population.svg" [alt]="'alt.population' | transloco" />
           <span class="population-text body-small">{{ totalPopulation !== null ? (totalPopulation | number) + ' ' + ('common.inhabitants' | transloco) : '' }}</span>
         </div>
       </div>

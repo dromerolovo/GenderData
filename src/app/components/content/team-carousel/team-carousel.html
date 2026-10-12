@@ -1,7 +1,7 @@
 <div class="team-carousel">
   <div class="team-carousel__track" #track>
-    @for (member of members; track member.image) {
-      <div class="team-carousel__item">
+    @for (member of loopedMembers; track $index) {
+      <div class="team-carousel__item" [attr.aria-hidden]="isClone($index) ? 'true' : null" [attr.inert]="isClone($index) ? '' : null">
         <app-team-member-card
           [name]="member.nameKey | transloco"
           [role]="member.roleKey | transloco"

@@ -1,9 +1,10 @@
 import { Component } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
+import { Reveal } from '../../../directives/reveal/reveal';
 
 @Component({
   selector: 'app-fuentes',
-  imports: [TranslocoPipe],
+  imports: [TranslocoPipe, Reveal],
   templateUrl: './fuentes.html',
   styleUrl: './fuentes.scss',
 })
