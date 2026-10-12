@@ -17,12 +17,12 @@
 
   @if (departmentSelectionMode) {
     <div class="map-label__population">
-      <img class="logo-icon" src="svg/Indicadores.svg" alt="Population icon" />
+      <img class="logo-icon" src="svg/Indicadores.svg" [alt]="'alt.population' | transloco" />
       <span class="body-small map-label-value">{{ departmentValue !== null ? (departmentValue | number) + ' ' + ('common.inhabitants' | transloco) : '' }}</span>
     </div>
   } @else if (yearSummaryDisplay) {
     <div class="map-label__population">
-      <img class="logo-icon" src="svg/Indicadores.svg" alt="Indicadores icon" />
+      <img class="logo-icon" src="svg/Indicadores.svg" [alt]="'alt.indicator' | transloco" />
       @if(!activeTopicKey) {
         <span class="body-small map-label-value">{{ yearSummaryDisplay }}</span>
       } @else {

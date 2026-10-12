@@ -133,6 +133,16 @@
   }
 }
 
+.mobile-notice__newsletter {
+  width: 100%;
+  max-width: 360px;
+  margin-top: 56px;
+}
+
+.mobile-notice__newsletter-placeholder {
+  min-height: 260px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .mobile-notice__blobs {
     animation: none;

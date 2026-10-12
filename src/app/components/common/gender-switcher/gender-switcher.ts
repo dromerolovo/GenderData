@@ -1,10 +1,11 @@
 import { Component, Output, EventEmitter, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 
 type GenderOption = 'hombre' | 'mujer';
 
 @Component({
   selector: 'app-gender-switcher',
-  imports: [],
+  imports: [TranslocoPipe],
   templateUrl: './gender-switcher.html',
   styleUrl: './gender-switcher.scss',
 })

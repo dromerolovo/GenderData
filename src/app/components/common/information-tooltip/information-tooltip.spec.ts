@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideTranslocoTesting } from '../../../testing/provide-transloco-testing';
 
 import { InformationTooltip } from './information-tooltip';
 
@@ -8,7 +9,8 @@ describe('InformationTooltip', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [InformationTooltip]
+      imports: [InformationTooltip],
+      providers: [provideTranslocoTesting()],
     })
     .compileComponents();
 

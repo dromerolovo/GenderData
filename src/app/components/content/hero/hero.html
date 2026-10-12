@@ -8,7 +8,7 @@
   </div>
 
   @if (showLogo) {
-    <img class="hero-logo" src="svg/gender-data-logo.svg" alt="GenderData logo" />
+    <img class="hero-logo" src="svg/gender-data-logo.svg" [alt]="'alt.logo' | transloco" />
   }
 
   <h1 [class.hero-title--large]="titleSize === 'large'">

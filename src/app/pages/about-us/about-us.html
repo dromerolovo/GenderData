@@ -16,7 +16,7 @@
 </div>
 
 <section class="purpose" appReveal>
-  <img class="purpose-media" src="/assets/images/fist.png" [alt]="'aboutUs.purpose.heading' | transloco" />
+  <img class="purpose-media" src="/assets/images/fist.png" [alt]="'alt.purposeIllustration' | transloco" appCursorTooltip="@lafefacox" />
   <app-text-block>
     <span class="tag-pill">{{ 'aboutUs.purpose.tag' | transloco }}</span>
     <h2>{{ 'aboutUs.purpose.heading' | transloco }}</h2>
@@ -32,7 +32,8 @@
   bodyWidth="wide"
   [heading]="'aboutUs.mission.heading' | transloco"
   imageSrc="/assets/images/balance.png"
-  [imageAlt]="'aboutUs.mission.heading' | transloco"
+  imageCredit="@lafefacox"
+  [imageAlt]="'alt.missionIllustration' | transloco"
   spacing="tight">
   <p>{{ 'aboutUs.mission.paragraph' | transloco }}</p>
 </app-centered-block>
@@ -43,7 +44,7 @@
 
 <section class="audience section-gap" appReveal>
   <div class="audience-frame">
-    <img class="audience-media" src="/assets/images/people.png" alt="" />
+    <img class="audience-media" src="/assets/images/people.png" [alt]="'alt.audiencePortraits' | transloco" />
     <div class="audience-content">
       <h2>{{ 'aboutUs.audience.heading' | transloco }}</h2>
       <p [innerHTML]="'aboutUs.audience.paragraphHtml' | transloco"></p>
@@ -62,11 +63,7 @@
   <app-team-carousel [members]="teamMembers"></app-team-carousel>
 </section>
 
-<app-centered-block appReveal
-  [tag]="'aboutUs.donation.tag' | transloco"
-  [heading]="'aboutUs.donation.heading' | transloco">
-  <p>{{ 'aboutUs.donation.paragraph' | transloco }}</p>
-</app-centered-block>
+<app-unete />
 
 <app-newsletter />
 

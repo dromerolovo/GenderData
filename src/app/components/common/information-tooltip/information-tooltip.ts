@@ -1,5 +1,6 @@
 import { Component, Input, ViewChild, ElementRef, inject } from '@angular/core';
 import { NgStyle } from '@angular/common';
+import { TranslocoPipe } from '@jsverse/transloco';
 import {
   InformationTooltipContentBuilder,
   InformationTooltipType,
@@ -8,7 +9,7 @@ import {
 
 @Component({
   selector: 'app-information-tooltip',
-  imports: [NgStyle],
+  imports: [NgStyle, TranslocoPipe],
   templateUrl: './information-tooltip.html',
   styleUrl: './information-tooltip.scss',
 })
