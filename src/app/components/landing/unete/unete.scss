@@ -127,6 +127,34 @@
   }
 }
 
+// Floats under the CTA so it never changes the card's height.
+.unete-card__action {
+  position: relative;
+}
+
+.unete-card__hint {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  width: max-content;
+  max-width: 260px;
+  transform: translateX(-50%);
+  font-size: 13px;
+  line-height: 20px;
+  color: rgba(28, 2, 49, 0.7);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+
+  strong {
+    font-weight: 600;
+    color: $color-purple-800;
+  }
+}
+
+.unete-card__hint--visible {
+  opacity: 1;
+}
+
 .unete__kicker {
   margin: 64px 0 0;
   font-size: 16px;
