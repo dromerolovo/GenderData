@@ -7,6 +7,7 @@ import { NzMenuModule } from 'ng-zorro-antd/menu';
 import { MapState } from './services/state/map-state/map-state';
 import { PrimaryButton } from './components/common/primary-button/primary-button';
 import { ScrollCue } from './services/ui/scroll-cue/scroll-cue';
+import { SmoothScroll } from './services/ui/smooth-scroll/smooth-scroll';
 import { MobileNotice } from './components/common/mobile-notice/mobile-notice';
 import { filter } from 'rxjs/operators';
 import { PLATFORM_ID } from '@angular/core';
@@ -33,6 +34,7 @@ export class App {
   protected transloco = inject(TranslocoService);
 
   private mapState = inject(MapState);
+  private smoothScroll = inject(SmoothScroll);
   private router = inject(Router);
   private platformId = inject(PLATFORM_ID);
 
@@ -42,7 +44,15 @@ export class App {
       this.isHomeActive.set(App.HOME_ROUTES.includes(e.urlAfterRedirects));
 
       if (isPlatformBrowser(this.platformId)) {
-        document.querySelector('nz-content')?.scrollTo({ top: 0 });
+        const scroller = document.querySelector<HTMLElement>('nz-content');
+        const content = scroller?.querySelector<HTMLElement>('.inner-content');
+        this.smoothScroll.scrollToTop(scroller);
+        // Only the full-bleed routes scroll nz-content; the others manage their own scrolling.
+        if (scroller && content && this.isFullBleedRoute()) {
+          this.smoothScroll.enable(scroller, content);
+        } else {
+          this.smoothScroll.disable();
+        }
         setTimeout(() => ScrollTrigger.refresh());
       }
     });
@@ -70,7 +80,7 @@ export class App {
   onUnete(): void {}
 
   navigateToMap() {
-    this.mapState.setFilter('human-trafficking', { year: 2024, gender: 'female', metric: 'incidences', ageGroup: 'all' })
+    this.mapState.resetFilter('human-trafficking');
     this.router.navigate(['/mapa-peru']);
   }
 

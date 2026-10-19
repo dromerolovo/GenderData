@@ -1,39 +1,38 @@
-import { TopicKey } from '../../../core/ssot/topics';
+import { TopicKey, Filter, DepartmentFeature, populationFilter } from '../../../core/ssot/topics';
 import { DataState } from './data-state';
 
-export type RateDenominatorStrategy = (
-  features: any[],
-  year: number,
-  filter: Record<string, any>,
-  dataState: DataState
-) => number;
+/** Population a topic's rate is computed against. */
+export type RateDenominatorStrategy = (features: DepartmentFeature[], filter: Filter, dataState: DataState) => number;
 
-export function defaultRateDenominator(
-  features: any[],
-  year: number,
-  filter: Record<string, any>,
-  dataState: DataState
-): number {
-  const gender = filter['gender'] ?? 'all';
-  return features.reduce((sum: number, f: any) => {
-    return sum + (dataState.getFilteredData(f, 'population', { year, gender }) ?? 0);
+/** Population of the filter's gender (or everyone if the topic has no gender). */
+export function defaultRateDenominator(features: DepartmentFeature[], filter: Filter, dataState: DataState): number {
+  const gender = filter.gender === 'male' || filter.gender === 'female' ? filter.gender : 'all';
+  return features.reduce((sum, f) => {
+    return sum + (dataState.getFilteredData(f, 'population', populationFilter(filter.year, gender)) ?? 0);
   }, 0);
 }
 
-export const RATE_DENOMINATOR_STRATEGIES: Partial<Record<TopicKey, RateDenominatorStrategy>> = {
-  'teenage-pregnancy': (features, year, filter) => {
-    const ageGroup = filter['ageGroup'];
-    return features.reduce((sum: number, f: any) => {
-      const population = f.properties['teenagePregnancyData']?.[year]?.population;
-      if (!population) return sum;
-      const value = ageGroup === 'all' ? population.until14 + population.from15to19 : population[ageGroup];
-      return sum + (value ?? 0);
-    }, 0);
-  },
+function teenagePregnancyDenominator(features: DepartmentFeature[], filter: Filter): number {
+  return features.reduce((sum, f) => {
+    const yearData = f.properties.teenagePregnancyData[filter.year];
+    if (!yearData) return sum;
+    const { until14, from15to19 } = yearData.population;
+    if (filter.ageGroup === 'until14') return sum + until14;
+    if (filter.ageGroup === 'from15to19') return sum + from15to19;
+    return sum + until14 + from15to19;
+  }, 0);
+}
 
-  'feminicide': (features, year, _filter, dataState) => {
-    return features.reduce((sum: number, f: any) => {
-      return sum + (dataState.getFilteredData(f, 'population', { year, gender: 'female' }) ?? 0);
-    }, 0);
-  },
+function femaleDenominator(features: DepartmentFeature[], filter: Filter, dataState: DataState): number {
+  return features.reduce((sum, f) => {
+    return sum + (dataState.getFilteredData(f, 'population', populationFilter(filter.year, 'female')) ?? 0);
+  }, 0);
+}
+
+export const RATE_DENOMINATOR_STRATEGIES: Record<TopicKey, RateDenominatorStrategy> = {
+  'human-trafficking': defaultRateDenominator,
+  'teenage-pregnancy': teenagePregnancyDenominator,
+  'rape': defaultRateDenominator,
+  'feminicide': femaleDenominator,
+  'population': defaultRateDenominator,
 };

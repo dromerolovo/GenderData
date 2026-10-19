@@ -20,21 +20,34 @@
 
 .what-is-inner {
   position: relative;
+  container-type: inline-size;
   max-width: 1400px;
   margin: 0 auto;
   padding: 140px 8% 100px;
 }
 
+// Same type as the Quiénes somos hero title (.hero-title--large). Sized to the
+// column (cqi) so the longest line, ~11.1em wide, always fits on one row.
 .what-is-title {
   font-family: $font-family-base;
-  font-size: clamp(28px, 3.2vw, 40px);
-  line-height: 1.17;
-  letter-spacing: -0.01em;
-  font-weight: 500;
+  font-size: clamp(36px, 8.7cqi, 96px);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  font-weight: 300;
   color: $color-purple-900;
-  margin: 0 0 48px;
-  max-width: 640px;
-  text-wrap: balance;
+  margin: 0 0 80px;
+}
+
+// Masked lines; the padding keeps descenders inside the mask.
+.line-clip {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+.line-clip-inner {
+  display: block;
 }
 
 .what-is-columns {

@@ -5,7 +5,7 @@
   position: relative;
   overflow: hidden;
   margin-top: 80px;
-  padding: 80px 56px 32px;
+  padding: 120px 56px 72px;
   background: #F6F5FA;
   font-family: $font-family-base;
 }
@@ -32,7 +32,7 @@
   display: grid;
   grid-template-columns: 1.4fr 1fr 1.1fr 1.1fr;
   gap: 40px;
-  padding-bottom: 56px;
+  padding-bottom: 96px;
 }
 
 .foot-brand {
@@ -54,11 +54,34 @@
   letter-spacing: -0.01em;
 }
 
-.foot-blurb {
+.foot-license {
+  margin-top: 56px;
+}
+
+.foot-license img {
+  display: block;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 24px;
+}
+
+.foot-license p {
   font-size: 14px;
-  line-height: 22px;
-  color: #5C6670;
-  max-width: 280px;
+  line-height: 20px;
+  color: $text-headings;
+  max-width: 200px;
+  margin: 0;
+}
+
+.foot-license a {
+  display: inline-block;
+  color: inherit;
+  white-space: nowrap;
+  transition: color 0.12s;
+}
+
+.foot-license a:hover {
+  color: $color-purple-600;
 }
 
 .foot-col h5 {
@@ -104,8 +127,6 @@
 .foot-bottom {
   max-width: 1080px;
   margin: 0 auto;
-  padding-top: 32px;
-  border-top: 1px solid $color-purple-100;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -154,8 +175,18 @@
 }
 
 @media (max-width: 880px) {
+  .foot {
+    padding-top: 80px;
+    padding-bottom: 48px;
+  }
+
   .foot-grid {
     grid-template-columns: 1fr;
+    padding-bottom: 56px;
+  }
+
+  .foot-license {
+    margin-top: 32px;
   }
 }
 

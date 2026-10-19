@@ -29,8 +29,7 @@ export class ContextDataRegionalInsight implements OnChanges {
   @Input() departmentRank?: number;
 
   selectedYear = computed(() => {
-    const state = this.mapState.mapState$();
-    return state.filters[this.topic()]['year'] as number;
+    return this.mapState.getTopicFilter(this.topic()).year;
   });
 
   private valuesSignal = signal<[number, number, number, number, number] | null>(null);
@@ -45,12 +44,12 @@ export class ContextDataRegionalInsight implements OnChanges {
   });
 
   selectedGender = computed(() => {
-    const gender = this.mapState.mapState$().filters[this.topic()]?.['gender'];
+    const gender = this.mapState.getTopicFilter(this.topic()).gender;
     return gender === 'male' ? 'hombre' : 'mujer';
   });
 
   isRateMetric = computed(() => {
-    const metric = this.mapState.mapState$().filters[this.topic()]?.['metric'];
+    const metric = this.mapState.getTopicFilter(this.topic()).metric;
     return metric === 'perHundredThousand' || metric === 'perThousand';
   });
 
@@ -103,12 +102,12 @@ export class ContextDataRegionalInsight implements OnChanges {
 
   get metricLabel() {
     const topic = this.topic();
-    const filters = this.mapState.mapState$().filters[topic] ?? {};
-    const metric = filters['metric'];
+    const filter = this.mapState.getTopicFilter(topic);
+    const metric = filter.metric;
     if (metric === 'perThousand' || metric === 'perHundredThousand') {
       // Same helper the map filters use, so the label follows the gender
       // switcher ("...women" / "...men") instead of staying neutral.
-      return this.transloco.translate(getMetricOptionLabelKey(topic, metric, filters));
+      return this.transloco.translate(getMetricOptionLabelKey(topic, metric, filter));
     }
     return this.transloco.translate('map.tooltip.cases');
   }

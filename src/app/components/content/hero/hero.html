@@ -1,8 +1,14 @@
 <section class="hero" [class.hero--compact]="compact" [class.hero--top-spacing-large]="topSpacing === 'large'" [class.hero--tight]="heroHeight === 'tight'" #container>
-  <div class="blobs" [class.blobs--warm]="variant === 'warm'" [class.blobs--warm-top]="variant === 'warm-top'" [class.blobs--magenta]="variant === 'magenta'"></div>
+  <div class="blobs" [class.blobs--warm]="variant === 'warm'" [class.blobs--warm-top]="variant === 'warm-top'" [class.blobs--magenta]="variant === 'magenta'">
+    @if (variant === 'magenta') {
+      <span class="orb orb--purple"></span>
+      <span class="orb orb--pink"></span>
+      <span class="orb orb--lilac"></span>
+    }
+  </div>
 
   @if (showLogo) {
-    <img class="hero-logo" src="svg/gender-data-logo.svg" alt="GenderData logo" />
+    <img class="hero-logo" src="svg/gender-data-logo.svg" [alt]="'alt.logo' | transloco" />
   }
 
   <h1 [class.hero-title--large]="titleSize === 'large'">

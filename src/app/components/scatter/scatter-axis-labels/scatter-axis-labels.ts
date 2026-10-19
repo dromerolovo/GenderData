@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { TOPICS, TopicKey, getTopicLabelKey, getMetricOptionLabelKey, getMetricGender } from '../../../core/ssot/topics';
+import { getTopicLabelKey, getMetricOptionLabelKey, getMetricGender } from '../../../core/ssot/topics';
 import { ScatterState, VariableConfig } from '../../../services/state/scatter-state/scatter-state';
 import { TranslocoService } from '@jsverse/transloco';
 
@@ -25,24 +25,23 @@ export class ScatterAxisLabels {
   }
 
   private buildAxisLabelParts(variable: VariableConfig, fallbackKey: string): { primary: string; secondary: string } {
-    const topicConfig = variable.topic ? (TOPICS as Record<string, typeof TOPICS[TopicKey]>)[variable.topic] : undefined;
-    const topicLabel = variable.topic ? this.transloco.translate(getTopicLabelKey(variable.topic as TopicKey)) : this.transloco.translate(fallbackKey);
-    const metricValue = variable.filters?.['metric'];
+    const topic = variable.topic;
+    const topicLabel = topic ? this.transloco.translate(getTopicLabelKey(topic)) : this.transloco.translate(fallbackKey);
+    const metricValue = variable.filters.metric;
 
-    if (metricValue === undefined || metricValue === null || !topicConfig) {
+    if (metricValue === null || !topic) {
       return {
         primary: topicLabel,
         secondary: '',
       };
     }
 
-    const topic = variable.topic as TopicKey;
-    const rawMetricLabel = this.transloco.translate(getMetricOptionLabelKey(topic, metricValue as string | number, variable.filters ?? {}));
-    const gender = getMetricGender(topic, variable.filters ?? {});
+    const rawMetricLabel = this.transloco.translate(getMetricOptionLabelKey(topic, metricValue, variable.filters));
+    const gender = getMetricGender(topic, variable.filters);
 
     return {
       primary: topicLabel,
-      secondary: this.abbreviateMetricLabel(rawMetricLabel, metricValue as string, gender),
+      secondary: this.abbreviateMetricLabel(rawMetricLabel, metricValue, gender),
     };
   }
 

@@ -8,7 +8,9 @@
       </button>
       <div class="filter-area">
         <div class="filter-area__scroll">
-          <app-comparison-section></app-comparison-section>
+          @if (isReady) {
+            <app-comparison-section></app-comparison-section>
+          }
         </div>
       </div>
       <div class="departments-area">
@@ -24,7 +26,7 @@
           <span class="heading-small chart-label__year-pill">{{ currentScatterYear }}</span>
         </div>
         <div class="chart-label__population">
-          <img class="population-icon" src="svg/population.svg" alt="Population icon" />
+          <img class="population-icon" src="svg/population.svg" [alt]="'alt.population' | transloco" />
           <span class="population-text body-small">{{ totalPopulation !== null ? (totalPopulation | number) + ' ' + ('common.inhabitants' | transloco) : '' }}</span>
         </div>
       </div>

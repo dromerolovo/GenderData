@@ -2,7 +2,7 @@ import { Component, OnDestroy, ElementRef, ViewChild, AfterViewInit, inject, eff
 import { isPlatformBrowser } from '@angular/common';
 import { Chart, registerables, Scale, LinearScale, CartesianScaleOptions, ChartEvent } from 'chart.js';
 import { ScatterState, DepartmentScatterPoint, ReferenceLogAdjustment, AxisRange } from '../../../services/state/scatter-state/scatter-state';
-import { TOPICS, TopicKey, getTopicLabelKey } from '../../../core/ssot/topics';
+import { TopicKey, getTopicLabelKey } from '../../../core/ssot/topics';
 import { InformationTooltip } from '../../common/information-tooltip/information-tooltip';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 

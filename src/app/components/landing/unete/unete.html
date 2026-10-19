@@ -1,12 +1,41 @@
-<section class="mkt-section unete" id="unete" #section>
-  <div class="section-head">
+<section class="unete" id="unete">
+  <div class="unete__head" appReveal>
     <span class="tag-pill">{{ 'home.unete.tag' | transloco }}</span>
-    <h2>
-      <span class="line-clip"><span class="line-clip-inner">{{ 'home.unete.heading' | transloco }}</span></span>
-    </h2>
-    <p>
-      {{ 'home.unete.body' | transloco }}
-    </p>
-    <p class="kicker">{{ 'home.unete.kicker' | transloco }}</p>
+    <h2>{{ 'home.unete.heading' | transloco }}</h2>
+    <p>{{ 'home.unete.body' | transloco }}</p>
   </div>
+
+  <div class="unete__cards" appReveal>
+    @for (card of cards; track card.key) {
+      <article class="unete-card" [class]="'unete-card--' + card.key" data-reveal>
+        <span class="unete-card__icon">
+          <img [src]="card.icon" alt="" width="20" height="20" />
+        </span>
+        <h3>{{ 'home.unete.' + card.key + '.title' | transloco }}</h3>
+        <p>{{ 'home.unete.' + card.key + '.description' | transloco }}</p>
+        @if (card.href) {
+          <div class="unete-card__action">
+            <a class="unete-card__cta" [href]="card.href" (click)="onEmailClick(card.key)">
+              {{ 'home.unete.' + card.key + '.cta' | transloco }}
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M8 5l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </a>
+            <span class="unete-card__hint" [class.unete-card__hint--visible]="emailHint() === card.key" role="status">
+              @if (emailHint() === card.key) {
+                {{ 'home.unete.emailHint' | transloco }} <strong>{{ email }}</strong>
+              }
+            </span>
+          </div>
+        } @else {
+          <a class="unete-card__cta" href="#" (click)="dataPrivacy.open($event)">
+            {{ 'home.unete.' + card.key + '.cta' | transloco }}
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M8 5l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </a>
+        }
+      </article>
+    }
+  </div>
+
+  <p class="unete__kicker" appReveal>{{ 'home.unete.kicker' | transloco }}</p>
+
+  <app-data-privacy-modal #dataPrivacy />
 </section>

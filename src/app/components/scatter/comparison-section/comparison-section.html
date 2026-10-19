@@ -52,31 +52,31 @@
 						</nz-select>
 					</div>
 
-					<div class="filter-sub-card" *ngIf="selectedTopicA() && topicFilters[selectedTopicA()!].length">
+					<div class="filter-sub-card" *ngIf="selectedTopicA() && filterKeysFor(selectedTopicA()).length">
 						<div
-							*ngFor="let filter of topicFilters[selectedTopicA()!]; let last = last"
+							*ngFor="let key of filterKeysFor(selectedTopicA()); let last = last"
 							class="filter-group"
-							[class.filter-group--gender]="isGenderFilter(filter.key)">
-							<label class="filter-label--sub" [class.filter-label--gender-inline]="isGenderFilter(filter.key)">
-								{{ getFilterLabelKey(filter.key) | transloco }}
+							[class.filter-group--gender]="isGenderFilter(key)">
+							<label class="filter-label--sub" [class.filter-label--gender-inline]="isGenderFilter(key)">
+								{{ getFilterLabelKey(key) | transloco }}
 							</label>
-							@if (isGenderFilter(filter.key)) {
+							@if (isGenderFilter(key)) {
 								<app-gender-switcher
 									class="filter-gender-switcher"
-									[modeOnlyWoman]="isOnlyWomanMode('A', filter.key)"
-									[selectedGender]="toSwitcherGender(filtersA[filter.key])"
-									(genderChange)="onGenderChange('A', filter.key, $event)">
+									[modeOnlyWoman]="isOnlyWomanMode('A', key)"
+									[selectedGender]="toSwitcherGender(filterValue('A', key))"
+									(genderChange)="onGenderChange('A', key, $event)">
 								</app-gender-switcher>
 							} @else {
 								<nz-select
 									class="select-mode-2"
 									nzDropdownClassName="select-mode-2-dropdown"
 									[nzOptionHeightPx]="40"
-									[nzOpen]="isFilterOpen('A', filter.key)"
-									(nzOpenChange)="onFilterOpenChange('A', filter.key, $event)"
-									[ngModel]="filtersA[filter.key]"
-									(ngModelChange)="onFilterChange('A', filter.key, $event)">
-									<nz-option *ngFor="let opt of getEffectiveOptionsFor('A', filter.key)" [nzValue]="opt.value" [nzLabel]="(filter.key === 'ageGroup' ? getAgeGroupOptionLabelKey(selectedTopicA(), opt.value) : getOptionLabelKey(filter.key, opt.value)) | transloco"></nz-option>
+									[nzOpen]="isFilterOpen('A', key)"
+									(nzOpenChange)="onFilterOpenChange('A', key, $event)"
+									[ngModel]="filterValue('A', key)"
+									(ngModelChange)="onFilterChange('A', key, $event)">
+									<nz-option *ngFor="let opt of getEffectiveOptionsFor('A', key)" [nzValue]="opt" [nzLabel]="(key === 'ageGroup' ? getAgeGroupOptionLabelKey(selectedTopicA(), opt) : getOptionLabelKey(key, opt)) | transloco"></nz-option>
 								</nz-select>
 							}
 							<div *ngIf="!last" class="filter-group-divider"></div>
@@ -103,31 +103,31 @@
 						</nz-select>
 					</div>
 
-					<div class="filter-sub-card" *ngIf="selectedTopicB() && topicFilters[selectedTopicB()!].length">
+					<div class="filter-sub-card" *ngIf="selectedTopicB() && filterKeysFor(selectedTopicB()).length">
 						<div
-							*ngFor="let filter of topicFilters[selectedTopicB()!]; let last = last"
+							*ngFor="let key of filterKeysFor(selectedTopicB()); let last = last"
 							class="filter-group"
-							[class.filter-group--gender]="isGenderFilter(filter.key)">
-							<label class="filter-label--sub" [class.filter-label--gender-inline]="isGenderFilter(filter.key)">
-								{{ getFilterLabelKey(filter.key) | transloco }}
+							[class.filter-group--gender]="isGenderFilter(key)">
+							<label class="filter-label--sub" [class.filter-label--gender-inline]="isGenderFilter(key)">
+								{{ getFilterLabelKey(key) | transloco }}
 							</label>
-							@if (isGenderFilter(filter.key)) {
+							@if (isGenderFilter(key)) {
 								<app-gender-switcher
 									class="filter-gender-switcher"
-									[modeOnlyWoman]="isOnlyWomanMode('B', filter.key)"
-									[selectedGender]="toSwitcherGender(filtersB[filter.key])"
-									(genderChange)="onGenderChange('B', filter.key, $event)">
+									[modeOnlyWoman]="isOnlyWomanMode('B', key)"
+									[selectedGender]="toSwitcherGender(filterValue('B', key))"
+									(genderChange)="onGenderChange('B', key, $event)">
 								</app-gender-switcher>
 							} @else {
 								<nz-select
 									class="select-mode-2"
 									nzDropdownClassName="select-mode-2-dropdown"
 									[nzOptionHeightPx]="40"
-									[nzOpen]="isFilterOpen('B', filter.key)"
-									(nzOpenChange)="onFilterOpenChange('B', filter.key, $event)"
-									[ngModel]="filtersB[filter.key]"
-									(ngModelChange)="onFilterChange('B', filter.key, $event)">
-									<nz-option *ngFor="let opt of getEffectiveOptionsFor('B', filter.key)" [nzValue]="opt.value" [nzLabel]="(filter.key === 'ageGroup' ? getAgeGroupOptionLabelKey(selectedTopicB(), opt.value) : getOptionLabelKey(filter.key, opt.value)) | transloco"></nz-option>
+									[nzOpen]="isFilterOpen('B', key)"
+									(nzOpenChange)="onFilterOpenChange('B', key, $event)"
+									[ngModel]="filterValue('B', key)"
+									(ngModelChange)="onFilterChange('B', key, $event)">
+									<nz-option *ngFor="let opt of getEffectiveOptionsFor('B', key)" [nzValue]="opt" [nzLabel]="(key === 'ageGroup' ? getAgeGroupOptionLabelKey(selectedTopicB(), opt) : getOptionLabelKey(key, opt)) | transloco"></nz-option>
 								</nz-select>
 							}
 							<div *ngIf="!last" class="filter-group-divider"></div>

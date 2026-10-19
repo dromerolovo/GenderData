@@ -1,7 +1,7 @@
 <div class="mobile-notice" role="dialog" aria-modal="true" aria-labelledby="mobile-notice-title">
   <div class="mobile-notice__blobs" aria-hidden="true"></div>
 
-  <img class="mobile-notice__logo" src="/assets/Logotype.svg" alt="GenderData" />
+  <img class="mobile-notice__logo" src="/assets/Logotype.svg" [alt]="'alt.logo' | transloco" />
 
   <div class="mobile-notice__body">
     <span class="mobile-notice__icon" aria-hidden="true">
@@ -27,6 +27,18 @@
       <a class="ico" href="https://www.linkedin.com/company/genderdata/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
         <img src="/assets/icons/social-linkedin.svg" alt="LinkedIn" width="18" height="18" />
       </a>
+      <a class="ico" href="https://substack.com/&#64;genderdata" target="_blank" rel="noopener noreferrer" aria-label="Substack">
+        <img src="/assets/icons/social-substack.svg" alt="Substack" width="18" height="18" />
+      </a>
     </div>
+  </div>
+
+  <!-- Deferred so the form only loads where the notice is shown (phones). -->
+  <div class="mobile-notice__newsletter">
+    @defer (on viewport) {
+      <app-newsletter [compact]="true" />
+    } @placeholder {
+      <div class="mobile-notice__newsletter-placeholder"></div>
+    }
   </div>
 </div>

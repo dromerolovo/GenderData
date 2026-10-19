@@ -1,12 +1,12 @@
-import { Component, HostListener, OnInit, inject } from '@angular/core';
+import { Component, HostListener, OnInit, effect, inject, untracked } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { NzRadioModule } from 'ng-zorro-antd/radio';
 import { NzSelectModule } from 'ng-zorro-antd/select';
 import { MapComponent } from '../../components/map/map';
 import { MapState } from '../../services/state/map-state/map-state';
 import { ContextDataRegionalArea } from '../../components/context-data-regional/context-data-regional-area/context-data-regional-area';
-import { TOPICS, TopicKey, getEffectiveOptions } from '../../core/ssot/topics';
-import { FilterDescriptor } from '../../types/FilterTypes';
+import { INDICATOR_TOPIC_KEYS, topicHasFilter } from '../../core/ssot/topics';
+import { FilterOptions } from '../../services/state/filter-options/filter-options';
 import { TranslocoPipe } from '@jsverse/transloco';
 
 @Component({
@@ -17,11 +17,13 @@ import { TranslocoPipe } from '@jsverse/transloco';
 })
 export class DepartmentDetail implements OnInit {
   private mapState = inject(MapState);
+  private filterOptions = inject(FilterOptions);
 
   selectedDepartment = '';
   departmentSelectOpen = false;
   selectedMetric: 'cases' | 'rate' = 'cases';
   isTransitioning = false;
+  private filtersInitialized = false;
 
   @HostListener('window:scroll')
   onWindowScroll(): void {
@@ -84,13 +86,24 @@ export class DepartmentDetail implements OnInit {
   ].map(name => ({ label: name, value: name })).concat([{ label: 'Callao', value: 'Prov. Const. del Callao' }])
    .sort((a, b) => a.label.localeCompare(b.label, 'es'));
 
+  constructor() {
+    // The filters come from data.geojson, so they're adjusted once it's loaded.
+    effect(() => {
+      if (this.filtersInitialized || !this.mapState.isReady()) return;
+      this.filtersInitialized = true;
+      untracked(() => {
+        this.applyDefaultAgeGroupToRegionalTopics();
+        if (this.hasSelectedDepartment) {
+          this.applyMetricToRegionalTopics(this.selectedMetric);
+        }
+      });
+    });
+  }
+
   ngOnInit(): void {
     const existing = this.mapState.getSelectedDepartment();
     this.selectedDepartment = existing ?? '';
-    this.applyDefaultAgeGroupToRegionalTopics();
-    if (existing) {
-      this.applyMetricToRegionalTopics(this.selectedMetric);
-    } else {
+    if (!existing) {
       this.mapState.setSelectedDepartment(null);
     }
   }
@@ -100,6 +113,7 @@ export class DepartmentDetail implements OnInit {
     this.selectedDepartment = department;
     this.closeDepartmentDropdown();
     this.mapState.setSelectedDepartment(department);
+    if (!this.mapState.isReady()) return;
     this.applyDefaultYearToRegionalTopics();
     this.applyDefaultAgeGroupToRegionalTopics();
     this.applyMetricToRegionalTopics(this.selectedMetric);
@@ -111,79 +125,40 @@ export class DepartmentDetail implements OnInit {
 
   onMetricChange(metric: 'cases' | 'rate'): void {
     this.selectedMetric = metric;
+    if (!this.mapState.isReady()) return;
     this.applyMetricToRegionalTopics(metric);
   }
 
   private applyMetricToRegionalTopics(metric: 'cases' | 'rate'): void {
-    const regionalTopics = (Object.keys(TOPICS) as TopicKey[]).filter(topic => topic !== 'population');
+    for (const topic of INDICATOR_TOPIC_KEYS) {
+      if (!topicHasFilter(topic, 'metric')) continue;
 
-    for (const topic of regionalTopics) {
-      const filters = TOPICS[topic].filters as Record<string, FilterDescriptor<string | number>>;
-      const metricFilter = filters['metric'];
+      const filter = this.mapState.getTopicFilter(topic);
+      const options = this.filterOptions.getOptions(topic, 'metric', filter);
+      const metricValue = metric === 'cases'
+        ? 'incidences'
+        : options.includes('perThousand') ? 'perThousand' : 'perHundredThousand';
 
-      if (!metricFilter) {
-        continue;
-      }
-
-      let metricValue: string;
-      if (metric === 'cases') {
-        metricValue = 'incidences';
-      } else {
-        const hasPerThousand = metricFilter.options.some(option => option.value === 'perThousand');
-        metricValue = hasPerThousand ? 'perThousand' : 'perHundredThousand';
-      }
-
-      const hasOption = metricFilter.options.some(option => option.value === metricValue);
-      if (hasOption) {
+      if (options.includes(metricValue)) {
         this.mapState.updateFilterValue(topic, 'metric', metricValue);
-        this.normalizeDependentFilters(topic);
-      }
-    }
-  }
-
-  private normalizeDependentFilters(topic: TopicKey): void {
-    const filters = TOPICS[topic].filters as Record<string, FilterDescriptor<string | number>>;
-    const currentFilter = this.mapState.mapState$().filters[topic] ?? {};
-
-    for (const [filterKey, descriptor] of Object.entries(filters)) {
-      if (!descriptor.optionFilter) {
-        continue;
-      }
-
-      const effectiveOptions = getEffectiveOptions(topic, filterKey, currentFilter);
-      const currentValue = currentFilter[filterKey];
-
-      if (!effectiveOptions.some(option => option.value === currentValue)) {
-        this.mapState.updateFilterValue(topic, filterKey, effectiveOptions[0].value);
-        currentFilter[filterKey] = effectiveOptions[0].value;
       }
     }
   }
 
   private applyDefaultAgeGroupToRegionalTopics(): void {
-    const regionalTopics = (Object.keys(TOPICS) as TopicKey[]).filter(topic => topic !== 'population');
+    for (const topic of INDICATOR_TOPIC_KEYS) {
+      if (!topicHasFilter(topic, 'ageGroup')) continue;
 
-    for (const topic of regionalTopics) {
-      const filters = TOPICS[topic].filters as Record<string, FilterDescriptor<string | number>>;
-      if (!filters['ageGroup']) continue;
-
-      const hasAllOption = filters['ageGroup'].options.some(opt => opt.value === 'all');
-      if (hasAllOption) {
+      const filter = this.mapState.getTopicFilter(topic);
+      if (this.filterOptions.getOptions(topic, 'ageGroup', filter).includes('all')) {
         this.mapState.updateFilterValue(topic, 'ageGroup', 'all');
       }
     }
   }
 
   private applyDefaultYearToRegionalTopics(): void {
-    const regionalTopics = (Object.keys(TOPICS) as TopicKey[]).filter(topic => topic !== 'population');
-
-    for (const topic of regionalTopics) {
-      const yearOptions = TOPICS[topic].filters.year.options;
-      const defaultYear = yearOptions[yearOptions.length - 1]?.value;
-
-      if (defaultYear !== undefined) {
-        this.mapState.updateFilterValue(topic, 'year', defaultYear);
-      }
+    for (const topic of INDICATOR_TOPIC_KEYS) {
+      this.mapState.updateFilterValue(topic, 'year', this.filterOptions.getLatestYear(topic));
     }
   }
 }

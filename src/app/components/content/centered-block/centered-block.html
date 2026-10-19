@@ -1,5 +1,5 @@
 <section class="centered-block" [class.centered-block--tight]="spacing === 'tight'">
-  <div class="centered-block__head">
+  <div class="centered-block__head" [class.centered-block__head--wide]="bodyWidth === 'wide'">
     @if (tag) {
       <span class="tag-pill">{{ tag }}</span>
     }
@@ -13,7 +13,7 @@
 
   @if (imageSrc) {
     <div class="centered-block__media">
-      <img [src]="imageSrc" [alt]="imageAlt" />
+      <img [src]="imageSrc" [alt]="imageAlt" [appCursorTooltip]="imageCredit" />
     </div>
   }
 </section>

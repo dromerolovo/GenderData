@@ -1,1 +1,174 @@
-// Styles live in global styles.scss under .unete
+@use '../../../../styles/tokens/colors' as *;
+@use '../../../../styles/tokens/typography' as *;
+
+.unete {
+  padding: 80px 8% 100px;
+  font-family: $font-family-base;
+  text-align: center;
+}
+
+.unete__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.tag-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: $color-purple-50;
+  color: $color-purple-800;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.unete__head h2 {
+  margin: 24px 0 24px;
+  font-size: clamp(36px, 4vw, 48px);
+  line-height: 1.17;
+  letter-spacing: -0.01em;
+  font-weight: 500;
+  color: $color-purple-900;
+}
+
+.unete__head p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 25px;
+  color: rgba(28, 2, 49, 0.78);
+}
+
+.unete__cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 1040px;
+  margin: 40px auto 0;
+}
+
+.unete-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 18px;
+  border-radius: 12px;
+
+  h3 {
+    margin: 0 0 20px;
+    font-size: 24px;
+    line-height: 1.3;
+    font-weight: 400;
+    color: $color-purple-800;
+  }
+
+  p {
+    flex: 1;
+    margin: 0 0 28px;
+    font-size: 16px;
+    line-height: 25px;
+    color: $text-headings;
+  }
+}
+
+.unete-card--cite {
+  --icon-bg: #{$color-purple-100};
+}
+
+.unete-card--collaborate {
+  --icon-bg: #{$color-pink-secondary-100};
+}
+
+.unete-card--fund {
+  --icon-bg: #FDE1CD;
+}
+
+.unete-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 24px;
+  border-radius: 50%;
+  background: var(--icon-bg);
+
+  img {
+    display: block;
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.unete-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 500;
+  color: $color-purple-800;
+  transition: color 0.12s;
+
+  svg {
+    width: 16px;
+    height: 16px;
+    transition: transform 0.12s;
+  }
+
+  &:hover {
+    color: $color-purple-600;
+
+    svg {
+      transform: translateX(2px);
+    }
+  }
+}
+
+// Floats under the CTA so it never changes the card's height.
+.unete-card__action {
+  position: relative;
+}
+
+.unete-card__hint {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  width: max-content;
+  max-width: 260px;
+  transform: translateX(-50%);
+  font-size: 13px;
+  line-height: 20px;
+  color: rgba(28, 2, 49, 0.7);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+
+  strong {
+    font-weight: 600;
+    color: $color-purple-800;
+  }
+}
+
+.unete-card__hint--visible {
+  opacity: 1;
+}
+
+.unete__kicker {
+  margin: 64px 0 0;
+  font-size: 16px;
+  line-height: 25px;
+  color: $text-color;
+}
+
+@media (max-width: 880px) {
+  .unete {
+    padding: 60px 20px;
+  }
+
+  .unete__cards {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+  }
+}

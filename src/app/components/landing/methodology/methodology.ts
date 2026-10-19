@@ -3,12 +3,13 @@ import { isPlatformBrowser } from '@angular/common';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { TranslocoPipe } from '@jsverse/transloco';
+import { Reveal } from '../../../directives/reveal/reveal';
 
 gsap.registerPlugin(ScrollTrigger);
 
 @Component({
   selector: 'app-methodology',
-  imports: [TranslocoPipe],
+  imports: [TranslocoPipe, Reveal],
   templateUrl: './methodology.html',
   styleUrl: './methodology.scss',
 })
@@ -31,13 +32,6 @@ export class Methodology implements AfterViewInit, OnDestroy {
       );
       if (tween.scrollTrigger) this.triggers.push(tween.scrollTrigger);
     });
-
-    const tween = gsap.fromTo(el.querySelectorAll('.line-clip-inner'),
-      { y: 72, opacity: 0 },
-      { y: 0, opacity: 1, duration: 1.1, ease: 'expo.out', stagger: 0.12,
-        scrollTrigger: { trigger: el, start: 'top 80%', once: true, scroller: 'nz-content' } }
-    );
-    if (tween.scrollTrigger) this.triggers.push(tween.scrollTrigger);
   }
 
   ngOnDestroy(): void {

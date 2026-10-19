@@ -1,7 +1,8 @@
 import { Injectable, signal, computed, inject } from '@angular/core';
 import { TranslocoService } from '@jsverse/transloco';
-import { TopicKey, TOPICS } from '../../../core/ssot/topics';
+import { TopicKey, Filter, DepartmentFeature, populationFilter } from '../../../core/ssot/topics';
 import { DataState } from '../data-state/data-state';
+import { FilterOptions } from '../filter-options/filter-options';
 
 export interface AxisRange {
   min: number;
@@ -26,7 +27,8 @@ export interface DepartmentScatterPoint {
 
 export interface VariableConfig {
   topic: TopicKey | '';
-  filters: Record<string, any>;
+  /** Built by the comparison UI from the options in the data. */
+  filters: Filter;
 }
 
 export interface ComparisonConfig {
@@ -50,11 +52,12 @@ export class ScatterState {
   private static readonly ZERO_OFFSET_FRACTION = 0.002;
 
   static readonly defaultComparison: ComparisonConfig = {
-    varA: { topic: '', filters: { year: 2024 } },
-    varB: { topic: '', filters: { year: 2024 } },
+    varA: { topic: '', filters: { year: 2024, gender: null, metric: null, ageGroup: null } },
+    varB: { topic: '', filters: { year: 2024, gender: null, metric: null, ageGroup: null } },
   }
 
   private dataState = inject(DataState);
+  private filterOptions = inject(FilterOptions);
   private transloco = inject(TranslocoService);
   public comparison = signal<ComparisonConfig>(ScatterState.defaultComparison);
   public hoveredDepartment = signal<string | null>(null);
@@ -133,30 +136,29 @@ export class ScatterState {
     return this.computeScatterData(comp.varA, comp.varB);
   });
 
-  updateComparison(
-    topicA: TopicKey | null,
-    filtersA: Record<string, any>,
-    topicB: TopicKey | null,
-    filtersB: Record<string, any>
-  ) {
-    if (!topicA || !topicB) {
+  /** Null when an indicator is missing. */
+  updateComparison(config: ComparisonConfig | null) {
+    if (config === null) {
       alert(this.transloco.translate('comparison.bothIndicatorsRequired'));
       return;
     }
-
-    this.comparison.set({
-      varA: { topic: topicA, filters: filtersA },
-      varB: { topic: topicB, filters: filtersB }
-    });
+    this.comparison.set(config);
   }
 
   private computeScatterData(varA: VariableConfig, varB: VariableConfig): ScatterDataResult {
     const features = this.dataState.geoData$()?.features ?? [];
-    const populationYear = varA.filters['year'] ?? varB.filters['year'] ?? 2023;
+    const populationYear = varA.filters.year;
+    const topicA = varA.topic;
+    const topicB = varB.topic;
+    if (!topicA || !topicB) {
+      return ScatterState.emptyData;
+    }
+    const filterA = varA.filters;
+    const filterB = varB.filters;
 
     // varA → X axis, varB → Y axis
-    const xRange = this.computeGlobalRange(varA, features);
-    const yRange = this.computeGlobalRange(varB, features);
+    const xRange = this.computeGlobalRange(topicA, varA.filters, features);
+    const yRange = this.computeGlobalRange(topicB, varB.filters, features);
 
     const xReplacement = this.computeZeroReplacementFromGlobalRange(xRange);
     const yReplacement = this.computeZeroReplacementFromGlobalRange(yRange);
@@ -164,16 +166,17 @@ export class ScatterState {
     let xHasZero = false;
     let yHasZero = false;
 
-    const data: DepartmentScatterPoint[] = features.map((feature: any) => {
-      const rawX = this.dataState.getFilteredData(feature, varA.topic as TopicKey, varA.filters) as number;
-      const rawY = this.dataState.getFilteredData(feature, varB.topic as TopicKey, varB.filters) as number;
+    const data: DepartmentScatterPoint[] = features.map(feature => {
+      // Missing values are treated as 0 (drawn at the zero replacement on the log axis).
+      const rawX = this.dataState.getFilteredData(feature, topicA, filterA) ?? 0;
+      const rawY = this.dataState.getFilteredData(feature, topicB, filterB) ?? 0;
       if (rawX === 0) xHasZero = true;
       if (rawY === 0) yHasZero = true;
       return {
-        department: feature.properties['departmentName'] as string,
+        department: feature.properties.departmentName,
         x: rawX === 0 ? xReplacement : rawX,
         y: rawY === 0 ? yReplacement : rawY,
-        population: this.dataState.getFilteredData(feature, 'population', { year: populationYear, gender: 'all' }) as number
+        population: this.dataState.getFilteredData(feature, 'population', populationFilter(populationYear, 'all')) ?? 0
       };
     });
 
@@ -194,15 +197,15 @@ export class ScatterState {
     };
   }
 
-  private computeGlobalRange(varConfig: VariableConfig, features: any[]): AxisRange {
-    const years = (TOPICS[varConfig.topic as TopicKey].filters as any).year.options.map((o: any) => o.value as number);
+  private computeGlobalRange(topic: TopicKey, filters: Filter, features: DepartmentFeature[]): AxisRange {
+    const years = this.filterOptions.getYears(topic);
     let globalMin = Infinity;
     let globalMax = -Infinity;
 
     for (const year of years) {
-      const filtersForYear = { ...varConfig.filters, year };
+      const filtersForYear = { ...filters, year };
       for (const feature of features) {
-        const val = this.dataState.getFilteredData(feature, varConfig.topic as TopicKey, filtersForYear) as number;
+        const val = this.dataState.getFilteredData(feature, topic, filtersForYear);
         if (val != null && val > 0) {
           if (val < globalMin) globalMin = val;
           if (val > globalMax) globalMax = val;

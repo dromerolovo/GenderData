@@ -1,11 +1,13 @@
-<section class="newsletter-outer" #section>
-  <div class="newsletter">
-    <div>
-      <h3>{{ 'home.newsletter.heading' | transloco }}</h3>
-      <p>
-        {{ 'home.newsletter.body' | transloco }}
-      </p>
-    </div>
+<section class="newsletter-outer" [class.newsletter-outer--compact]="compact" #section>
+  <div class="newsletter" [class.newsletter--compact]="compact">
+    @if (!compact) {
+      <div>
+        <h3>{{ 'home.newsletter.heading' | transloco }}</h3>
+        <p>
+          {{ 'home.newsletter.body' | transloco }}
+        </p>
+      </div>
+    }
     <div>
       <form (ngSubmit)="submit($event)">
         <div class="form-label">{{ 'home.newsletter.formLabel' | transloco }}</div>
@@ -38,10 +40,18 @@
             />
           </label>
           <span>
-            {{ 'home.newsletter.consent' | transloco }}
-            <a href="#" (click)="dataPrivacy.open($event)">{{ 'home.newsletter.dataPrivacy' | transloco }}</a>
+            @if (compact) {
+              {{ 'home.newsletter.compactConsent' | transloco }}
+              <a href="#" (click)="dataPrivacy.open($event)">{{ 'home.newsletter.compactPrivacy' | transloco }}</a>
+            } @else {
+              {{ 'home.newsletter.consent' | transloco }}
+              <a href="#" (click)="dataPrivacy.open($event)">{{ 'home.newsletter.dataPrivacy' | transloco }}</a>
+            }
           </span>
         </div>
+        @if (compact && feedback(); as fb) {
+          <p class="feedback" [class.feedback--error]="fb.error" role="status">{{ fb.text }}</p>
+        }
       </form>
     </div>
   </div>

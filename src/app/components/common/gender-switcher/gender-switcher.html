@@ -5,10 +5,10 @@
 		role="radio"
 		[attr.aria-checked]="isSelected('mujer')"
 		[class.gender-switcher__option--selected]="isSelected('mujer')"
-		[attr.aria-label]="'Mujer'"
+		[attr.aria-label]="'alt.woman' | transloco"
 		(click)="selectGender('mujer')"
 	>
-		<img class="gender-switcher__icon" [src]="getGenderSvg('mujer')" alt="Mujer" />
+		<img class="gender-switcher__icon" [src]="getGenderSvg('mujer')" [alt]="'alt.woman' | transloco" />
 	</button>
 
 	@if (!modeOnlyWoman) {
@@ -18,10 +18,10 @@
 			role="radio"
 			[attr.aria-checked]="isSelected('hombre')"
 			[class.gender-switcher__option--selected]="isSelected('hombre')"
-			[attr.aria-label]="'Hombre'"
+			[attr.aria-label]="'alt.man' | transloco"
 			(click)="selectGender('hombre')"
 		>
-			<img class="gender-switcher__icon" [src]="getGenderSvg('hombre')" alt="Hombre" />
+			<img class="gender-switcher__icon" [src]="getGenderSvg('hombre')" [alt]="'alt.man' | transloco" />
 		</button>
 	}
 </div>

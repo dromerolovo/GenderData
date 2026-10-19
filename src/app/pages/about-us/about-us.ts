@@ -6,10 +6,13 @@ import { CenteredBlock } from '../../components/content/centered-block/centered-
 import { TeamCarousel, TeamCarouselMember } from '../../components/content/team-carousel/team-carousel';
 import { Newsletter } from '../../components/landing/newsletter/newsletter';
 import { Footer } from '../../components/landing/footer/footer';
+import { Unete } from '../../components/landing/unete/unete';
+import { Reveal } from '../../directives/reveal/reveal';
+import { CursorTooltip } from '../../directives/cursor-tooltip/cursor-tooltip';
 
 @Component({
   selector: 'app-about-us',
-  imports: [Hero, TextBlock, CenteredBlock, TeamCarousel, Newsletter, Footer, TranslocoPipe],
+  imports: [Hero, TextBlock, CenteredBlock, TeamCarousel, Newsletter, Footer, Unete, Reveal, CursorTooltip, TranslocoPipe],
   templateUrl: './about-us.html',
   styleUrl: './about-us.scss',
 })

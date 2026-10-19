@@ -2,31 +2,31 @@
   <nz-sider class="menu-sidebar" nzCollapsible nzWidth="250px" nzBreakpoint="md" [(nzCollapsed)]="isCollapsed"
     [nzTrigger]="null">
     <div class="sidebar-logo" routerLink="/home" style="cursor: pointer;">
-    <img class="logo-icon" src="svg/gender-data-logo.svg" alt="GenderData logo" />
+    <img class="logo-icon" src="svg/gender-data-logo.svg" [alt]="'alt.logo' | transloco" />
       <h1 class="logo" *ngIf="!isCollapsed">{{ 'nav.logo' | transloco }}</h1>
     </div>
     <div class="sidebar-nav">
       <ul nz-menu nzTheme="light" nzMode="inline" [nzInlineCollapsed]="isCollapsed">
         <li nz-menu-item routerLink="/home" [class.ant-menu-item-selected]="isHomeActive()">
-          <img class="menu-icon ant-menu-item-icon" [src]="isHomeActive() ? 'svg/sidebar/Home_Selected.svg' : 'svg/sidebar/Home_Default.svg'" alt="Home" />
+          <img class="menu-icon ant-menu-item-icon" [src]="isHomeActive() ? 'svg/sidebar/Home_Selected.svg' : 'svg/sidebar/Home_Default.svg'" [alt]="'nav.home' | transloco" />
           <span>{{ 'nav.home' | transloco }}</span>
         </li>
         <li nz-menu-item (click)="navigateToMap()" routerLinkActive="ant-menu-item-selected" [routerLinkActiveOptions]="{exact:true}" routerLink="/mapa-peru" #indicadoresActive="routerLinkActive">
-          <img class="menu-icon ant-menu-item-icon" [src]="indicadoresActive.isActive ? 'svg/sidebar/Indicadores_Selected.svg' : 'svg/sidebar/Indicadores_Default.svg'" alt="Indicadores" />
+          <img class="menu-icon ant-menu-item-icon" [src]="indicadoresActive.isActive ? 'svg/sidebar/Indicadores_Selected.svg' : 'svg/sidebar/Indicadores_Default.svg'" [alt]="'nav.indicators' | transloco" />
           <span>{{ 'nav.indicators' | transloco }}</span>
         </li>
         <li nz-menu-item routerLink="/perfil-departamental" routerLinkActive="ant-menu-item-selected" [routerLinkActiveOptions]="{exact:true}" #perfilActive="routerLinkActive">
-          <img class="menu-icon ant-menu-item-icon" [src]="perfilActive.isActive ? 'svg/sidebar/PerfilRegional_Selected.svg' : 'svg/sidebar/PerfilRegional_Default.svg'" alt="Perfil regional" />
+          <img class="menu-icon ant-menu-item-icon" [src]="perfilActive.isActive ? 'svg/sidebar/PerfilRegional_Selected.svg' : 'svg/sidebar/PerfilRegional_Default.svg'" [alt]="'nav.regionalProfile' | transloco" />
           <span>{{ 'nav.regionalProfile' | transloco }}</span>
         </li>
         <li nz-menu-item routerLink="/comparacion" routerLinkActive="ant-menu-item-selected" [routerLinkActiveOptions]="{exact:true}" #comparacionActive="routerLinkActive">
-          <img class="menu-icon ant-menu-item-icon" [src]="comparacionActive.isActive ? 'svg/sidebar/Comparacion_Selected.svg' : 'svg/sidebar/Comparacion_Default.svg'" alt="Comparación" />
+          <img class="menu-icon ant-menu-item-icon" [src]="comparacionActive.isActive ? 'svg/sidebar/Comparacion_Selected.svg' : 'svg/sidebar/Comparacion_Default.svg'" [alt]="'nav.comparison' | transloco" />
           <span>{{ 'nav.comparison' | transloco }}</span>
         </li>
 
         <!-- <div class="menu-spacer"></div> -->
         <li nz-menu-item class="bottom-item" routerLink="/metodologia" routerLinkActive="ant-menu-item-selected" [routerLinkActiveOptions]="{exact:true}" #metodologiaActive="routerLinkActive">
-          <img class="menu-icon ant-menu-item-icon" [src]="metodologiaActive.isActive ? 'svg/sidebar/Metodologia_Selected.svg' : 'svg/sidebar/Metodologia_Default.svg'" alt="Metodología" />
+          <img class="menu-icon ant-menu-item-icon" [src]="metodologiaActive.isActive ? 'svg/sidebar/Metodologia_Selected.svg' : 'svg/sidebar/Metodologia_Default.svg'" [alt]="'nav.methodology' | transloco" />
           <span>{{ 'nav.methodology' | transloco }}</span>
         </li>
       </ul>
