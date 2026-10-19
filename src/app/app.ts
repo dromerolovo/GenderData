@@ -77,7 +77,16 @@ export class App {
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
   }
 
-  onUnete(): void {}
+  async onUnete(): Promise<void> {
+    if (!this.isHomeActive()) {
+      await this.router.navigate(['/']);
+    }
+    // Wait a tick so the landing has rendered and smooth scroll is re-enabled after navigation.
+    setTimeout(() => {
+      const section = document.getElementById('unete');
+      if (section) this.smoothScroll.scrollToElement(section);
+    });
+  }
 
   navigateToMap() {
     this.mapState.resetFilter('human-trafficking');

@@ -2,6 +2,7 @@ import { Component, ElementRef, ViewChild, AfterViewInit, OnDestroy, PLATFORM_ID
 import { isPlatformBrowser } from '@angular/common';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { Reveal } from '../../../directives/reveal/reveal';
 
@@ -9,7 +10,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 @Component({
   selector: 'app-methodology',
-  imports: [TranslocoPipe, Reveal],
+  imports: [RouterLink, TranslocoPipe, Reveal],
   templateUrl: './methodology.html',
   styleUrl: './methodology.scss',
 })
