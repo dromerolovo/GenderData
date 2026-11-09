@@ -101,17 +101,28 @@ export function getAgeGroupOptionLabelKey(topic: TopicKey | '', value: FilterVal
   return getOptionLabelKey('ageGroup', value);
 }
 
-export function getMetricGender(topic: TopicKey, filter: Filter): 'male' | 'female' {
+export type RatePopulation = 'male' | 'female' | 'girlsAndAdolescents';
+
+const RATE_POPULATION_KEY_SUFFIX: Record<RatePopulation, string> = {
+  male: 'Male',
+  female: 'Female',
+  girlsAndAdolescents: 'GirlsAndAdolescents',
+};
+
+export function getRatePopulation(topic: TopicKey, filter: Filter): RatePopulation {
+  if (topic === 'teenage-pregnancy') return 'girlsAndAdolescents';
   if (!topicHasFilter(topic, 'gender')) return 'female';
   return filter.gender === 'male' ? 'male' : 'female';
 }
 
+export function getRatePopulationLabelKey(population: RatePopulation): string {
+  return `common.${population === 'male' ? 'men' : population === 'female' ? 'women' : 'girlsAndAdolescents'}`;
+}
+
 export function getMetricOptionLabelKey(topic: TopicKey, value: FilterValue, filter: Filter): string {
   if (value === 'perHundredThousand' || value === 'perThousand') {
-    const gender = getMetricGender(topic, filter);
-    return gender === 'male'
-      ? `filters.metric.options.${value}Male`
-      : `filters.metric.options.${value}Female`;
+    const population = getRatePopulation(topic, filter);
+    return `filters.metric.options.${value}${RATE_POPULATION_KEY_SUFFIX[population]}`;
   }
   return getOptionLabelKey('metric', value);
 }
