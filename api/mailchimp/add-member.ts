@@ -30,7 +30,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const subscriberHash = createHash('md5').update(email.toLowerCase()).digest('hex');
 
   try {
-    const response = await mailchimp.lists.setListMember(listId, subscriberHash, {
+    await mailchimp.lists.setListMember(listId, subscriberHash, {
       email_address: email,
       status_if_new: 'subscribed',
     });
@@ -43,7 +43,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       console.error('Mailchimp updateListMemberTags failed', tagErr);
     }
 
-    return res.status(200).json(response);
+    return res.status(200).json({ ok: true });
   } catch (err: any) {
     console.error('Mailchimp setListMember failed', err?.response?.body ?? err);
     return res.status(err?.status ?? 500).json({ error: 'Failed to subscribe' });
