@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { getTopicLabelKey, getMetricOptionLabelKey, getMetricGender } from '../../../core/ssot/topics';
+import { getTopicLabelKey, getMetricOptionLabelKey, getRatePopulation, getRatePopulationLabelKey, RatePopulation } from '../../../core/ssot/topics';
 import { ScatterState, VariableConfig } from '../../../services/state/scatter-state/scatter-state';
 import { TranslocoService } from '@jsverse/transloco';
 
@@ -37,15 +37,15 @@ export class ScatterAxisLabels {
     }
 
     const rawMetricLabel = this.transloco.translate(getMetricOptionLabelKey(topic, metricValue, variable.filters));
-    const gender = getMetricGender(topic, variable.filters);
+    const population = getRatePopulation(topic, variable.filters);
 
     return {
       primary: topicLabel,
-      secondary: this.abbreviateMetricLabel(rawMetricLabel, metricValue, gender),
+      secondary: this.abbreviateMetricLabel(rawMetricLabel, metricValue, population),
     };
   }
 
-  private abbreviateMetricLabel(metricLabel: string, metricValue: string, gender: 'male' | 'female'): string {
+  private abbreviateMetricLabel(metricLabel: string, metricValue: string, population: RatePopulation): string {
     let perUnit: number;
     if (metricValue === 'perHundredThousand') {
       perUnit = 100_000;
@@ -61,7 +61,7 @@ export class ScatterAxisLabels {
       ? String(thousands)
       : thousands.toLocaleString(isEnglish ? 'en-US' : 'es-PE', { maximumFractionDigits: 1 });
 
-    const unit = this.transloco.translate(gender === 'male' ? 'common.men' : 'common.women');
+    const unit = this.transloco.translate(getRatePopulationLabelKey(population));
     return isEnglish ? `${abbreviated}k ${unit}` : `${abbreviated} mil ${unit}`;
   }
 }

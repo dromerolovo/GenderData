@@ -17,6 +17,7 @@
     "inhabitants": "people",
     "women": "women",
     "men": "men",
+    "girlsAndAdolescents": "girls and adolescents",
     "previous": "Previous",
     "next": "Next",
     "source": "Source:"
@@ -80,9 +81,11 @@
         "perHundredThousand": "Rate per 100,000 people",
         "perHundredThousandFemale": "Rate per 100,000 women",
         "perHundredThousandMale": "Rate per 100,000 men",
+        "perHundredThousandGirlsAndAdolescents": "Rate per 100,000 girls and adolescents",
         "perThousand": "Rate per 1,000 people",
         "perThousandFemale": "Rate per 1,000 women",
-        "perThousandMale": "Rate per 1,000 men"
+        "perThousandMale": "Rate per 1,000 men",
+        "perThousandGirlsAndAdolescents": "Rate per 1,000 girls and adolescents"
       }
     },
     "ageGroup": {

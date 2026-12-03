@@ -17,6 +17,7 @@
     "inhabitants": "hab",
     "women": "mujeres",
     "men": "hombres",
+    "girlsAndAdolescents": "niñas y adolescentes",
     "previous": "Anterior",
     "next": "Siguiente",
     "source": "Fuente:"
@@ -80,9 +81,11 @@
         "perHundredThousand": "Tasa, por cada 100,000 hab",
         "perHundredThousandFemale": "Tasa, por cada 100,000 mujeres",
         "perHundredThousandMale": "Tasa, por cada 100,000 hombres",
+        "perHundredThousandGirlsAndAdolescents": "Tasa, por cada 100,000 niñas y adolescentes",
         "perThousand": "Tasa, por cada 1,000 hab",
         "perThousandFemale": "Tasa, por cada 1,000 mujeres",
-        "perThousandMale": "Tasa, por cada 1,000 hombres"
+        "perThousandMale": "Tasa, por cada 1,000 hombres",
+        "perThousandGirlsAndAdolescents": "Tasa, por cada 1,000 niñas y adolescentes"
       }
     },
     "ageGroup": {
